@@ -1,0 +1,23 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290, Darwin arm64
+
+Source for each case (STRING replaced):
+    #include <string.h>
+    EXEC SQL INCLUDE SQLCA;
+    EXEC SQL SET DATABASE DB = COMPILETIME 'localhost/3056:<db>';
+    int f(const char* s) { return strcmp(s, "STRING") == 0; }
+    int main(void) { return f("y"); }
+
+C string             dialect 1    dialect 3
+"DATABASE"           OK           symbol ) is already in use
+"database"           OK           OK
+"READY"              OK           expected identifier, encountered ")"
+"FINISH"             OK           expected database handle, encountered ")"
+"COMMIT"             OK           expected identifier, encountered ")"
+"ROLLBACK"           OK           expected identifier, encountered ")"
+"START_TRANSACTION"  OK           expected transaction keyword, encountered ")"
+"STORE"              OK           expected IN, encountered "=="
+"MODIFY"             OK           ) is not a valid context variable
+"BASED_ON"           OK           expected <identifier>, encountered ")"
+"EVENT_INIT"         OK           expected <identifier>, encountered ")"
+"SELECT"             OK           OK
+"hello"              OK           OK
