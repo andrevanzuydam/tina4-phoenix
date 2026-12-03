@@ -1,6 +1,8 @@
-**Obsolete since 4.0** - suggest closing.
+I've checked this on 6.0.0.2535 and it is no longer an issue, UDFs have been deprecated since 4.0. It looks safe to close.
 
-UDFs were deprecated in v4: `UdfAccess` defaults to `None`, and the sample libraries `ib_udf` and `fbudf` aren't distributed any more (`doc/README.incompatibilities.3to4.txt`, "Deprecating UDF"). On 6.0.0.2535 (snapshot `d361290`, macOS arm64) the function from this report can be declared but not called, and the built-in `COALESCE` does the job the `*nvl` functions did, with the right types.
+UDFs were deprecated in v4: `UdfAccess` defaults to `None`, and the sample libraries `ib_udf` and `fbudf` aren't distributed any more (`doc/README.incompatibilities.3to4.txt`, "Deprecating UDF"). On 6.0.0.2535 the function from this report can be declared but not called, and the built-in `COALESCE` does the job the `*nvl` functions did, with the right types.
+
+Build: snapshot `d361290`, SuperServer, macOS arm64.
 
 ```
 declare external function i64nvl bigint by descriptor, bigint by descriptor
