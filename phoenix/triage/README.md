@@ -1,6 +1,12 @@
 # Issue triage
 
-We work through open upstream issues from oldest to newest. Each one gets checked against the current Firebird 6 snapshot, and the result lands in [LOG.md](LOG.md) with a draft comment in `drafts/`.
+We work through open upstream issues from oldest to newest. Each one gets checked against the current Firebird 6 snapshot, and the result lands in [LOG.md](LOG.md).
+
+## Branches
+
+- **`phoenix`** holds the shared tools (`run.sh`, `fb.py`) and the index, `LOG.md`.
+- **`triage/<n>`** is cut from `phoenix` for each issue we touch. It adds one folder, `phoenix/triage/issues/<n>/`, with the script (`repro.sql`, `repro.sh` or `repro.py`), its output (`repro.out`) and the draft comment (`DRAFT.md`) or, where we don't comment, `NOTES.md`.
+- **`fix/<n>`** is cut from `master` when an issue gets a code fix, so it can go upstream as it is.
 
 ## What happens to each issue
 
@@ -20,5 +26,7 @@ We work through open upstream issues from oldest to newest. Each one gets checke
 
 ```bash
 phoenix/bench/scripts/fb6.sh start
-phoenix/triage/run.sh phoenix/triage/repro/<issue>.sql
+phoenix/triage/run.sh phoenix/triage/issues/<n>/repro.sql     # SQL through isql
+phoenix/triage/issues/<n>/repro.sh                            # shell (gbak, gsec, gpre)
+(cd phoenix/bench && uv run python ../triage/issues/<n>/repro.py)   # Python driver
 ```
