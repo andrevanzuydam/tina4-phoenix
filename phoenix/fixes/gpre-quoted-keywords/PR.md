@@ -21,7 +21,7 @@ The change:
 - `gpre.cpp`, `get_token()` - for a quoted token, skip the keyword entries in the homonym chain (keywords always come first there) and leave `tok_keyword` at `KW_none`.
 - `msc.cpp`, `MSC_match()` - don't promote a quoted token back to a keyword through the collision chain.
 
-Dialect 1 and unquoted keywords behave as before. The 25 engine sources gpre generates on macOS are byte-for-byte the same before and after, and the unit tests pass. I've built and tested on macOS arm64; the fork's CI build for Linux, Windows, macOS and Android is here: **[CI run link - add once green, don't post before]**. COBOL output isn't tested.
+Dialect 1 and unquoted keywords behave as before. The 25 engine sources gpre generates on macOS are byte-for-byte the same before and after, and the unit tests pass. I've built and tested on macOS arm64; the fork's CI build for Linux, Windows, macOS and Android is here: [https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344). COBOL output isn't tested.
 
 The test programs are on my fork, [phoenix/fixes/gpre-quoted-keywords](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/gpre-quoted-keywords). I'm happy to turn them into a firebird-qa test if gpre can be run there.
 

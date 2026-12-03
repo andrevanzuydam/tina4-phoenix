@@ -72,6 +72,14 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **For upstream:** no issue mentions the Xcode break (checked 2026-12-03; the port was last changed in #8285). Candidate brief: state the tested Xcode, make configure fail when a vcpkg port fails, and build the libc++ port's runtimes without Clang.
 
+## 2026-12-03 - Fork CI on the #791 fix
+
+**Found:** GitHub doesn't run workflows on a fork until the owner presses "I understand my workflows, go ahead and enable them" on the Actions tab, once. Until then pushes queue nothing and say nothing.
+
+**Measured:** [run 47127542344](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344), upstream's unchanged `main.yml` on `fix/gpre-quoted-keywords`: 22 of 23 jobs green on the first attempt - Linux x64/x86/arm64/arm32, Ubuntu clang, Alpine, Windows x64/x86/arm64 and Docker, macOS arm64/x64, every Android build, the source bundle. `build-android-aar` failed before compiling anything: Gradle fetched its plugin's dependencies from Maven Central and got 429 Too Many Requests. Re-running only that job passed. About three hours for the whole matrix.
+
+**Our choice:** a 429 from a package mirror is the runner's problem, not the change's; re-run the failed job once and record it, never edit the workflow for it.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
@@ -83,7 +91,8 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - [ ] Andre reads the briefs
 - [x] gpre quoted keywords: tests written and red on the source build (14 of 18 fail, controls green), engine-source baseline saved
 - [x] gpre quoted keywords: the fix (`6c2136c3f3`) on `fix/gpre-quoted-keywords`, green on a clean build, pushed
-- [ ] gpre quoted keywords: fork CI green on every platform, then the #791 comment and the PR (Andre reads both)
+- [x] gpre quoted keywords: fork CI green on every platform ([run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344))
+- [ ] gpre quoted keywords: the #791 comment, then the PR (Andre reads both)
 - [ ] Parameter types: proposal to the maintainers before any code
 - [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)

@@ -2,7 +2,7 @@
 
 Issues: #791 (closes)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), and gpre built from `master` `182205ff3e` on this Mac
-Status: **fix green** - `6c2136c3f3` on `fix/gpre-quoted-keywords`, pushed to the fork: 24 of 24 tests pass on a clean build, unit tests green, all 25 engine sources byte-for-byte unchanged ([red](gpre-quoted-keywords/red-2026-12-03.md), [green](gpre-quoted-keywords/green-2026-12-03.md)). Next: fork CI on every platform (needs the fork's Actions confirmed once), then the comment on #791 and a PR - both read by Andre first.
+Status: **fix green** - `6c2136c3f3` on `fix/gpre-quoted-keywords`, pushed to the fork: 24 of 24 tests pass on a clean build, unit tests green, all 25 engine sources byte-for-byte unchanged ([red](gpre-quoted-keywords/red-2026-12-03.md), [green](gpre-quoted-keywords/green-2026-12-03.md)). Fork CI green on all 23 jobs ([run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344); the Android library job needed one re-run after Maven Central answered 429 Too Many Requests). Next: the comment on #791, then the PR - both read by Andre first.
 Branches: `fix/gpre-quoted-keywords` (code, from `master`), `phoenix/fixes/gpre-quoted-keywords/` (test scripts)
 
 ## The issue
