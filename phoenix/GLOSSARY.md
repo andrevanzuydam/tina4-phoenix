@@ -1,19 +1,27 @@
 # Glossary
 
 - **Careful write** - Firebird's way of staying consistent without a log. Pages are written to disk in an order that never leaves a pointer aimed at a page that isn't there yet, so a crash can only leave orphaned space behind, never a broken database.
+- **Delimited identifier** - a name in double quotes, like `"COUNT"`. In dialect 3 it keeps its exact case and is never a keyword, even when it spells one.
+- **Dialect** - which SQL rules a database or connection follows. Dialect 3, the default, treats double quotes as identifiers and single quotes as strings; dialect 1, the old InterBase rules, treats both as strings.
+- **Fix brief** - our plan for one root cause, written and read before any fix code: the issue, why it's worth fixing, the possible solutions, the plan and the tests written first. Kept in `fixes/`.
 - **Forced writes** - a per-database Firebird setting. When it's on, the database file is opened with `O_DSYNC` and every page write waits for the disk; when it's off, writes land in the operating system cache and the disk catches up later.
+- **gpre** - Firebird's embedded SQL preprocessor. It turns C or COBOL files with `EXEC SQL` blocks into plain code that calls the client library. Firebird's own build runs it over 28 `.epp` files.
 - **Group commit** - batching many transactions' commits into one flush of the write-ahead log. Postgres does this; Firebird has no write-ahead log to batch.
 - **Header page** - page 0 of a Firebird database. It holds the next transaction number, so every transaction start touches it.
 - **ICU (International Components for Unicode)** - the library that knows how text sorts and compares in every language, and Firebird's source of time zone rules since version 4. Its data file is 29 MB of the 82 MB Firebird 6 install, and most applications need a sliver of it.
 - **IPL / IDPL (InterBase Public License / Initial Developer's Public License)** - Firebird's licences. Both are per-file: change a file and that change has to be published under the same licence.
+- **libc++** - LLVM's C++ standard library. On macOS Firebird links its own static copy, built by vcpkg, instead of Apple's.
 - **Lock manager** - the Firebird component that hands out page and object locks between connections. It's a single shared table.
 - **MGA (multi-generational architecture)** - Firebird's name for multi-version concurrency. An update leaves the old version of a row behind so readers carry on without blocking writers.
 - **MVCC (multi-version concurrency control)** - the general name for the same idea; Postgres uses it too.
 - **Page space** - a set of pages with its own numbering. In Firebird 6 each tablespace is its own page space with its own page inventory and change-tracking pages.
 - **PIP (page inventory page)** - the map of which pages are free. Every page allocation touches one.
 - **Schema** - a namespace inside a database. New in Firebird 6, in Postgres since 7.3.
+- **Services API** - the client interface for server jobs that aren't SQL: backup and restore, user management, statistics. `gsec`, `gbak -se` and `fbsvcmgr` all go through it.
 - **Snapshot build** - an automatic build of an upstream branch, published by the Firebird project before a release. Ours is `6.0.0.2535-d361290` from 2 December 2026.
 - **SuperServer** - Firebird's single-process, multi-threaded server mode with one shared page cache.
 - **Tablespace** - a separate file for some of a database's tables and indexes. New in Firebird 6 (`CREATE TABLESPACE ... FILE`), in Postgres since 8.0.
 - **TIP (transaction inventory page)** - the pages that record whether each transaction committed, rolled back or is still running. Every commit writes to one.
+- **vcpkg** - Microsoft's C++ package manager, kept as a git submodule. On macOS Firebird's configure step uses it to build ICU and libc++.
 - **WAL (write-ahead log)** - a log written and flushed before the data pages change. Postgres has one; Firebird doesn't.
+- **Worktree** - a second working folder for the same git repository, on its own branch. Our builds run in `/Users/mac/projects/tina4-phoenix-master` so build output never touches the playground checkout.

@@ -50,12 +50,39 @@ Compressed downloads (read from GitHub releases): Firebird 2.5.9 Windows embedde
 
 Don't fork as a product. Use this repo as a playground, help upstream with issues first (oldest to newest), and take proven ideas to firebird-devel. The writer-scaling benchmark is paused with both servers configured; it's the evidence for gaps 1 and 2.
 
+## 2026-12-03 - Grouping fixes by root cause
+
+Andre asked for one logical solution per root cause rather than one fix per ticket. Two briefs in `fixes/`: gpre quoted keywords (#791 - three symptoms, four code sites) and parameter types in expressions (#547, #5748, #6432; #2251 already fixed). Searching the tracker for each cause turned up the related issues; each one was checked on the snapshot before being folded in.
+
+## 2026-12-03 - First build from source on this Mac
+
+**Measured:** upstream `master` at `182205ff3e`, build 2535, in its own worktree (`/Users/mac/projects/tina4-phoenix-master`). About 4 minutes from configure to passing unit tests (119 + 35 + 8 cases, no errors) once vcpkg's libc++ was built. `isql -z` and `gpre -z` report `UA-T6.0.0.2535 Firebird 6.0 Initial`; the engine plugin is 11.9 MB, as in the snapshot. Script: `build/macos.sh`.
+
+**What upstream documents - and we followed exactly:** `doc/README.build.macosx.md` (56 lines) matches the CI job step for step - the vcpkg submodule, `brew install automake autoconf-archive cmake libtool ninja`, `LIBTOOLIZE=glibtoolize LIBTOOL=glibtool`, `./autogen.sh --with-builtin-tommath --with-builtin-tomcrypt`, `make`, `make tests`, `make run_tests`.
+
+**What it doesn't say - found the hard way:**
+
+- No supported Xcode or compiler version. CI pins `macos-15`; this Mac runs Apple clang 21.
+- vcpkg's libc++ port builds a whole Clang from LLVM 19 to get libc++, and LLVM 19's `HexagonRDFOpt.cpp` no longer compiles against Apple clang 21's headers.
+- configure carries on when a vcpkg port fails, so the first build died 30 minutes later with a misleading `'string' file not found`.
+
+**What we made up - local only, never on a fix branch:** the port's `build.sh.in` builds just the runtimes from LLVM's `runtimes` folder with Apple's compiler (LLVM's documented method, not Firebird's), and git is told to ignore that file (`git update-index --skip-worktree`). Our build therefore isn't byte-for-byte upstream's: libc++ came from a different compiler. Theory: it doesn't matter for scanner or SQL-compiler fixes. The proof is the fork's CI, which builds every `fix/` branch with upstream's unchanged recipe.
+
+**Our own choices, not steps upstream needs:** the separate worktree, `nohup` with a logged Terminal tab, `nice 10`, 8 jobs, and a check that stops the script right after configure if libc++ is missing.
+
+**For upstream:** no issue mentions the Xcode break (checked 2026-12-03; the port was last changed in #8285). Candidate brief: state the tested Xcode, make configure fail when a vcpkg port fails, and build the libc++ port's runtimes without Clang.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
 - [x] Triage batch 1, the eleven oldest open issues (see `triage/LOG.md`): one still a bug (#791), one partly (#547), two not reproducible (#735, #774), one obsolete (#1057), one mostly shipped (#1036)
 - [ ] Andre reviews the six drafts on the `triage/<n>` branches before anything is posted
 - [ ] Triage batch 2, from #1090
-- [ ] `fix/791`: gpre reads double-quoted C strings as identifiers in dialect 3
+- [x] Fix briefs, one per root cause: `fixes/gpre-quoted-keywords.md`, `fixes/parameter-types-in-expressions.md`
+- [x] Build `master` from source on this Mac (`build/macos.sh`), unit tests green
+- [ ] Andre reads the briefs
+- [ ] gpre quoted keywords: tests red on the source build, then the fix on `fix/gpre-quoted-keywords`
+- [ ] Parameter types: proposal to the maintainers before any code
+- [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
 - [ ] Experiments: read-only tablespace, per-schema default tablespace, trimmed ICU

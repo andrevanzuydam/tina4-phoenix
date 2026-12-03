@@ -6,5 +6,6 @@ No fix code is written until there's a brief here and Andre has read it. Each br
 |---|---|---|
 | [Why gpre reads quoted words as keywords in dialect 3](gpre-quoted-keywords.md) | #791 | brief - waiting for Andre |
 | [Why a parameter loses its type inside an expression](parameter-types-in-expressions.md) | #547, #5748, #6432 (#2251 already fixed) | brief - waiting for Andre; goes to the maintainers before code |
+| Why the macOS build breaks on a newer Xcode | none yet - no upstream issue | candidate - findings in `../NOTES.md`, "First build from source" |
 
 Code for each lands on `fix/<slug>`, cut from `master` with none of the playground files on it. Test scripts live beside the brief in `fixes/<slug>/` until they move into the fix branch or firebird-qa.
