@@ -16,4 +16,15 @@ Open upstream issues, oldest first, checked on the 6.0.0.2535 snapshot (`d361290
 | [#1057](https://github.com/FirebirdSQL/firebird/issues/1057) UDF adaptive return type | 2003 | feature | **Obsolete.** UDFs deprecated in 4.0, `fbudf` no longer shipped. | `triage/1057` | yes |
 | [#1036](https://github.com/FirebirdSQL/firebird/issues/1036) Constants | 2003 | feature | **Mostly shipped** as package constants (#8916); not in `DEFAULT` clauses. | `triage/1036` | yes |
 
+## Found while grouping fixes
+
+Pulled in out of order because they share a root cause with a fix brief in `phoenix/fixes/`. Checked on the same snapshot.
+
+| Issue | Filed | Result | Brief |
+|---|---|---|---|
+| [#2251](https://github.com/FirebirdSQL/firebird/issues/2251) Data type unknown with CASE | 2008 | **Fixed.** Both parameters in `update … set b = case … then ? else ? end` are typed as blob. | parameter types |
+| [#5748](https://github.com/FirebirdSQL/firebird/issues/5748) Parameter type inference with CAST around CASE | 2017 | **Still fails** - Data type unknown; the same `CASE` without the `CAST` prepares. | parameter types |
+| [#6432](https://github.com/FirebirdSQL/firebird/issues/6432) Parameter length depends on COALESCE | 2019 | **Still there** - `coalesce(?, '')` types the parameter as `CHAR(0)`. | parameter types |
+| [#4581](https://github.com/FirebirdSQL/firebird/issues/4581) gpre.cpp:1815 possible bad if test | 2013 | **Looks fixed** - the dialect switch test now reads `inp < 1 \|\| inp > 3`. Not related to the gpre quote bug. | - |
+
 Next batch starts at #1090 (2003-09-17, HTML/XML output).

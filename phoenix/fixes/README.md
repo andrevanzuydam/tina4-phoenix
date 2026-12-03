@@ -1,0 +1,10 @@
+# Fix briefs
+
+No fix code is written until there's a brief here and Andre has read it. Each brief covers one root cause and every open issue it closes: what the issue is, why it's worth fixing, the possible solutions, the plan, and the tests written first - red on today's build before the fix, green after.
+
+| Brief | Issues | Status |
+|---|---|---|
+| [Why gpre reads quoted words as keywords in dialect 3](gpre-quoted-keywords.md) | #791 | brief - waiting for Andre |
+| [Why a parameter loses its type inside an expression](parameter-types-in-expressions.md) | #547, #5748, #6432 (#2251 already fixed) | brief - waiting for Andre; goes to the maintainers before code |
+
+Code for each lands on `fix/<slug>`, cut from `master` with none of the playground files on it. Test scripts live beside the brief in `fixes/<slug>/` until they move into the fix branch or firebird-qa.
