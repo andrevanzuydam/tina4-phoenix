@@ -1,6 +1,8 @@
-**Mostly implemented in 6.0 by package constants (#8916, merged May 2026).** Checked on 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64) against the uses named in this ticket.
+I've tested this on 6.0.0.2535 and most of it is implemented by package constants (#8916, merged May 2026). I checked them against the uses named in this ticket.
 
 Package constants work in DML, in PSQL, and in a domain `CHECK` - the original example, and the check is enforced. They aren't accepted in a `DEFAULT` clause, for a domain or a column, which was the other half of the original example. Can this be closed as done by #8916, or is `DEFAULT` support still planned?
+
+Build: snapshot `d361290`, SuperServer, macOS arm64.
 
 ```sql
 create package kinds as
