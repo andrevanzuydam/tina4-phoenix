@@ -22,6 +22,16 @@ git submodule update --init
 step "autogen / configure"
 ./autogen.sh --with-builtin-tommath --with-builtin-tomcrypt
 
+# configure runs vcpkg but carries on if a port fails; without vcpkg's libc++ the compile
+# only dies much later with "'string' file not found". Stop here instead.
+LIBCXX=$(ls -d "$SRC"/vcpkg_installed/*/include/c++/v1 2>/dev/null | head -1 || true)
+if [[ -z "$LIBCXX" ]]; then
+  echo "vcpkg did not install libc++ headers (vcpkg_installed/*/include/c++/v1)." >&2
+  echo "Check vcpkg/buildtrees/libcxx/*-err.log; on a newer Xcode see 'macOS: libc++ port' in the firebird-phoenix skill." >&2
+  exit 1
+fi
+echo "libc++ headers: $LIBCXX"
+
 step "make -j$JOBS"
 nice -n 10 make -j"$JOBS"
 
