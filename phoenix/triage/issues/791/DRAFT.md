@@ -1,6 +1,8 @@
-**Still reproduces on 6.0.0.2535** (snapshot `d361290`, SuperServer, macOS arm64).
+I've tested this on 6.0.0.2535 and it is still an issue. It looks like gpre treats a quoted C string as a keyword in dialect 3, even outside `EXEC SQL`.
 
-With `-sql_dialect 3`, gpre reads a double-quoted C string as a delimited SQL identifier even outside `EXEC SQL`. If that string is one of gpre's own statement keywords in upper case, preprocessing fails - `"DATABASE"`, `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"`, `"START_TRANSACTION"`, `"STORE"`, `"MODIFY"`, `"BASED_ON"` and `"EVENT_INIT"` all break it. Lower-case strings, other words and dialect 1 are fine.
+Any of gpre's own statement keywords in upper case breaks preprocessing - `"DATABASE"`, `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"`, `"START_TRANSACTION"`, `"STORE"`, `"MODIFY"`, `"BASED_ON"` and `"EVENT_INIT"` all break it. Lower-case strings, other words and dialect 1 are fine.
+
+Build: snapshot `d361290`, SuperServer, macOS arm64.
 
 Each case is this file with `STRING` replaced:
 
