@@ -52,7 +52,7 @@ Don't fork as a product. Use this repo as a playground, help upstream with issue
 
 ## 2026-12-03 - Grouping fixes by root cause
 
-Andre asked for one logical solution per root cause rather than one fix per ticket. Two briefs in `fixes/`: gpre quoted keywords (#791 - three symptoms, four code sites) and parameter types in expressions (#547, #5748, #6432; #2251 already fixed). Searching the tracker for each cause turned up the related issues; each one was checked on the snapshot before being folded in.
+Andre asked for one logical solution per root cause rather than one fix per ticket. Two briefs in `fixes/`: gpre quoted keywords (#791 - four symptoms, four code sites; the tests found the fourth) and parameter types in expressions (#547, #5748, #6432; #2251 already fixed). Searching the tracker for each cause turned up the related issues; each one was checked on the snapshot before being folded in.
 
 ## 2026-12-03 - First build from source on this Mac
 
