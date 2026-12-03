@@ -1,0 +1,24 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290, Darwin arm64
+-- names sent: first=Žluťoučký middle=Ångström last=Müller-Ødegård (UTF-8 terminal)
+
+(a) gsec -add over the Services API
+    gsec: OK
+
+(b) firebird-driver add_user with UTF-8 strings, no UTF8 flag in the attach
+    driver: OK
+
+Read back over SQL (UTF8 connection):
+
+SEC$USER_NAME                   T735_GSEC                                                                                                                                                                                                                                                   
+SEC$FIRST_NAME                  Žluťoučký
+SEC$MIDDLE_NAME                 Ångström
+SEC$LAST_NAME                   Müller-Ødegård
+FIRST_NAME_BYTES                13
+
+SEC$USER_NAME                   T735_DRV                                                                                                                                                                                                                                                    
+SEC$FIRST_NAME                  Žluťoučký
+SEC$MIDDLE_NAME                 Ångström
+SEC$LAST_NAME                   Müller-Ødegård
+FIRST_NAME_BYTES                13
+
+
