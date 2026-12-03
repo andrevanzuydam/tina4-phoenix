@@ -1,6 +1,11 @@
 name: CI
 
-on: [push, pull_request]
+# phoenix playground: skip the full matrix for notes, triage and experiment
+# branches. fix/* branches are cut from master and keep upstream's trigger.
+on:
+  push:
+    branches-ignore: ['phoenix', 'triage/**', 'exp/**']
+  pull_request:
 
 jobs:
 
