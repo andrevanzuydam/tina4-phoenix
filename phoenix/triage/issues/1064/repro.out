@@ -1,0 +1,28 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #1064 DROP TABLE CASCADE
+-- Is DROP TABLE ... CASCADE accepted on 6.0? And does DROP SCHEMA ... CASCADE
+-- (new in 6.0) cover the "nuke part of a dev database" use case?
+set autoterm on;
+
+create schema dev;
+create table dev.master (id integer primary key);
+create table dev.detail (id integer, master_id integer references dev.master);
+create view dev.v_master as select id from dev.master;
+create trigger dev.master_bi for dev.master before insert as begin end;
+
+drop table dev.master cascade;
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 23
+-cascade
+At line 11 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1064/repro.sql
+
+drop schema dev cascade;
+select count(*) as objects_left_in_dev from system.rdb$relations where rdb$schema_name = 'DEV';
+
+  OBJECTS_LEFT_IN_DEV 
+===================== 
+                    0 
+
