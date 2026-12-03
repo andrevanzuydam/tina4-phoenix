@@ -1,0 +1,49 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290, Darwin arm64
+
+== restored database (the reported case)
+set list on;
+select gen_id(system.rdb$field_name, 0) as field_name_generator from rdb$database;
+
+FIELD_NAME_GENERATOR            4
+
+
+select trim(rdb$field_name) as col, trim(rdb$field_source) as implicit_domain
+  from rdb$relation_fields where rdb$relation_name = 'T';
+
+COL                             COL1
+IMPLICIT_DOMAIN                 RDB$1
+
+
+alter table t drop col1, add col2 integer;
+commit;
+select trim(rdb$field_name) as col, trim(rdb$field_source) as implicit_domain
+  from rdb$relation_fields where rdb$relation_name = 'T';
+
+COL                             COL2
+IMPLICIT_DOMAIN                 RDB$5
+
+
+
+== original database (control)
+set list on;
+select gen_id(system.rdb$field_name, 0) as field_name_generator from rdb$database;
+
+FIELD_NAME_GENERATOR            4
+
+
+select trim(rdb$field_name) as col, trim(rdb$field_source) as implicit_domain
+  from rdb$relation_fields where rdb$relation_name = 'T';
+
+COL                             COL1
+IMPLICIT_DOMAIN                 RDB$1
+
+
+alter table t drop col1, add col2 integer;
+commit;
+select trim(rdb$field_name) as col, trim(rdb$field_source) as implicit_domain
+  from rdb$relation_fields where rdb$relation_name = 'T';
+
+COL                             COL2
+IMPLICIT_DOMAIN                 RDB$5
+
+
