@@ -2,7 +2,7 @@
 
 Issues: #791 (closes)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), and gpre built from `master` `182205ff3e` on this Mac
-Status: **tests red** - 14 of 18 cases fail on the unpatched build, all 6 controls pass ([run](gpre-quoted-keywords/red-2026-12-03.md)); brief waiting for Andre
+Status: **fix green** - `6c2136c3f3` on `fix/gpre-quoted-keywords`, pushed to the fork: 24 of 24 tests pass on a clean build, unit tests green, all 25 engine sources byte-for-byte unchanged ([red](gpre-quoted-keywords/red-2026-12-03.md), [green](gpre-quoted-keywords/green-2026-12-03.md)). Next: fork CI on every platform (needs the fork's Actions confirmed once), then the comment on #791 and a PR - both read by Andre first.
 Branches: `fix/gpre-quoted-keywords` (code, from `master`), `phoenix/fixes/gpre-quoted-keywords/` (test scripts)
 
 ## The issue

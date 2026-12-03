@@ -21,6 +21,9 @@ phoenix/fixes/gpre-quoted-keywords/epp-baseline.sh compare /Users/mac/projects/t
 
 The baseline was saved from the unpatched build on 2026-12-03 - 25 of the 28 `.epp` files; the other three aren't part of the macOS build.
 
+**Compare only after a clean build.** The `.epp` rules don't list gpre as a dependency, so an incremental `make` after changing gpre won't regenerate the sources, and deleting them makes `make` skip them as in-between files. Touching the `.epp` files forces most of them, but `gpre_meta.epp` then fails ("Couldn't access database DB = 'yachts.lnk'") because only the full boot sequence sets that database up. So: `rm -rf temp gen` and run `phoenix/build/macos.sh` again (about five minutes), then compare.
+
 ## Where it stands
 
-[red-2026-12-03.md](red-2026-12-03.md) - the unpatched build: **14 of the 18 "fails today" cases fail, all 6 controls pass.** The four that already pass (`"DATE"` and `"ORDER"` columns, the `'DATABASE'` literal, a cursor named `"COUNT"`) stay in as proof the fix doesn't break them.
+- [red-2026-12-03.md](red-2026-12-03.md) - the unpatched build: **14 of the 18 "fails today" cases fail, all 6 controls pass.** The four that already pass (`"DATE"` and `"ORDER"` columns, the `'DATABASE'` literal, a cursor named `"COUNT"`) stay in as proof the fix doesn't break them.
+- [green-2026-12-03.md](green-2026-12-03.md) - clean build of `fix/gpre-quoted-keywords` (`6c2136c3f3`): **24 of 24 pass, unit tests green, all 25 engine sources byte-for-byte unchanged.**

@@ -82,7 +82,8 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - [x] Build `master` from source on this Mac (`build/macos.sh`), unit tests green
 - [ ] Andre reads the briefs
 - [x] gpre quoted keywords: tests written and red on the source build (14 of 18 fail, controls green), engine-source baseline saved
-- [ ] gpre quoted keywords: the fix on `fix/gpre-quoted-keywords`, then tests green
+- [x] gpre quoted keywords: the fix (`6c2136c3f3`) on `fix/gpre-quoted-keywords`, green on a clean build, pushed
+- [ ] gpre quoted keywords: fork CI green on every platform, then the #791 comment and the PR (Andre reads both)
 - [ ] Parameter types: proposal to the maintainers before any code
 - [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
