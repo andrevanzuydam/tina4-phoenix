@@ -1,0 +1,32 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #1028 Short Parameter/Variable syntax for SPs
+-- Is "declare variable i1, i2 integer" or "(p1, p2 integer)" accepted on 6.0?
+set autoterm on;
+
+create procedure p_short_vars as
+  declare variable i1, i2 integer;
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 2, column 22
+-,
+At line 5 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1028/repro.sql
+begin
+end;
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 1
+-begin
+At line 7 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1028/repro.sql
+
+create procedure p_short_params (p1, p2 integer) as
+begin
+end;
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 36
+-,
+At line 9 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1028/repro.sql
