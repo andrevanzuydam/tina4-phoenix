@@ -1,0 +1,69 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #1036 New database object - Constants
+-- Checks how far 6.0 package constants (PR #8916) cover the original request:
+-- constants usable in PSQL, in DML, in a domain DEFAULT and in a domain CHECK.
+set autoterm on;
+set list on;
+
+create package kinds as
+begin
+  constant k_min smallint = 1;
+  constant k_max smallint = 3;
+  constant min_year integer = 1950;
+end;
+
+-- 1. DML
+select kinds.k_min, kinds.k_max, kinds.min_year from rdb$database;
+
+K_MIN                           1
+K_MAX                           3
+MIN_YEAR                        1950
+
+
+
+-- 2. PSQL (trigger), the example from the 2008 comment
+create table t (id integer, yr integer);
+create trigger t_bi for t before insert as
+begin
+  if (new.yr < kinds.min_year) then new.yr = kinds.min_year;
+end;
+insert into t (id, yr) values (1, 1900);
+select yr from t;
+
+YR                              1950
+
+
+
+-- 3. Domain CHECK, the example from the original request
+create domain ttypekind_chk as smallint check (value in (kinds.k_min, kinds.k_max));
+create table t3 (k ttypekind_chk);
+insert into t3 values (1);   -- allowed: equals k_min
+insert into t3 values (3);   -- allowed: equals k_max
+insert into t3 values (2);   -- must fail the check
+Statement failed, SQLSTATE = 23000
+validation error for column "PUBLIC"."T3"."K", value "2"
+After line 30 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1036/repro.sql
+select count(*) as rows_in_t3 from t3;
+
+ROWS_IN_T3                      2
+
+
+
+-- 4. Domain DEFAULT, the example from the original request
+create domain ttypekind_def as smallint default kinds.k_min not null;
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 2, column 49
+-kinds
+At line 34 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1036/repro.sql
+
+-- 5. Table column DEFAULT
+create table t2 (k smallint default kinds.k_min);
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 2, column 37
+-kinds
+At line 37 in file ~/projects/tina4-phoenix/phoenix/triage/issues/1036/repro.sql
