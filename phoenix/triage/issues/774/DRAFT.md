@@ -1,6 +1,8 @@
-**Can't reproduce on 6.0.0.2535** (snapshot `d361290`, SuperServer, macOS arm64). It looks safe to close.
+I've tested this on 6.0.0.2535 and can't reproduce it. It looks safe to close.
 
 The `RDB$FIELD_NAME` generator now keeps its value through backup and restore, so the freed implicit domain name isn't reused. On a database straight after `gbak -b` / `gbak -c`, `ALTER TABLE T DROP COL1, ADD COL2 INTEGER` succeeds and `COL2` gets a new domain, `RDB$5`, rather than `RDB$1`. The original database behaves the same way.
+
+Build: snapshot `d361290`, SuperServer, macOS arm64.
 
 ```
 -- restored database
