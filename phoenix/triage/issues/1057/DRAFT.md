@@ -1,0 +1,16 @@
+**Obsolete since 4.0** - suggest closing.
+
+UDFs were deprecated in v4: `UdfAccess` defaults to `None`, and the sample libraries `ib_udf` and `fbudf` aren't distributed any more (`doc/README.incompatibilities.3to4.txt`, "Deprecating UDF"). On 6.0.0.2535 (snapshot `d361290`, macOS arm64) the function from this report can be declared but not called, and the built-in `COALESCE` does the job the `*nvl` functions did, with the right types.
+
+```
+declare external function i64nvl bigint by descriptor, bigint by descriptor
+  returns parameter 2 entry_point 'idNvl' module_name 'fbudf';
+select i64nvl(1, 1) from rdb$database;
+  -> function "PUBLIC"."I64NVL" is not defined
+     module name or entrypoint could not be found
+
+select coalesce(1, 1), coalesce(cast(null as bigint), 1) from rdb$database;
+  -> 1, 1
+```
+
+Checked with help from Claude (AI); I ran and reviewed the script and results.
