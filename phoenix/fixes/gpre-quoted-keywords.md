@@ -1,28 +1,29 @@
 # Why gpre reads quoted words as keywords in dialect 3
 
 Issues: #791 (closes)
-Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64)
-Status: brief - waiting for Andre
+Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), and gpre built from `master` `182205ff3e` on this Mac
+Status: **tests red** - 14 of 18 cases fail on the unpatched build, all 6 controls pass ([run](gpre-quoted-keywords/red-2026-12-03.md)); brief waiting for Andre
 Branches: `fix/gpre-quoted-keywords` (code, from `master`), `phoenix/fixes/gpre-quoted-keywords/` (test scripts)
 
 ## The issue
 
 When gpre reads an embedded SQL file in dialect 3, it will first try and see whether every quoted word is one of its own keywords. The scanner strips the quotes and looks the word up in its symbol table (`src/gpre/gpre.cpp:2194-2207`). If the dialect is 1, the lookup is skipped and the word stays a string. If the dialect is 3, a quoted word that spells a keyword comes back marked as that keyword, and the parser will act on it.
 
-That one fault shows up three ways, all measured on the snapshot:
+That one fault shows up four ways, all measured - first on the snapshot, then by the tests on the source build:
 
-- **C strings** - `strcmp(s, "DATABASE")` in plain C, outside `EXEC SQL`, breaks preprocessing. Ten of gpre's statement keywords in upper case do it: `"DATABASE"`, `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"`, `"START_TRANSACTION"`, `"STORE"`, `"MODIFY"`, `"BASED_ON"`, `"EVENT_INIT"`. This is #791 as reported in 2002.
-- **Quoted identifiers** - a column legitimately named `"COUNT"` breaks `EXEC SQL SELECT FIRST 1 "COUNT" INTO :v FROM T` with "expected left parenthesis in statistical function". gpre reads the column as the `COUNT` function.
+- **C strings** - a string like `"DATABASE"` in plain C, outside `EXEC SQL`, breaks it. Ten of gpre's statement keywords in upper case do it: `"DATABASE"`, `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"`, `"START_TRANSACTION"`, `"STORE"`, `"MODIFY"`, `"BASED_ON"`, `"EVENT_INIT"`. This is #791 as reported in 2002. Worse than the report: for `s = "READY";` (and `FINISH`, `COMMIT`, `ROLLBACK`, `START_TRANSACTION`) gpre reports **no error at all** - it swallows the string, writes statement code in its place, and the generated C won't compile ("expected expression").
+- **Quoted identifiers** - a column legitimately named `"COUNT"` breaks `EXEC SQL SELECT "COUNT" INTO :v FROM T` with "expected left parenthesis in statistical function"; one named `"SELECT"` breaks with "expected FROM". gpre reads the column as the keyword.
+- **Quoted aliases** - `SELECT "ORDER".ID … FROM T "ORDER"` fails with 'column "ORDER.ID" cannot be resolved'.
 - **String literals** - `EXEC SQL SELECT … WHERE S = 'COUNT'` fails with "Invalid aggregate reference". A single-quoted string is never a keyword in any SQL dialect.
 
-`"DATE"`, `"COMMIT"` and `"READY"` as column names pass in a `SELECT` list, and `'DATABASE'`, `'COMMIT'` pass as literals - the parser only trips where the keyword fits the grammar at that spot. Lower-case strings and dialect 1 always pass.
+Columns named `"DATE"` and `"ORDER"`, the literal `'DATABASE'`, and a cursor named `"COUNT"` all work today - the parser only trips where the keyword fits the grammar at that spot. Lower-case strings and dialect 1 always pass.
 
 I believe we've found the cause, and it isn't only the scanner. A quoted word can come back as a keyword in four places:
 
 - `gpre.cpp:2200-2207` - the scanner sets `tok_keyword` for any quoted token in dialect 3.
 - `msc.cpp:285-297` - `MSC_match()` has a fallback: if a token has no keyword, it walks the symbol's collision chain for a keyword with the same spelling and promotes the token anyway. Clearing `tok_keyword` alone wouldn't be enough.
 - `sqe.cpp:271-272` - the alias check treats any token whose symbol is a keyword as "not an alias", so a quoted alias like `"ORDER"` would still be refused.
-- `sql.cpp:5762-5766` and `5800-5804` - cursor-name lookups re-run the same keyword assignment after resolving the name.
+- `sql.cpp:5762-5766` and `5800-5804` - cursor-name lookups re-run the same keyword assignment after resolving the name. A cursor named `"COUNT"` works today, so these may need no change; the tests will say.
 
 ## Why it's worth fixing
 
@@ -42,7 +43,7 @@ I believe we've found the cause, and it isn't only the scanner. A quoted word ca
 2. Build `master` on this Mac for the first time (CI's macOS recipe in the `firebird-phoenix` skill) and record what it actually took.
 3. Write the tests below and watch them fail on that build.
 4. Cut `fix/gpre-quoted-keywords` from `master` and patch the four sites: `gpre.cpp` (scanner), `msc.cpp` (`MSC_match`), `sql.cpp` (two cursor lookups); `sqe.cpp` follows from the scanner change - check it rather than assume.
-5. Tests go green; the controls stay green; the 28 generated engine sources are byte-for-byte identical to before.
+5. Tests go green; the controls stay green; the 25 engine sources gpre generates on macOS are byte-for-byte identical to before (`epp-baseline.sh compare`; the baseline was saved from the unpatched build).
 6. Push the branch - the fork's CI builds Linux, Windows, macOS and Android.
 7. Andre reads and posts the drafted comment on #791 (already on `triage/791`), then a small PR: "Fix #791 - GPRE bug with dialect 3 database", disclosed as AI-assisted.
 
@@ -59,7 +60,7 @@ I believe we've found the cause, and it isn't only the scanner. A quoted word ca
 
 - Dialect 1 - every case above behaves exactly as today.
 - Unquoted keywords still work as keywords: `READY`, `COMMIT`, `SELECT COUNT(*)`, `DATABASE DB = …`.
-- The engine's own `.epp` files: the generated `.cpp` from a clean build before and after the patch is byte-for-byte identical.
+- The engine's own `.epp` files: the 25 generated on macOS are byte-for-byte identical before and after the patch (`gpre-quoted-keywords/epp-baseline.sh`).
 
 **Upstream:** firebird-qa has no gpre tests at all - its tests drive isql, gbak and friends, and gpre isn't one of the tools it exposes. Offering a `tests/bugs/gh_791_test.py` means asking Pavel Zotov whether gpre (and a C compiler) belong in the QA environment. Until then the scripts live in `phoenix/fixes/gpre-quoted-keywords/`.
 

@@ -4,7 +4,7 @@ No fix code is written until there's a brief here and Andre has read it. Each br
 
 | Brief | Issues | Status |
 |---|---|---|
-| [Why gpre reads quoted words as keywords in dialect 3](gpre-quoted-keywords.md) | #791 | brief - waiting for Andre |
+| [Why gpre reads quoted words as keywords in dialect 3](gpre-quoted-keywords.md) | #791 | tests red - 14 of 18 fail on the source build, controls green; waiting for Andre |
 | [Why a parameter loses its type inside an expression](parameter-types-in-expressions.md) | #547, #5748, #6432 (#2251 already fixed) | brief - waiting for Andre; goes to the maintainers before code |
 | Why the macOS build breaks on a newer Xcode | none yet - no upstream issue | candidate - findings in `../NOTES.md`, "First build from source" |
 
