@@ -53,7 +53,9 @@ Don't fork as a product. Use this repo as a playground, help upstream with issue
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
-- [ ] Triage open issues oldest first: retest bugs on the 6.0 snapshot, check whether old feature requests have shipped
-- [ ] Draft comments locally; Andre reviews before anything is posted
+- [x] Triage batch 1, the eleven oldest open issues (see `triage/LOG.md`): one still a bug (#791), one partly (#547), two not reproducible (#735, #774), one obsolete (#1057), one mostly shipped (#1036)
+- [ ] Andre reviews the six drafts on the `triage/<n>` branches before anything is posted
+- [ ] Triage batch 2, from #1090
+- [ ] `fix/791`: gpre reads double-quoted C strings as identifiers in dialect 3
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
 - [ ] Experiments: read-only tablespace, per-schema default tablespace, trimmed ICU
