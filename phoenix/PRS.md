@@ -15,7 +15,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 
 | Repo | What | Draft | Posted | State |
 |---|---|---|---|---|
-| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR draft](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | - | **testing** - waiting for the Docker run's link, then Andre |
+| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR draft](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | - | **text approved** by Andre - fill in the Docker run's link, then ask to post |
 
 ## How a fix moves
 
@@ -31,3 +31,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - parameter types: four commits, 42/42 tests, unit tests green; fork CI and the firebird-qa baseline started.
 - 2026-12-04 - firebird-qa: the first baseline run stopped after 1 test - firebird-qa's plugin 0.20.2 crashes on pytest 9.2. Pinned pytest below 9 in the fork's `qa.yml` (on `phoenix` only, never on a `fix/` branch) and restarted the baseline. Candidate report for FirebirdSQL/firebird-qa, Andre reads it first.
 - 2026-12-04 - firebird-qa: forked, fixed and tested locally on pytest 7.4, 8.4 and 9.2. The crash needs `-vv`; `-v` is fine (checked before the draft claimed otherwise). The fork's `qa.yml` now runs from our `fix/pytest-9` branch. The first branch, `fix/pytest-9-terminal-reporter`, has a wrong claim in its first commit message and is superseded.
+- 2026-12-04 - firebird-qa PR draft: Andre - "Reads right". Waiting only on the Docker run's link.

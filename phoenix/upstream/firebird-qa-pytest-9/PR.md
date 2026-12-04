@@ -1,4 +1,4 @@
-# Pull request draft for FirebirdSQL/firebird-qa - not posted
+# Pull request draft for FirebirdSQL/firebird-qa - text approved by Andre 2026-12-04, not posted
 
 **Title:** Fix crash with pytest 9 in the terminal reporter
 **From:** `andrevanzuydam/firebird-qa:fix/pytest-9` (`bd487b6f`) **into** `FirebirdSQL/firebird-qa:master`
