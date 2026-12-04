@@ -2,7 +2,7 @@
 
 Issues: #547 (closes), #5748 (closes), #6432 (closes), #2251 (already fixed - closes with a note)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), prepared through the OO API with firebird-driver
-Status: **fix first, the pull request is the proposal** (Andre, 2026-12-04) - tests written and red ([red](parameter-types-in-expressions/red-2026-12-04.md): 23 of 23 fail, 16 controls pass); code next, then the code on `fix/parameter-types-in-expressions`. Drivers will see the change, so every choice below is stated in the pull request for the maintainers to accept or reject.
+Status: **fix green** - four commits on `fix/parameter-types-in-expressions` (`c5cb00f3d9`), pushed: 42 of 42 tests pass, unit tests green ([red](parameter-types-in-expressions/red-2026-12-04.md), [green](parameter-types-in-expressions/green-2026-12-04.md)). Fork CI: [run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933). Fix first, the pull request is the proposal (Andre, 2026-12-04).
 Branches: `fix/parameter-types-in-expressions` (code, from `master`), `phoenix/fixes/parameter-types-in-expressions/` (test scripts)
 
 ## The issue
@@ -85,6 +85,10 @@ Driver-based, the same way firebird-qa writes its tests: prepare the statement, 
 **Upstream:** these fit firebird-qa as they stand - `tests/bugs/gh_547_test.py`, `gh_5748_test.py`, `gh_6432_test.py`, in the firebird-driver style its other tests use.
 
 ## Choices the pull request has to state
+
+- **A sibling's type is provisional** (measured). `ParameterNode::setParameterType` doesn't overwrite a parameter that was typed before - it merges the two types (`makeFromList`, the rule for a parameter used twice, as in MERGE ... RETURNING). Typing through it made `WHERE n * ? > 5` change from `INTEGER` to `NUMERIC(10,2)`, a statement that prepares today. So the sibling's type is written to `par_desc` without setting `par_node`, the way `CastNode` writes a direct parameter's type, and a type from outside replaces it.
+- **Arithmetic changes in dialect 3 only; `CAST` and `COALESCE` in both.** Dialect 1 has its own arithmetic rules; `CAST` and `COALESCE` have none, and both failed in dialect 1 too.
+- **`COALESCE` with nothing handed down keeps its own type.** `? IS NULL` hands down no type, so `COALESCE(?, 1) IS NULL` still types the parameter from the items.
 
 - **The type for arithmetic is the sibling's own type**, not the widened result type: `id + ?` asks for `INTEGER`, not `BIGINT`. The catch: `n * ?` asks for `NUMERIC(10,2)`, so a rate like `1.075` is rounded to two places on the way in. Today the statement won't prepare at all; the pull request says this plainly so the maintainers can choose a wider type for `*` and `/` instead.
 - **Dates are left out.** `dt + ?` could mean whole days or a fraction of a day, so it stays untyped and gets the one message.

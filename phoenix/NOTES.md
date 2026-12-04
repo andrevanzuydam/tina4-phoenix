@@ -84,6 +84,18 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Our choice (Andre):** a pull request carries every fix it mentions. Checked: `fix/gpre-quoted-keywords` is the one commit `6c2136c3f3` (`gpre.cpp`, `msc.cpp`), and every failure the text lists passes on that branch's build. The test programs stay as a link to the fork for now, not a firebird-qa pull request.
 
+## 2026-12-04 - The parameter-types fix
+
+**Our choice (Andre):** fix first and let the pull request be the proposal, built from patterns the SQL compiler already uses, instead of asking the maintainers before any code.
+
+**Measured:** red on `master`, 23 of 23 cases fail, 16 controls pass. Four commits on `fix/parameter-types-in-expressions` (`c5cb00f3d9`): 42 of 42 pass, unit tests green. [Fork CI](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) started.
+
+**Found:** a parameter typed twice isn't overwritten. `ParameterNode::setParameterType` merges the old and new types once `par_node` is set. The first patched run changed `WHERE n * ? > 5` from `INTEGER` to `NUMERIC(10,2)`, and only a control caught it. The sibling type is now provisional - `par_desc` set, `par_node` left unset - so the outside type replaces it.
+
+**Found:** `make` on an arithmetic node is called early by `CAST` and `COALESCE` (`DsqlDescMaker::fromNode` in their `dsqlPass`), before any outside type arrives. An untyped operand now gives an untyped result rather than an operator error, so those early calls can't fail.
+
+**Not covered:** firebird-qa hasn't been run against the change. Upstream's `qa.yml` runs the suite on a CI artifact by hand; it's the obvious next check.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
@@ -97,7 +109,8 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - [x] gpre quoted keywords: the fix (`6c2136c3f3`) on `fix/gpre-quoted-keywords`, green on a clean build, pushed
 - [x] gpre quoted keywords: fork CI green on every platform ([run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344))
 - [ ] gpre quoted keywords: the #791 comment, then the PR (Andre reads both)
-- [ ] Parameter types: proposal to the maintainers before any code
+- [x] Parameter types: tests red, fix green on `fix/parameter-types-in-expressions`
+- [ ] Parameter types: fork CI, firebird-qa, then the pull request (Andre reads it)
 - [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
 - [ ] Experiments: read-only tablespace, per-schema default tablespace, trimmed ICU

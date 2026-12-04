@@ -1,8 +1,9 @@
 c-6432	VARYING(96)
 c-cast-varchar-2	VARYING(1020), VARYING(1020)
 c-case-no-cast	VARYING(400), VARYING(400)
+c-coalesce-set	INT64
+c-coalesce-where	INT64
 d1-add	error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
 d1-mul	error: Dynamic SQL Error | -expression evaluation not supported | -Invalid data type for multiplication in dialect 1
 d1-msg-add	error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
-d1-cast-case	error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
-d1-coalesce	TEXT(0)
+d1-6432	VARYING(96)

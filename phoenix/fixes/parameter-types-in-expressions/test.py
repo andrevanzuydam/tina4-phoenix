@@ -84,17 +84,24 @@ MUST_NOT_CHANGE = [
      "recorded", ("x", "y"), 1),
     ("c-case-no-cast", "select id from t where v = case when 1 = 1 then ? else ? end",
      "recorded", ("x", "y"), 1),
+    ("c-coalesce-set", "update t set bi = coalesce(id + ?, 0)", "recorded", None, None),
+    ("c-coalesce-where", "select id from t where coalesce(id + ?, 0) > 1", "recorded", (5,), 1),
     ("c-select-param", "select ? from t", "error: Data type unknown", None, None),
     ("c-string-add", "select 'a' + 1 from t", "error: Strings cannot be added or subtracted", None, None),
 ]
 
-# Dialect 1 must behave exactly as before; recorded from master, see README.md
+# Dialect 1: arithmetic must behave exactly as before (recorded from master, see
+# README.md). CAST and COALESCE have no dialect rules of their own, so their fix
+# applies in dialect 1 as well - these two failed on master too.
 DIALECT1 = [
     ("d1-add", "select id + ? from t", "recorded", None, None),
     ("d1-mul", "select id * ? from t", "recorded", None, None),
     ("d1-msg-add", "select ? + ? from t", "recorded", None, None),
-    ("d1-cast-case", "select cast(case when 1 = 1 then ? else ? end as integer) from t", "recorded", None, None),
-    ("d1-coalesce", "select id from t where coalesce(right(s, 3), '') = coalesce(?, '')", "recorded", None, None),
+    ("d1-cast-case", "select cast(case when 1 = 1 then ? else ? end as integer) from t",
+     ["LONG", "LONG"], (4, 5), 4),
+    ("d1-coalesce", "select id from t where coalesce(right(s, 3), '') = coalesce(?, '')",
+     "same as d1-6432", ("def",), 1),
+    ("d1-6432", "select id from t where coalesce(right(s, 3), '') = ?", "recorded", ("def",), 1),
 ]
 
 RECORDED = Path(__file__).with_name("recorded.txt")
