@@ -11,7 +11,7 @@ In dialect 3 gpre looks every quoted token up as a possible keyword, so a quoted
 
 I've tested this on 6.0.0.2535 with small embedded SQL programs that are preprocessed, compiled and run. Before the change, all of these fail:
 
-- a C string like `"DATABASE"` or `"STORE"` outside `EXEC SQL` - gpre stops with an error. For `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"` and `"START_TRANSACTION"` it reports nothing and writes C that doesn't compile.
+- a C string like `"DATABASE"` or `"STORE"` outside `EXEC SQL` - gpre stops with an error. `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"` and `"START_TRANSACTION"` stop it too inside an expression, but in a plain `s = "READY";` gpre reports nothing and writes C that doesn't compile.
 - a column named `"COUNT"` or `"SELECT"` - read as the keyword.
 - a quoted alias such as `FROM T "ORDER"` - "cannot be resolved".
 - a string literal like `WHERE S = 'COUNT'` - "Invalid aggregate reference".
