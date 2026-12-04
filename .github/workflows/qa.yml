@@ -33,8 +33,17 @@ jobs:
           name_is_regexp: false
           path: firebird-installer
 
+      # phoenix: firebird-qa's plugin (0.20.2) crashes on pytest 9 in _locationline
+      # ("'str' object has no attribute 'path'") before the first test reports, and the
+      # Docker image installs the newest pytest. Pin it below 9 until the plugin catches up.
+      - name: Pin pytest below 9
+        run: |
+          sed -i "s/pipx install --preinstall pytest-md-report/pipx install --preinstall 'pytest<9' --preinstall pytest-md-report/" firebird-qa/Dockerfile
+          grep -n "pipx install" firebird-qa/Dockerfile
+
       - name: Run firebird-qa
         run: |
+          mkdir -p out
           export FBQA_INSTALLER=$(echo ./firebird-installer/*.tar.gz)
           export FBQA_OUT=out
           ./firebird-qa/run-docker.sh --timeout 250 ./tests/ | tee out/out.txt
