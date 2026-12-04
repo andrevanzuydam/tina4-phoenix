@@ -33,4 +33,8 @@ C string             dialect 1    dialect 3
 "hello"              OK           OK
 ```
 
+As a plain statement, `s = "READY";`, the same five - `"READY"`, `"FINISH"`, `"COMMIT"`, `"ROLLBACK"` and `"START_TRANSACTION"` - give no error at all, and gpre writes C that doesn't compile.
+
+I've a fix for this and will open a pull request shortly.
+
 Checked with help from Claude (AI); I ran and reviewed the script and results.
