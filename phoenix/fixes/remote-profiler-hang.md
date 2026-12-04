@@ -2,7 +2,7 @@
 
 Issues: none open - firebird-qa's gh_8176 test (#8176, fixed in 2024) hangs again on macOS since the IPC rewrite in #8703 (2025-08-26)
 Build tested: master `182205ff3e`, macOS arm64, SuperServer
-Status: **fix green** - `f40508a87d`, `e7a185deb3` on `fix/remote-profiler-hang`; fork CI running. Fix first, the PR is the proposal.
+Status: **fix green** - `f40508a87d`, `e7a185deb3` on `fix/remote-profiler-hang`; fork CI green on all 23 jobs. Fix first, the PR is the proposal.
 Results: [remote-profiler-hang/results-2026-12-04.md](remote-profiler-hang/results-2026-12-04.md)
 
 ## The issue

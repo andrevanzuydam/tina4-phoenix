@@ -40,7 +40,7 @@ On macOS arm64 (SuperServer), against master:
 | 30 remote profiling sessions on another attachment | hangs on the 2nd | - | 30 of 30 |
 | firebird-qa `bugs/gh_8176_test.py` | hangs | - | passes, 6 of 6 |
 
-The other unit tests pass. The fork's CI build for Linux, Windows, macOS and Android is here: **[CI run link - add once green]**.
+The other unit tests pass. The fork's CI build for Linux, Windows, macOS and Android is here: [https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682).
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
