@@ -80,6 +80,10 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Our choice:** a 429 from a package mirror is the runner's problem, not the change's; re-run the failed job once and record it, never edit the workflow for it.
 
+## 2026-12-04 - What the #791 pull request carries
+
+**Our choice (Andre):** a pull request carries every fix it mentions. Checked: `fix/gpre-quoted-keywords` is the one commit `6c2136c3f3` (`gpre.cpp`, `msc.cpp`), and every failure the text lists passes on that branch's build. The test programs stay as a link to the fork for now, not a firebird-qa pull request.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
