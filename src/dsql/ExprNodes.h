@@ -121,6 +121,8 @@ private:
 private:
 	void makeDialect1(dsc* desc, dsc& desc1, dsc& desc2);
 	void makeDialect3(dsc* desc, dsc& desc1, dsc& desc2);
+	static void setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch,
+		ValueExprNode* param, ValueExprNode* sibling);
 
 public:
 	static void getDescDialect1(thread_db* tdbb, dsc* desc, const dsc& desc1, const dsc& desc2, UCHAR blrOp,

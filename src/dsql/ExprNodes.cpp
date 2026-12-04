@@ -3189,8 +3189,44 @@ dsc* ArithmeticNode::addTimeStamp(thread_db* tdbb, const dsc* desc, impure_value
 
 ValueExprNode* ArithmeticNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 {
-	return FB_NEW_POOL(dsqlScratch->getPool()) ArithmeticNode(dsqlScratch->getPool(),
+	ArithmeticNode* node = FB_NEW_POOL(dsqlScratch->getPool()) ArithmeticNode(dsqlScratch->getPool(),
 		blrOp, dialect1, doDsqlPass(dsqlScratch, arg1), doDsqlPass(dsqlScratch, arg2));
+
+	if (!dialect1)
+	{
+		// Try to force arg1 to be same type as arg2 eg: ? + FIELD case (#547)
+		setParameterTypeFromSibling(dsqlScratch, node->arg1, node->arg2);
+
+		// Try to force arg2 to be same type as arg1 eg: FIELD * ? case
+		setParameterTypeFromSibling(dsqlScratch, node->arg2, node->arg1);
+	}
+
+	return node;
+}
+
+// Give a parameter that nothing has typed yet the type of the numeric value it's combined
+// with. Only a bare parameter is typed here, so a parameter already typed inside a nested
+// expression keeps its type.
+void ArithmeticNode::setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch,
+	ValueExprNode* param, ValueExprNode* sibling)
+{
+	const auto paramNode = nodeAs<ParameterNode>(param);
+	dsql_par* const parameter = paramNode ? paramNode->dsqlParameter : nullptr;
+
+	if (!parameter || parameter->par_node)
+		return;
+
+	dsc siblingDesc;
+	DsqlDescMaker::fromNode(dsqlScratch, &siblingDesc, sibling);
+
+	if (siblingDesc.isNumeric() && !siblingDesc.isNull())
+	{
+		// The type is only provisional: par_node stays unset, so a type handed down from
+		// outside later on - an assignment target, the other side of a comparison -
+		// replaces it, where ParameterNode::setParameterType would otherwise merge the two.
+		parameter->par_desc = siblingDesc;
+		parameter->par_desc.setNullable(true);
+	}
 }
 
 
