@@ -54,6 +54,7 @@ namespace Jrd
 		SET_TDBB(tdbb);
 
 		JRD_reschedule(tdbb);
+		tdbb->checkStack();
 
 		return node->execute(tdbb, request);
 	}

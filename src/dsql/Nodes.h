@@ -129,6 +129,7 @@ public:
 		if (!node)
 			return NULL;
 
+		JRD_get_thread_data()->checkStack();
 		return node->dsqlPass(dsqlScratch);
 	}
 
@@ -139,7 +140,10 @@ public:
 		if (!node)
 			target = NULL;
 		else
+		{
+			JRD_get_thread_data()->checkStack();
 			target = node->dsqlPass(dsqlScratch);
+		}
 	}
 
 	// Changes dsqlScratch->isPsql() value, calls doDsqlPass and restore dsqlScratch->isPsql().
@@ -370,6 +374,7 @@ public:
 		if (!*node)
 			return;
 
+		tdbb->checkStack();
 		*node = (*node)->pass1(tdbb, csb);
 	}
 
@@ -600,6 +605,7 @@ public:
 		if (!*node)
 			return;
 
+		tdbb->checkStack();
 		*node = (*node)->pass2(tdbb, csb);
 	}
 

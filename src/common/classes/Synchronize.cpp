@@ -36,6 +36,10 @@
 #include "SyncObject.h"
 #include "Synchronize.h"
 
+#if defined(DARWIN) || defined(LINUX)
+#include <pthread.h>
+#endif
+
 #ifdef TIME_WITH_SYS_TIME
 # include <sys/time.h>
 # include <time.h>
@@ -223,9 +227,45 @@ TLS_DECLARE(ThreadSync*, threadIndex);
 ThreadSync::ThreadSync(const char* desc)
 	: threadId(getThreadId()), nextWaiting(NULL), prevWaiting(NULL),
 	  lockType(SYNC_NONE), lockGranted(false), lockPending(NULL), locks(NULL),
-	  description(desc)
+	  description(desc), stackLimit(computeStackLimit())
 {
 	setThread(this);
+}
+
+// Deep recursion - compiling a very long expression - overflows the stack and kills the
+// process on POSIX (#739); on Windows an SEH frame catches it instead (#8255). Work out once
+// per thread how low the stack may go, keeping STACK_RESERVE for raising and handling the
+// error. 0 means no limit is known and nothing is checked.
+uintptr_t ThreadSync::computeStackLimit()
+{
+	constexpr size_t STACK_RESERVE = 256 * 1024;
+
+#if defined(DARWIN)
+	const pthread_t self = pthread_self();
+	const size_t size = pthread_get_stacksize_np(self);
+	const uintptr_t low = reinterpret_cast<uintptr_t>(pthread_get_stackaddr_np(self)) - size;
+#elif defined(LINUX)
+	pthread_attr_t attr;
+
+	if (pthread_getattr_np(pthread_self(), &attr) != 0)
+		return 0;
+
+	void* addr = nullptr;
+	size_t size = 0;
+	const int rc = pthread_attr_getstack(&attr, &addr, &size);
+	pthread_attr_destroy(&attr);
+
+	if (rc != 0)
+		return 0;
+
+	const uintptr_t low = reinterpret_cast<uintptr_t>(addr);
+#else
+	return 0;
+#endif
+
+#if defined(DARWIN) || defined(LINUX)
+	return size > 2 * STACK_RESERVE ? low + STACK_RESERVE : 0;
+#endif
 }
 
 ThreadSync::~ThreadSync()

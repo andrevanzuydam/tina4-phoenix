@@ -87,8 +87,16 @@ public:
 
 	const char* getWhere() const;
 
+	// Lowest stack address this thread may reach before deep recursion must stop with
+	// isc_err_stack_limit, or 0 when it isn't known (#739)
+	uintptr_t getStackLimit() const noexcept
+	{
+		return stackLimit;
+	}
+
 private:
 	void grantLock(SyncObject* lock);
+	static uintptr_t computeStackLimit();
 
 	static void setThread(ThreadSync* thread);
 
@@ -100,6 +108,7 @@ private:
 	Sync* lockPending;
 	Sync* locks;
 	const char* description;
+	const uintptr_t stackLimit;
 };
 
 

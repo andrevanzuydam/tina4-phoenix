@@ -207,6 +207,7 @@ bool AggregateFinder::find(MemoryPool& pool, DsqlCompilerScratch* dsqlScratch, b
 
 bool AggregateFinder::visit(ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
 	return node && node->dsqlAggregateFinder(*this);
 }
 
@@ -230,6 +231,7 @@ bool Aggregate2Finder::find(MemoryPool& pool, USHORT checkScopeLevel,
 
 bool Aggregate2Finder::visit(ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
 	return node && node->dsqlAggregate2Finder(*this);
 }
 
@@ -251,6 +253,7 @@ bool FieldFinder::find(MemoryPool& pool, USHORT checkScopeLevel, FieldMatchType 
 
 bool FieldFinder::visit(ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
 	return node && node->dsqlFieldFinder(*this);
 }
 
@@ -276,6 +279,7 @@ bool InvalidReferenceFinder::find(DsqlCompilerScratch* dsqlScratch, const dsql_c
 bool InvalidReferenceFinder::visit(ExprNode* node)
 {
 	DEV_BLKCHK(node, dsql_type_nod);
+	JRD_get_thread_data()->checkStack();
 
 	if (!node)
 		return false;
@@ -319,12 +323,14 @@ FieldRemapper::FieldRemapper(MemoryPool& pool, DsqlCompilerScratch* aDsqlScratch
 
 ExprNode* FieldRemapper::visit(ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
 	return node ? node->dsqlFieldRemapper(*this) : NULL;
 }
 
 
 bool SubSelectFinder::visit(ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
 	return node && node->dsqlSubSelectFinder(*this);
 }
 
@@ -3123,7 +3129,11 @@ static void remap_streams_to_parent_context(ExprNode* input, dsql_ctx* parent_co
 bool PASS1_set_parameter_type(DsqlCompilerScratch* dsqlScratch, ValueExprNode* inNode,
 	std::function<void (dsc*)> makeDesc, bool forceVarchar)
 {
-	return inNode && inNode->setParameterType(dsqlScratch, makeDesc, forceVarchar);
+	if (!inNode)
+		return false;
+
+	JRD_get_thread_data()->checkStack();
+	return inNode->setParameterType(dsqlScratch, makeDesc, forceVarchar);
 }
 
 // Setup the datatype of a parameter.
@@ -3132,6 +3142,8 @@ bool PASS1_set_parameter_type(DsqlCompilerScratch* dsqlScratch, ValueExprNode* i
 {
 	if (!inNode)
 		return false;
+
+	JRD_get_thread_data()->checkStack();
 
 	auto makeDesc = [&] (dsc* desc)
 		{

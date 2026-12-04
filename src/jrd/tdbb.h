@@ -257,6 +257,15 @@ public:
 		return defaultPool;
 	}
 
+	// Stop deep recursion with isc_err_stack_limit before it overflows the stack (#739)
+	void checkStack() const
+	{
+		const char probe = 0;
+
+		if (reinterpret_cast<uintptr_t>(&probe) < tdbb_thread->getStackLimit())
+			ERR_post(Firebird::Arg::Gds(isc_err_stack_limit));
+	}
+
 	Database* getDatabase() noexcept
 	{
 		return database;
