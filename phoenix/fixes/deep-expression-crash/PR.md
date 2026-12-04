@@ -34,7 +34,7 @@ Statements built to a given depth, sent to a running server, with a check after 
 | Linux arm64 (this repository's CI build in Docker) | 200,000-term sum and 20,000-term `\|\|` crash the server | no crash; the right value where the stack is big enough, else the stack error |
 | 1,000-term sum and `\|\|` chain (controls) | work | work |
 
-firebird-qa, full suite on macOS arm64: master at the same base and this branch fail the same 82 tests by name, out of 3,232. Unit tests pass. The fork's CI builds Linux, Windows and Android green; GitHub had no macOS arm64 runner for that job, so that platform was built and tested locally: **[CI run link - add once green]**.
+firebird-qa, full suite on macOS arm64: master at the same base and this branch fail the same 82 tests by name, out of 3,232. Unit tests pass. The fork's CI builds Linux, Windows, macOS x64 and Android green ([run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47382459593)); GitHub had no macOS arm64 runner for that job, so that platform was built and tested locally.
 
 Not covered: Classic and SuperClassic (tested on SuperServer); FreeBSD and other POSIX systems keep today's behaviour, since only macOS and Linux have the stack bounds wired in.
 
