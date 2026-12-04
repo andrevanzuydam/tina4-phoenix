@@ -810,6 +810,13 @@ void ArithmeticNode::make(DsqlCompilerScratch* dsqlScratch, dsc* desc)
 		desc->makeLong(0);
 		desc->setNullable(true);
 	}
+	else if (!dialect1 && (desc1.dsc_dtype == dtype_unknown || desc2.dsc_dtype == dtype_unknown))
+	{
+		// An operand without a type yet (a parameter nothing has typed) leaves the result
+		// without one too, so the statement fails with "Data type unknown" instead of an
+		// error about the operator (#547). A type handed down later still resolves it.
+		desc->clear();
+	}
 	else if (dialect1)
 		makeDialect1(desc, desc1, desc2);
 	else
