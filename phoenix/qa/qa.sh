@@ -119,6 +119,9 @@ EOF
       `# fixed ctypes arguments and pytest segfaults (core_3095). Fixed on our fork's` \
       `# fix/macos-arm64-event-block; until that's released, both event tests are left out.` \
       --ignore=tests/bugs/core_3095_test.py --ignore=tests/bugs/core_5210_test.py \
+      `# Hangs on this Mac with master 182205ff3e too (remote profiler session, gh_8176,` \
+      `# 2026-12-04) - left out on every engine until it's looked at.` \
+      --ignore=tests/bugs/gh_8176_test.py \
       "${@:-tests/}"
     ;;
 

@@ -124,6 +124,12 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Fork:** andrevanzuydam/python3-driver `fix/macos-arm64-event-block` (`b17ddda7`). Driver suite before and after: 178 passed, 2 skipped, the same 5 environment failures.
 
+## 2026-12-04 - A hang in firebird-qa on this Mac: gh_8176
+
+**Measured:** the local run on `master` `182205ff3e` stopped at test 1,750, `tests/bugs/gh_8176_test.py` - a remote profiling session (`rdb$profiler.start_session` on another attachment). pytest sat at 0% CPU for almost an hour; pytest-timeout's signal method didn't fire, plain `kill` didn't stop it, and the SuperServer process had to be killed with `-9` too. The test's notes say this exact hang was fixed in 2024 (#8176, the profiler IPC); on this Mac, with unpatched master, it's back or was never fixed for macOS. **Theory** until it's reproduced on its own - a candidate engine bug, macOS only.
+
+**Our choice:** left out of local runs on every engine (`qa.sh`), and `phoenix/qa/finish-example.sh` (the script that ran) adds a watchdog: no output for 15 minutes means the stuck test is recorded in `hangs.txt` and pytest killed. `master` resumed from test 1,750 instead of starting again.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
