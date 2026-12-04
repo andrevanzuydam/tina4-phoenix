@@ -1,0 +1,17 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #739: a select with a very long arithmetic expression (20,000 terms) crashed the server
+set echo off;
+Statement failed, SQLSTATE = 08006
+Error reading data from the connection.
+After line 2 in file ~/projects/tina4-phoenix/phoenix/triage/repro/739.sql
+select 'server still answers' as after_check from rdb$database;
+Statement failed, SQLSTATE = 08006
+Error writing data to the connection.
+After line 4 in file ~/projects/tina4-phoenix/phoenix/triage/repro/739.sql
+Statement failed, SQLSTATE = 08006
+Error writing data to the connection.
+After line 5 in file ~/projects/tina4-phoenix/phoenix/triage/repro/739.sql
+Statement failed, SQLSTATE = 08006
+Error writing data to the connection.
+After line 5 in file ~/projects/tina4-phoenix/phoenix/triage/repro/739.sql
