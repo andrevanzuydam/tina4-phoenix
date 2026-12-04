@@ -1,7 +1,7 @@
 """#724: after ALTER TABLE ADD, the second full-table UPDATE was much slower than the first (1.5: 50 s, then 8-18 min)."""
 import sys, time
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from fb import fresh_db, versions  # noqa: E402
 
 ROWS = 500_000
