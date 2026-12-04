@@ -16,6 +16,21 @@ Open upstream issues, oldest first, checked on the 6.0.0.2535 snapshot (`d361290
 | [#1057](https://github.com/FirebirdSQL/firebird/issues/1057) UDF adaptive return type | 2003 | feature | **Obsolete.** UDFs deprecated in 4.0, `fbudf` no longer shipped. | `triage/1057` | yes |
 | [#1036](https://github.com/FirebirdSQL/firebird/issues/1036) Constants | 2003 | feature | **Mostly shipped** as package constants (#8916); not in `DEFAULT` clauses. | `triage/1036` | yes |
 
+## Batch 2 (2026-12-04)
+
+From #1090 onwards, oldest first. Same snapshot (`d361290`, SuperServer, macOS arm64). The 2003 feature requests in this stretch (#1090, #1093, #1000, #1002, #1162, #1103, #1109, #1011, #1018, #1022, #1016, #1088, #1019, #1077, #1071, #1060, #1082, #1059, #1015, #1017) are design talk for firebird-devel and weren't checked one by one.
+
+| Issue | Filed | Type | Result | Branch | Draft |
+|---|---|---|---|---|---|
+| [#1139](https://github.com/FirebirdSQL/firebird/issues/1139) Increase size of metadata update counter | 2003 | improvement | **Still there.** 255 formats per table, then "too many versions". | `triage/1139` | yes |
+| [#1067](https://github.com/FirebirdSQL/firebird/issues/1067) Cobol support for other platforms | 2003 | bug | Not checked - no COBOL toolchain here. | - | no |
+| [#768](https://github.com/FirebirdSQL/firebird/issues/768) GBAK should validate data during backup | 2003 | bug | Not checked yet - a request for new gbak behaviour. | - | no |
+| [#1073](https://github.com/FirebirdSQL/firebird/issues/1073) Respect case when creating/restoring a database | 2004 | bug | Windows only - not testable here. | - | no |
+| [#739](https://github.com/FirebirdSQL/firebird/issues/739) Stack overflow on large arithmetics in select | 2004 | bug | **Crashes the server.** A 20,000-term `1+1+...` select kills the SuperServer process on macOS: stack overflow in `ArithmeticNode::pass2`. #8255 guards only Windows. **Fix candidate - high value.** | `triage/739` | yes |
+| [#558](https://github.com/FirebirdSQL/firebird/issues/558) ORDER BY wrong with COLLATION CS_CZ | 2004 | bug | **Still there** for `CS_CZ`; an ICU collation with `LOCALE=cs_CZ` sorts correctly. | `triage/558` | yes |
+| [#567](https://github.com/FirebirdSQL/firebird/issues/567) Precision and scale not checked in domain definition | 2004 | bug | **Still there.** The CHECK bounds don't fit `NUMERIC(16,5)` and every insert fails, even `1.00`. Fix candidate. | `triage/567` | yes |
+| [#724](https://github.com/FirebirdSQL/firebird/issues/724) Slow updates after first UPDATE | 2004 | bug | **Can't reproduce.** 500,000 rows, three updates after ALTER: 2.4, 2.6, 2.6 s. | `triage/724` | yes |
+
 ## Found while grouping fixes
 
 Pulled in out of order because they share a root cause with a fix brief in `phoenix/fixes/`. Checked on the same snapshot.
@@ -27,4 +42,4 @@ Pulled in out of order because they share a root cause with a fix brief in `phoe
 | [#6432](https://github.com/FirebirdSQL/firebird/issues/6432) Parameter length depends on COALESCE | 2019 | **Still there** - `coalesce(?, '')` types the parameter as `CHAR(0)`. | parameter types |
 | [#4581](https://github.com/FirebirdSQL/firebird/issues/4581) gpre.cpp:1815 possible bad if test | 2013 | **Looks fixed** - the dialect switch test now reads `inp < 1 \|\| inp > 3`. Not related to the gpre quote bug. | - |
 
-Next batch starts at #1090 (2003-09-17, HTML/XML output).
+Next batch starts after #724 (2004-06-03): #1017 onwards, oldest first.
