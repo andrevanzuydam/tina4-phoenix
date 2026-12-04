@@ -9,6 +9,14 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351) (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`c5cb00f3d9`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) | after CI is green | - | not drafted | **testing** - CI, then firebird-qa against the baseline |
 
+## Other upstream repositories
+
+An issue needs no fork; a pull request does. Fork only when we send the first one, as a plain fork - the playground stays in tina4-phoenix.
+
+| Repo | What | Draft | Posted | State |
+|---|---|---|---|---|
+| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 after the first test | [upstream/firebird-qa-pytest-9.md](upstream/firebird-qa-pytest-9.md) | - | **waiting on Andre**; needs our pinned run's link first |
+
 ## How a fix moves
 
 1. **testing** - fork CI on every platform, then firebird-qa compared with the baseline run on `master`'s engine.
