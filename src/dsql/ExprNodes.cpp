@@ -3626,7 +3626,7 @@ void CastNode::setParameterName(dsql_par* parameter) const
 	parameter->par_name = parameter->par_alias = dsqlAlias;
 }
 
-bool CastNode::setParameterType(DsqlCompilerScratch* /*dsqlScratch*/,
+bool CastNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 	std::function<void (dsc*)> /*makeDesc*/, bool /*forceVarChar*/)
 {
 	// ASF: Attention: CastNode::dsqlPass calls us with NULL node.
@@ -3644,6 +3644,28 @@ bool CastNode::setParameterType(DsqlCompilerScratch* /*dsqlScratch*/,
 			if (!dsqlField->fullDomain)
 				parameter->par_desc.setNullable(true);
 			return true;
+		}
+	}
+	else if (source)
+	{
+		// Hand the target type down to parameters inside the source, eg:
+		// CAST(CASE WHEN ... THEN ? ELSE ? END AS ...) case (#5748).
+		// Only when the source has no type of its own yet, or CAST(? + 1 AS VARCHAR(10))
+		// would turn the parameter of the addition into a string.
+
+		dsc sourceDesc;
+		DsqlDescMaker::fromNode(dsqlScratch, &sourceDesc, source);
+
+		if (!sourceDesc.dsc_dtype)
+		{
+			const auto makeDesc = [&] (dsc* desc)
+				{
+					DsqlDescMaker::fromField(desc, dsqlField);
+					if (!dsqlField->fullDomain)
+						desc->setNullable(true);
+				};
+
+			return PASS1_set_parameter_type(dsqlScratch, source, makeDesc, false);
 		}
 	}
 
