@@ -6,7 +6,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 
 | Fix | Issues | Branch (tip) | Fork CI | firebird-qa | Issue comment | Upstream PR | State |
 |---|---|---|---|---|---|---|---|
-| [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305434181) (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
+| [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351) (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`c5cb00f3d9`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) | after CI is green | - | not drafted | **testing** - CI, then firebird-qa against the baseline |
 
 ## How a fix moves
@@ -21,3 +21,4 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 
 - 2026-12-04 - #791: fork CI green (Android library job re-run once after Maven Central answered 429). Drafts fixed: the comment now has the silent `"READY"` case and says a fix is coming.
 - 2026-12-04 - parameter types: four commits, 42/42 tests, unit tests green; fork CI and the firebird-qa baseline started.
+- 2026-12-04 - firebird-qa: the first baseline run stopped after 1 test - firebird-qa's plugin 0.20.2 crashes on pytest 9.2. Pinned pytest below 9 in the fork's `qa.yml` (on `phoenix` only, never on a `fix/` branch) and restarted the baseline. Candidate report for FirebirdSQL/firebird-qa, Andre reads it first.

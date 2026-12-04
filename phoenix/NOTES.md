@@ -96,6 +96,14 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Not covered:** firebird-qa hasn't been run against the change. Upstream's `qa.yml` runs the suite on a CI artifact by hand; it's the obvious next check.
 
+## 2026-12-04 - firebird-qa on the fork
+
+**Measured:** upstream's `qa.yml`, dispatched on the fork for `fix/gpre-quoted-keywords`, collected 3,236 tests, ran 1, and stopped with a pytest INTERNALERROR: `_pytest/terminal.py` `_locationline` - `'str' object has no attribute 'path'`, called from `firebird/qa/plugin.py:268` (`pytest_runtest_logreport`). The Docker image installs firebird-qa 0.20.2 with the newest pytest, 9.2.0, and the plugin passes a string where pytest 9 expects a node id object.
+
+**Our choice:** pin `pytest<9` in the fork's `qa.yml` by editing firebird-qa's Dockerfile after checkout. Only on `phoenix`, never on a `fix/` branch.
+
+**Candidate for upstream:** report it to FirebirdSQL/firebird-qa (or pin pytest in its `pyproject.toml`) - upstream's own `qa.yml` should hit the same crash. Theory until we see one of their runs.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
