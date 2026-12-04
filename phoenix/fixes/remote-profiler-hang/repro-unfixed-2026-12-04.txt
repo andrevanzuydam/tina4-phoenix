@@ -1,0 +1,15 @@
+   0.00s  create database, users, role ... 0.30s
+-- try 1
+   0.30s  connect worker ... 0.01s
+   0.30s  connect profiler ... 0.01s
+   0.31s  worker attachment id ... 0.00s
+   0.31s  profiler start_session on worker ... 0.15s
+   0.46s  worker runs sp_ins ... 0.00s
+   0.46s  profiler finish_session(true) on worker ... 0.01s
+   0.47s  profiler commit ... 0.00s
+   0.47s  worker commit ... 0.00s
+   0.47s  close both ... 0.00s
+-- try 2
+   0.49s  profiler finish_session(true) on worker ...Timeout (0:00:30)!
+  File "/Users/mac/projects/phoenix-qa-runs/venv/lib/python3.12/site-packages/firebird/driver/interfaces.py", line 820 in execute
+  File "/Users/mac/projects/phoenix-qa-runs/venv/lib/python3.12/site-packages/firebird/driver/core.py", line 3969 in _execute

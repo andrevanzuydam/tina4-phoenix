@@ -1,0 +1,303 @@
+   0.00s  create database, users, role ... 0.23s
+-- try 1
+   0.24s  connect worker ... 0.01s
+   0.25s  connect profiler ... 0.01s
+   0.26s  worker attachment id ... 0.00s
+   0.26s  profiler start_session on worker ... 0.18s
+   0.44s  worker runs sp_ins ... 0.00s
+   0.44s  profiler finish_session(true) on worker ... 0.01s
+   0.45s  profiler commit ... 0.00s
+   0.45s  worker commit ... 0.00s
+   0.45s  close both ... 0.51s
+-- try 2
+   0.96s  connect worker ... 0.01s
+   0.97s  connect profiler ... 0.01s
+   0.97s  worker attachment id ... 0.00s
+   0.98s  profiler start_session on worker ... 0.00s
+   0.98s  worker runs sp_ins ... 0.00s
+   0.98s  profiler finish_session(true) on worker ... 0.00s
+   0.99s  profiler commit ... 0.00s
+   0.99s  worker commit ... 0.00s
+   0.99s  close both ... 0.51s
+-- try 3
+   1.50s  connect worker ... 0.01s
+   1.50s  connect profiler ... 0.01s
+   1.51s  worker attachment id ... 0.00s
+   1.51s  profiler start_session on worker ... 0.01s
+   1.52s  worker runs sp_ins ... 0.00s
+   1.52s  profiler finish_session(true) on worker ... 0.00s
+   1.52s  profiler commit ... 0.00s
+   1.52s  worker commit ... 0.00s
+   1.52s  close both ... 0.51s
+-- try 4
+   2.03s  connect worker ... 0.01s
+   2.04s  connect profiler ... 0.01s
+   2.05s  worker attachment id ... 0.00s
+   2.05s  profiler start_session on worker ... 0.00s
+   2.05s  worker runs sp_ins ... 0.00s
+   2.05s  profiler finish_session(true) on worker ... 0.00s
+   2.06s  profiler commit ... 0.00s
+   2.06s  worker commit ... 0.00s
+   2.06s  close both ... 0.51s
+-- try 5
+   2.57s  connect worker ... 0.01s
+   2.58s  connect profiler ... 0.01s
+   2.58s  worker attachment id ... 0.00s
+   2.58s  profiler start_session on worker ... 0.00s
+   2.59s  worker runs sp_ins ... 0.00s
+   2.59s  profiler finish_session(true) on worker ... 0.00s
+   2.59s  profiler commit ... 0.00s
+   2.59s  worker commit ... 0.00s
+   2.59s  close both ... 0.51s
+-- try 6
+   3.11s  connect worker ... 0.01s
+   3.11s  connect profiler ... 0.01s
+   3.12s  worker attachment id ... 0.00s
+   3.12s  profiler start_session on worker ... 0.00s
+   3.12s  worker runs sp_ins ... 0.00s
+   3.13s  profiler finish_session(true) on worker ... 0.00s
+   3.13s  profiler commit ... 0.00s
+   3.13s  worker commit ... 0.00s
+   3.13s  close both ... 0.50s
+-- try 7
+   3.64s  connect worker ... 0.01s
+   3.64s  connect profiler ... 0.01s
+   3.65s  worker attachment id ... 0.00s
+   3.65s  profiler start_session on worker ... 0.00s
+   3.66s  worker runs sp_ins ... 0.00s
+   3.66s  profiler finish_session(true) on worker ... 0.00s
+   3.66s  profiler commit ... 0.00s
+   3.66s  worker commit ... 0.00s
+   3.66s  close both ... 0.51s
+-- try 8
+   4.17s  connect worker ... 0.01s
+   4.18s  connect profiler ... 0.01s
+   4.19s  worker attachment id ... 0.00s
+   4.19s  profiler start_session on worker ... 0.01s
+   4.19s  worker runs sp_ins ... 0.00s
+   4.19s  profiler finish_session(true) on worker ... 0.00s
+   4.20s  profiler commit ... 0.00s
+   4.20s  worker commit ... 0.00s
+   4.20s  close both ... 0.51s
+-- try 9
+   4.71s  connect worker ... 0.01s
+   4.72s  connect profiler ... 0.01s
+   4.72s  worker attachment id ... 0.00s
+   4.72s  profiler start_session on worker ... 0.00s
+   4.73s  worker runs sp_ins ... 0.00s
+   4.73s  profiler finish_session(true) on worker ... 0.00s
+   4.73s  profiler commit ... 0.00s
+   4.73s  worker commit ... 0.00s
+   4.73s  close both ... 0.50s
+-- try 10
+   5.24s  connect worker ... 0.00s
+   5.24s  connect profiler ... 0.00s
+   5.25s  worker attachment id ... 0.00s
+   5.25s  profiler start_session on worker ... 0.00s
+   5.25s  worker runs sp_ins ... 0.00s
+   5.25s  profiler finish_session(true) on worker ... 0.00s
+   5.25s  profiler commit ... 0.00s
+   5.25s  worker commit ... 0.00s
+   5.25s  close both ... 0.50s
+-- try 11
+   5.76s  connect worker ... 0.00s
+   5.76s  connect profiler ... 0.00s
+   5.77s  worker attachment id ... 0.00s
+   5.77s  profiler start_session on worker ... 0.00s
+   5.77s  worker runs sp_ins ... 0.00s
+   5.77s  profiler finish_session(true) on worker ... 0.00s
+   5.78s  profiler commit ... 0.00s
+   5.78s  worker commit ... 0.00s
+   5.78s  close both ... 0.51s
+-- try 12
+   6.29s  connect worker ... 0.00s
+   6.29s  connect profiler ... 0.00s
+   6.30s  worker attachment id ... 0.00s
+   6.30s  profiler start_session on worker ... 0.00s
+   6.30s  worker runs sp_ins ... 0.00s
+   6.30s  profiler finish_session(true) on worker ... 0.00s
+   6.31s  profiler commit ... 0.00s
+   6.31s  worker commit ... 0.00s
+   6.31s  close both ... 0.51s
+-- try 13
+   6.82s  connect worker ... 0.01s
+   6.82s  connect profiler ... 0.01s
+   6.83s  worker attachment id ... 0.00s
+   6.83s  profiler start_session on worker ... 0.00s
+   6.83s  worker runs sp_ins ... 0.00s
+   6.84s  profiler finish_session(true) on worker ... 0.00s
+   6.84s  profiler commit ... 0.00s
+   6.84s  worker commit ... 0.00s
+   6.84s  close both ... 0.51s
+-- try 14
+   7.35s  connect worker ... 0.01s
+   7.35s  connect profiler ... 0.01s
+   7.36s  worker attachment id ... 0.00s
+   7.36s  profiler start_session on worker ... 0.00s
+   7.36s  worker runs sp_ins ... 0.00s
+   7.37s  profiler finish_session(true) on worker ... 0.00s
+   7.37s  profiler commit ... 0.00s
+   7.37s  worker commit ... 0.00s
+   7.37s  close both ... 0.50s
+-- try 15
+   7.87s  connect worker ... 0.01s
+   7.88s  connect profiler ... 0.01s
+   7.89s  worker attachment id ... 0.00s
+   7.89s  profiler start_session on worker ... 0.00s
+   7.89s  worker runs sp_ins ... 0.00s
+   7.89s  profiler finish_session(true) on worker ... 0.00s
+   7.89s  profiler commit ... 0.00s
+   7.89s  worker commit ... 0.00s
+   7.90s  close both ... 0.51s
+-- try 16
+   8.40s  connect worker ... 0.00s
+   8.41s  connect profiler ... 0.00s
+   8.41s  worker attachment id ... 0.00s
+   8.41s  profiler start_session on worker ... 0.00s
+   8.42s  worker runs sp_ins ... 0.00s
+   8.42s  profiler finish_session(true) on worker ... 0.00s
+   8.42s  profiler commit ... 0.00s
+   8.42s  worker commit ... 0.00s
+   8.42s  close both ... 0.51s
+-- try 17
+   8.93s  connect worker ... 0.01s
+   8.94s  connect profiler ... 0.01s
+   8.94s  worker attachment id ... 0.00s
+   8.94s  profiler start_session on worker ... 0.00s
+   8.95s  worker runs sp_ins ... 0.00s
+   8.95s  profiler finish_session(true) on worker ... 0.00s
+   8.95s  profiler commit ... 0.00s
+   8.95s  worker commit ... 0.00s
+   8.95s  close both ... 0.51s
+-- try 18
+   9.47s  connect worker ... 0.01s
+   9.47s  connect profiler ... 0.01s
+   9.48s  worker attachment id ... 0.00s
+   9.48s  profiler start_session on worker ... 0.00s
+   9.48s  worker runs sp_ins ... 0.00s
+   9.48s  profiler finish_session(true) on worker ... 0.00s
+   9.49s  profiler commit ... 0.00s
+   9.49s  worker commit ... 0.00s
+   9.49s  close both ... 0.51s
+-- try 19
+  10.00s  connect worker ... 0.00s
+  10.00s  connect profiler ... 0.00s
+  10.01s  worker attachment id ... 0.00s
+  10.01s  profiler start_session on worker ... 0.00s
+  10.01s  worker runs sp_ins ... 0.00s
+  10.01s  profiler finish_session(true) on worker ... 0.00s
+  10.02s  profiler commit ... 0.00s
+  10.02s  worker commit ... 0.00s
+  10.02s  close both ... 0.51s
+-- try 20
+  10.53s  connect worker ... 0.01s
+  10.53s  connect profiler ... 0.01s
+  10.54s  worker attachment id ... 0.00s
+  10.54s  profiler start_session on worker ... 0.00s
+  10.54s  worker runs sp_ins ... 0.00s
+  10.54s  profiler finish_session(true) on worker ... 0.00s
+  10.55s  profiler commit ... 0.00s
+  10.55s  worker commit ... 0.00s
+  10.55s  close both ... 0.50s
+-- try 21
+  11.05s  connect worker ... 0.01s
+  11.05s  connect profiler ... 0.00s
+  11.06s  worker attachment id ... 0.00s
+  11.06s  profiler start_session on worker ... 0.00s
+  11.06s  worker runs sp_ins ... 0.00s
+  11.07s  profiler finish_session(true) on worker ... 0.00s
+  11.07s  profiler commit ... 0.00s
+  11.07s  worker commit ... 0.00s
+  11.07s  close both ... 0.51s
+-- try 22
+  11.58s  connect worker ... 0.01s
+  11.59s  connect profiler ... 0.01s
+  11.59s  worker attachment id ... 0.00s
+  11.60s  profiler start_session on worker ... 0.00s
+  11.60s  worker runs sp_ins ... 0.00s
+  11.60s  profiler finish_session(true) on worker ... 0.00s
+  11.60s  profiler commit ... 0.00s
+  11.60s  worker commit ... 0.00s
+  11.60s  close both ... 0.51s
+-- try 23
+  12.11s  connect worker ... 0.00s
+  12.12s  connect profiler ... 0.00s
+  12.12s  worker attachment id ... 0.00s
+  12.12s  profiler start_session on worker ... 0.00s
+  12.13s  worker runs sp_ins ... 0.00s
+  12.13s  profiler finish_session(true) on worker ... 0.00s
+  12.13s  profiler commit ... 0.00s
+  12.13s  worker commit ... 0.00s
+  12.13s  close both ... 0.51s
+-- try 24
+  12.64s  connect worker ... 0.01s
+  12.64s  connect profiler ... 0.01s
+  12.65s  worker attachment id ... 0.00s
+  12.65s  profiler start_session on worker ... 0.00s
+  12.65s  worker runs sp_ins ... 0.00s
+  12.65s  profiler finish_session(true) on worker ... 0.00s
+  12.66s  profiler commit ... 0.00s
+  12.66s  worker commit ... 0.00s
+  12.66s  close both ... 0.51s
+-- try 25
+  13.17s  connect worker ... 0.01s
+  13.18s  connect profiler ... 0.01s
+  13.18s  worker attachment id ... 0.00s
+  13.18s  profiler start_session on worker ... 0.00s
+  13.19s  worker runs sp_ins ... 0.00s
+  13.19s  profiler finish_session(true) on worker ... 0.00s
+  13.19s  profiler commit ... 0.00s
+  13.19s  worker commit ... 0.00s
+  13.19s  close both ... 0.51s
+-- try 26
+  13.70s  connect worker ... 0.01s
+  13.70s  connect profiler ... 0.01s
+  13.71s  worker attachment id ... 0.00s
+  13.71s  profiler start_session on worker ... 0.00s
+  13.71s  worker runs sp_ins ... 0.00s
+  13.71s  profiler finish_session(true) on worker ... 0.00s
+  13.72s  profiler commit ... 0.00s
+  13.72s  worker commit ... 0.00s
+  13.72s  close both ... 0.51s
+-- try 27
+  14.23s  connect worker ... 0.01s
+  14.23s  connect profiler ... 0.01s
+  14.24s  worker attachment id ... 0.00s
+  14.24s  profiler start_session on worker ... 0.00s
+  14.25s  worker runs sp_ins ... 0.00s
+  14.25s  profiler finish_session(true) on worker ... 0.00s
+  14.25s  profiler commit ... 0.00s
+  14.25s  worker commit ... 0.00s
+  14.25s  close both ... 0.51s
+-- try 28
+  14.76s  connect worker ... 0.01s
+  14.77s  connect profiler ... 0.01s
+  14.78s  worker attachment id ... 0.00s
+  14.78s  profiler start_session on worker ... 0.01s
+  14.78s  worker runs sp_ins ... 0.00s
+  14.79s  profiler finish_session(true) on worker ... 0.01s
+  14.79s  profiler commit ... 0.00s
+  14.79s  worker commit ... 0.00s
+  14.79s  close both ... 0.51s
+-- try 29
+  15.30s  connect worker ... 0.01s
+  15.31s  connect profiler ... 0.01s
+  15.31s  worker attachment id ... 0.00s
+  15.31s  profiler start_session on worker ... 0.00s
+  15.32s  worker runs sp_ins ... 0.00s
+  15.32s  profiler finish_session(true) on worker ... 0.00s
+  15.32s  profiler commit ... 0.00s
+  15.32s  worker commit ... 0.00s
+  15.32s  close both ... 0.50s
+-- try 30
+  15.83s  connect worker ... 0.01s
+  15.84s  connect profiler ... 0.01s
+  15.84s  worker attachment id ... 0.00s
+  15.84s  profiler start_session on worker ... 0.00s
+  15.85s  worker runs sp_ins ... 0.00s
+  15.85s  profiler finish_session(true) on worker ... 0.01s
+  15.86s  profiler commit ... 0.00s
+  15.86s  worker commit ... 0.00s
+  15.86s  close both ... 0.51s
+  16.37s  drop database ... 0.00s
+ok

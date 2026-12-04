@@ -8,6 +8,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 |---|---|---|---|---|---|---|---|
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`c5cb00f3d9`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) | running on this Mac: `master` then the fix, `phoenix/qa/qa.sh` (log `~/projects/phoenix-qa-runs/both.log`) | - | not drafted | **testing** - fork CI (macOS arm64 to re-run: no runner), local firebird-qa |
+| [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193770) | gh_8176 passes 6/6 locally | - | drafted in [PR.md](fixes/remote-profiler-hang/PR.md) | **testing** - fork CI |
 
 ## Other upstream repositories
 
@@ -39,3 +40,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - python3-driver: event crash on macOS arm64 proven (buffer bytes), fixed on our fork (`b17ddda7`), event tests green on macOS arm64 (Python 3.11 Homebrew, 3.12, 3.14) and Linux arm64/x86-64; the rest of the suite identical before and after. PR drafted.
 - 2026-12-04 - python3-driver PR draft: Andre - "Reads right".
 - 2026-12-04 - python3-driver: posted as [#83](https://github.com/FirebirdSQL/python3-driver/pull/83) on Andre's go-ahead ("Post it"), from `fix/macos-arm64-event-block` (`b17ddda7`).
+- 2026-12-04 - remote profiler hang (gh_8176) on macOS: two IPC bugs found and fixed on `fix/remote-profiler-hang`; unit tests red then green, repro 30/30, gh_8176 6/6. Fork CI started.

@@ -106,6 +106,8 @@ port = $P
 fb_client_library = $R/lib/libfbclient.dylib
 EOF
     cd "$D"
+    HANG_IGNORES=(--ignore=tests/bugs/gh_8176_test.py)
+    [[ -n "${QA_WITH_GH_8176:-}" ]] && HANG_IGNORES=()
     echo "== $(date '+%F %T') $LABEL: $R on port $P, firebird-qa $(git -C "$QA_SRC" rev-parse --short=8 HEAD)"
     # The same arguments as docker/run.sh.
     FIREBIRD="$R" nice -n 10 "$VENV/bin/pytest" \
@@ -120,8 +122,8 @@ EOF
       `# fix/macos-arm64-event-block; until that's released, both event tests are left out.` \
       --ignore=tests/bugs/core_3095_test.py --ignore=tests/bugs/core_5210_test.py \
       `# Hangs on this Mac with master 182205ff3e too (remote profiler session, gh_8176,` \
-      `# 2026-12-04) - left out on every engine until it's looked at.` \
-      --ignore=tests/bugs/gh_8176_test.py \
+      `# 2026-12-04) - left out unless QA_WITH_GH_8176=1; fixed on fix/remote-profiler-hang.` \
+      ${HANG_IGNORES[@]+"${HANG_IGNORES[@]}"} \
       "${@:-tests/}"
     ;;
 
