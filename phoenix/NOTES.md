@@ -132,7 +132,7 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 ## 2026-12-04 - firebird-qa found a regression in the parameter-types fix
 
-**Measured:** local firebird-qa, first 1,749 tests on both engines: `master` 51 failing, the fix 53. Failing only with the fix: `core_4880` (a timing ratio, 0.50 against its threshold), `gh_7188` (memory ratio 1.004 against 1.003) - both look like noise on a busy machine, rerun to confirm - and **`core_6108`**, a real regression: `test_proc('2019-' || COALESCE(?, 1) || '-01')` failed with "Datatypes are not comparable in expression". The procedure's TIMESTAMP reached the `?` through `||` and the new COALESCE forwarding. Failing only on `master`: `gh_6875`.
+**Measured:** local firebird-qa, first 1,749 tests on both engines: `master` 51 failing, the fix 53. Failing only with the fix: `core_4880` (a timing ratio, 0.50 against its threshold), `gh_7188` (memory ratio 1.004 against 1.003) - both noise - confirmed by reruns, see `fixes/parameter-types-in-expressions/qa-2026-12-04.md` - and **`core_6108`**, a real regression: `test_proc('2019-' || COALESCE(?, 1) || '-01')` failed with "Datatypes are not comparable in expression". The procedure's TIMESTAMP reached the `?` through `||` and the new COALESCE forwarding. Failing only on `master`: `gh_6875`.
 
 **Fixed:** `e18c594953` - COALESCE takes an outside type only of the same kind as its items (or when they have none). Our tests gained `c-core-6108`: master passes it, `c5cb00f3d9` fails it, `e18c594953` passes; 43 of 43.
 
