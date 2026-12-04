@@ -6,7 +6,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 
 | Fix | Issues | Branch (tip) | Fork CI | firebird-qa | Issue comment | Upstream PR | State |
 |---|---|---|---|---|---|---|---|
-| [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351) (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
+| [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`c5cb00f3d9`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) | running on this Mac: `master` then the fix, `phoenix/qa/qa.sh` (log `~/projects/phoenix-qa-runs/both.log`) | - | not drafted | **testing** - fork CI (macOS arm64 to re-run: no runner), local firebird-qa |
 
 ## Other upstream repositories
@@ -15,7 +15,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 
 | Repo | What | Draft | Posted | State |
 |---|---|---|---|---|
-| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR draft](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | - | **text approved** by Andre - fill in the Docker run's link, then ask to post |
+| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR draft](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | - | **ready to post** - text approved, Docker run linked |
 
 ## How a fix moves
 
@@ -33,3 +33,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - firebird-qa: forked, fixed and tested locally on pytest 7.4, 8.4 and 9.2. The crash needs `-vv`; `-v` is fine (checked before the draft claimed otherwise). The fork's `qa.yml` now runs from our `fix/pytest-9` branch. The first branch, `fix/pytest-9-terminal-reporter`, has a wrong claim in its first commit message and is superseded.
 - 2026-12-04 - firebird-qa PR draft: Andre - "Reads right". Waiting only on the Docker run's link.
 - 2026-12-04 - parameter types: firebird-qa runs locally instead of waiting on GitHub (Andre). Both engines built from the same tree - `master` `182205ff3e` and the fix `c5cb00f3d9` - in `~/projects/phoenix-engines`, set up like the Docker image; full suite on each, one after the other. Fork CI: macOS arm64 cancelled, GitHub found no runner - re-run when the run ends.
+- 2026-12-04 - firebird-qa baseline on GitHub finished with the pytest pin: 3,236 tests in 47 minutes. Its link is in the firebird-qa PR draft.

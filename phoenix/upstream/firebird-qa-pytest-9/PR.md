@@ -23,7 +23,7 @@ The change:
 - `Dockerfile` - `pipx install --preinstall 'pytest<9' ...`. `docker/run.sh` runs pytest with `-vv`, and the image is Ubuntu 22.04 with Python 3.10. firebird-qa 0.22 needs firebird-driver 2.x, which needs Python 3.11, so pipx installs firebird-qa 0.20.2, and a fixed release would never reach the image. An alternative is to move the image to Python 3.11 or later; I've kept the change small.
 - `CHANGELOG.md` - under Unreleased, Fixed.
 
-I've tested the plugin against Firebird 6.0 with 12 tests from `tests/bugs`, on pytest 9.2.0 (`-vv`, `-v`, no flag, `-vv --install-terminal`), 8.4.2 (`-vv`, `-v`, no flag) and 7.4.4 (`-vv`). All pass, and with `-v` or `-vv` the counter reaches `[12/12]`. Unfixed, pytest 9.2.0 crashes as above with `-vv`, and runs with `-v`. The Docker image with the pin runs the suite: [link to our run once it has finished].
+I've tested the plugin against Firebird 6.0 with 12 tests from `tests/bugs`, on pytest 9.2.0 (`-vv`, `-v`, no flag, `-vv --install-terminal`), 8.4.2 (`-vv`, `-v`, no flag) and 7.4.4 (`-vv`). All pass, and with `-v` or `-vv` the counter reaches `[12/12]`. Unfixed, pytest 9.2.0 crashes as above with `-vv`, and runs with `-v`. With the same pin, the firebird QA workflow [on my fork](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351) ran the whole suite against a Firebird 6 build of master in 47 minutes: 2,832 passed, 222 failed, 182 skipped, 8 errors.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
