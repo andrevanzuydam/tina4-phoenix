@@ -46,3 +46,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - remote profiler fix: fork CI green on all 23 jobs; link added to the PR draft.
 - 2026-12-04 - remote profiler fix: posted as [FirebirdSQL/firebird#9407](https://github.com/FirebirdSQL/firebird/pull/9407) on Andre's go-ahead ("Post it"), from `fix/remote-profiler-hang` (`e7a185deb3`); merges cleanly with upstream master.
 - 2026-12-04 - parameter types (`e18c594953`): fork CI 22 of 23; `build-macos-arm64` cancelled four times - GitHub found no runner (capacity), the job never started. It built green for `c5cb00f3d9`, and `e18c594953` builds and passes on this Mac (arm64). Re-run later.
+- 2026-12-04 - Andre: "Local should be enough, don't do pr until proven" - the local Apple Silicon build stands in for GitHub's macOS arm64 job when no runner is free; no PR for a fix until it's proven.
