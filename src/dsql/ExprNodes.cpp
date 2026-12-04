@@ -3963,6 +3963,26 @@ bool CoalesceNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 	if (!makeDesc)
 		return false;
 
+	// Only a type of the same kind - text for text, number for number. A TIMESTAMP handed
+	// down through || to COALESCE(?, 1) would make the items incomparable (CORE-6108).
+	const dsc& itemsDesc = getDsqlDesc();
+
+	if (!itemsDesc.isUnknown())
+	{
+		dsc outsideDesc;
+		makeDesc(&outsideDesc);
+
+		const bool sameKind =
+			(itemsDesc.isText() && outsideDesc.isText()) ||
+			(itemsDesc.isNumeric() && outsideDesc.isNumeric()) ||
+			(itemsDesc.isDateTime() && outsideDesc.isDateTime()) ||
+			(itemsDesc.isBlob() && outsideDesc.isBlob()) ||
+			(itemsDesc.isBoolean() && outsideDesc.isBoolean());
+
+		if (!sameKind)
+			return false;
+	}
+
 	bool ret = false;
 
 	for (auto& item : args->items)
