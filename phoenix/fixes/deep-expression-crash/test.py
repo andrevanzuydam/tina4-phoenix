@@ -14,17 +14,23 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(sys.argv[1]).resolve()
 QA = Path(__file__).resolve().parents[2] / "qa" / "qa.sh"
-PORT = next(line.split("=")[1].strip() for line in (ROOT / "firebird.conf").read_text().splitlines()
-            if line.startswith("RemoteServicePort"))
-os.environ["FIREBIRD"] = str(ROOT)
+USER = dict(user="SYSDBA", password="masterkey")  # local test credentials
+ROOT = PORT = DB = None
 
 from firebird.driver import connect, create_database, driver_config  # noqa: E402
 
-driver_config.fb_client_library.value = str(ROOT / "lib/libfbclient.dylib")
-DB = f"localhost/{PORT}:{ROOT / 'examples/empbuild/qa/deep-expression.fdb'}"
-USER = dict(user="SYSDBA", password="masterkey")  # local test credentials
+
+def configure(root, client_library=None, db=None):
+    """Point the tests at an engine tree set up with qa.sh (or, with db, at any server)."""
+    global ROOT, PORT, DB
+    ROOT = Path(root).resolve() if root else None
+    if ROOT:
+        os.environ["FIREBIRD"] = str(ROOT)
+        PORT = next(line.split("=")[1].strip() for line in (ROOT / "firebird.conf").read_text().splitlines()
+                    if line.startswith("RemoteServicePort"))
+    driver_config.fb_client_library.value = str(client_library or ROOT / "lib/libfbclient.dylib")
+    DB = db or f"localhost/{PORT}:{ROOT / 'examples/empbuild/qa/deep-expression.fdb'}"
 
 STACK = "stack size insufficient"
 
@@ -46,15 +52,25 @@ CASES = [
     ("sum-1k", f"select {chain('+', 1_000)} from rdb$database", ("value", 1_000)),
     ("concat-1k", f"select char_length({chain(' || ', 1_000, chr(39) + 'a' + chr(39))}) from rdb$database",
      ("value", 1_000)),
-    ("sum-20k", f"select {chain('+', 20_000)} from rdb$database", ("error", STACK)),
-    ("sum-200k", f"select {chain('+', 200_000)} from rdb$database", ("error", STACK)),
-    ("mul-20k", f"select {chain('*', 20_000)} from rdb$database", ("error", STACK)),
-    ("concat-20k", f"select {chain(' || ', 20_000, chr(39) + 'a' + chr(39))} from rdb$database", ("error", STACK)),
+    # "safe": either the right value (a big enough stack, e.g. Linux's 8 MB) or the stack error - never a crash
+    ("sum-20k", f"select {chain('+', 20_000)} from rdb$database", ("safe", 20_000)),
+    ("sum-200k", f"select {chain('+', 200_000)} from rdb$database", ("safe", 200_000)),
+    ("mul-20k", f"select {chain('*', 20_000)} from rdb$database", ("safe", 1)),
+    ("concat-20k", f"select char_length({chain(' || ', 20_000, chr(39) + 'a' + chr(39))}) from rdb$database",
+     ("safe", 20_000)),
     ("parens-20k", f"select {parens(20_000)} from rdb$database", ("value", 1)),  # the parser keeps no node per pair
-    ("case-20k", f"select {cases_(20_000)} from rdb$database", ("error", "")),
-    ("psql-20k", "create procedure p_deep returns (r bigint) as begin r = "
-     f"{chain('+', 20_000)}; suspend; end", ("error", STACK)),
+    ("case-20k", f"select {cases_(20_000)} from rdb$database", ("safe", 1)),
+    ("psql-20k", "create or alter procedure p_deep returns (r bigint) as begin r = "
+     f"{chain('+', 20_000)}; suspend; end", ("safe", None)),
 ]
+
+
+def judge(kind, want, got_kind, got):
+    if kind == "safe":
+        return (got_kind == "error" and STACK in str(got).lower()) or (got_kind == "value" and got == want)
+    if kind == "value":
+        return got_kind == "value" and got == want
+    return got_kind == "error" and want.lower() in str(got).lower()
 
 
 def server_alive():
@@ -85,6 +101,7 @@ def run(sql):
 
 
 def main():
+    configure(sys.argv[1])
     if not server_alive():
         restart()
         con = create_database(DB, overwrite=True, **USER)
@@ -97,7 +114,7 @@ def main():
             status, shown = "FAIL", "CRASH - the server process died"
             restart()
         else:
-            ok = got_kind == kind and (got == want if kind == "value" else want.lower() in str(got).lower())
+            ok = judge(kind, want, got_kind, got)
             status, shown = ("PASS" if ok else "FAIL"), f"{got_kind}: {str(got)[:110]}"
         failed += status == "FAIL"
         print(f"{status}  {name:<11} {shown}", flush=True)

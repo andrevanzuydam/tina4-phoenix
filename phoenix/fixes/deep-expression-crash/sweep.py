@@ -27,6 +27,7 @@ SHAPES = {
 
 
 def main():
+    t.configure(sys.argv[1])
     if not t.server_alive():
         t.restart()
         t.create_database(t.DB, overwrite=True, **t.USER).close()

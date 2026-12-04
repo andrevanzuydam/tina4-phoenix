@@ -138,6 +138,10 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Found:** after a hung server is killed, firebird-qa's `--max-errors 5` marks every remaining test SKIPPED ("Skipping: 5 consecutive errors", often shown with no reason) - they never ran. Resume by position, not by result lines.
 
+## 2026-12-04 - Nested parentheses cost quadratic time (and memory on Linux)
+
+**Measured:** while proving #739 on Linux, 10,000 nested parentheses (`select ((((...1...)))) from rdb$database`) made the Linux arm64 server (CI build, Docker, 6 GB VM) grow to 5.3 GB and get killed by the OOM killer - with and without the #739 fix. On macOS memory stays flat but time is quadratic: 8,000 pairs 0.7 s, 16,000 pairs 3.9 s. Not a stack problem; a separate root cause. **Candidate** - check for an upstream issue, then find where the parser or DSQL does O(n) work per level.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
