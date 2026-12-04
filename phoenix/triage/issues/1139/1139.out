@@ -1,0 +1,240 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #1139: how many times can one table's format change before it's refused?
+set echo off;
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 513 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 515 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 517 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 519 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 521 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 523 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 525 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 527 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 529 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 531 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 533 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 535 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 537 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 539 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 541 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 543 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 545 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 547 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 549 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 551 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 553 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 555 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 557 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 559 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 561 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 563 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 565 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 567 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 569 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 571 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 573 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 575 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 577 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 579 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 581 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 583 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 585 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 587 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 589 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 591 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 593 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 595 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 597 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 599 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 601 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+Statement failed, SQLSTATE = 54000
+unsuccessful metadata update
+-TABLE "PUBLIC"."T"
+-too many versions
+After line 603 in file ~/projects/tina4-phoenix/phoenix/triage/repro/1139.sql
+select max(f.rdb$format) as max_format, count(*) as formats from rdb$formats f join rdb$relations r on r.rdb$relation_id = f.rdb$relation_id where r.rdb$relation_name = 'T';
+
+MAX_FORMAT               FORMATS 
+========== ===================== 
+       255                   255 
+
