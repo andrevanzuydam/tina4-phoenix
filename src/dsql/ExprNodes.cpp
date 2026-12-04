@@ -3954,9 +3954,21 @@ void CoalesceNode::setParameterName(dsql_par* parameter) const
 }
 
 bool CoalesceNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
-	std::function<void (dsc*)> makeDesc, bool /*forceVarChar*/)
+	std::function<void (dsc*)> makeDesc, bool forceVarChar)
 {
-	return false;
+	// A type handed down from outside wins over the one dsqlPass built from the items,
+	// eg: COALESCE(FIELD, '') = COALESCE(?, '') case, where the literal alone would make
+	// the parameter CHAR(0) (#6432). Without a type to hand down, keep the one we have.
+
+	if (!makeDesc)
+		return false;
+
+	bool ret = false;
+
+	for (auto& item : args->items)
+		ret |= PASS1_set_parameter_type(dsqlScratch, item, makeDesc, forceVarChar);
+
+	return ret;
 }
 
 void CoalesceNode::genBlr(DsqlCompilerScratch* dsqlScratch)
