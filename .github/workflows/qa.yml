@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 1
           # phoenix: our firebird-qa fork's fix for the pytest 9 crash, until it's merged upstream
           repository: andrevanzuydam/firebird-qa
-          ref: fix/pytest-9-terminal-reporter
+          ref: fix/pytest-9
           path: firebird-qa
 
       - name: Download firebird installer
