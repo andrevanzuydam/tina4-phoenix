@@ -8,7 +8,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 |---|---|---|---|---|---|---|---|
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`e18c594953`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933) | running on this Mac: `master` then the fix, `phoenix/qa/qa.sh` (log `~/projects/phoenix-qa-runs/both.log`) | - | not drafted | **testing** - fork CI (macOS arm64 to re-run: no runner), local firebird-qa |
-| [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | drafted in [PR.md](fixes/remote-profiler-hang/PR.md) | **ready to post** - text approved, CI green |
+| [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | [#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04 | **in review** |
 
 ## Other upstream repositories
 
@@ -44,3 +44,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - parameter types: local firebird-qa caught a regression (core_6108, COALESCE through `||`); fixed in `e18c594953`, full QA rerun queued after master's resume.
 - 2026-12-04 - remote profiler PR draft: Andre - "looks good". Waiting on fork CI for its link.
 - 2026-12-04 - remote profiler fix: fork CI green on all 23 jobs; link added to the PR draft.
+- 2026-12-04 - remote profiler fix: posted as [FirebirdSQL/firebird#9407](https://github.com/FirebirdSQL/firebird/pull/9407) on Andre's go-ahead ("Post it"), from `fix/remote-profiler-hang` (`e7a185deb3`); merges cleanly with upstream master.

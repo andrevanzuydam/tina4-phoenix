@@ -1,4 +1,4 @@
-# Pull request draft - text approved by Andre 2026-12-04, not posted
+# Pull request - posted 2026-12-04 as [FirebirdSQL/firebird#9407](https://github.com/FirebirdSQL/firebird/pull/9407)
 
 **Title:** Fix remote profiler hang on macOS: IpcSharedSignal timeout and destroy race
 **From:** `andrevanzuydam/tina4-phoenix:fix/remote-profiler-hang` (`e7a185deb3`) **into** `FirebirdSQL/firebird:master`
