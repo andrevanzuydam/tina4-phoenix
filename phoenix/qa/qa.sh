@@ -115,9 +115,9 @@ EOF
       --md-report-output "$D/out/md_report.md" \
       --ignore=tests/functional/replication --ignore=tests/functional/basic/isql/test_08.py \
       -m "not replication and not encryption" --timeout 250 \
-      `# macOS arm64 only: firebird-driver calls the variadic isc_event_block() through a` \
-      `# fixed ctypes prototype and pytest segfaults (core_3095, 2026-12-04). Theory:` \
-      `# Apple's arm64 passes variadic arguments on the stack. Both event tests left out.` \
+      `# macOS arm64 only: firebird-driver 2.1.2 passes isc_event_block()'s variadic names as` \
+      `# fixed ctypes arguments and pytest segfaults (core_3095). Fixed on our fork's` \
+      `# fix/macos-arm64-event-block; until that's released, both event tests are left out.` \
       --ignore=tests/bugs/core_3095_test.py --ignore=tests/bugs/core_5210_test.py \
       "${@:-tests/}"
     ;;

@@ -110,9 +110,19 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Measured:** the first full run on `master` stopped at test 551 of 3,235 - pytest itself segfaulted in `firebird/driver/fbapi.py` `isc_event_block` (test `core_3095`, database events). The runner printed "exit 0" because it read `$?` after an `echo`; fixed.
 
-**Theory:** `isc_event_block()` is variadic in C, and firebird-driver calls it through a ctypes prototype with fixed argument types. On Apple's arm64 the variadic arguments go on the stack, fixed ones in registers, so the client library reads garbage. On Linux x64 they travel the same way, which would explain why nobody upstream has hit it. Settles with a five-line script that registers one event against any server on this Mac. Candidate fix for FirebirdSQL/python3-driver, the fork-and-fix way.
+**Measured (later the same day, was a theory):** `isc_event_block()` is variadic in C, and firebird-driver calls it through a ctypes prototype with fixed argument types. On Apple's arm64 the variadic arguments go on the stack, fixed ones in registers, so the client library reads garbage. On Linux x64 they travel the same way, which would explain why nobody upstream has hit it. Settles with a five-line script that registers one event against any server on this Mac. Candidate fix for FirebirdSQL/python3-driver, the fork-and-fix way.
 
 **Our choice:** both event tests (`core_3095`, `core_5210`) are left out of local runs on both engines; they have nothing to do with parameter typing.
+
+## 2026-12-04 - The firebird-driver event fix
+
+**Measured:** called directly, the driver's way of calling `isc_event_block(..., b'phoenix')` builds a buffer with no name in it (Python 3.14: pointer bytes) or segfaults (3.12). Called as variadic - `argtypes` to the three fixed parameters, names after them - it builds `\x01\x07phoenix` plus the count. One name crashes, several mean the events never arrive. On Linux arm64 and x86-64 (Docker, `firebird-embedded` 5.0) the old code works, so it's specific to Apple's arm64 convention.
+
+**Found:** Apple's system libffi (Homebrew's Pythons: 3.11, 3.14.8, 3.15) fails `ffi_prep_cif_var()` when the last fixed argument is narrower than `int`; uv's Pythons, which bundle libffi, accept it. So the count is declared `c_int`. CPython's `callproc.c` is the same in 3.11 and 3.12 - the difference is the libffi.
+
+**Found:** the driver's `test_nbackup` (and `test_nrestore`, which calls it) hang on this Mac with a Firebird 6 client against Firebird 5, with or without the change; pytest's signal timeout can't interrupt them, `--timeout-method thread` can.
+
+**Fork:** andrevanzuydam/python3-driver `fix/macos-arm64-event-block` (`b17ddda7`). Driver suite before and after: 178 passed, 2 skipped, the same 5 environment failures.
 
 ## Plan
 
