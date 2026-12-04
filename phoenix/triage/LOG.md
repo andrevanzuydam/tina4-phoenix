@@ -42,4 +42,4 @@ Pulled in out of order because they share a root cause with a fix brief in `phoe
 | [#6432](https://github.com/FirebirdSQL/firebird/issues/6432) Parameter length depends on COALESCE | 2019 | **Still there** - `coalesce(?, '')` types the parameter as `CHAR(0)`. | parameter types |
 | [#4581](https://github.com/FirebirdSQL/firebird/issues/4581) gpre.cpp:1815 possible bad if test | 2013 | **Looks fixed** - the dialect switch test now reads `inp < 1 \|\| inp > 3`. Not related to the gpre quote bug. | - |
 
-Next batch starts after #724 (2004-06-03): #1017 onwards, oldest first.
+Next batch starts with the first open issue filed after #724 (2004-06-03), oldest first.
