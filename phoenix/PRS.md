@@ -15,7 +15,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 
 | Repo | What | Draft | Posted | State |
 |---|---|---|---|---|
-| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR draft](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | - | **ready to post** - text approved, Docker run linked |
+| FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR text](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | [#46](https://github.com/FirebirdSQL/firebird-qa/pull/46), 2026-12-04 | **in review** |
 
 ## How a fix moves
 
@@ -34,3 +34,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - firebird-qa PR draft: Andre - "Reads right". Waiting only on the Docker run's link.
 - 2026-12-04 - parameter types: firebird-qa runs locally instead of waiting on GitHub (Andre). Both engines built from the same tree - `master` `182205ff3e` and the fix `c5cb00f3d9` - in `~/projects/phoenix-engines`, set up like the Docker image; full suite on each, one after the other. Fork CI: macOS arm64 cancelled, GitHub found no runner - re-run when the run ends.
 - 2026-12-04 - firebird-qa baseline on GitHub finished with the pytest pin: 3,236 tests in 47 minutes. Its link is in the firebird-qa PR draft.
+- 2026-12-04 - firebird-qa: posted as [#46](https://github.com/FirebirdSQL/firebird-qa/pull/46) on Andre's go-ahead ("Post the firebird-qa PR"), from `fix/pytest-9` (`bd487b6f`).

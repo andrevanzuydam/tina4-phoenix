@@ -32,3 +32,11 @@ gh pr list --repo "$UPSTREAM" --author "$AUTHOR" --state all --limit 20 \
   --json number,title,state,reviewDecision,updatedAt,url \
   -q '.[] | "#\(.number) \(.state) \(.reviewDecision // "") \(.updatedAt[:10])  \(.title)\n   \(.url)"'
 [ -z "$(gh pr list --repo "$UPSTREAM" --author "$AUTHOR" --state all --limit 1 -q '.[]' --json number)" ] && echo "(none yet)"
+
+echo
+echo "== Our pull requests on other Firebird repos =="
+for repo in FirebirdSQL/firebird-qa FirebirdSQL/python3-driver; do
+  gh pr list --repo "$repo" --author "$AUTHOR" --state all --limit 20 \
+    --json number,title,state,reviewDecision,updatedAt,url \
+    -q '.[] | "\(.state) \(.reviewDecision // "") \(.updatedAt[:10])  \(.title)\n   \(.url)"'
+done
