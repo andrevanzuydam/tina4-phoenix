@@ -1,0 +1,22 @@
+# Tests for the parameter-types fix
+
+Brief: [../parameter-types-in-expressions.md](../parameter-types-in-expressions.md).
+
+## Running them
+
+No server needed - the script opens its databases with the embedded engine of the Firebird tree you point it at:
+
+```bash
+uv run --project phoenix/bench python phoenix/fixes/parameter-types-in-expressions/test.py /Users/mac/projects/tina4-phoenix-master/gen/Release/firebird
+```
+
+Every case prepares one statement, reads the type the engine gives each `?`, and where it says so executes it with values and checks the first row. A dialect 3 database and a dialect 1 database are created fresh in a temporary folder each run. The exit code is the number of failed cases.
+
+- **Fails today, passes after** - the three issues, plus the edges the change could break: other numeric types (`BIGINT`, `INT128`, `DECFLOAT`, `DOUBLE PRECISION`, `NUMERIC`), a parameter on either side, nested arithmetic, a `?` whose type must survive an outer sibling, `CAST` through `CASE`, `IIF` and `COALESCE`, and the statements that still can't be typed, which must all say "Data type unknown".
+- **Must not change** - statements that work today because a type is handed down from outside (`SET`, `WHERE … > 5`), #2251, and today's typing of `CASE` and `COALESCE` without a `CAST` around them. Dialect 1 is checked separately and must behave exactly as before.
+
+Some controls compare against `recorded.txt`, saved from the unpatched build with `--record`. Never re-record on a patched build - that would turn a regression into the new expectation.
+
+## Where it stands
+
+- [red-2026-12-04.md](red-2026-12-04.md) - the unpatched build: **all 23 "fails today" cases fail, all 16 controls pass.** `6432-coalesce` prepares as `CHAR(0)` and then fails on the value: "expected length 0, actual 3".

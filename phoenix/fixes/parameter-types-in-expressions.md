@@ -2,7 +2,7 @@
 
 Issues: #547 (closes), #5748 (closes), #6432 (closes), #2251 (already fixed - closes with a note)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), prepared through the OO API with firebird-driver
-Status: **fix first, the pull request is the proposal** (Andre, 2026-12-04) - tests next, then the code on `fix/parameter-types-in-expressions`. Drivers will see the change, so every choice below is stated in the pull request for the maintainers to accept or reject.
+Status: **fix first, the pull request is the proposal** (Andre, 2026-12-04) - tests written and red ([red](parameter-types-in-expressions/red-2026-12-04.md): 23 of 23 fail, 16 controls pass); code next, then the code on `fix/parameter-types-in-expressions`. Drivers will see the change, so every choice below is stated in the pull request for the maintainers to accept or reject.
 Branches: `fix/parameter-types-in-expressions` (code, from `master`), `phoenix/fixes/parameter-types-in-expressions/` (test scripts)
 
 ## The issue
