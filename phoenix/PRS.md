@@ -9,6 +9,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`e18c594953`) | [22/23 + local arm64](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47336830914) | matches master, 77 each ([comparison](fixes/parameter-types-in-expressions/qa-2026-12-04.md)) | - | drafted in [PR.md](fixes/parameter-types-in-expressions/PR.md) | **waiting on Andre** |
 | [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | [#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04 | **in review** |
+| [Deep expression crashes the server](fixes/deep-expression-crash.md) | #739 | `fix/deep-expression-crash` (`236902e3ee`) | running | running against master `5d98ffcee2` | drafted on `triage/739` | not drafted | **testing** |
 
 ## Other upstream repositories
 
@@ -48,3 +49,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - parameter types (`e18c594953`): fork CI 22 of 23; `build-macos-arm64` cancelled four times - GitHub found no runner (capacity), the job never started. It built green for `c5cb00f3d9`, and `e18c594953` builds and passes on this Mac (arm64). Re-run later.
 - 2026-12-04 - Andre: "Local should be enough, don't do pr until proven" - the local Apple Silicon build stands in for GitHub's macOS arm64 job when no runner is free; no PR for a fix until it's proven.
 - 2026-12-04 - parameter types: proven (45/45, firebird-qa matches master, CI 22/23 + local arm64); PR drafted.
+- 2026-12-04 - #739: a deep expression crashes the server on POSIX; stack guard on `fix/deep-expression-crash`, 9/9, sweep clean to 20,000. firebird-qa on the fix and on master at the same base running.
