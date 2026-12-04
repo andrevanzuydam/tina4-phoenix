@@ -104,6 +104,16 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Candidate for upstream:** report it to FirebirdSQL/firebird-qa (or pin pytest in its `pyproject.toml`) - upstream's own `qa.yml` should hit the same crash. Theory until we see one of their runs.
 
+## 2026-12-04 - firebird-qa on this Mac
+
+**Our choice (Andre):** run firebird-qa locally instead of waiting on GitHub. `phoenix/qa/qa.sh` sets a built engine up like firebird-qa's Docker image (`docker/setup.sh`) and runs the suite with `docker/run.sh`'s arguments. Engines: `master` `182205ff3e` on 3061 and the parameter-types fix `c5cb00f3d9` on 3062, both in `~/projects/phoenix-engines`, built from the same tree; confirmed with our own tests (25 failures on `master`, 42/42 on the fix).
+
+**Measured:** the first full run on `master` stopped at test 551 of 3,235 - pytest itself segfaulted in `firebird/driver/fbapi.py` `isc_event_block` (test `core_3095`, database events). The runner printed "exit 0" because it read `$?` after an `echo`; fixed.
+
+**Theory:** `isc_event_block()` is variadic in C, and firebird-driver calls it through a ctypes prototype with fixed argument types. On Apple's arm64 the variadic arguments go on the stack, fixed ones in registers, so the client library reads garbage. On Linux x64 they travel the same way, which would explain why nobody upstream has hit it. Settles with a five-line script that registers one event against any server on this Mac. Candidate fix for FirebirdSQL/python3-driver, the fork-and-fix way.
+
+**Our choice:** both event tests (`core_3095`, `core_5210`) are left out of local runs on both engines; they have nothing to do with parameter typing.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
