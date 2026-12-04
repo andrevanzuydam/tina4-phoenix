@@ -15,7 +15,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 
 | Repo | What | Draft | Posted | State |
 |---|---|---|---|---|
-| FirebirdSQL/python3-driver | Events crash or never arrive on macOS arm64: `isc_event_block()` names passed as fixed, not variadic - fixed on fork [andrevanzuydam/python3-driver](https://github.com/andrevanzuydam/python3-driver) `fix/macos-arm64-event-block` (`b17ddda7`) | [PR draft](upstream/python3-driver-events/PR.md) | - | **waiting on Andre** |
+| FirebirdSQL/python3-driver | Events crash or never arrive on macOS arm64: `isc_event_block()` names passed as fixed, not variadic - fixed on fork [andrevanzuydam/python3-driver](https://github.com/andrevanzuydam/python3-driver) `fix/macos-arm64-event-block` (`b17ddda7`) | [PR draft](upstream/python3-driver-events/PR.md) | - | **text approved** - post on Andre's go-ahead |
 | FirebirdSQL/firebird-qa | Plugin crashes on pytest 9 at `-vv` after the first test - fixed on fork [andrevanzuydam/firebird-qa](https://github.com/andrevanzuydam/firebird-qa) `fix/pytest-9` (`bd487b6f`) | [PR text](upstream/firebird-qa-pytest-9/PR.md), [local runs](upstream/firebird-qa-pytest-9/local-runs-2026-12-04.md) | [#46](https://github.com/FirebirdSQL/firebird-qa/pull/46), 2026-12-04 | **in review** |
 
 ## How a fix moves
@@ -37,3 +37,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - firebird-qa baseline on GitHub finished with the pytest pin: 3,236 tests in 47 minutes. Its link is in the firebird-qa PR draft.
 - 2026-12-04 - firebird-qa: posted as [#46](https://github.com/FirebirdSQL/firebird-qa/pull/46) on Andre's go-ahead ("Post the firebird-qa PR"), from `fix/pytest-9` (`bd487b6f`).
 - 2026-12-04 - python3-driver: event crash on macOS arm64 proven (buffer bytes), fixed on our fork (`b17ddda7`), event tests green on macOS arm64 (Python 3.11 Homebrew, 3.12, 3.14) and Linux arm64/x86-64; the rest of the suite identical before and after. PR drafted.
+- 2026-12-04 - python3-driver PR draft: Andre - "Reads right".

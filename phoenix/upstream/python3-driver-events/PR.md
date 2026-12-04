@@ -1,4 +1,4 @@
-# Pull request draft for FirebirdSQL/python3-driver - not posted
+# Pull request draft for FirebirdSQL/python3-driver - text approved by Andre 2026-12-04, not posted
 
 **Title:** Fix events on macOS arm64: pass isc_event_block() names as variadic arguments
 **From:** `andrevanzuydam/python3-driver:fix/macos-arm64-event-block` (`b17ddda7`) **into** `FirebirdSQL/python3-driver:master`
