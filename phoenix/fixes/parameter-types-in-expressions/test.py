@@ -90,6 +90,11 @@ MUST_NOT_CHANGE = [
     # COALESCE - the 1 beside it decides, as before
     ("c-core-6108", "select o_dts from test_proc('2019-' || coalesce(?, 1) || '-01')",
      ["LONG"], (3,), __import__("datetime").datetime(2019, 3, 1)),
+    # Declared PSQL parameter types must not change: a NUMERIC(18,4) times an INTEGER
+    ("c-psql-function", "select f_mult(?, ?) from t", ["INT64 scale -4", "LONG"],
+     (Decimal("1.2345"), 2), Decimal("2.4690")),
+    ("c-execute-block", "execute block (a numeric(18,4) = ?, b integer = ?) returns (r numeric(18,4)) "
+     "as begin r = a * b; suspend; end", ["INT64 scale -4", "LONG"], (Decimal("1.2345"), 2), Decimal("2.4690")),
     ("c-select-param", "select ? from t", "error: Data type unknown", None, None),
     ("c-string-add", "select 'a' + 1 from t", "error: Strings cannot be added or subtracted", None, None),
 ]
@@ -164,6 +169,9 @@ def fresh(work, name, dialect):
         con.execute_immediate(
             "create procedure test_proc (a_dts timestamp) returns (o_dts timestamp) as "
             "begin o_dts = a_dts; suspend; end")
+        con.execute_immediate(
+            "create function f_mult (a numeric(18,4), b integer) returns numeric(18,4) as "
+            "begin return a * b; end")
         con.commit()
     con.cursor().execute(row)
     con.commit()
