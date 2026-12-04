@@ -2,7 +2,7 @@
 
 Issues: #547 (closes), #5748 (closes), #6432 (closes), #2251 (already fixed - closes with a note)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), prepared through the OO API with firebird-driver
-Status: brief - waiting for Andre; **behaviour visible to drivers, so it goes to the maintainers before any code**
+Status: **fix first, the pull request is the proposal** (Andre, 2026-12-04) - tests next, then the code on `fix/parameter-types-in-expressions`. Drivers will see the change, so every choice below is stated in the pull request for the maintainers to accept or reject.
 Branches: `fix/parameter-types-in-expressions` (code, from `master`), `phoenix/fixes/parameter-types-in-expressions/` (test scripts)
 
 ## The issue
@@ -45,15 +45,23 @@ The same situation - a parameter with nothing to copy - gives four different err
 2. **Three local patches** - arithmetic copies a numeric sibling, `CAST` forwards through any source, `COALESCE` prefers the outside type. Each is small, but it adds three more habits instead of one rule.
 3. **Messages only** - make every untyped parameter say "Data type unknown". Fixes the confusing half of #547, nothing else.
 
-## How we plan to fix it
+## What we'll do
 
-1. Andre reads this brief.
-2. **Ask first.** The proposal goes to the maintainers - a comment on #6432, where Yemanov asked the question, pointing at #547 and #5748, or a firebird-devel thread if they'd rather. Andre reads it before it's posted. The answer decides the exact types (see "Not known yet").
-3. Write the tests below and watch them fail on the snapshot.
-4. Cut `fix/parameter-types-in-expressions` from `master` and make the change in steps, one commit each: `CAST` forwards its type through any source (#5748); arithmetic types from a numeric sibling (#547); `COALESCE` prefers the outside type (#6432); one "Data type unknown" message for what's left (#547).
-5. Build, tests green, controls green, dialect 1 unchanged.
-6. Push the branch - fork CI builds every platform.
-7. One PR naming all three issues, unless the maintainers ask for them separately.
+Option 1, built only from patterns the SQL compiler already uses, so a reviewer will recognise every line:
+
+- **Arithmetic copies a numeric sibling** (#547). Comparisons already do this in `ComparativeBoolNode::dsqlPass` - "Try to force arg1 to be same type as arg2 eg: ? = FIELD case" - and `ArithmeticNode::dsqlPass` will make the same two calls. `id + ?` takes `INTEGER`, `n * ?` takes `NUMERIC(10,2)`, which is Dmitry Yemanov's own 2011 suggestion on #547. Only a numeric sibling counts: `dt + ?` stays untyped.
+- **`CAST` reaches through what it wraps** (#5748). `CastNode::setParameterType` hands its own type to its source through `PASS1_set_parameter_type`, the way `NegateNode` and `StrCaseNode` already pass a type down, instead of only typing a direct `?`.
+- **`COALESCE` prefers the outside type** (#6432). A type handed down from outside wins over the one built from the literal items.
+- **One message** (#547). If either side of an arithmetic operator is still untyped, the statement fails with "Data type unknown" before the per-operator checks run, so `? + ?` and `? * ?` say the same thing.
+- **Outside still wins.** A type handed down later - `SET id = id + ?`, `WHERE id + ? > 5` - overwrites the sibling's, exactly as today, because the outer call runs after the inner one.
+
+The steps:
+
+1. Write the tests below and watch them fail on a source build of `master`.
+2. Make the change on `fix/parameter-types-in-expressions`, cut from `master`, one commit per bullet above so the maintainers can take some and drop others.
+3. Build, tests green, controls green, dialect 1 unchanged, unit tests green.
+4. Push - fork CI builds every platform.
+5. One pull request naming all three issues. Andre reads it before it's posted.
 
 ## Tests we'll write first
 
@@ -63,10 +71,9 @@ Driver-based, the same way firebird-qa writes its tests: prepare the statement, 
 
 - `select id + ? from t` and `select ? + id from t` - the parameter is `INTEGER`; executing with `2` returns `id + 2`.
 - `select n * ? from t` - the parameter is `NUMERIC(10,2)`; `select d - ? from t` - `DOUBLE PRECISION`; `select coalesce(id, 0) + ? from t` - `INTEGER`.
-- `select dt + ? from t` - the parameter is a number of days; executing with `1` returns the next day.
 - `where v = cast(case when 1=1 then ? else ? end as varchar(255))` - both parameters `VARCHAR(255)`.
 - `where coalesce(right(s, 3), '') = coalesce(?, '')` - the parameter is a `VARCHAR` long enough to hold `right(s, 3)`, not `CHAR(0)`.
-- Every statement that still can't be typed (`? + ?`, `dt - ?`) says "Data type unknown".
+- Every statement that still can't be typed (`? + ?`, `? * ?`, `dt + ?`) says "Data type unknown".
 
 **Must not change:**
 
@@ -77,9 +84,10 @@ Driver-based, the same way firebird-qa writes its tests: prepare the statement, 
 
 **Upstream:** these fit firebird-qa as they stand - `tests/bugs/gh_547_test.py`, `gh_5748_test.py`, `gh_6432_test.py`, in the firebird-driver style its other tests use.
 
-## Not known yet
+## Choices the pull request has to state
 
-- **The exact type for arithmetic.** In dialect 3 `INTEGER + INTEGER` gives a `BIGINT` result, so should `id + ?` ask for `INTEGER` or `BIGINT`? And does `n * ?` keep the scale of `n`? This is the question for the maintainers in step 2.
-- **Whether a driver relies on today's errors** - theory: unlikely, a prepare error can't be useful to rely on, but Jaybird's maintainer is the one to ask.
-- **Why the messages differ** - theory: for `*`, `-` and `? + ?` the dialect 3 type checks in `ArithmeticNode::makeDialect3` reject the unknown type before the "Data type unknown" check runs. Reading `makeDialect3` will settle it.
-- **#6696** (parameters in `EXECUTE STATEMENT` with `IIF`) looks related but behaves the other way round - a type is guessed where none should be. Left out until it's checked on the snapshot.
+- **The type for arithmetic is the sibling's own type**, not the widened result type: `id + ?` asks for `INTEGER`, not `BIGINT`. The catch: `n * ?` asks for `NUMERIC(10,2)`, so a rate like `1.075` is rounded to two places on the way in. Today the statement won't prepare at all; the pull request says this plainly so the maintainers can choose a wider type for `*` and `/` instead.
+- **Dates are left out.** `dt + ?` could mean whole days or a fraction of a day, so it stays untyped and gets the one message.
+- **Whether a driver relies on today's errors** - theory: unlikely, a prepare error can't be useful to rely on.
+- **Why the messages differ** - read in source: `ArithmeticNode::makeDialect3` checks for blobs and strings and then for numeric types, and for `*` and `/` an unknown type falls through to "Invalid data type for multiplication" before anything asks whether the type is known.
+- **#6696** (parameters in `EXECUTE STATEMENT` with `IIF`) looks related but behaves the other way round. Left out until it's checked.
