@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request draft - text approved by Andre 2026-12-04, not posted
 
 **Title:** Fix #739 - Stack overflow on large arithmeitcs in select
 **From:** `andrevanzuydam/tina4-phoenix:fix/deep-expression-crash` (`236902e3ee`) **into** `FirebirdSQL/firebird:master`
