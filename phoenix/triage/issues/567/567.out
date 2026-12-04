@@ -1,0 +1,14 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #567: a domain's CHECK bounds don't fit its NUMERIC(16,5) - the first insert of 1.00 failed on 1.5
+create domain invalid_domain as numeric(16,5) default 0
+  check (value between -99999999999999.99 and +99999999999999.99);
+commit;
+create table test_table (test_col invalid_domain);
+commit;
+insert into test_table values (1.00);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 6 in file ~/projects/tina4-phoenix/phoenix/triage/repro/567.sql
+select * from test_table;
