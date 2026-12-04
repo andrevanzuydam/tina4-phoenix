@@ -86,6 +86,10 @@ MUST_NOT_CHANGE = [
      "recorded", ("x", "y"), 1),
     ("c-coalesce-set", "update t set bi = coalesce(id + ?, 0)", "recorded", None, None),
     ("c-coalesce-where", "select id from t where coalesce(id + ?, 0) > 1", "recorded", (5,), 1),
+    # firebird-qa core_6108: the outside TIMESTAMP must not reach the ? through || and
+    # COALESCE - the 1 beside it decides, as before
+    ("c-core-6108", "select o_dts from test_proc('2019-' || coalesce(?, 1) || '-01')",
+     ["LONG"], (3,), __import__("datetime").datetime(2019, 3, 1)),
     ("c-select-param", "select ? from t", "error: Data type unknown", None, None),
     ("c-string-add", "select 'a' + 1 from t", "error: Strings cannot be added or subtracted", None, None),
 ]
@@ -155,6 +159,12 @@ def fresh(work, name, dialect):
     ddl, row = SCHEMA[dialect]
     con.cursor().execute(ddl)
     con.commit()
+    if dialect == 3:
+        # firebird-qa core_6108: a procedure parameter typed through || and COALESCE
+        con.execute_immediate(
+            "create procedure test_proc (a_dts timestamp) returns (o_dts timestamp) as "
+            "begin o_dts = a_dts; suspend; end")
+        con.commit()
     con.cursor().execute(row)
     con.commit()
     con.close()
