@@ -39,6 +39,7 @@ Run `phoenix/build/macos.sh /Users/mac/projects/tina4-phoenix-master` and Firebi
 ## Layout
 
 - [`fixes/`](fixes) - one brief per root cause, read before any fix code
+- [`PRS.md`](PRS.md) - every fix on its way upstream, from fork CI to merged; `prs.sh` checks the live state
 - [`triage/`](triage) - working through open upstream issues, oldest first
 - [`build/`](build) - the macOS build script
 - [`bench/`](bench) - Firebird 6 snapshot and Postgres 19 servers plus the writer-scaling benchmark
