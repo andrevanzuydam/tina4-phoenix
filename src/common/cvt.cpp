@@ -391,6 +391,16 @@ static void float_to_text(const dsc* from, dsc* to, Callbacks* cb)
 		d = (double) *(float*) from->dsc_address;
 	}
 
+	if (std::isnan(d))
+	{
+		// Printed the way DECFLOAT prints it. snprintf gives "nan" no leading blank,
+		// and the code below would cut its first letter as if it were one.
+		dsc intermediate;
+		intermediate.makeText(3, ttype_ascii, (UCHAR*) "NaN");
+		CVT_move_common(&intermediate, to, 0, cb);
+		return;
+	}
+
 	// If this is a double with non-zero scale, then it is an old-style
 	// NUMERIC(15, -scale): print it in fixed format with -scale digits
 	// to the right of the ".".
