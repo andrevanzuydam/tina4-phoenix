@@ -18,19 +18,19 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [View CHECK OPTION names an empty constraint](fixes/view-check-option.md) | #1560 | `fix/view-check-option` (`4b82b8465d`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47501088231) | queued after #1497; firebird-qa fork `fix/check-option-message` (`8a503ad1`) updates 2 tests | - | drafted in [PR.md](fixes/view-check-option/PR.md) | **proving** - tests 9/9 |
 | [Floating-point NaN compares inconsistently](fixes/nan-compare.md) | #2591 | `fix/nan-compare` (`d102b72f37`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47503194741) | queued after #1560 | - | drafted in [PR.md](fixes/nan-compare/PR.md) | **proving** - tests 50/50 |
 
-## Close-out comments waiting on Andre (checked 2026-12-05)
+## Close-out comments, second round (checked 2026-12-05)
 
-Run on master `9ee1900666` (6.0.0.2548), embedded; each draft, script and output on `triage/<n>`. Nothing posted.
+Run on master `9ee1900666` (6.0.0.2548), embedded; each draft, script and output on `triage/<n>`. **Posted 2026-12-05** on Andre's go-ahead ("Post all seven"), each ending "I think this one can be closed."
 
 | Issue | Verdict | How it was checked | Draft |
 |---|---|---|---|
-| #1625 Subquery in CASE | can't reproduce | the reported query runs, no "context already in use" | `triage/1625` |
-| #1916 Index of many unicode characters | can't reproduce | 63,454 single code points through a UNICODE index; U+FDFA up to six times | `triage/1916` |
-| #2243 Double minus zero in indices | can't reproduce | `-0e0`/`0e0` stored and searched both ways through an index; unique index refuses the pair | `triage/2243` |
-| #2084 Wrong error position in a derived table | fixed | unknown column reported at line 4, column 8 | `triage/2084` |
-| #2227 "Object INDEX is in use" after a failed RECREATE | fixed | second RECREATE gives the same key-size error; DROP works | `triage/2227` |
-| #2149 Restore with `-i` and explicit PSQL plans | fixed | `gbak -c -i` warns and completes; procedure, trigger, inactive indices kept | `triage/2149` |
-| #2288 Message for zero-length identifiers on DROP | fixed | DROP stops in the parser, as CREATE does | `triage/2288` |
+| #1625 Subquery in CASE | can't reproduce | the reported query runs, no "context already in use" | [posted](https://github.com/FirebirdSQL/firebird/issues/1625#issuecomment-7436386901) |
+| #1916 Index of many unicode characters | can't reproduce | 63,454 single code points through a UNICODE index; U+FDFA up to six times | [posted](https://github.com/FirebirdSQL/firebird/issues/1916#issuecomment-7436387271) |
+| #2243 Double minus zero in indices | can't reproduce | `-0e0`/`0e0` stored and searched both ways through an index; unique index refuses the pair | [posted](https://github.com/FirebirdSQL/firebird/issues/2243#issuecomment-7436387663) |
+| #2084 Wrong error position in a derived table | fixed | unknown column reported at line 4, column 8 | [posted](https://github.com/FirebirdSQL/firebird/issues/2084#issuecomment-7436387969) |
+| #2227 "Object INDEX is in use" after a failed RECREATE | fixed | second RECREATE gives the same key-size error; DROP works | [posted](https://github.com/FirebirdSQL/firebird/issues/2227#issuecomment-7436388305) |
+| #2149 Restore with `-i` and explicit PSQL plans | fixed | `gbak -c -i` warns and completes; procedure, trigger, inactive indices kept | [posted](https://github.com/FirebirdSQL/firebird/issues/2149#issuecomment-7436388682) |
+| #2288 Message for zero-length identifiers on DROP | fixed | DROP stops in the parser, as CREATE does | [posted](https://github.com/FirebirdSQL/firebird/issues/2288#issuecomment-7436389035) |
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
@@ -100,5 +100,6 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - Seven close-out comments posted (#1625, #1916, #2243, #2084, #2227, #2149, #2288), now with an explicit "I think this one can be closed."
 - 2026-12-05 - "Fixed, PR on its way" comments posted on #791, #739, #567, #547, #5748, #6432 on Andre's go-ahead ("Post all six"); links in triage/CLAIMS.md. #1497 and #1560 wait for firebird-qa and CI.
 - 2026-12-05 - #1497 and #1560 fixed and green locally; firebird-qa and CI running. #1739 and #1496 grouped into one firebird-devel brief, `fixes/stale-dependents.md` (no PR).
