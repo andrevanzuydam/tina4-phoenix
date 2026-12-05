@@ -112,7 +112,9 @@ static void checkViewDependency(thread_db* tdbb, jrd_tra* transaction,
 	const QualifiedName& relationName, const MetaName& fieldName);
 static void clearPermanentField(dsql_rel* relation, bool permanent);
 static void defineComputed(DsqlCompilerScratch* dsqlScratch, RelationSourceNode* relation,
-	dsql_fld* field, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value);
+	dsql_fld* field, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value,
+	ValueExprNode** compiled = nullptr);
+static bool readsRelation(MemoryPool& pool, const ExprNode* node, const QualifiedName& relationName);
 static void deleteKeyConstraint(thread_db* tdbb, jrd_tra* transaction,
 	const QualifiedName& relationName, const MetaName& constraintName, const MetaName& indexName);
 static bool fieldExists(thread_db* tdbb, const QualifiedName& relationName, const MetaName& fieldName);
@@ -387,8 +389,51 @@ static void clearPermanentField(dsql_rel* relation, bool permanent)
 }
 
 // Define a COMPUTED BY clause, for a field or an index.
+// Whether a compiled expression reads the given table in one of its subqueries.
+bool readsRelation(MemoryPool& pool, const ExprNode* node, const QualifiedName& relationName)
+{
+	if (!node)
+		return false;
+
+	if (const auto relationNode = nodeAs<RelationSourceNode>(node);
+		relationNode && relationNode->dsqlContext && relationNode->dsqlContext->ctx_relation &&
+		relationNode->dsqlContext->ctx_relation->rel_name == relationName)
+	{
+		return true;
+	}
+
+	// Aggregates and unions keep their queries outside getChildren().
+	if (const auto aggregate = nodeAs<AggregateSourceNode>(node))
+		return readsRelation(pool, aggregate->dsqlRse, relationName);
+
+	if (const auto unionNode = nodeAs<UnionSourceNode>(node))
+	{
+		if (unionNode->dsqlClauses)
+		{
+			for (const auto& clause : unionNode->dsqlClauses->items)
+			{
+				if (readsRelation(pool, clause, relationName))
+					return true;
+			}
+		}
+
+		return false;
+	}
+
+	NodeRefsHolder holder(pool);
+	node->getChildren(holder, true);
+
+	for (const auto ref : holder.refs)
+	{
+		if (readsRelation(pool, *ref, relationName))
+			return true;
+	}
+
+	return false;
+}
+
 void defineComputed(DsqlCompilerScratch* dsqlScratch, RelationSourceNode* relation, dsql_fld* field,
-	ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
+	ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value, ValueExprNode** compiled)
 {
 	// Get the table node and set up correct context.
 	dsqlScratch->resetContextStack();
@@ -417,6 +462,9 @@ void defineComputed(DsqlCompilerScratch* dsqlScratch, RelationSourceNode* relati
 	PASS1_make_context(dsqlScratch, relation);
 
 	ValueExprNode* input = Node::doDsqlPass(dsqlScratch, clause->value);
+
+	if (compiled)
+		*compiled = input;
 
 	// Try to calculate size of the computed field. The calculated size
 	// may be ignored, but it will catch self references.
@@ -14419,8 +14467,14 @@ void CreateIndexNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
 		string computedSource;
 		BlrDebugWriter::BlrData computedValue;
 
+		ValueExprNode* expression = nullptr;
 		defineComputed(dsqlScratch, relation, NULL,
-			computed, computedSource, computedValue);
+			computed, computedSource, computedValue, &expression);
+
+		// A key read from the indexed table itself can't be computed for a new row without
+		// reading that row's own index again, and goes stale as other rows change - refuse it.
+		if (readsRelation(*tdbb->getDefaultPool(), expression, relation->dsqlName))
+			status_exception::raise(Arg::Gds(isc_circular_computed));
 
 		attachment->storeMetaDataBlob(tdbb, transaction, &definition.expressionSource, computedSource);
 		attachment->storeBinaryBlob(tdbb, transaction, &definition.expressionBlr, computedValue);
