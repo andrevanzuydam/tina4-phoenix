@@ -8,7 +8,8 @@ FB_ROOT = Path(os.environ.get("FB_ROOT", Path.home() / ".local/firebird6/server"
 os.environ.setdefault("FIREBIRD", str(FB_ROOT))
 driver_config.fb_client_library.value = str(FB_ROOT / "lib/libfbclient.dylib")
 
-HOST = "localhost/3056"
+PORT = os.environ.get("FB_PORT", "3056")
+HOST = f"localhost/{PORT}"
 USER, PASSWORD = "SYSDBA", "masterkey"  # local benchmark credentials
 WORK = Path(__file__).resolve().parent / "work"
 
@@ -18,7 +19,7 @@ WORK = Path(__file__).resolve().parent / "work"
 # Register the snapshot server by name so services go over TCP.
 _srv_cfg = driver_config.register_server("fb6")
 _srv_cfg.host.value = "localhost"
-_srv_cfg.port.value = "3056"
+_srv_cfg.port.value = PORT
 
 
 def fresh_db(name: str, charset: str = "UTF8"):
