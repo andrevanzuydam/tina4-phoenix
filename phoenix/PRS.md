@@ -4,6 +4,8 @@ Every fix that's heading for FirebirdSQL/firebird, from fork branch to merged. `
 
 Nothing in the "Upstream" columns is posted until Andre has read it.
 
+Each issue with a proven fix also gets a "fixed, PR on its way" comment (with the fetch to take it early); drafts and posted links in [triage/CLAIMS.md](triage/CLAIMS.md).
+
 | Fix | Issues | Branch (tip) | Fork CI | firebird-qa | Issue comment | Upstream PR | State |
 |---|---|---|---|---|---|---|---|
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
