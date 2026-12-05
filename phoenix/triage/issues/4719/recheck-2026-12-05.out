@@ -1,0 +1,9 @@
+-- master 9ee1900666 (6.0.0.2548), source tree, 2026-12-05
+supress: 0 files
+priviledge: 0 files
+9ee1900666:src/gpre/gpre.cpp:2438:	bool suppress_output = false;
+9ee1900666:src/gpre/gpre.cpp:2552:					suppress_output = true;
+9ee1900666:src/gpre/gpre.cpp:2579:			if (!suppress_output)
+9ee1900666:src/include/firebird/impl/msg/jrd.h:33:FB_IMPL_MSG(JRD, 32, no_priv, -551, "28", "000", "no permission for @1 access to @2 @3")
+9ee1900666:src/include/firebird/impl/msg/jrd.h:210:FB_IMPL_MSG(JRD, 209, existing_priv_mod, -553, "28", "000", "cannot modify an existing user privilege")
+9ee1900666:src/include/firebird/impl/msg/jrd.h:234:FB_IMPL_MSG(JRD, 233, grant_nopriv, -552, "01", "007", "user does not have GRANT privileges for operation")
