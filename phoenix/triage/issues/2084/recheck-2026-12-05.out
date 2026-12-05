@@ -1,0 +1,31 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-2084.fdb' user sysdba;
+select *
+from rdb$relations r left join
+(select first 1 * from rdb$relation_fields rf
+ where err_identifier =  rf.rdb$relation_name
+ order by rdb$field_name) r1
+on r.rdb$relation_name = r1.rdb$relation_name;
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_IDENTIFIER"
+-At line 4, column 8
+At line 5 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2084.sql
+select * from (select err_identifier from rdb$database) d;
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_IDENTIFIER"
+-At line 1, column 23
+At line 8 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2084.sql
+select * from rdb$database d where exists (select 1 from rdb$database where err_two = 1);
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_TWO"
+-At line 1, column 77
+At line 9 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2084.sql
