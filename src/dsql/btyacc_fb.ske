@@ -160,6 +160,10 @@ void Parser::yyMoreStack(yyparsestate* yyps)
 Parser::yyparsestate* Parser::yyNewState(int size)
 {
   yyparsestate *p = FB_NEW_POOL(getPool()) yyparsestate;
+  p->base = NULL;
+  p->shared = 0;
+  p->depth = 0;
+  p->refs = 1;
   p->stacksize = size + 4;
   p->ss = FB_NEW_POOL(getPool()) Yshort [size + 4];
   p->vs = FB_NEW_POOL(getPool()) YYSTYPE[size + 4];
@@ -172,10 +176,67 @@ Parser::yyparsestate* Parser::yyNewState(int size)
 
 void Parser::yyFreeState(Parser::yyparsestate* p)
 {
-  delete[] p->ss;
-  delete[] p->vs;
-  delete[] p->ps;
-  delete p;
+  // Release p, and every base no other save uses any more
+  while (p && --p->refs == 0) {
+    yyparsestate *base = p->base;
+    delete[] p->ss;
+    delete[] p->vs;
+    delete[] p->ps;
+    delete p;
+    p = base;
+  }
+}
+
+
+// Save the current stacks for a trial parse. Nested trials (one conflict inside another,
+// e.g. each level of nested parentheses) used to copy the whole stack each time, so memory
+// grew with the square of the depth. Share the entries that haven't changed since the
+// enclosing save and copy only the rest.
+Parser::yyparsestate* Parser::yyNewSave()
+{
+  const int top = yyps->ssp - yyps->ss;
+  yyparsestate *base = yyps->save;
+  int shared = 0;
+  if (base) {
+    shared = MIN(yylowWater, base->depth) + 1;
+    if (shared > top + 1)
+      shared = top + 1;
+    if (shared <= 0) {
+      shared = 0;
+      base = NULL;
+    }
+  }
+  yyparsestate *p = yyNewState(top - shared + 1);
+  p->base = base;
+  p->shared = shared;
+  p->depth = top;
+  if (base)
+    base->refs++;
+  memcpy (p->ss, yyps->ss + shared, (top - shared + 1) * sizeof(Yshort));
+  yySCopy(p->vs, yyps->vs + shared, top - shared + 1);
+  yyPCopy(p->ps, yyps->ps + shared, top - shared + 1);
+  yylowWater = top;
+  return p;
+}
+
+
+// Put the stacks back as they were when save was taken, piece by piece down its bases
+void Parser::yyRestoreSave(const Parser::yyparsestate* save)
+{
+  yyps->ssp = yyps->ss + save->depth;
+  yyps->vsp = yyps->vs + save->depth;
+  yyps->psp = yyps->ps + save->depth;
+  // Each save holds entries [shared, depth]; take from it what's still missing below end
+  int end = save->depth + 1;
+  for (const yyparsestate *s = save; s && end > 0; s = s->base) {
+    const int from = s->shared;
+    if (end > from) {
+      memcpy (yyps->ss + from, s->ss, (end - from) * sizeof(Yshort));
+      yySCopy(yyps->vs + from, s->vs, end - from);
+      yyPCopy(yyps->ps + from, s->ps, end - from);
+      end = from;
+    }
+  }
 }
 
 
@@ -209,6 +270,7 @@ int Parser::parseAux()
 
   yyps = yyNewState(YYDEFSTACKSIZE);
   yyps->save = 0;
+  yylowWater = -1;
   yynerrs = 0;
   yyps->errflag = 0;
   yychar = (-1);
@@ -287,16 +349,10 @@ int Parser::parseAux()
         printf("\n");
       }
 #endif
-      yyparsestate *save = yyNewState(yyps->ssp - yyps->ss);
+      yyparsestate *save = yyNewSave();
       save->save    = yyps->save;
       save->state   = yystate;
       save->errflag = yyps->errflag;
-      save->ssp     = save->ss + (yyps->ssp - yyps->ss);
-      save->vsp     = save->vs + (yyps->vsp - yyps->vs);
-      save->psp     = save->ps + (yyps->psp - yyps->ps);
-      memcpy (save->ss, yyps->ss, (yyps->ssp - yyps->ss + 1) * sizeof(Yshort));
-      yySCopy(save->vs, yyps->vs, (yyps->ssp - yyps->ss + 1));
-      yyPCopy(save->ps, yyps->ps, (yyps->ssp - yyps->ss + 1));
       ctry = yytable[yyn];
       if (yyctable[ctry] == -1) {
 #if YYDEBUG
@@ -418,12 +474,8 @@ int Parser::parseAux()
     yylpp  = yylpsns   + save->lexeme;
     yylexp = yylexemes + save->lexeme;
     yychar = -1;
-    yyps->ssp = yyps->ss + (save->ssp - save->ss);
-    yyps->vsp = yyps->vs + (save->vsp - save->vs);
-    yyps->psp = yyps->ps + (save->psp - save->ps);
-    memcpy (yyps->ss, save->ss, (yyps->ssp - yyps->ss + 1) * sizeof(Yshort));
-    yySCopy(yyps->vs, save->vs,  yyps->vsp - yyps->vs + 1);
-    yyPCopy(yyps->ps, save->ps,  yyps->psp - yyps->ps + 1);
+    yyRestoreSave(save);
+    yylowWater = save->depth;
     ctry = ++save->ctry;
     yystate = save->state;
     // We tried shift, try reduce now
@@ -431,6 +483,8 @@ int Parser::parseAux()
       goto yyreduce;
     }
     yyps->save = save->save;
+    // Entries below the shared part are the enclosing save's - the rest is unknown
+    yylowWater = save->shared - 1;
     yyFreeState(save);
     //
     // Nothing left on the stack -- error
@@ -494,6 +548,8 @@ int Parser::parseAux()
         --(yyps->ssp);
         --(yyps->vsp);
         --(yyps->psp);
+        if (yyps->ssp - yyps->ss < yylowWater)
+          yylowWater = yyps->ssp - yyps->ss;
       }
     }
   } else {
@@ -575,6 +631,8 @@ yyreduce:
 #endif
 
   yyps->ssp -= yym;
+  if (yyps->ssp - yyps->ss < yylowWater)
+    yylowWater = yyps->ssp - yyps->ss;
   yystate = *(yyps->ssp);
   yyps->vsp -= yym;
   yyps->psp -= yym;
@@ -655,12 +713,8 @@ yyvalid:
     yyerrctx = NULL;
   }
   yychar = -1;
-  yyps->ssp = yyps->ss + (yypath->ssp - yypath->ss);
-  yyps->vsp = yyps->vs + (yypath->vsp - yypath->vs);
-  yyps->psp = yyps->ps + (yypath->psp - yypath->ps);
-  memcpy (yyps->ss, yypath->ss, (yyps->ssp - yyps->ss + 1) * sizeof(Yshort));
-  yySCopy(yyps->vs, yypath->vs,  yyps->vsp - yyps->vs + 1);
-  yyPCopy(yyps->ps, yypath->ps,  yyps->psp - yyps->ps + 1);
+  yyRestoreSave(yypath);
+  yylowWater = -1;
   yylvp = yylvals + yypath->lexeme;
   yylpp = yylpsns + yypath->lexeme;
   yylexp = yylexemes + yypath->lexeme;

@@ -86,6 +86,13 @@ private:
 	  int lexeme;				// index of the conflict lexeme in the lexical queue
 	  unsigned int stacksize;	// current maximum stack size
 	  Yshort ctry;				// index in yyctable[] for this conflict
+	  // A trial-parse save stores only the stack entries [shared, depth]; entries below shared
+	  // are those of base, an older save they haven't changed since. Saves are reference
+	  // counted: their owner plus every save that uses them as base.
+	  yyparsestate* base;
+	  int shared;
+	  int depth;				// index of the top stack entry
+	  int refs;
 	};
 
 	struct LexerState
@@ -376,6 +383,8 @@ private:
 
 	void yyMoreStack(yyparsestate* yyps);
 	yyparsestate* yyNewState(int size);
+	yyparsestate* yyNewSave();
+	void yyRestoreSave(const yyparsestate* save);
 
 	void setNodeLineColumn(Node* node);
 
@@ -416,6 +425,9 @@ private:
 
 	// Current parser state
 	yyparsestate* yyps;
+	// Lowest top-of-stack index since the innermost trial-parse save was taken or restored:
+	// entries up to it still equal that save's, so the next save can share them (-1: none)
+	int yylowWater = -1;
 	// yypath!=NULL: do the full parse, starting at *yypath parser state.
 	yyparsestate* yypath;
 	// Base of the lexical value queue
