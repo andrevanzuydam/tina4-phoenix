@@ -58,6 +58,20 @@ using namespace Jrd;
 
 namespace
 {
+	// A DBKEY made by concatenating DBKEYs (as a multi-table view's is) splits into 8-byte parts,
+	// one per stream. Anything else concatenated into it moves those parts.
+
+	bool isDbKeyConcatenation(const ValueExprNode* node)
+	{
+		if (const auto keyNode = nodeAs<RecordKeyNode>(node))
+			return keyNode->blrOp == blr_dbkey;
+
+		if (const auto concatNode = nodeAs<ConcatenateNode>(node))
+			return isDbKeyConcatenation(concatNode->arg1) && isDbKeyConcatenation(concatNode->arg2);
+
+		return false;
+	}
+
 	ValueExprNode* invertBoolValue(CompilerScratch* csb, ValueExprNode* value)
 	{
 		// Having a condition (<field> != <boolean value>),
@@ -1245,7 +1259,7 @@ ValueExprNode* Retrieval::findDbKey(ValueExprNode* dbkey, SLONG* position) const
 
 	const auto concatNode = nodeAs<ConcatenateNode>(dbkey);
 
-	if (concatNode)
+	if (concatNode && isDbKeyConcatenation(concatNode))
 	{
 		ValueExprNode* dbkey_temp = findDbKey(concatNode->arg1, position);
 
@@ -2208,6 +2222,16 @@ InversionCandidate* Retrieval::matchDbKey(BoolExprNode* boolean) const
 	const auto keyNode = nodeAs<RecordKeyNode>(dbkey);
 
 	if (!keyNode || keyNode->blrOp != blr_dbkey || keyNode->recStream != stream)
+		return nullptr;
+
+	// Only equality can pick this stream's part out of a concatenated DBKEY: a range over
+	// the whole concatenation says nothing exact about the part.
+
+	const auto dbkeyExpr = cmpNode ?
+		(dbkeyArg == 1 ? cmpNode->arg1 : dbkeyArg == 2 ? cmpNode->arg2 : cmpNode->arg3) :
+		listNode->arg;
+
+	if (dbkeyExpr != dbkey && cmpNode && cmpNode->blrOp != blr_eql && cmpNode->blrOp != blr_equiv)
 		return nullptr;
 
 	// If this is a dbkey for the appropriate stream, it's invertable
