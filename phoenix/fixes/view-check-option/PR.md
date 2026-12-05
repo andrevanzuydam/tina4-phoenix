@@ -17,7 +17,7 @@ When an insert or update breaks a view's WITH CHECK OPTION, the error names a co
 
 9 cases on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/view-check-option)): update and insert through a view, a view over a view with its own CHECK OPTION failing on either level, and controls - named and unnamed table CHECK constraints, and inserts and updates that pass. On master 4 fail; with the change all 9 pass, and each error still carries SQLSTATE 23000 and SQLCODE -297.
 
-firebird-qa: QA_RESULT. Two tests pin the old 6.0 text, `core_4315` and `functional/view/create/test_08`; the update is on my firebird-qa fork ([fix/check-option-message](https://github.com/andrevanzuydam/firebird-qa/tree/fix/check-option-message)), and both pass with it. I'll open that PR in firebird-qa once this one is accepted. The fork's CI: CI_RESULT.
+firebird-qa, full suite on macOS arm64 against master with the same build tree: the only tests failing just with the change are the two that pin the old text, and `gh_9192`, a CPU-time ratio that failed once and then passed twice on alternating reruns (master passed all three). Two tests pin the old 6.0 text, `core_4315` and `functional/view/create/test_08`; the update is on my firebird-qa fork ([fix/check-option-message](https://github.com/andrevanzuydam/firebird-qa/tree/fix/check-option-message)), and both pass with it on this branch. I'll open that PR in firebird-qa once this one is accepted. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
