@@ -105,3 +105,15 @@ Open bugs from #2264 to #2841, oldest first, same master `9ee1900666`, embedded.
 | [#2709](https://github.com/FirebirdSQL/firebird/issues/2709) BUGCHECK on the second COMMIT of failed DDL | 2009 | **Can't reproduce** - the FK across charsets commits, no bugcheck. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/2709#issuecomment-7436525156) |
 | [#2827](https://github.com/FirebirdSQL/firebird/issues/2827) isql -x semicolon and line comment | 2009 | **Still there, and wider** - views, procedures, functions, triggers, packages, CHECKs. | **Fixed** on `fix/isql-extract-line-comment` |
 | [#2667](https://github.com/FirebirdSQL/firebird/issues/2667), [#2679](https://github.com/FirebirdSQL/firebird/issues/2679), [#2752](https://github.com/FirebirdSQL/firebird/issues/2752), [#2841](https://github.com/FirebirdSQL/firebird/issues/2841) | 2008-09 | Not checked yet: #2667 (gen_id in a derived table evaluated per reference), #2679 needs the attached backup, #2752 (trigger state through nested views), #2841 (ROW_COUNT after EXECUTE STATEMENT - hvlad unsure it should). | Next batch |
+
+## Batch 7 (2026-12-05)
+
+Open bugs #2856 to #3133, same master `9ee1900666`, embedded.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#2856](https://github.com/FirebirdSQL/firebird/issues/2856) System domains blocking dropping of objects | 2009 | **Still there** - a procedure or function with a `TYPE OF RDB$n` parameter can never be dropped or altered. Columns and variables are fine. | **Fixed** on `fix/drop-shared-implicit-domain` |
+| [#2984](https://github.com/FirebirdSQL/firebird/issues/2984) FK from a MON$ table | 2009 | **Fixed** - "Cannot CREATE/ALTER/DROP TABLE in SYSTEM schema". | Close-out to draft |
+| [#3076](https://github.com/FirebirdSQL/firebird/issues/3076) ALTER VIEW breaks dependent views | 2009 | **Still there** - the view on top keeps VARCHAR(1) and truncates. Same gap as #1739/#1496. | Added to `fixes/stale-dependents.md` |
+| [#3129](https://github.com/FirebirdSQL/firebird/issues/3129) ALTER VIEW makes a view cycle | 2009 | **Still there** - `alter view v1 as select a from v2` (v2 on v1) is accepted; SELECT fails with "Too many Contexts". | Fix candidate |
+| [#3133](https://github.com/FirebirdSQL/firebird/issues/3133) Engine should stop useless views | 2009 | Not checked - a request for new checks. | firebird-devel |

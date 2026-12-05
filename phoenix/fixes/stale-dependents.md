@@ -1,6 +1,6 @@
 # A metadata change doesn't reach what's already compiled against it
 
-Issues: #1739 (procedure parameters change under a caller), #1496 (a procedure keeps a column's old default)
+Issues: #1739 (procedure parameters change under a caller), #1496 (a procedure keeps a column's old default), #3076 (a view on a view keeps the old column type)
 Build tested: master `9ee1900666` (6.0.0.2548), embedded, macOS arm64
 Status: **brief only - for firebird-devel, not a PR.** Both are a design choice the maintainers have left open on purpose; no code until the list has said which way.
 Triage: `triage/LOG.md` batch 4, scripts `triage/repro/1739.sql` and `1496.sql`
@@ -14,6 +14,8 @@ Both come from one gap: when an object changes, the routines and requests compil
   - It stays `RDB$VALID_BLR = 1`, so nothing marks it as broken.
   - **The backup doesn't restore**: gbak stops on "Parameter mismatch for procedure INNER_P - wrong number of arguments on call - Error while parsing procedure OUTER_P's BLR".
 - **#1496.** A procedure inserts into `t1` without naming `f2`, which has `default 1`. After `alter table t1 alter f2 set default 2` and a commit, a plain insert gets 2 but the procedure still inserts 1. asfernandes on the issue: it isn't specific to procedures but to all compiled statements, and constraints have the same problem.
+
+- **#3076.** `vw_view_from_view` selects from `vw_view`. `alter view vw_view` changes its column from `VARCHAR(1)` to `fld_str || 'S'`, but the view on top keeps `VARCHAR(1)`, and selecting from it fails with "string right truncation - expected length 1, actual 2". Measured on master `9ee1900666`.
 
 ## What the engine does today (read in source)
 
