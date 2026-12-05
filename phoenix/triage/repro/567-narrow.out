@@ -1,0 +1,57 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+set list on;
+-- the CHECK alone, as a comparison
+select 'between' as t from rdb$database where cast(1 as numeric(16,5)) between -99999999999999.99 and 99999999999999.99;
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 1 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- one side at a time
+select 'lt' as t from rdb$database where cast(1 as numeric(16,5)) < 99999999999999.99;
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 3 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- the constant flipped to the left
+select 'lt-flipped' as t from rdb$database where 99999999999999.99 > cast(1 as numeric(16,5));
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 5 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- a constant that fits after rescaling to 5 places (9.22e18 / 1e5 = 92233720368547)
+select 'fits' as t from rdb$database where cast(1 as numeric(16,5)) < 92233720368547.75;
+
+T                               fits
+
+
+select 'just over' as t from rdb$database where cast(1 as numeric(16,5)) < 92233720368548.00;
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 9 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- two columns of different scale, no literal
+select 'scales' as t from rdb$database where cast(1 as numeric(18,5)) < cast(99999999999999.99 as numeric(18,2));
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 10 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- the same with the smaller scale on the left
+select 'scales-flipped' as t from rdb$database where cast(99999999999999.99 as numeric(18,2)) > cast(1 as numeric(18,5));
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 12 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
+-- arithmetic for comparison: what does subtraction do
+select cast(99999999999999.99 as numeric(18,2)) - cast(1 as numeric(18,5)) as diff from rdb$database;
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 14 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/567-narrow.sql
