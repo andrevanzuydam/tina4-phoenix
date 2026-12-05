@@ -219,3 +219,18 @@ Open bugs #4734 to #5099, upstream master `36fcb9c344`, embedded.
 | [#5011](https://github.com/FirebirdSQL/firebird/issues/5011) CTE: final alias matching an earlier part | 2015 | **Fixed** - `select * from y as x` returns 1, no "cyclic dependencies". | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/5011#issuecomment-7441481557) |
 | [#4734](https://github.com/FirebirdSQL/firebird/issues/4734) `order by f asc, f desc` | 2014 | asfernandes: an artificial check; behaviour is correct. | Leave |
 | [#5031](https://github.com/FirebirdSQL/firebird/issues/5031), [#5036](https://github.com/FirebirdSQL/firebird/issues/5036), [#5078](https://github.com/FirebirdSQL/firebird/issues/5078) | 2015 | CHECK OPTION by select list (asfernandes assigned), UTF8 to NONE capacity, `-x` with a view-updating procedure. | Not checked yet |
+
+## Batch 15 (2026-12-05)
+
+Open bugs #5101 to #5310, master `9ee1900666` embedded (`num-base`), fixes cut from upstream `36fcb9c344`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#5250](https://github.com/FirebirdSQL/firebird/issues/5250) Incorrect result with VIEW and COALESCE | 2015 | **Still there, wrong results** - a view's COALESCE, CASE, IIF or `IS NULL` column keeps a value under an outer join that finds no row; a derived table gives NULL. No upstream PR. | **Fixed** on `fix/view-outer-join-expr` |
+| [#5248](https://github.com/FirebirdSQL/firebird/issues/5248) FK with some NULL fields doesn't cascade | 2015 | **Still there** - a parent (1, NULL) can't be updated or deleted while a child is (1, NULL), though a child (5, NULL) needs no parent. firebird-qa pins this rule on purpose (after #8598). | Fixed on `fix/fk-null-parent-key`, **firebird-devel first** |
+| [#5140](https://github.com/FirebirdSQL/firebird/issues/5140) CREATE OR ALTER VIEW and a generated domain | 2015 | **Still there** - a view on a view whose column is `cast(null as domain)` or a UNION blocks CREATE OR ALTER of the first: "cannot delete DOMAIN RDB$1, there are 1 dependencies". hvlad: no quick solution. | Fix candidate - design-heavy |
+| [#5106](https://github.com/FirebirdSQL/firebird/issues/5106) Computed field source stored badly | 2015 | **Fixed** - both computed fields keep their full source. | Close-out to draft |
+| [#5301](https://github.com/FirebirdSQL/firebird/issues/5301) Comments after a view's last line lost | 2015 | **Fixed** - the trailing comments are in RDB$VIEW_SOURCE. | Close-out to draft |
+| [#5114](https://github.com/FirebirdSQL/firebird/issues/5114) Error column inside a trailing comment | 2015 | isql answers first ("Expected end of statement"); the engine's position needs a driver prepare. | Not checked yet |
+| [#5310](https://github.com/FirebirdSQL/firebird/issues/5310) UNION of NULL, date, number and string | 2015 | dyemanov quoted the standard's result-type rules. | Leave |
+| [#5148](https://github.com/FirebirdSQL/firebird/issues/5148), [#5130](https://github.com/FirebirdSQL/firebird/issues/5130) | 2015 | Condition order is the optimizer's (asfernandes); literal checked at run time (asfernandes). | Leave |
