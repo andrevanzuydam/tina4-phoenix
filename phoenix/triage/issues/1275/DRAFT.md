@@ -8,4 +8,6 @@ as TMP_1275_U1: revoke role_2 from user tmp_1275_u2: ERROR ... -REVOKE failed | 
 after: ROLE_2 still granted to TMP_1275_U2
 ```
 
+Rechecked on master `9ee1900666` (6.0.0.2548), SuperServer, macOS arm64, on 2026-12-05: same result.
+
 Checked with help from Claude (AI); I ran and reviewed the script and results.
