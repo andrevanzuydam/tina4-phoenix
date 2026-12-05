@@ -15,19 +15,19 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
-Each rerun on master `9ee1900666` (6.0.0.2548) the same day; drafts on `triage/<n>` carry the recheck and its output. Nothing posted - Andre reads each first.
+Each rerun on master `9ee1900666` (6.0.0.2548) the same day; drafts on `triage/<n>` carry the recheck and its output. **Posted 2026-12-05** on Andre's go-ahead ("Use the recheck numbers for #724, then post all nine").
 
-| Issue | Verdict | How it was checked |
-|---|---|---|
-| #735 Services API and unicode | can't reproduce | gsec and the driver round-trip non-ASCII names |
-| #774 ALTER TABLE DROP/ADD after restore | can't reproduce | backup/restore, implicit domain names |
-| #1057 UDF adaptive return type | obsolete | `fbudf` not shipped; `COALESCE` covers it |
-| #724 Slow updates after first UPDATE | can't reproduce | 500,000 rows, three updates 2.2-3.2 s |
-| #813 Increasing domain varchar size | can't reproduce | widened domain takes and returns `'abc'` |
-| #582 Params and fieldlength | fixed | longer parameter matches nothing, no error |
-| #1275 Revoking a role without admin option | fixed | REVOKE fails, role stays granted |
-| #2251 Data type unknown with CASE | fixed | parameters typed BLOB (`c-2251`) |
-| #4581 gpre.cpp/ods.cpp suspicious tests | fixed (source) | both tests rewritten; read in source |
+| Issue | Verdict | How it was checked | Comment |
+|---|---|---|---|
+| #735 Services API and unicode | can't reproduce | gsec and the driver round-trip non-ASCII names | [posted](https://github.com/FirebirdSQL/firebird/issues/735#issuecomment-7433972793) |
+| #774 ALTER TABLE DROP/ADD after restore | can't reproduce | backup/restore, implicit domain names | [posted](https://github.com/FirebirdSQL/firebird/issues/774#issuecomment-7433973304) |
+| #1057 UDF adaptive return type | obsolete | `fbudf` not shipped; `COALESCE` covers it | [posted](https://github.com/FirebirdSQL/firebird/issues/1057#issuecomment-7433973758) |
+| #724 Slow updates after first UPDATE | can't reproduce | 500,000 rows, three updates 2.2-3.2 s | [posted](https://github.com/FirebirdSQL/firebird/issues/724#issuecomment-7433974224) |
+| #813 Increasing domain varchar size | can't reproduce | widened domain takes and returns `'abc'` | [posted](https://github.com/FirebirdSQL/firebird/issues/813#issuecomment-7433974672) |
+| #582 Params and fieldlength | fixed | longer parameter matches nothing, no error | [posted](https://github.com/FirebirdSQL/firebird/issues/582#issuecomment-7433975112) |
+| #1275 Revoking a role without admin option | fixed | REVOKE fails, role stays granted | [posted](https://github.com/FirebirdSQL/firebird/issues/1275#issuecomment-7433975610) |
+| #2251 Data type unknown with CASE | fixed | parameters typed BLOB (`c-2251`) | [posted](https://github.com/FirebirdSQL/firebird/issues/2251#issuecomment-7433976056) |
+| #4581 gpre.cpp/ods.cpp suspicious tests | fixed (source) | both tests rewritten; read in source | [posted](https://github.com/FirebirdSQL/firebird/issues/4581#issuecomment-7433976467) |
 
 Not on this list: #1036 (constants) - mostly shipped as package constants, but not usable in `DEFAULT`; its draft says so and leaves closing to the maintainers.
 
@@ -77,3 +77,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - #567: not the domain - any comparison of exact numerics with different scales overflows when rescaled in 64 bits. Fixed on `fix/numeric-compare-scale`, 15/15; QA and CI running.
 - 2026-12-05 - parser: nested trial parses saved full stack copies - quadratic memory on every platform (macOS hides it by compressing). Shared saves on `fix/parser-trial-memory`: 8,000 pairs 5.4 GB -> 29 MB. QA and CI running.
 - 2026-12-05 - #567: firebird-qa matches master (nothing fails only with the fix); PR drafted, waiting on macOS x64 CI.
+- 2026-12-05 - nine close-out comments posted (#735, #774, #1057, #724, #813, #582, #1275, #2251, #4581); #724 with the recheck's numbers.
