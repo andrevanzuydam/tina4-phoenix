@@ -117,3 +117,17 @@ Open bugs #2856 to #3133, same master `9ee1900666`, embedded.
 | [#3076](https://github.com/FirebirdSQL/firebird/issues/3076) ALTER VIEW breaks dependent views | 2009 | **Still there** - the view on top keeps VARCHAR(1) and truncates. Same gap as #1739/#1496. | Added to `fixes/stale-dependents.md` |
 | [#3129](https://github.com/FirebirdSQL/firebird/issues/3129) ALTER VIEW makes a view cycle | 2009 | **Still there** - `alter view v1 as select a from v2` (v2 on v1) is accepted; SELECT fails with "Too many Contexts". | **Fixed** on `fix/view-cycle` |
 | [#3133](https://github.com/FirebirdSQL/firebird/issues/3133) Engine should stop useless views | 2009 | Not checked - a request for new checks. | firebird-devel |
+
+## Batch 8 (2026-12-05)
+
+Open bugs #3144 to #3440, same master `9ee1900666`, embedded.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#3191](https://github.com/FirebirdSQL/firebird/issues/3191) WITH CHECK OPTION on a view of a procedure | 2010 | **Worse: crashes the engine** (SIGSEGV in `PASS1_make_context`). | **Fixed** on `fix/view-check-option-procedure` |
+| [#3242](https://github.com/FirebirdSQL/firebird/issues/3242) Long string to double | 2010 | **Still there** - anything past 128 characters is "string right truncation". | **Fixed** on `fix/long-string-to-double` |
+| [#3240](https://github.com/FirebirdSQL/firebird/issues/3240) Computed fields depending on computed fields | 2010 | **Fixed** - eight levels of CASE on CASE compute, no "request size limit exceeded". | Close-out to draft |
+| [#1213](https://github.com/FirebirdSQL/firebird/issues/1213) BIN_AND argument type mismatch | 2010 | **Fixed** - `bin_and(2, 2 + 4)` works. | Close-out to draft |
+| [#3352](https://github.com/FirebirdSQL/firebird/issues/3352) ACOS argument out of range | 2010 | **Fixed** - the report's query returns 0. | Close-out to draft |
+| [#3440](https://github.com/FirebirdSQL/firebird/issues/3440) ALTER VIEW of related views in one transaction | 2010 | **Fixed** - both ALTERs commit. | Close-out to draft |
+| [#3151](https://github.com/FirebirdSQL/firebird/issues/3151) rand() in a subquery | 2009 | Uncorrelated subqueries are now evaluated once, so every row gets the same `rand()` with or without the derived table. By design since v3. | Leave |

@@ -20,6 +20,8 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [isql -x breaks on a trailing line comment](fixes/isql-extract-line-comment.md) | #2827 | `fix/isql-extract-line-comment` (`ca0db3a816`) | running | queued after #1497's second run | - | drafted in [PR.md](fixes/isql-extract-line-comment/PR.md) | **proving** - tests 14/14 |
 | [A routine using a column's generated domain can't be dropped](fixes/drop-shared-implicit-domain.md) | #2856 | `fix/drop-shared-implicit-domain` (`113c55911f`) | running | queued after #2827 | - | drafted in [PR.md](fixes/drop-shared-implicit-domain/PR.md) | **proving** - tests 14/14 |
 | [ALTER VIEW makes views select from each other](fixes/view-cycle.md) | #3129 | `fix/view-cycle` (`a347132573`) | running | view-DDL tests match master; full suite queued after #2856 | - | drafted in [PR.md](fixes/view-cycle/PR.md) | **proving** - tests 17/17 |
+| [WITH CHECK OPTION on a view of a procedure crashes the engine](fixes/view-check-option-procedure.md) | #3191 | `fix/view-check-option-procedure` (`6dadd4c278`) | running | queued after #3129 | - | drafted in [PR.md](fixes/view-check-option-procedure/PR.md) | **proving** - tests 9/9 |
+| [A long numeric string won't convert to DOUBLE](fixes/long-string-to-double.md) | #3242 | `fix/long-string-to-double` (`3c2b7ba90a`) | running | queued after #3191 | - | drafted in [PR.md](fixes/long-string-to-double/PR.md) | **proving** - tests 21/21, 5,000-string comparison |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
