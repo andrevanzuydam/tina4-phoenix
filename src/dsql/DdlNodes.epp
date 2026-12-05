@@ -110,6 +110,9 @@ static bool checkObjectExist(thread_db* tdbb, const QualifiedName& name, int typ
 static void checkSpTrigDependency(thread_db* tdbb, const QualifiedName& relationName, const MetaName& fieldName);
 static void checkViewDependency(thread_db* tdbb, jrd_tra* transaction,
 	const QualifiedName& relationName, const MetaName& fieldName);
+static void checkViewCycle(thread_db* tdbb, jrd_tra* transaction, const QualifiedName& viewName,
+	const ObjectsArray<QualifiedName>& sources);
+static void collectViewSources(MemoryPool& pool, const ExprNode* node, ObjectsArray<QualifiedName>& sources);
 static void clearPermanentField(dsql_rel* relation, bool permanent);
 static void defineComputed(DsqlCompilerScratch* dsqlScratch, RelationSourceNode* relation,
 	dsql_fld* field, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value);
@@ -374,6 +377,88 @@ static void checkViewDependency(thread_db* tdbb, jrd_tra* transaction,
 }
 
 // Removes temporary pool pointers from field, stored in permanent cache.
+// Add the tables and views a compiled view definition reads, subqueries included.
+static void collectViewSources(MemoryPool& pool, const ExprNode* node, ObjectsArray<QualifiedName>& sources)
+{
+	if (!node)
+		return;
+
+	if (const auto relationNode = nodeAs<RelationSourceNode>(node);
+		relationNode && relationNode->dsqlContext && relationNode->dsqlContext->ctx_relation)
+	{
+		const QualifiedName& name = relationNode->dsqlContext->ctx_relation->rel_name;
+
+		if (!sources.exist(name))
+			sources.add(name);
+	}
+
+	NodeRefsHolder holder(pool);
+	node->getChildren(holder, true);
+
+	for (const auto ref : holder.refs)
+		collectViewSources(pool, *ref, sources);
+}
+
+// Raise an error if a view would read itself through the tables and views it reads -
+// views that select from each other can't be expanded.
+static void checkViewCycle(thread_db* tdbb, jrd_tra* transaction, const QualifiedName& viewName,
+	const ObjectsArray<QualifiedName>& sources)
+{
+	const SSHORT procedureContext = VCT_PROCEDURE;
+	ObjectsArray<QualifiedName> pending;
+	ObjectsArray<QualifiedName> seen;
+
+	for (const auto& source : sources)
+	{
+		pending.add(source);
+		seen.add(source);
+	}
+
+	const auto follow = [&](const QualifiedName& next)
+	{
+		if (!seen.exist(next))
+		{
+			seen.add(next);
+			pending.add(next);
+		}
+	};
+
+	while (pending.hasData())
+	{
+		const QualifiedName current = pending.pop();
+
+		if (current == viewName)
+			status_exception::raise(Arg::Gds(isc_view_cycle) << viewName.toQuotedString());
+
+		// what each view reads: its own contexts, and its dependencies (which cover subqueries)
+
+		AutoRequest request;
+
+		FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+			VRL IN RDB$VIEW_RELATIONS
+			WITH VRL.RDB$SCHEMA_NAME EQ current.schema.c_str() AND
+				 VRL.RDB$VIEW_NAME EQ current.object.c_str() AND
+				 (VRL.RDB$CONTEXT_TYPE MISSING OR VRL.RDB$CONTEXT_TYPE NE procedureContext)
+		{
+			follow(QualifiedName(VRL.RDB$RELATION_NAME, VRL.RDB$RELATION_SCHEMA_NAME));
+		}
+		END_FOR
+
+		AutoRequest request2;
+
+		FOR(REQUEST_HANDLE request2 TRANSACTION_HANDLE transaction)
+			DEP IN RDB$DEPENDENCIES
+			WITH DEP.RDB$DEPENDENT_SCHEMA_NAME EQ current.schema.c_str() AND
+				 DEP.RDB$DEPENDENT_NAME EQ current.object.c_str() AND
+				 DEP.RDB$DEPENDENT_TYPE EQ obj_view AND
+				 (DEP.RDB$DEPENDED_ON_TYPE EQ obj_relation OR DEP.RDB$DEPENDED_ON_TYPE EQ obj_view)
+		{
+			follow(QualifiedName(DEP.RDB$DEPENDED_ON_NAME, DEP.RDB$DEPENDED_ON_SCHEMA_NAME));
+		}
+		END_FOR
+	}
+}
+
 static void clearPermanentField(dsql_rel* relation, bool permanent)
 {
 	if (relation && relation->rel_fields && permanent)
@@ -12492,6 +12577,22 @@ void CreateAlterViewNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 			END_STORE
 		}
 	}
+
+	// The view's sources: its contexts, union members included, and what the compiled
+	// definition reads in subqueries and derived tables.
+	ObjectsArray<QualifiedName> viewSources;
+
+	for (DsqlContextStack::iterator temp(*dsqlScratch->context); temp.hasData(); ++temp)
+	{
+		if (const dsql_rel* const relation = temp.object()->ctx_relation;
+			relation && !viewSources.exist(relation->rel_name))
+		{
+			viewSources.add(relation->rel_name);
+		}
+	}
+
+	collectViewSources(*tdbb->getDefaultPool(), rse, viewSources);
+	checkViewCycle(tdbb, transaction, name, viewSources);
 
 	// Check privileges on base tables and views.
 
