@@ -39,6 +39,11 @@ Run on master `9ee1900666` (6.0.0.2548), embedded; each draft, script and output
 | #2276 Blob not found in an AFTER UPDATE trigger | fixed | two updates under a PSQL savepoint, trigger copies both old blobs | [posted](https://github.com/FirebirdSQL/firebird/issues/2276#issuecomment-7436524486) |
 | #2472 isql -x and dependent computed fields | fixed | `COMPUTED BY (NULL)` then ALTER; the extract replays | [posted](https://github.com/FirebirdSQL/firebird/issues/2472#issuecomment-7436524814) |
 | #2709 BUGCHECK on second COMMIT of DDL | can't reproduce | cross-charset FK commits; second COMMIT harmless | [posted](https://github.com/FirebirdSQL/firebird/issues/2709#issuecomment-7436525156) |
+| #3240 Computed fields on computed fields | fixed | eight CASE levels compute, no request size limit | [posted](https://github.com/FirebirdSQL/firebird/issues/3240#issuecomment-7437262568) |
+| #1213 BIN_AND argument type mismatch | fixed | `bin_and(2, 2 + 4)` works | [posted](https://github.com/FirebirdSQL/firebird/issues/1213#issuecomment-7437262896) |
+| #3352 ACOS argument out of range | fixed | the report's query returns 0 | [posted](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7437263241) |
+| #3440 ALTER VIEW of related views in one transaction | fixed | both ALTERs commit | [posted](https://github.com/FirebirdSQL/firebird/issues/3440#issuecomment-7437263595) |
+| #2984 FK from a MON$ table | fixed | refused up front: SYSTEM schema | [posted](https://github.com/FirebirdSQL/firebird/issues/2984#issuecomment-7437264076) |
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
@@ -108,6 +113,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - Close-outs posted for #3240, #1213, #3352, #3440, #2984 ("Post all five").
 - 2026-12-05 - Close-outs posted for #2276, #2472, #2709 ("Post all three").
 - 2026-12-05 - The nine earlier close-out comments edited to add "I think this one can be closed." (Andre: "Can we retro fix our previous posts then"); nothing else in them changed.
 - 2026-12-05 - Seven close-out comments posted (#1625, #1916, #2243, #2084, #2227, #2149, #2288), now with an explicit "I think this one can be closed."
