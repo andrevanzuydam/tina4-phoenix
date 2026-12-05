@@ -53,3 +53,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - #739: proven on macOS arm64 and Linux arm64 (Docker, CI build), firebird-qa matches master; PR drafted, waiting on the macOS x64 CI job.
 - 2026-12-04 - #739 PR draft: Andre - "Looks good".
 - 2026-12-04 - #739: macOS x64 green, CI 22/23 + local arm64; link in the PR draft.
+- 2026-12-05 - Andre: hold the ready PRs (#739, parameter types, #791) - keep fixing; post them together when he can focus.
