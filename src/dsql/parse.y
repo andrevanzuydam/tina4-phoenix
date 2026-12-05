@@ -6847,8 +6847,15 @@ for_update_clause
 
 %type <valueListNode> for_update_list
 for_update_list
-	: /* nothing */		{ $$ = NULL; }
-	| OF column_list	{ $$ = $2; }
+	: /* nothing */					{ $$ = NULL; }
+	| OF for_update_column_list		{ $$ = $2; }
+	;
+
+// Columns may be qualified with a table name or alias, as in a select list.
+%type <valueListNode> for_update_column_list
+for_update_column_list
+	: column_name								{ $$ = newNode<ValueListNode>($1); }
+	| for_update_column_list ',' column_name	{ $$ = $1->add($3); }
 	;
 
 %type <boolPair> lock_clause
