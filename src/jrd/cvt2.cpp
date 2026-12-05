@@ -45,6 +45,7 @@
 // CVC: I needed them here.
 #include "../jrd/jrd.h"
 #include "../jrd/blb_proto.h"
+#include "../jrd/mov_proto.h"
 #include "../jrd/tra.h"
 #include "../jrd/req.h"
 #include "../jrd/constants.h"
@@ -109,6 +110,21 @@ const BYTE CVT2_compare_priority[] =
 	99, // dtype_ex_time_tz - should not be used here
 	99  // dtype_ex_timestamp_tz - should not be used here
 };
+
+// Compare a blob with a number, date, time or boolean: the blob is converted to the other
+// type the way a string would be, rather than the other value to text - so a blob compares
+// like a VARCHAR holding the same text.
+static int compareBlobAsValue(const dsc* blob, const dsc* value, DecimalStatus decSt)
+{
+	alignas(16) UCHAR buffer[32];
+	fb_assert(value->dsc_length <= sizeof(buffer));
+
+	dsc desc = *value;
+	desc.dsc_address = buffer;
+	MOV_move(JRD_get_thread_data(), const_cast<dsc*>(blob), &desc);
+
+	return CVT2_compare(&desc, value, decSt);
+}
 
 static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 {
@@ -675,6 +691,12 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 		}
 
 	case dtype_blob:
+		if (arg2->dsc_dtype != dtype_blob && arg2->dsc_dtype != dtype_array &&
+			arg2->dsc_dtype != dtype_dbkey && !arg2->isText())
+		{
+			return compareBlobAsValue(arg1, arg2, decSt);
+		}
+
 		return CVT2_blob_compare(arg1, arg2, decSt);
 
 	case dtype_array:
@@ -732,6 +754,10 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 
 	case dtype_boolean:
 		{
+			// A blob converts to boolean the way a string does (see dtype_blob).
+			if (arg2->dsc_dtype == dtype_blob)
+				return -compareBlobAsValue(arg2, arg1, decSt);
+
 			const int temp1 = CVT_get_boolean(arg1, ERR_post) ? 1 : 0;
 			const int temp2 = CVT_get_boolean(arg2, ERR_post) ? 1 : 0;
 
