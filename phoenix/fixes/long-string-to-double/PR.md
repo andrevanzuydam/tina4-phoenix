@@ -30,7 +30,7 @@ I converted 5,000 random strings with 1 to 25 significant digits, signs, points 
 
 Where a double can hold the value, the answer must be exact. On master 12 fail; with the change all 21 pass.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa full suite: the same failures as master, nothing new. One test, `gh_7188`, failed once on a client memory threshold (1.011 against 1.003); it passes 3 of 3 on its own. The fork's CI: 23 of 23 green.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

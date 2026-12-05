@@ -26,7 +26,7 @@ With this change the resolved contexts decide. If the view's source is a procedu
 
 On master 4 crash; with the change all 9 pass.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa full suite: the same failures as master, nothing new. One test, `gh_9072`, failed once because another test's database wrote a warning to firebird.log while it was watching; it passes 3 of 3 on its own. The fork's CI: 23 of 23 green.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
