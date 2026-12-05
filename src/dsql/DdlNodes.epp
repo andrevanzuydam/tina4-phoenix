@@ -392,6 +392,24 @@ static void collectViewSources(MemoryPool& pool, const ExprNode* node, ObjectsAr
 			sources.add(name);
 	}
 
+	// Aggregates and unions keep their queries outside getChildren().
+	if (const auto aggregate = nodeAs<AggregateSourceNode>(node))
+	{
+		collectViewSources(pool, aggregate->dsqlRse, sources);
+		return;
+	}
+
+	if (const auto unionNode = nodeAs<UnionSourceNode>(node))
+	{
+		if (unionNode->dsqlClauses)
+		{
+			for (const auto& clause : unionNode->dsqlClauses->items)
+				collectViewSources(pool, clause, sources);
+		}
+
+		return;
+	}
+
 	NodeRefsHolder holder(pool);
 	node->getChildren(holder, true);
 
