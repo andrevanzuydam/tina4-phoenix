@@ -47,6 +47,11 @@ Run on master `9ee1900666` (6.0.0.2548), embedded; each draft, script and output
 | #3352 ACOS argument out of range | fixed | the report's query returns 0 | [posted](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7437263241) |
 | #3440 ALTER VIEW of related views in one transaction | fixed | both ALTERs commit | [posted](https://github.com/FirebirdSQL/firebird/issues/3440#issuecomment-7437263595) |
 | #2984 FK from a MON$ table | fixed | refused up front: SYSTEM schema | [posted](https://github.com/FirebirdSQL/firebird/issues/2984#issuecomment-7437264076) |
+| #1361 LIKE/SIMILAR TO patterns longer than the field | fixed | long parameters answer, no truncation error | [posted](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7438032623) |
+| #3879 SIMILAR TO % with quantifiers | consistent | all four quantified forms refused | [posted](https://github.com/FirebirdSQL/firebird/issues/3879#issuecomment-7438033006) |
+| #3908 isql aborts on NULL + 2 | fixed | update leaves NULL, isql carries on | [posted](https://github.com/FirebirdSQL/firebird/issues/3908#issuecomment-7438033384) |
+| #3647 Drop table with AFTER INSERT trigger updating it | fixed | drops cleanly | [posted](https://github.com/FirebirdSQL/firebird/issues/3647#issuecomment-7438033733) |
+| #3540 Record size with computed fields | fixed | select * works, backup restores | [posted](https://github.com/FirebirdSQL/firebird/issues/3540#issuecomment-7438034153) |
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
@@ -116,6 +121,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - Close-outs posted for #1361, #3879, #3908, #3647, #3540 ("Post all five").
 - 2026-12-05 - Upstream check (Andre: "Are we making sure we are not fixing things that have been fixed"): `upstream/master` still `9ee1900666`, no commits since our base; no upstream PR, open or closed, mentions any of the 17 issues fixed here (#791, #739, #547, #5748, #6432, #567, #1497, #1560, #2591, #2827, #2856, #3129, #3191, #3242, #3386, #3646, #4070) - the search was checked on #8176, where it finds #8177 and #9407. From now on each fix's brief records this check; if a PR exists we compare it with ours and back the better one.
 - 2026-12-05 - #1497: CI green 23/23 on the first commit; second commit's CI running.
 - 2026-12-05 - Close-outs posted for #3240, #1213, #3352, #3440, #2984 ("Post all five").
