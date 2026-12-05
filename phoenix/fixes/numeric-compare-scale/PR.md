@@ -21,7 +21,7 @@ In the `dtype_long`/`dtype_int64` case of `CVT2_compare`, when the scales differ
 
 15 statements on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/numeric-compare-scale)): #567's insert; the comparison both ways round and both signs, with constants, columns, and an indexed column; and controls that must not change - equal scales, and subtraction and storing a too-big value, which still raise. On master 11 fail; with the change all 15 pass.
 
-firebird-qa, full suite on macOS arm64: master and this branch fail the same tests by name, apart from `core_4880`, a timing test that fails either way with run order. Unit tests pass. The fork's CI builds Linux, Windows, macOS and Android: **[CI run link - add once green]**.
+firebird-qa, full suite on macOS arm64: master and this branch fail the same tests by name, apart from `core_4880`, a timing test that fails either way with run order. Unit tests pass. The fork's CI builds Linux, Windows, macOS and Android green: [https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47482806417](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47482806417).
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
