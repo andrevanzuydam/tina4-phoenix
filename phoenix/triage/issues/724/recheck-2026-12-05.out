@@ -1,0 +1,4 @@
+-- engine 6.0.0, UA-T6.0.0.2548 Firebird 6.0 Initial, 500,000 rows
+update 1:   2.47 s
+update 2:   2.21 s
+update 3:   3.24 s

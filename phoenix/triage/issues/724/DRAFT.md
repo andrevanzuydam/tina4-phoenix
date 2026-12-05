@@ -8,4 +8,6 @@ update 2:   2.57 s
 update 3:   2.64 s
 ```
 
+Rechecked on master `9ee1900666` (6.0.0.2548), SuperServer, macOS arm64, on 2026-12-05: same result.
+
 Checked with help from Claude (AI); I ran and reviewed the script and results.
