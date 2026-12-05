@@ -2,7 +2,7 @@
 
 Issues: #567 (closes)
 Build tested: upstream master `5d98ffcee2` / `9ee1900666`, macOS arm64
-Status: **fix green** - `d0138b91cb` on `fix/numeric-compare-scale` (base `9ee1900666`): 15/15 ([red](numeric-compare-scale/red-2026-12-05.md), [green](numeric-compare-scale/green-2026-12-05.md)); unit tests, firebird-qa and fork CI running. Fix first, the PR is the proposal; held with the others until Andre can focus.
+Status: **fix green** - `d0138b91cb` on `fix/numeric-compare-scale` (base `9ee1900666`): 15/15 ([red](numeric-compare-scale/red-2026-12-05.md), [green](numeric-compare-scale/green-2026-12-05.md)); unit tests pass, firebird-qa matches master ([comparison](numeric-compare-scale/qa-2026-12-05.md)), PR drafted; fork CI 22/23 with macOS x64 running. Fix first, the PR is the proposal; held with the others until Andre can focus.
 Triage: `triage/567`
 
 ## The issue
