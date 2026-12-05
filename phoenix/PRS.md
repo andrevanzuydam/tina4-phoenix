@@ -11,7 +11,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 | [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | [#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04 | **in review** |
 | [Deep expression crashes the server](fixes/deep-expression-crash.md) | #739 | `fix/deep-expression-crash` (`236902e3ee`) | [22/23 + local arm64](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47382459593) | matches master at `5d98ffcee2`, 82 each | drafted on `triage/739` | drafted in [PR.md](fixes/deep-expression-crash/PR.md) | **ready to post** - text approved, CI green (arm64 local) |
 | [Numbers of different scales overflow when compared](fixes/numeric-compare-scale.md) | #567 | `fix/numeric-compare-scale` (`d0138b91cb`) | [22/23, macOS x64 running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47482806417) | matches master `9ee1900666` ([comparison](fixes/numeric-compare-scale/qa-2026-12-05.md)) | drafted on `triage/567` | drafted in [PR.md](fixes/numeric-compare-scale/PR.md) | **waiting on CI, then Andre** |
-| [Nested parentheses: quadratic parser memory](fixes/parser-trial-memory.md) | none upstream | `fix/parser-trial-memory` (`855d6cf410`) | running | queued against master `9ee1900666` | - | not drafted | **testing** |
+| [Nested parentheses: quadratic parser memory](fixes/parser-trial-memory.md) | none upstream | `fix/parser-trial-memory` (`855d6cf410`) | [22/23, macOS x64 running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47487201163) | matches master ([comparison](fixes/parser-trial-memory/qa-2026-12-05.md)); Linux checked | - | drafted in [PR.md](fixes/parser-trial-memory/PR.md) | **waiting on CI, then Andre** |
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
@@ -78,3 +78,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: nested trial parses saved full stack copies - quadratic memory on every platform (macOS hides it by compressing). Shared saves on `fix/parser-trial-memory`: 8,000 pairs 5.4 GB -> 29 MB. QA and CI running.
 - 2026-12-05 - #567: firebird-qa matches master (nothing fails only with the fix); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - nine close-out comments posted (#735, #774, #1057, #724, #813, #582, #1275, #2251, #4581); #724 with the recheck's numbers.
+- 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
