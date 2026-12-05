@@ -1,4 +1,4 @@
-"""Tests for filters on a derived table's expression columns being pushed into it (follow-up to #4314, CORE-3981).
+"""Tests for filters on a derived table's expression columns being pushed into it (#5169, follow-up to #4314).
 
     uv run --project phoenix/bench python phoenix/fixes/derived-expr-pushdown/test.py <engine root>
 
@@ -91,6 +91,9 @@ rollback;""", "<null>"),
 PLANS = [
     ("gh_4314-derived-table",
      "select d.rel_name, d.id from (select r.rel_name, abs(r.id) as id from rr r left join rf on r.rel_name = rf.rel_name and r.fid = rf.fid where r.id < 128) d where d.id = 0",
+     "Select Expression -> Nested Loop Join (outer) -> Filter"),
+    ("5169-as-reported",
+     "select * from (select r.rdb$relation_name, abs(r.rdb$relation_id) as id from rdb$relations r left join rdb$relation_fields rf on r.rdb$relation_name = rf.rdb$relation_name where rdb$relation_id < 128) where id = 0",
      "Select Expression -> Nested Loop Join (outer) -> Filter"),
     ("gh_4314-view", "select v.rel_name, v.id from v where id = 0", "Select Expression -> Nested Loop Join (outer) -> Filter"),
     ("arith-derived-table",
