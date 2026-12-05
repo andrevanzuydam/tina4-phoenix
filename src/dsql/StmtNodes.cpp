@@ -6646,6 +6646,11 @@ void ExceptionNode::setError(thread_db* tdbb) const
 				MetaName constraintName;
 				MET_lookup_cnstrt_for_trigger(tdbb, constraintName, relationName,
 					request->getStatement()->triggerName);
+
+				// A view's WITH CHECK OPTION trigger has no constraint of its own.
+				if (constraintName.isEmpty())
+					ERR_post(Arg::Gds(isc_check_option) << relationName.toQuotedString());
+
 				ERR_post(Arg::Gds(xcpCode) << constraintName.toQuotedString() << relationName.toQuotedString());
 			}
 			else
