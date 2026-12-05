@@ -31,6 +31,21 @@ From #1090 onwards, oldest first. Same snapshot (`d361290`, SuperServer, macOS a
 | [#567](https://github.com/FirebirdSQL/firebird/issues/567) Precision and scale not checked in domain definition | 2004 | bug | **Still there.** The CHECK bounds don't fit `NUMERIC(16,5)` and every insert fails, even `1.00`. Fix candidate. | `triage/567` | yes |
 | [#724](https://github.com/FirebirdSQL/firebird/issues/724) Slow updates after first UPDATE | 2004 | bug | **Can't reproduce.** 500,000 rows, three updates after ALTER: 2.4, 2.6, 2.6 s. | `triage/724` | yes |
 
+## Batch 3 (2026-12-05)
+
+The first open issues filed after #724, oldest first. Same snapshot (`d361290`, SuperServer, macOS arm64). Feature requests in this stretch (#1025, #1012, #1032, #1040, #1099, #1045, #1146, #1126, #1091, #1086, #1058, #1119, #1158, #1027, #1208, #1176, #1155, #1159, #1150, #1046, #1115, #1118, #1114, #1112, #1270, #1280, #1317) are firebird-devel material and weren't checked one by one.
+
+| Issue | Filed | Type | Result | Branch | Draft |
+|---|---|---|---|---|---|
+| [#816](https://github.com/FirebirdSQL/firebird/issues/816) Check constraints don't operate in system context | 2004 | bug | Not checked - a design question (a CHECK with a subquery sees its own snapshot); upstream comments call such checks bad practice. | - | no |
+| [#1194](https://github.com/FirebirdSQL/firebird/issues/1194) INTERSECT and EXCEPT | 2004 | feature | **Not shipped** - both are still "Token unknown" on 6.0. | - | no |
+| [#813](https://github.com/FirebirdSQL/firebird/issues/813) Increasing domain varchar size causes 335544321 | 2004 | bug | **Can't reproduce.** The widened domain takes `'abc'` and the select returns all rows. | `triage/813` | yes |
+| [#582](https://github.com/FirebirdSQL/firebird/issues/582) Params and fieldlength? | 2004 | bug | **Fixed.** A parameter longer than the VARCHAR(10) column matches nothing instead of raising, with `=`, `LIKE` and `CONTAINING`. | `triage/582` | yes |
+| [#332](https://github.com/FirebirdSQL/firebird/issues/332) Indexes with low selectivity kill the select | 2006 | bug | Not checked - an optimizer report from 2006 without a recipe that still applies. | - | no |
+| [#1249](https://github.com/FirebirdSQL/firebird/issues/1249) Sorting is allowed for blobs | 2006 | bug | **Still there.** `ORDER BY` and `GROUP BY` on a blob both prepare and run. | `triage/1249` | yes |
+| [#1275](https://github.com/FirebirdSQL/firebird/issues/1275) No exception on revoking role without admin-option | 2006 | bug | **Fixed.** REVOKE now fails ("is not grantor") and the role stays granted. | `triage/1275` | yes |
+| [#1315](https://github.com/FirebirdSQL/firebird/issues/1315) Engine not preventing changes based on dependency of a trigger | 2006 | bug | **Still there.** Adding a NOT NULL column to the table a trigger inserts into (no column list) is accepted; the trigger fails later with a validation error. | `triage/1315` | yes |
+
 ## Found while grouping fixes
 
 Pulled in out of order because they share a root cause with a fix brief in `phoenix/fixes/`. Checked on the same snapshot.
@@ -42,4 +57,4 @@ Pulled in out of order because they share a root cause with a fix brief in `phoe
 | [#6432](https://github.com/FirebirdSQL/firebird/issues/6432) Parameter length depends on COALESCE | 2019 | **Still there** - `coalesce(?, '')` types the parameter as `CHAR(0)`. | parameter types |
 | [#4581](https://github.com/FirebirdSQL/firebird/issues/4581) gpre.cpp:1815 possible bad if test | 2013 | **Looks fixed** - the dialect switch test now reads `inp < 1 \|\| inp > 3`. Not related to the gpre quote bug. | - |
 
-Next batch starts with the first open issue filed after #724 (2004-06-03), oldest first.
+Next batch starts with the first open issue filed after #1337 (2006-09-19), oldest first.
