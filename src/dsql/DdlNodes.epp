@@ -11469,9 +11469,13 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 				name.toQuotedString());
 		}
 
-		// Update any indices that exist.
-		AlterDomainNode::modifyLocalFieldIndex(tdbb, transaction, name,
-			field->fld_name, field->fld_name, indexList);
+		// Update any indices that exist. A new or dropped default, or a change to the identity,
+		// leaves the stored values as they are, so the indices don't need it.
+		if (!(clause->defaultValue || clause->dropDefault || clause->dropIdentity || clause->identityOptions))
+		{
+			AlterDomainNode::modifyLocalFieldIndex(tdbb, transaction, name,
+				field->fld_name, field->fld_name, indexList);
+		}
 	}
 	catch (const Exception&)
 	{
