@@ -11,6 +11,7 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 | [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | [#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04 | **in review** |
 | [Deep expression crashes the server](fixes/deep-expression-crash.md) | #739 | `fix/deep-expression-crash` (`236902e3ee`) | [22/23 + local arm64](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47382459593) | matches master at `5d98ffcee2`, 82 each | drafted on `triage/739` | drafted in [PR.md](fixes/deep-expression-crash/PR.md) | **ready to post** - text approved, CI green (arm64 local) |
 | [Numbers of different scales overflow when compared](fixes/numeric-compare-scale.md) | #567 | `fix/numeric-compare-scale` (`d0138b91cb`) | running | running against master `9ee1900666` | drafted on `triage/567` | not drafted | **testing** |
+| [Nested parentheses: quadratic parser memory](fixes/parser-trial-memory.md) | none upstream | `fix/parser-trial-memory` (`855d6cf410`) | running | queued against master `9ee1900666` | - | not drafted | **testing** |
 
 ## Other upstream repositories
 
@@ -56,3 +57,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-04 - #739: macOS x64 green, CI 22/23 + local arm64; link in the PR draft.
 - 2026-12-05 - Andre: hold the ready PRs (#739, parameter types, #791) - keep fixing; post them together when he can focus.
 - 2026-12-05 - #567: not the domain - any comparison of exact numerics with different scales overflows when rescaled in 64 bits. Fixed on `fix/numeric-compare-scale`, 15/15; QA and CI running.
+- 2026-12-05 - parser: nested trial parses saved full stack copies - quadratic memory on every platform (macOS hides it by compressing). Shared saves on `fix/parser-trial-memory`: 8,000 pairs 5.4 GB -> 29 MB. QA and CI running.
