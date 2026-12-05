@@ -22,7 +22,7 @@ The comment swallows the terminator, the next statement runs into this one, and 
 
 14 objects, each in its own database, extracted with the build's own `isql -x` and replayed into a fresh database ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-extract-line-comment)). They cover each object kind with a trailing comment, plus controls: `'--'` inside a string, a block comment, no comment, a domain CHECK, and a view on a commented view. On master 9 fail to replay; with the change all 14 do.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa full suite: the same failures as master, nothing new (two timing tests, `core_4880` and `gh_8219`, passed this time and fail on master). The fork's CI: 23 of 23 green.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
