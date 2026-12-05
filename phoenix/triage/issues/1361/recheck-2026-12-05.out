@@ -1,0 +1,7 @@
+# master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+field1 like ? '%abc%xxxxxxxxxxx' -> 0
+field1 like ? '%abc%' -> 1
+field1 similar to ? '%(abc|defghijklmnop)%' -> 1
+field1 starting with ? 'abcdefghijklmnop' -> 0
+field1 containing ? 'abcdefghijklmnop' -> 0
+field1 = ? 'abcdefghijklmnop' -> 0
