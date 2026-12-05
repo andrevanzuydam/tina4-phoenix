@@ -255,9 +255,12 @@ RecordBitmap** EVL_bitmap(thread_db* tdbb, const InversionNode* node, RecordBitm
 				UCHAR* ptr = NULL;
 				const int length = MOV_get_string(tdbb, desc, &ptr, NULL, 0);
 
-				if (length == sizeof(RecordNumber::Packed))
+				// A concatenated DBKEY holds one 8-byte DBKEY per stream: take this stream's part
+				const USHORT id = node->id;
+
+				if (length % sizeof(RecordNumber::Packed) == 0 &&
+					id < length / sizeof(RecordNumber::Packed))
 				{
-					const USHORT id = node->id;
 					Aligner<RecordNumber::Packed> alignedNumbers(ptr, length);
 					const RecordNumber::Packed* numbers = alignedNumbers;
 					RecordNumber rel_dbkey;
