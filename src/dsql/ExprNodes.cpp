@@ -8885,6 +8885,41 @@ void DerivedFieldNode::setParameterName(dsql_par* parameter) const
 	parameter->par_rel_alias = context->ctx_alias.hasData() ? context->ctx_alias.front().object : MetaName();
 }
 
+// Walks a DSQL expression of a derived table column: notes whether it reads a field of the
+// derived table's own contexts, and whether anything in it may have a value when its inputs are
+// NULL or needs the record check for another reason (DB_KEY, mapped aggregates, nested derived
+// fields).
+static void checkNullPropagation(const ExprNode* node, const DsqlContextStack& contexts,
+	bool& readsOwnField, bool& unsafe)
+{
+	if (!node || unsafe)
+		return;
+
+	if (const auto field = nodeAs<FieldNode>(node))
+	{
+		for (DsqlContextStack::const_iterator i(contexts); i.hasData(); ++i)
+		{
+			if (i.object() == field->dsqlContext)
+				readsOwnField = true;
+		}
+
+		return;
+	}
+
+	if (nodeIs<RecordKeyNode>(node) || nodeIs<DsqlMapNode>(node) || nodeIs<DerivedFieldNode>(node) ||
+		node->possiblyUnknown())
+	{
+		unsafe = true;
+		return;
+	}
+
+	NodeRefsHolder holder;
+	node->getChildren(holder, true);
+
+	for (auto i : holder.refs)
+		checkNullPropagation(*i, contexts, readsOwnField, unsafe);
+}
+
 void DerivedFieldNode::genBlr(DsqlCompilerScratch* dsqlScratch)
 {
 	// ASF: If we are not referencing a field, we should evaluate the expression based on
@@ -8900,7 +8935,23 @@ void DerivedFieldNode::genBlr(DsqlCompilerScratch* dsqlScratch)
 	if (!nodeIs<FieldNode>(val) && !nodeIs<DerivedFieldNode>(val) &&
 		!nodeIs<RecordKeyNode>(val) && !nodeIs<DsqlMapNode>(val))
 	{
-		if (context->ctx_main_derived_contexts.hasData())
+		// An expression that reads a field of the derived table's own contexts and can't have
+		// a value when they have no row (not COALESCE, CASE, IS NULL...) is already NULL then,
+		// so it's left bare: a conjunct on it can be distributed into the derived table as soon
+		// as its own streams are active, as for views (CORE-3981). Cursors keep the check, as
+		// their record can be stale after a positioned DELETE (CORE-4488), and so does anything
+		// with a DB_KEY (CORE-4528).
+
+		bool needsDerivedExpr = true;
+
+		if (context->ctx_main_derived_contexts.hasData() && !(context->ctx_flags & CTX_cursor))
+		{
+			bool readsOwnField = false, unsafe = false;
+			checkNullPropagation(val, context->ctx_main_derived_contexts, readsOwnField, unsafe);
+			needsDerivedExpr = !readsOwnField || unsafe;
+		}
+
+		if (needsDerivedExpr && context->ctx_main_derived_contexts.hasData())
 		{
 			SortedArray<USHORT> derivedContexts;
 			getContextNumbers(derivedContexts, context->ctx_main_derived_contexts);
