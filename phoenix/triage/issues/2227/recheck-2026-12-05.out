@@ -1,0 +1,20 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-2227.fdb' user sysdba;
+create table tab (id integer, a varchar(100), constraint cu unique (a));
+commit;
+recreate table tab (id integer, a varchar(9000), constraint cu unique (a));
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-RECREATE TABLE "PUBLIC"."TAB" failed
+-key size too big for index "PUBLIC"."CU"
+After line 3 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2227.sql
+recreate table tab (id integer, a varchar(9000), constraint cu unique (a));
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-RECREATE TABLE "PUBLIC"."TAB" failed
+-key size too big for index "PUBLIC"."CU"
+After line 4 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2227.sql
+drop table tab;
+commit;
+show table tab;
+There is no table TAB in this database
