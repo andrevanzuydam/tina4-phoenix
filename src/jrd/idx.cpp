@@ -2311,6 +2311,13 @@ static idx_e check_partner_index(thread_db* tdbb,
 
 	CCH_RELEASE(tdbb, &window);
 
+	// A primary or unique key with a NULL segment can't be referenced: a foreign key
+	// with a NULL in it is never checked against its partner (see insert_key), and
+	// one without can't be equal to it.
+
+	if (result == idx_e_ok && (idx->idx_flags & (idx_primary | idx_unique)) && key->key_nulls != 0)
+		return idx_e_ok;
+
 	// now check for current duplicates
 
 	if (result == idx_e_ok)
