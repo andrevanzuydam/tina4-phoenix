@@ -1,0 +1,8 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-2984.fdb' user sysdba;
+create table t (a int primary key);
+alter table mon$statements add constraint z foreign key (mon$statement_id) references t (a);
+Statement failed, SQLSTATE = 28000
+ALTER TABLE "SYSTEM"."MON$STATEMENTS" failed
+-Cannot CREATE/ALTER/DROP TABLE in SYSTEM schema
+After line 2 in file 2984.sql
