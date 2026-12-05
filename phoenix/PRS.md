@@ -13,6 +13,24 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 | [Numbers of different scales overflow when compared](fixes/numeric-compare-scale.md) | #567 | `fix/numeric-compare-scale` (`d0138b91cb`) | [22/23, macOS x64 running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47482806417) | matches master `9ee1900666` ([comparison](fixes/numeric-compare-scale/qa-2026-12-05.md)) | drafted on `triage/567` | drafted in [PR.md](fixes/numeric-compare-scale/PR.md) | **waiting on CI, then Andre** |
 | [Nested parentheses: quadratic parser memory](fixes/parser-trial-memory.md) | none upstream | `fix/parser-trial-memory` (`855d6cf410`) | running | queued against master `9ee1900666` | - | not drafted | **testing** |
 
+## Comments that let an issue close (rechecked 2026-12-05)
+
+Each rerun on master `9ee1900666` (6.0.0.2548) the same day; drafts on `triage/<n>` carry the recheck and its output. Nothing posted - Andre reads each first.
+
+| Issue | Verdict | How it was checked |
+|---|---|---|
+| #735 Services API and unicode | can't reproduce | gsec and the driver round-trip non-ASCII names |
+| #774 ALTER TABLE DROP/ADD after restore | can't reproduce | backup/restore, implicit domain names |
+| #1057 UDF adaptive return type | obsolete | `fbudf` not shipped; `COALESCE` covers it |
+| #724 Slow updates after first UPDATE | can't reproduce | 500,000 rows, three updates 2.2-3.2 s |
+| #813 Increasing domain varchar size | can't reproduce | widened domain takes and returns `'abc'` |
+| #582 Params and fieldlength | fixed | longer parameter matches nothing, no error |
+| #1275 Revoking a role without admin option | fixed | REVOKE fails, role stays granted |
+| #2251 Data type unknown with CASE | fixed | parameters typed BLOB (`c-2251`) |
+| #4581 gpre.cpp/ods.cpp suspicious tests | fixed (source) | both tests rewritten; read in source |
+
+Not on this list: #1036 (constants) - mostly shipped as package constants, but not usable in `DEFAULT`; its draft says so and leaves closing to the maintainers.
+
 ## Other upstream repositories
 
 An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and send the PR rather than an issue - less work for the maintainers. Plain forks; the playground stays in tina4-phoenix.
