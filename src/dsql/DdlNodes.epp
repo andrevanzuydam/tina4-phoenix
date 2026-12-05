@@ -12879,8 +12879,19 @@ void CreateAlterViewNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 		RseNode* querySpec = nodeAs<RseNode>(selectExpr->querySpec);
 		fb_assert(querySpec);
 
+		// The parser makes every FROM name a ProcedureSourceNode; only the compiled
+		// context says whether it turned out to be a procedure, which can't be updated.
+		bool fromProcedure = false;
+
+		for (DsqlContextStack::iterator temp(*dsqlScratch->context); temp.hasData(); ++temp)
+		{
+			if (temp.object()->ctx_procedure)
+				fromProcedure = true;
+		}
+
 		if (querySpec->dsqlFrom->items.getCount() != 1 ||
-			!nodeIs<ProcedureSourceNode>(querySpec->dsqlFrom->items[0]))
+			!nodeIs<ProcedureSourceNode>(querySpec->dsqlFrom->items[0]) ||
+			fromProcedure)
 		{
 			// Only one table allowed for VIEW WITH CHECK OPTION
 			status_exception::raise(
