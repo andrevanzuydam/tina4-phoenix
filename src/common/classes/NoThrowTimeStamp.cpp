@@ -198,6 +198,10 @@ void NoThrowTimeStamp::decode_date(ISC_DATE nday, struct tm* times) noexcept
 	// zero-initialize them.
 	memset(times, 0, sizeof(struct tm));
 
+	// A date says nothing about daylight saving: let mktime() work it out, as it would
+	// for a struct tm from localtime(), instead of claiming standard time.
+	times->tm_isdst = -1;
+
 	if ((times->tm_wday = (nday + 3) % 7) < 0)
 		times->tm_wday += 7;
 
