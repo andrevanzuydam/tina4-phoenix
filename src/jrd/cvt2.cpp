@@ -27,6 +27,7 @@
 
 #include "firebird.h"
 #include <string.h>
+#include <cmath>
 
 #include "../jrd/jrd.h"
 #include "../jrd/val.h"
@@ -109,6 +110,24 @@ const BYTE CVT2_compare_priority[] =
 	99, // dtype_ex_time_tz - should not be used here
 	99  // dtype_ex_timestamp_tz - should not be used here
 };
+
+// Compare two floating-point values. A NaN equals another NaN and is greater than any
+// number, the place sort and index keys give it, so a comparison agrees with ORDER BY
+// and gives the same answer with or without an index.
+template <typename T>
+static inline int compareFloating(T value1, T value2)
+{
+	const bool nan1 = std::isnan(value1);
+	const bool nan2 = std::isnan(value2);
+
+	if (nan1 || nan2)
+		return nan1 == nan2 ? 0 : nan1 ? 1 : -1;
+
+	if (value1 == value2)
+		return 0;
+
+	return value1 > value2 ? 1 : -1;
+}
 
 static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 {
@@ -353,18 +372,10 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			return 0;
 
 		case dtype_real:
-			if (*(float *) p1 == *(float *) p2)
-				return 0;
-			if (*(float *) p1 > *(float *) p2)
-				return 1;
-			return -1;
+			return compareFloating(*(float *) p1, *(float *) p2);
 
 		case DEFAULT_DOUBLE:
-			if (*(double *) p1 == *(double *) p2)
-				return 0;
-			if (*(double *) p1 > *(double *) p2)
-				return 1;
-			return -1;
+			return compareFloating(*(double *) p1, *(double *) p2);
 
 		case dtype_dec64:
 			return ((Decimal64*) p1)->compare(decSt, *(Decimal64*) p2);
@@ -625,11 +636,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 
 			const float temp1 = (float) CVT_get_double(arg1, decSt, ERR_post);
 			const float temp2 = (float) CVT_get_double(arg2, decSt, ERR_post);
-			if (temp1 == temp2)
-				return 0;
-			if (temp1 > temp2)
-				return 1;
-			return -1;
+			return compareFloating(temp1, temp2);
 		}
 
 	case dtype_double:
@@ -639,11 +646,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 
 			const double temp1 = CVT_get_double(arg1, decSt, ERR_post);
 			const double temp2 = CVT_get_double(arg2, decSt, ERR_post);
-			if (temp1 == temp2)
-				return 0;
-			if (temp1 > temp2)
-				return 1;
-			return -1;
+			return compareFloating(temp1, temp2);
 		}
 
 	case dtype_dec64:
