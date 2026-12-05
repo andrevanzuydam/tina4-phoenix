@@ -1,0 +1,20 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-3879.fdb' user sysdba;
+set list on;
+-- 3879
+select 1 q1 from rdb$database where 'abc' similar to 'a%?';
+Statement failed, SQLSTATE = 42000
+Invalid SIMILAR TO pattern
+After line 2 in file 3879.sql
+select 1 q2 from rdb$database where 'abc' similar to 'a%*';
+Statement failed, SQLSTATE = 42000
+Invalid SIMILAR TO pattern
+After line 4 in file 3879.sql
+select 1 q3 from rdb$database where 'abc' similar to 'a%+';
+Statement failed, SQLSTATE = 42000
+Invalid SIMILAR TO pattern
+After line 5 in file 3879.sql
+select 1 q4 from rdb$database where 'abc' similar to 'a%{1,2}';
+Statement failed, SQLSTATE = 42000
+Invalid SIMILAR TO pattern
+After line 6 in file 3879.sql
