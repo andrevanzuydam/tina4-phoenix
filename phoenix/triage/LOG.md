@@ -91,3 +91,17 @@ Open bugs from #2084 on, oldest first, same master `9ee1900666`, embedded. Scrip
 | [#2857](https://github.com/FirebirdSQL/firebird/issues/2857) LIST delimiter from a column | 2009 | Not checked: asfernandes and dyemanov call a per-row delimiter valid since 2.5. | Leave |
 | [#3140](https://github.com/FirebirdSQL/firebird/issues/3140) LPAD truncates a longer string | 2009 | Documented behaviour, same as Oracle, PostgreSQL and MySQL. | Leave |
 | [#1625](https://github.com/FirebirdSQL/firebird/issues/1625), [#1902](https://github.com/FirebirdSQL/firebird/issues/1902), [#2008](https://github.com/FirebirdSQL/firebird/issues/2008) | 2007 | #1625 can't reproduce (batch 4). #1902 (DISTINCT with ORDER BY on another column) and #2008 (VARCHAR arrays in the slice API) are behaviour and API changes. | firebird-devel material |
+
+## Batch 6 (2026-12-05)
+
+Open bugs from #2264 to #2841, oldest first, same master `9ee1900666`, embedded.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#2276](https://github.com/FirebirdSQL/firebird/issues/2276) Blob not found in an AFTER UPDATE trigger under a PSQL savepoint | 2008 | **Fixed** - both updates run, his_temp1 gets BLOB_0 and BLOB_1. | Close-out to draft |
+| [#2309](https://github.com/FirebirdSQL/firebird/issues/2309) Problem at string_to_datetime | 2008 | **Bug 1 fixed in source** (`*p != '\0'`). Bug 2 is a doc comment (`MM:DD[:YY` vs what's parsed). | Close-out, from source |
+| [#2391](https://github.com/FirebirdSQL/firebird/issues/2391) WHEN doesn't undo the block's work | 2008 | **Still the same**; dyemanov: intentional since the start. | Leave |
+| [#2472](https://github.com/FirebirdSQL/firebird/issues/2472) isql -x and dependent computed fields | 2008 | **Fixed** - created as `COMPUTED BY (NULL)`, real expression set after all tables. | Close-out to draft |
+| [#2709](https://github.com/FirebirdSQL/firebird/issues/2709) BUGCHECK on the second COMMIT of failed DDL | 2009 | **Fixed** - the FK across charsets commits, no bugcheck. | Close-out to draft |
+| [#2827](https://github.com/FirebirdSQL/firebird/issues/2827) isql -x semicolon and line comment | 2009 | **Still there, and wider** - views, procedures, functions, triggers, packages, CHECKs. | **Fixed** on `fix/isql-extract-line-comment` |
+| [#2667](https://github.com/FirebirdSQL/firebird/issues/2667), [#2679](https://github.com/FirebirdSQL/firebird/issues/2679), [#2752](https://github.com/FirebirdSQL/firebird/issues/2752), [#2841](https://github.com/FirebirdSQL/firebird/issues/2841) | 2008-09 | Not checked yet: #2667 (gen_id in a derived table evaluated per reference), #2679 needs the attached backup, #2752 (trigger state through nested views), #2841 (ROW_COUNT after EXECUTE STATEMENT - hvlad unsure it should). | Next batch |
