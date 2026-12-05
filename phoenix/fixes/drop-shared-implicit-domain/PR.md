@@ -28,7 +28,7 @@ With this change a parameter's generated domain is erased only when no column, o
 
 Each case checks that the routine is gone, which generated domains are left, and that the table still works. On master 9 fail; with the change all 14 pass.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the full suite fails the same 82 tests as master, nothing new and nothing gone. The fork's CI: 22 of 23 green, the Android job stopped on Maven Central's "429 Too Many Requests" before it built anything.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
