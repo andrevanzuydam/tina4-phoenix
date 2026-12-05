@@ -24,6 +24,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [A long numeric string won't convert to DOUBLE](fixes/long-string-to-double.md) | #3242 | `fix/long-string-to-double` (`3c2b7ba90a`) | running | queued after #3191 | - | drafted in [PR.md](fixes/long-string-to-double/PR.md) | **proving** - tests 21/21, 5,000-string comparison |
 | [isql HELP SET and SET leave things out](fixes/isql-help-set.md) | #3386 | `fix/isql-help-set` (`87240167b2`) | running | queued after #3242; firebird-qa fork `fix/isql-help-set` (`169e6483`) updates 2 tests | - | drafted in [PR.md](fixes/isql-help-set/PR.md) | **proving** - tests 12/12 |
 | [A blob compares with a number or date as text](fixes/blob-compare-priority.md) | #3646 | `fix/blob-compare-priority` (`f26a8732f6`) | running | 524 blob tests match master (core_5167 kept the boolean case out); full suite queued after #3386 | - | drafted in [PR.md](fixes/blob-compare-priority/PR.md) | **proving** - tests 17/17 |
+| [FOR UPDATE OF doesn't take qualified columns](fixes/for-update-of-qualified.md) | #4070 | `fix/for-update-of-qualified` (`9f76816e36`) | running | FOR UPDATE tests match master; full suite queued after #3646 | - | drafted in [PR.md](fixes/for-update-of-qualified/PR.md) | **proving** - tests 11/11 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
@@ -115,6 +116,8 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - Upstream check (Andre: "Are we making sure we are not fixing things that have been fixed"): `upstream/master` still `9ee1900666`, no commits since our base; no upstream PR, open or closed, mentions any of the 17 issues fixed here (#791, #739, #547, #5748, #6432, #567, #1497, #1560, #2591, #2827, #2856, #3129, #3191, #3242, #3386, #3646, #4070) - the search was checked on #8176, where it finds #8177 and #9407. From now on each fix's brief records this check; if a PR exists we compare it with ours and back the better one.
+- 2026-12-05 - #1497: CI green 23/23 on the first commit; second commit's CI running.
 - 2026-12-05 - Close-outs posted for #3240, #1213, #3352, #3440, #2984 ("Post all five").
 - 2026-12-05 - Close-outs posted for #2276, #2472, #2709 ("Post all three").
 - 2026-12-05 - The nine earlier close-out comments edited to add "I think this one can be closed." (Andre: "Can we retro fix our previous posts then"); nothing else in them changed.
