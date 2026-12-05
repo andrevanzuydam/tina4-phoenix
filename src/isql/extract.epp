@@ -1512,7 +1512,7 @@ static void list_procedure_bodies(GetDefaultCharSetForSchemaFunc getDefaultCharS
 		else if (!PRC.RDB$PROCEDURE_SOURCE.NULL)
 		{
 			isqlGlob.printf("AS %s", NEWLINE);
-			SHOW_print_metadata_text_blob(isqlGlob.Out, &PRC.RDB$PROCEDURE_SOURCE);
+			SHOW_print_metadata_text_blob(isqlGlob.Out, &PRC.RDB$PROCEDURE_SOURCE, false, true);
 		}
 
 		isqlGlob.printf(" %s%s", Procterm, NEWLINE);
@@ -1646,7 +1646,7 @@ static void list_all_triggers()
 			}
 		}
 		else if (!TRG.RDB$TRIGGER_SOURCE.NULL)
-			SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+			SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE, false, true);
 
 		isqlGlob.printf(" %s%s", Procterm, NEWLINE);
 		isqlGlob.printf(NEWLINE);
@@ -1726,7 +1726,7 @@ static void list_all_triggers()
 			}
 		}
 		else if (!TRG.RDB$TRIGGER_SOURCE.NULL)
-			SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+			SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE, false, true);
 
 		isqlGlob.printf(" %s%s", Procterm, NEWLINE);
 		isqlGlob.printf(NEWLINE);
@@ -1797,7 +1797,7 @@ static void list_check()
 		}
 
 		if (!TRG.RDB$TRIGGER_SOURCE.NULL)
-			SHOW_print_metadata_text_blob (isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+			SHOW_print_metadata_text_blob (isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE, false, true);
 
 		isqlGlob.printf("%s%s", isqlGlob.global_Term, NEWLINE);
 	}
@@ -3054,7 +3054,7 @@ static void list_functions_ods12_bodies(GetDefaultCharSetForSchemaFunc getDefaul
 		else if (!FUN.RDB$FUNCTION_SOURCE.NULL)
 		{
 			isqlGlob.printf("AS %s", NEWLINE);
-			SHOW_print_function_source_blob(isqlGlob.Out, &FUN.RDB$FUNCTION_SOURCE);
+			SHOW_print_function_source_blob(isqlGlob.Out, &FUN.RDB$FUNCTION_SOURCE, false, true);
 		}
 
 		isqlGlob.printf(" %s%s", Procterm, NEWLINE);
@@ -3255,7 +3255,7 @@ static void list_package_bodies()
 		if (!PACK.RDB$VALID_BODY_FLAG.NULL && PACK.RDB$VALID_BODY_FLAG != 0)
 		{
 			isqlGlob.printf("CREATE PACKAGE BODY %s AS%s", IUTILS_name_to_string(name).c_str(), NEWLINE);
-			SHOW_print_metadata_text_blob(isqlGlob.Out, &PACK.RDB$PACKAGE_BODY_SOURCE);
+			SHOW_print_metadata_text_blob(isqlGlob.Out, &PACK.RDB$PACKAGE_BODY_SOURCE, false, true);
 			isqlGlob.printf("%s%s", Procterm, NEWLINE);
 		}
 	}
@@ -3314,7 +3314,7 @@ static void list_package_headers()
 		isqlGlob.printf("CREATE PACKAGE %s%s AS%s", IUTILS_name_to_string(name).c_str(), ss, NEWLINE);
 
 		if (!PACK.RDB$PACKAGE_HEADER_SOURCE.NULL)
-			SHOW_print_metadata_text_blob(isqlGlob.Out, &PACK.RDB$PACKAGE_HEADER_SOURCE);
+			SHOW_print_metadata_text_blob(isqlGlob.Out, &PACK.RDB$PACKAGE_HEADER_SOURCE, false, true);
 		else
 			isqlGlob.printf("BEGIN END /* Missing package header info. */");
 
@@ -3451,7 +3451,7 @@ static void list_views()
 		isqlGlob.printf(") AS%s", NEWLINE);
 
 		if (!REL.RDB$VIEW_SOURCE.NULL)
-			SHOW_print_metadata_text_blob (isqlGlob.Out, &REL.RDB$VIEW_SOURCE);
+			SHOW_print_metadata_text_blob (isqlGlob.Out, &REL.RDB$VIEW_SOURCE, false, true);
 
 		isqlGlob.printf("%s%s", isqlGlob.global_Term, NEWLINE);
 	}
