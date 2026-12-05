@@ -3,7 +3,7 @@
     uv run --project phoenix/bench python phoenix/fixes/blob-compare-priority/test.py <engine root>
 
 Embedded engine of the tree given. A text blob compared with a number, date, time, timestamp or boolean
-must give the same answer as the same text in a VARCHAR. Exit code = failed cases.
+must give the same answer as the same text in a VARCHAR (booleans excepted, see core_5167). Exit code = failed cases.
 """
 import os
 import sys
@@ -32,7 +32,8 @@ CASES = [
     ("double", "'2.5e0'", "= 2.5e0", 1),
     ("timestamp", "'2020-01-02 03:04:05'", "= timestamp '2020-01-02 03:04:05'", 1),
     ("time", "'03:04:05'", "= time '03:04:05'", 1),
-    ("boolean", "'true'", "= true", 1),
+    # a blob against a boolean stays an error, as firebird-qa core_5167 (CORE-5167) expects
+    ("boolean-unchanged", "'true'", "= true", "boolean"),
     ("not-a-number", "'abc'", "= 1", CONVERSION),
     # controls - against strings and blobs, comparison stays textual
     ("string", "'01'", "= '1'", 0),
@@ -61,7 +62,9 @@ def main():
                 except Exception as e:
                     got[kind] = "error: " + " | ".join(l.strip() for l in str(e).splitlines() if l.strip())
                 con.rollback()
-            if isinstance(want, str):
+            if want == "boolean":
+                ok = got["varchar"] == 1 and isinstance(got["blob"], str) and "conversion error" in got["blob"]
+            elif isinstance(want, str):
                 ok = all(isinstance(g, str) and want[len("error: "):] in g for g in got.values())
             else:
                 ok = got["varchar"] == want and got["blob"] == want
