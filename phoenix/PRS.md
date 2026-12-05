@@ -95,4 +95,5 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - "Fixed, PR on its way" comments posted on #791, #739, #567, #547, #5748, #6432 on Andre's go-ahead ("Post all six"); links in triage/CLAIMS.md. #1497 and #1560 wait for firebird-qa and CI.
 - 2026-12-05 - #1497 and #1560 fixed and green locally; firebird-qa and CI running. #1739 and #1496 grouped into one firebird-devel brief, `fixes/stale-dependents.md` (no PR).

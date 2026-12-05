@@ -1,4 +1,4 @@
-# "Fixed, PR on its way" comments - drafts, not posted
+# "Fixed, PR on its way" comments
 
 One short comment on every upstream issue we have a fix for, so nobody else starts on it. Each one says it's fixed on the fork and the PR is on its way, and gives the commands to take the fix early. Related issue numbers are named so GitHub links them both ways and duplicates show. Andre reads them before anything is posted. Once posted, the link goes under the comment, and the issue's row in `PRS.md` points here.
 
@@ -15,7 +15,7 @@ git cherry-pick 6c2136c3f3
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/791#issuecomment-7435374263)
 
 ## #739
 
@@ -28,7 +28,7 @@ git cherry-pick 236902e3ee
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/739#issuecomment-7435374807)
 
 ## #567
 
@@ -41,7 +41,7 @@ git cherry-pick d0138b91cb
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/567#issuecomment-7435375261)
 
 ## #547
 
@@ -54,7 +54,7 @@ git merge FETCH_HEAD
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/547#issuecomment-7435375642)
 
 ## #5748
 
@@ -67,7 +67,7 @@ git merge FETCH_HEAD
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/5748#issuecomment-7435376054)
 
 ## #6432
 
@@ -80,7 +80,7 @@ git merge FETCH_HEAD
 
 Prepared with help from Claude (AI); I reviewed it.
 
-Posted: -
+Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/6432#issuecomment-7435376480)
 
 ## #1497
 
