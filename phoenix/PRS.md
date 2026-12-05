@@ -31,6 +31,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [ROW_COUNT after MERGE counts only the last insert](fixes/merge-row-count.md) | #4722 | `fix/merge-row-count` (`54d539c4bb`) | running | MERGE/ROW_COUNT subset (575 run) matches master; full suite queued after #4332 | - | drafted in [PR.md](fixes/merge-row-count/PR.md) | **proving** - tests 17/17 |
 | [DB_KEY lookup through a concatenation finds the wrong rows](fixes/dbkey-concatenation.md) | #4852 | `fix/dbkey-concatenation` (`888b7bcc23`) | running | DB_KEY subset (51) matches master; full suite queued after #4722 | - | drafted in [PR.md](fixes/dbkey-concatenation/PR.md) | **proving** - tests 17/17 |
 | [SHOW TABLE and isql -x drop a foreign key's own index](fixes/isql-fk-index.md) | #5099 | `fix/isql-fk-index` (`7bb2c81f12`) | running | FK subset (70) matches master; full suite queued after #4852 | - | drafted in [PR.md](fixes/isql-fk-index/PR.md) | **proving** - tests 8/8 |
+| [CREATE TABLE after a failed CREATE TABLE crashes the engine](fixes/create-table-retry.md) | #4067 | `fix/create-table-retry` (`531065b604`) | queued | AUTODDL OFF subset running; full suite queued after #5099 | - | drafted in [PR.md](fixes/create-table-retry/PR.md) | **proving** - tests 12/12 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
