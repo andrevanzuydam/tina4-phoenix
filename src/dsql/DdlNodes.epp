@@ -196,8 +196,19 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 
 	dsc source = literal->litDesc;
 	impure_value value;
+	string text;
 
-	if (negate)
+	if (literal->litNumStringLength)
+	{
+		// DSQL still holds this numeric literal as text (see MAKE_constant); the engine
+		// converts it later, so convert the text, with the sign it's written with.
+		if (negate)
+			text = "-";
+
+		text.append((const char*) literal->litDesc.dsc_address, literal->litNumStringLength);
+		source.makeText(static_cast<USHORT>(text.length()), ttype_ascii, (UCHAR*) text.c_str());
+	}
+	else if (negate)
 	{
 		EVL_make_value(tdbb, &source, &value);
 
