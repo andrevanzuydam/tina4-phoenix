@@ -206,3 +206,16 @@ Open bugs #4494 to #4726, upstream master `36fcb9c344`, embedded. Most of this s
 | [#4631](https://github.com/FirebirdSQL/firebird/issues/4631) FK to a table without REFERENCES | 2013 | Privilege design discussion. | firebird-devel |
 | [#4611](https://github.com/FirebirdSQL/firebird/issues/4611) DDL in autonomous transaction asserts | 2013 | Debug-build assert only (dyemanov); our builds are release. | Not checked |
 | [#4712](https://github.com/FirebirdSQL/firebird/issues/4712), [#4721](https://github.com/FirebirdSQL/firebird/issues/4721) | 2014 | Invalid trigger left in cache (needs the reporter's database); optimizer plan with 1.2m rows. | Not checked yet |
+
+## Batch 14 (2026-12-05)
+
+Open bugs #4734 to #5099, upstream master `36fcb9c344`, embedded.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#4852](https://github.com/FirebirdSQL/firebird/issues/4852) DB_KEY lookups through a concatenation | 2014 | **Still there, wrong results** - 6 conditions find 0 rows where a row-by-row check finds 1. No upstream PR. | **Fixed** on `fix/dbkey-concatenation` |
+| [#5099](https://github.com/FirebirdSQL/firebird/issues/5099) SHOW TABLE and `isql -x` lose an FK's explicit index | 2015 | **Still there** - `-x` writes the FK with no `USING DESCENDING INDEX TEST_PID_DESC_FK`, so a restore from the script builds a different index. | Fix candidate (isql) |
+| [#4858](https://github.com/FirebirdSQL/firebird/issues/4858) UPDATE ... RETURNING rdb$db_key needs an alias | 2014 | **Fixed** - the procedure compiles and runs without the alias. | Close-out to draft |
+| [#5011](https://github.com/FirebirdSQL/firebird/issues/5011) CTE: final alias matching an earlier part | 2015 | **Fixed** - `select * from y as x` returns 1, no "cyclic dependencies". | Close-out to draft |
+| [#4734](https://github.com/FirebirdSQL/firebird/issues/4734) `order by f asc, f desc` | 2014 | asfernandes: an artificial check; behaviour is correct. | Leave |
+| [#5031](https://github.com/FirebirdSQL/firebird/issues/5031), [#5036](https://github.com/FirebirdSQL/firebird/issues/5036), [#5078](https://github.com/FirebirdSQL/firebird/issues/5078) | 2015 | CHECK OPTION by select list (asfernandes assigned), UTF8 to NONE capacity, `-x` with a view-updating procedure. | Not checked yet |

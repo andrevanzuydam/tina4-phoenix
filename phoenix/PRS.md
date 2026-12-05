@@ -28,7 +28,8 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [An expression index reading its own table crashes the engine](fixes/index-expression-self-read.md) | #4107 | `fix/index-expression-self-read` (`73cdc94e0a`) | running | queued after #4070 | - | drafted in [PR.md](fixes/index-expression-self-read/PR.md) | **proving** - tests 11/11 |
 | [isc_decode_timestamp() says "no daylight saving"](fixes/decode-timestamp-isdst.md) | #4214 | `fix/decode-timestamp-isdst` (`63aa7edd92`) | running | queued after #4107; unit tests pass | - | drafted in [PR.md](fixes/decode-timestamp-isdst/PR.md) | **proving** - tests 6/6 |
 | [gbak usage doesn't name switch values](fixes/gbak-usage-params.md) | #4332 | `fix/gbak-usage-params` (`1147cf7f55`) | running | queued after #4214 | - | drafted in [PR.md](fixes/gbak-usage-params/PR.md) | **proving** - tests 28/28 |
-| [ROW_COUNT after MERGE counts only the last insert](fixes/merge-row-count.md) | #4722 | `fix/merge-row-count` (`54d539c4bb`) | running | MERGE/ROW_COUNT subset running; full suite queued after #4332 | - | drafted in [PR.md](fixes/merge-row-count/PR.md) | **proving** - tests 17/17 |
+| [ROW_COUNT after MERGE counts only the last insert](fixes/merge-row-count.md) | #4722 | `fix/merge-row-count` (`54d539c4bb`) | running | MERGE/ROW_COUNT subset (575 run) matches master; full suite queued after #4332 | - | drafted in [PR.md](fixes/merge-row-count/PR.md) | **proving** - tests 17/17 |
+| [DB_KEY lookup through a concatenation finds the wrong rows](fixes/dbkey-concatenation.md) | #4852 | `fix/dbkey-concatenation` (`888b7bcc23`) | running | DB_KEY subset running; full suite queued after #4722 | - | drafted in [PR.md](fixes/dbkey-concatenation/PR.md) | **proving** - tests 17/17 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 

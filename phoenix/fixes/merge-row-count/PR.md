@@ -19,7 +19,7 @@ The change: `StoreNode::pass2` finds the nearest enclosing `ForNode`, and if it'
 
 On master the 7 MERGEs that insert give 1; with the change all 17 pass. `ROW_COUNT` after an insert inside a PSQL `FOR SELECT` loop stays 1, as before.
 
-firebird-qa: SUBSET_RESULT. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 620 tests that mention MERGE, ROW_COUNT or "Records affected" fail the same 10 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
