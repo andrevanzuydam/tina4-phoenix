@@ -144,3 +144,18 @@ Open bugs #3327 to #3551, same master `9ee1900666`.
 | [#3442](https://github.com/FirebirdSQL/firebird/issues/3442) "Use CONNECT or CREATE DATABASE" with -input | 2010 | By design; hvlad: use `-quiet`. | Leave |
 | [#3490](https://github.com/FirebirdSQL/firebird/issues/3490) Error codes differ for the same "doesn't exist" | 2010 | A design discussion (DSQL vs DYN codes). | firebird-devel |
 | [#3327](https://github.com/FirebirdSQL/firebird/issues/3327), [#3361](https://github.com/FirebirdSQL/firebird/issues/3361), [#3551](https://github.com/FirebirdSQL/firebird/issues/3551) | 2010 | Intermittent (#3327), Java client attachment (#3361), client-side cursor code (#3551) - no plain recipe. | Not checked |
+
+## Batch 10 (2026-12-05)
+
+Open bugs #3580 to #3874, same master `9ee1900666`, embedded.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#3646](https://github.com/FirebirdSQL/firebird/issues/3646) Blob vs non-blob comparisons | 2010 | **Still there** - blob and VARCHAR disagree against numbers, dates, booleans. | **Fixed** on `fix/blob-compare-priority` |
+| [#3643](https://github.com/FirebirdSQL/firebird/issues/3643) WHEN ANY runs after a WHEN that matched | 2010 | **Still there** - both handlers run (`BlockNode::execute` doesn't stop at the first match). dyemanov: possibly Borland's intent, people may rely on it. | firebird-devel - a one-line `break`, but a semantics change |
+| [#3647](https://github.com/FirebirdSQL/firebird/issues/3647) Can't drop a table with an AFTER INSERT trigger updating it | 2010 | **Fixed** - the table drops. | Close-out to draft |
+| [#3790](https://github.com/FirebirdSQL/firebird/issues/3790) Can't widen a column used in a constraint | 2011 | **Still there** - "Cannot update index segment used by an Integrity Constraint". An engine restriction (votes 7). | firebird-devel |
+| [#3771](https://github.com/FirebirdSQL/firebird/issues/3771) View with ORDER BY is read-only | 2011 | **Still there** - by the updatable-view rules. | Leave |
+| [#3842](https://github.com/FirebirdSQL/firebird/issues/3842) Unknown alias reported as unknown column | 2011 | **Still there** - "Column unknown Z.RDB$RELATION_ID". Message wording. | Leave |
+| [#3616](https://github.com/FirebirdSQL/firebird/issues/3616), [#3620](https://github.com/FirebirdSQL/firebird/issues/3620), [#3621](https://github.com/FirebirdSQL/firebird/issues/3621) | 2010 | Expression index on a subquery, and DISTINCT/GROUP BY on blobs - design, the last two duplicates of CORE-859. | firebird-devel |
+| [#3732](https://github.com/FirebirdSQL/firebird/issues/3732) `select 1from rdb$database` | 2011 | asfernandes: fine, as other parsers do. | Leave |

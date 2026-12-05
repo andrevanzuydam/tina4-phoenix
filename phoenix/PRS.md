@@ -23,6 +23,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [WITH CHECK OPTION on a view of a procedure crashes the engine](fixes/view-check-option-procedure.md) | #3191 | `fix/view-check-option-procedure` (`6dadd4c278`) | running | queued after #3129 | - | drafted in [PR.md](fixes/view-check-option-procedure/PR.md) | **proving** - tests 9/9 |
 | [A long numeric string won't convert to DOUBLE](fixes/long-string-to-double.md) | #3242 | `fix/long-string-to-double` (`3c2b7ba90a`) | running | queued after #3191 | - | drafted in [PR.md](fixes/long-string-to-double/PR.md) | **proving** - tests 21/21, 5,000-string comparison |
 | [isql HELP SET and SET leave things out](fixes/isql-help-set.md) | #3386 | `fix/isql-help-set` (`87240167b2`) | running | queued after #3242; firebird-qa fork `fix/isql-help-set` (`169e6483`) updates 2 tests | - | drafted in [PR.md](fixes/isql-help-set/PR.md) | **proving** - tests 12/12 |
+| [A blob compares with a number or date as text](fixes/blob-compare-priority.md) | #3646 | `fix/blob-compare-priority` (`dd927bfef9`) | running | 524 blob tests running; full suite queued after #3386 | - | drafted in [PR.md](fixes/blob-compare-priority/PR.md) | **proving** - tests 17/17 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
