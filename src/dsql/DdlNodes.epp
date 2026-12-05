@@ -2888,12 +2888,28 @@ void DropFunctionNode::dropArguments(thread_db* tdbb, jrd_tra* transaction, cons
 		{
 			AutoCacheRequest requestHandle2(tdbb, drq_e_arg_gfld, DYN_REQUESTS);
 
+			// A parameter may name another object's generated domain (TYPE OF RDB$n): erase
+			// only a generated domain nothing else uses, which is the parameter's own.
+
 			FOR (REQUEST_HANDLE requestHandle2 TRANSACTION_HANDLE transaction)
 				FLD IN RDB$FIELDS
 				WITH FLD.RDB$SCHEMA_NAME EQ ARG.RDB$FIELD_SOURCE_SCHEMA_NAME AND
 					 FLD.RDB$FIELD_NAME EQ ARG.RDB$FIELD_SOURCE AND
 					 FLD.RDB$FIELD_NAME STARTING WITH IMPLICIT_DOMAIN_PREFIX AND
-					 FLD.RDB$SYSTEM_FLAG EQ 0
+					 FLD.RDB$SYSTEM_FLAG EQ 0 AND
+					 (NOT ANY RFR IN RDB$RELATION_FIELDS WITH
+						RFR.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						RFR.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME) AND
+					 (NOT ANY PP IN RDB$PROCEDURE_PARAMETERS WITH
+						PP.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						PP.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME) AND
+					 (NOT ANY FA IN RDB$FUNCTION_ARGUMENTS WITH
+						FA.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						FA.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME AND
+						NOT (FA.RDB$SCHEMA_NAME EQ functionName.schema.c_str() AND
+							 FA.RDB$FUNCTION_NAME EQ functionName.object.c_str() AND
+							 FA.RDB$PACKAGE_NAME EQUIV NULLIF(functionName.package.c_str(), '') AND
+							 FA.RDB$ARGUMENT_POSITION EQ ARG.RDB$ARGUMENT_POSITION))
 			{
 				ERASE FLD;
 
@@ -3771,12 +3787,28 @@ void DropProcedureNode::dropParameters(thread_db* tdbb, jrd_tra* transaction, co
 		{
 			AutoCacheRequest requestHandle2(tdbb, drq_e_prm_gfld, DYN_REQUESTS);
 
+			// A parameter may name another object's generated domain (TYPE OF RDB$n): erase
+			// only a generated domain nothing else uses, which is the parameter's own.
+
 			FOR (REQUEST_HANDLE requestHandle2 TRANSACTION_HANDLE transaction)
 				FLD IN RDB$FIELDS
 				WITH FLD.RDB$SCHEMA_NAME EQ PRM.RDB$FIELD_SOURCE_SCHEMA_NAME AND
 					 FLD.RDB$FIELD_NAME EQ PRM.RDB$FIELD_SOURCE AND
 					 FLD.RDB$FIELD_NAME STARTING WITH IMPLICIT_DOMAIN_PREFIX AND
-					 FLD.RDB$SYSTEM_FLAG EQ 0
+					 FLD.RDB$SYSTEM_FLAG EQ 0 AND
+					 (NOT ANY RFR IN RDB$RELATION_FIELDS WITH
+						RFR.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						RFR.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME) AND
+					 (NOT ANY PP IN RDB$PROCEDURE_PARAMETERS WITH
+						PP.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						PP.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME AND
+						NOT (PP.RDB$SCHEMA_NAME EQ procedureName.schema.c_str() AND
+							 PP.RDB$PROCEDURE_NAME EQ procedureName.object.c_str() AND
+							 PP.RDB$PACKAGE_NAME EQUIV NULLIF(procedureName.package.c_str(), '') AND
+							 PP.RDB$PARAMETER_NAME EQ PRM.RDB$PARAMETER_NAME)) AND
+					 (NOT ANY FA IN RDB$FUNCTION_ARGUMENTS WITH
+						FA.RDB$FIELD_SOURCE_SCHEMA_NAME EQ FLD.RDB$SCHEMA_NAME AND
+						FA.RDB$FIELD_SOURCE EQ FLD.RDB$FIELD_NAME)
 			{
 				ERASE FLD;
 
