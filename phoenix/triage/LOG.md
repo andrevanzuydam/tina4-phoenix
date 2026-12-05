@@ -201,7 +201,7 @@ Open bugs #4494 to #4726, upstream master `36fcb9c344`, embedded. Most of this s
 | [#4538](https://github.com/FirebirdSQL/firebird/issues/4538) ALTER COLUMN TYPE ignores a new character set | 2013 | **Fixed** - ISO8859_1 to ISO8859_2 changes the column's character set (id 21 to 22). | Close-out to draft |
 | [#4719](https://github.com/FirebirdSQL/firebird/issues/4719) Spelling: "supress", "priviledge" | 2014 | **Fixed** - neither word is left anywhere in `src`. | Close-out to draft |
 | [#4602](https://github.com/FirebirdSQL/firebird/issues/4602) LIKE on CHAR doesn't ignore padding | 2013 | By design per dyemanov (pattern match, padding significant); reporter agreed. | Leave |
-| [#4522](https://github.com/FirebirdSQL/firebird/issues/4522) SQL error -206 | 2013 | A support question (the value was a typo, `-3,- 3`), per dyemanov. | Leave |
+| [#4522](https://github.com/FirebirdSQL/firebird/issues/4522) SQL error -206 | 2013 | A support question per dyemanov ("Column unknown VCST" - a string read as a name). | Leave |
 | [#4618](https://github.com/FirebirdSQL/firebird/issues/4618) HAVING query "crashes" | 2013 | A slow IN subquery, not a crash, per dyemanov and Sean Leyne. | Leave |
 | [#4631](https://github.com/FirebirdSQL/firebird/issues/4631) FK to a table without REFERENCES | 2013 | Privilege design discussion. | firebird-devel |
 | [#4611](https://github.com/FirebirdSQL/firebird/issues/4611) DDL in autonomous transaction asserts | 2013 | Debug-build assert only (dyemanov); our builds are release. | Not checked |
