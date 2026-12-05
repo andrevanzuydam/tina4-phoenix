@@ -1513,6 +1513,10 @@ bool CVT_get_boolean(const dsc* desc, ErrorFunction err)
 }
 
 
+// Significant digits of a number written as text that are accumulated into a double: the 17
+// it can tell apart. More would only add rounding error.
+static constexpr int MAX_DOUBLE_TEXT_DIGITS = 17;
+
 double CVT_get_double(const dsc* desc, DecimalStatus decSt, ErrorFunction err, bool* getNumericOverflow)
 {
 /**************************************
@@ -1579,13 +1583,17 @@ double CVT_get_double(const dsc* desc, DecimalStatus decSt, ErrorFunction err, b
 	case dtype_cstring:
 	case dtype_text:
 		{
-			VaryStr<TEMP_STR_LENGTH> buffer;	// must hold ascii of largest double
+			// A number can be written with any number of digits, so the buffer takes the whole string.
+			HalfStaticArray<UCHAR, sizeof(VaryStr<TEMP_STR_LENGTH>)> buffer;
+			const USHORT bufferLength = MAX(sizeof(VaryStr<TEMP_STR_LENGTH>),
+				MIN(desc->dsc_length + sizeof(USHORT), static_cast<unsigned>(MAX_USHORT)));
 			const char* p;
 
-			const USHORT length =
-				CVT_make_string(desc, ttype_ascii, &p, &buffer, sizeof(buffer), decSt, err);
+			const USHORT length = CVT_make_string(desc, ttype_ascii, &p,
+				reinterpret_cast<vary*>(buffer.getBuffer(bufferLength)), bufferLength, decSt, err);
 			value = 0.0;
 			int scale = 0;
+			int significant = 0;	// digits accumulated since the first non-zero one
 			SSHORT sign = 0;
 			bool digit_seen = false, past_sign = false, fraction = false;
 			const char* const end = p + length;
@@ -1600,9 +1608,25 @@ double CVT_get_double(const dsc* desc, DecimalStatus decSt, ErrorFunction err, b
 				{
 					digit_seen = true;
 					past_sign = true;
-					if (fraction)
-						scale++;
-					value = value * 10. + (*p - '0');
+
+					// Past what a double can hold, the first digit rounds the value, a fraction
+					// digit changes nothing and an integer digit is only another power of ten.
+					if (significant < MAX_DOUBLE_TEXT_DIGITS)
+					{
+						if (fraction)
+							scale++;
+						value = value * 10. + (*p - '0');
+
+						if (value != 0)
+							++significant;
+					}
+					else
+					{
+						if (significant++ == MAX_DOUBLE_TEXT_DIGITS && *p >= '5')
+							value += 1;
+						if (!fraction)
+							scale--;
+					}
 				}
 				else if (*p == '.')
 				{
