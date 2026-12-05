@@ -1,7 +1,7 @@
 # Pull request draft - not posted
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** `andrevanzuydam/tina4-phoenix:fix/default-type-check` (`74f9a299db`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/default-type-check` (`f353324c16`) **into** `FirebirdSQL/firebird:master`
 
 ---
 
@@ -21,9 +21,9 @@ One helper, `checkDefaultValue()` in `DdlNodes.epp`, does the conversion with `M
 
 ## Testing
 
-49 statements on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/default-type-check)): 18 bad defaults across every place above - wrong type, out of range, too long - and 31 controls, which include the date words, `-32768` into `SMALLINT`, rounding into `NUMERIC(5,2)`, blobs, booleans, `USER`, and inserts and calls that use the accepted defaults. On master the 18 are all accepted; with the change all 49 pass.
+56 statements on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/default-type-check)): 20 bad defaults across every place above - wrong type, out of range, too long - and 36 controls, which include the date words, `-32768` into `SMALLINT`, rounding into `NUMERIC(5,2)`, blobs, booleans, `USER`, INT128 and DECIMAL literals, and inserts and calls that use the accepted defaults. On master the bad defaults are all accepted; with the change all 56 pass.
 
-firebird-qa, full suite on macOS arm64: QA_RESULT. Unit tests pass. The fork's CI: CI_RESULT.
+firebird-qa, full suite on macOS arm64: QA_RESULT. Two tests define defaults their types can't hold - `core_1842` (`DATE DEFAULT 0`) and `functional/gtcs/test_dsql_domain_06` (ISO8859_1 defaults with WIN1252 letters). Both are updated on my firebird-qa fork ([fix/default-type-check](https://github.com/andrevanzuydam/firebird-qa/tree/fix/default-type-check)) and pass with it; I'll open that PR in firebird-qa once this one is accepted. Unit tests pass. The fork's CI: CI_RESULT.
 
 This changes behaviour for a script that defines a default it never uses: it now fails. A backup restores as before, because gbak writes the stored default without going through this DDL.
 

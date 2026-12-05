@@ -6,4 +6,4 @@
 
 **Proof.** [test.py](default-type-check/test.py): 49 statements, red 18 on master, [green 49/49](default-type-check/green-2026-12-05.md). A backup with bad defaults restores on the fix ([restore check](default-type-check/gbak-2026-12-05.md)). Unit tests pass. firebird-qa and fork CI: see PRS.md.
 
-**Branch.** `fix/default-type-check` (`74f9a299db`), PR text in [PR.md](default-type-check/PR.md), not posted.
+**Branch.** `fix/default-type-check` (`74f9a299db`, then `f353324c16` - text-held numeric literals; see [QA notes](default-type-check/qa-2026-12-05.md)), PR text in [PR.md](default-type-check/PR.md), not posted.

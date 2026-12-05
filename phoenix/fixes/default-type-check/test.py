@@ -69,6 +69,13 @@ DDL = [
     ("user", "create table c11 (u varchar(63) default user, r varchar(63) default current_role)", "ok"),
     ("boolean", "create table c12 (b boolean default true, s boolean default 'true')", "ok"),
     ("decfloat-int128", "create table c13 (f decfloat(34) default -1.5e300, i int128 default -170141183460469231731687303715884105727)", "ok"),
+    # numeric literals DSQL keeps as text until the engine converts them (core_6294, core_6342)
+    ("int128-negative", "create domain c_i1 as numeric(20,2) default -9999999999999999991", "ok"),
+    ("int128-positive", "create table c16 (x int128 default 9999999999999999991, y numeric(20,2) default 9999999999999999991.5)", "ok"),
+    ("int128-domain-min", "create domain c_i2 as int128 default -9223372036854775807", "ok"),
+    ("decimal-literal", "create table c17 (d decfloat(16) default 1234567890.123456789, n numeric(18,4) default -0.1234)", "ok"),
+    ("int128-too-big", "create table t10 (x numeric(20,2) default 9999999999999999999999999999999999999)", RANGE),
+    ("double-too-big-for-float", "create table t11 (f float default 1e300)", RANGE),
     ("double", "create table c14 (d double precision default -1.5e300, f float default 2.5)", "ok"),
     ("domain-ok", "create domain c_d date default 'TOMORROW'", "ok"),
     ("domain-column-ok", "create table c15 (d d_date default '2021-03-04')", "ok"),
@@ -88,6 +95,7 @@ USE = [
     ("use-domain", "insert into c15 default values returning d", "2021-03-04"),
     ("use-procedure", "execute procedure c_p", None),
     ("use-function", "select c_f() from rdb$database", "7"),
+    ("use-int128", "insert into c16 default values returning y", "9999999999999999991.50"),
 ]
 
 

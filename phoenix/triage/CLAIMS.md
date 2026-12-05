@@ -84,11 +84,11 @@ Posted 2026-12-05: [comment](https://github.com/FirebirdSQL/firebird/issues/6432
 
 ## #1497
 
-This is fixed on my fork, [fix/default-type-check](https://github.com/andrevanzuydam/tina4-phoenix/tree/fix/default-type-check) (`74f9a299db`): a constant DEFAULT is converted to its column, domain or parameter type when it's defined, so the DDL fails instead of every insert. Still happens on 6.0.0.2548 without it. It covers #4455 too, which was closed as a duplicate of this one. The pull request is on its way. If you need it before then:
+This is fixed on my fork, [fix/default-type-check](https://github.com/andrevanzuydam/tina4-phoenix/tree/fix/default-type-check) (`f353324c16`): a constant DEFAULT is converted to its column, domain or parameter type when it's defined, so the DDL fails instead of every insert. Still happens on 6.0.0.2548 without it. It covers #4455 too, which was closed as a duplicate of this one. The pull request is on its way. If you need it before then:
 
 ```bash
 git fetch https://github.com/andrevanzuydam/tina4-phoenix.git fix/default-type-check
-git cherry-pick 74f9a299db
+git merge FETCH_HEAD
 ```
 
 Prepared with help from Claude (AI); I reviewed it.
