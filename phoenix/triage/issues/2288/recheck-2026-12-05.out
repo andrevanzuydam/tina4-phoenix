@@ -1,0 +1,38 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-2288.fdb' user sysdba;
+create table "" (i int);
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 14
+After line 1 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2288.sql
+drop table "";
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 12
+After line 2 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2288.sql
+drop view "";
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 11
+After line 3 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2288.sql
+drop procedure "";
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 16
+After line 4 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2288.sql
+drop table nosuch;
+Statement failed, SQLSTATE = 42S02
+unsuccessful metadata update
+-DROP TABLE "PUBLIC"."NOSUCH" failed
+-SQL error code = -607
+-Invalid command
+-Table "PUBLIC"."NOSUCH" does not exist
+After line 5 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2288.sql
