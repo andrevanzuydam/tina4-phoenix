@@ -1,0 +1,5 @@
+-- engine 6.0.0, UA-T6.0.0.2548 Firebird 6.0 Initial
+name = ? with 'a_big_name'       (10 chars): 1 row(s)
+name = ? with 'a_bigger_name'    (13 chars): 0 row(s)
+name like ? with 'a_bigger_name%'   (14 chars): 0 row(s)
+name containing ? with 'a_bigger_name'    (13 chars): 0 row(s)
