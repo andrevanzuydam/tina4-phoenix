@@ -214,7 +214,7 @@ Open bugs #4734 to #5099, upstream master `36fcb9c344`, embedded.
 | Issue | Filed | Result | Next |
 |---|---|---|---|
 | [#4852](https://github.com/FirebirdSQL/firebird/issues/4852) DB_KEY lookups through a concatenation | 2014 | **Still there, wrong results** - 6 conditions find 0 rows where a row-by-row check finds 1. No upstream PR. | **Fixed** on `fix/dbkey-concatenation` |
-| [#5099](https://github.com/FirebirdSQL/firebird/issues/5099) SHOW TABLE and `isql -x` lose an FK's explicit index | 2015 | **Still there** - `-x` writes the FK with no `USING DESCENDING INDEX TEST_PID_DESC_FK`, so a restore from the script builds a different index. | Fix candidate (isql) |
+| [#5099](https://github.com/FirebirdSQL/firebird/issues/5099) SHOW TABLE and `isql -x` lose an FK's explicit index | 2015 | **Still there** - `-x` writes the FK with no `USING DESCENDING INDEX TEST_PID_DESC_FK`, so a restore from the script builds a different index. | **Fixed** on `fix/isql-fk-index` |
 | [#4858](https://github.com/FirebirdSQL/firebird/issues/4858) UPDATE ... RETURNING rdb$db_key needs an alias | 2014 | **Fixed** - the procedure compiles and runs without the alias. | Close-out to draft |
 | [#5011](https://github.com/FirebirdSQL/firebird/issues/5011) CTE: final alias matching an earlier part | 2015 | **Fixed** - `select * from y as x` returns 1, no "cyclic dependencies". | Close-out to draft |
 | [#4734](https://github.com/FirebirdSQL/firebird/issues/4734) `order by f asc, f desc` | 2014 | asfernandes: an artificial check; behaviour is correct. | Leave |

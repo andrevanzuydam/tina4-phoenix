@@ -32,7 +32,7 @@ The comparison is still applied after the lookup, as before, so the lookup only 
 
 On master 6 give 0 rows where checking every row gives 1; with the change all 17 agree. Plans: a plain `rdb$db_key = ?` and a join's `t1.rdb$db_key || t2.rdb$db_key = ?` keep their DB_KEY lookup; a concatenation with anything else in it is read naturally.
 
-firebird-qa: SUBSET_RESULT. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 51 tests that mention DB_KEY fail the same 1 test on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
