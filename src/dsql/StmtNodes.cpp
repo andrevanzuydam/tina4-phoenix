@@ -10652,6 +10652,19 @@ StoreNode* StoreNode::pass2(thread_db* tdbb, CompilerScratch* csb)
 		ExprNode::doPass2(tdbb, csb, i->value.getAddress());
 	}
 
+	// The insert of MERGE's WHEN NOT MATCHED runs inside the MERGE loop but not directly under it.
+	// Mark it, so every row it inserts adds to the record count instead of starting it again.
+	for (const StmtNode* node = parentStmt; node; node = node->parentStmt)
+	{
+		if (const auto forNode = nodeAs<ForNode>(node))
+		{
+			if (forNode->marks & MARK_MERGE)
+				marks |= MARK_MERGE;
+
+			break;
+		}
+	}
+
 	impureOffset = csb->allocImpure<impure_state>();
 
 	return this;
@@ -10733,7 +10746,7 @@ const StmtNode* StoreNode::store(thread_db* tdbb, Request* request, WhichTrigger
 		case Request::req_evaluate:
 			if (!(marks & MARK_AVOID_COUNTERS))
 			{
-				if (!nodeIs<ForNode>(parentStmt))
+				if (!nodeIs<ForNode>(parentStmt) && !(marks & MARK_MERGE))
 					request->req_records_affected.clear();
 
 				request->req_records_affected.bumpModified(false);
