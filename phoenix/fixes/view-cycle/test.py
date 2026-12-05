@@ -41,6 +41,9 @@ CASES = [
     ("through-join", "alter view v1 as select t.a from t join v3 on v3.a = t.a", CYCLE, ["v1", "v2", "v3"]),
     ("through-subquery", "alter view v1 as select a from t where exists (select 1 from v2)", CYCLE, ["v1", "v2", "v3"]),
     ("other-view-subquery", "alter view v1 as select a from vs", CYCLE, ["v1", "v2", "v3", "vs"]),
+    ("through-aggregate-subquery", "alter view v1 as select (select max(a) from v2) a from t", CYCLE, ["v1", "v2", "v3"]),
+    ("through-union-subquery", "alter view v1 as select (select max(x) from (select a x from t union all select a from v3) d) a from t", CYCLE, ["v1", "v2", "v3"]),
+    ("aggregate-other-table", "alter view v1 as select (select max(a) from u) a from t", "ok", ["v1", "v2", "v3"]),
     ("through-derived", "alter view v1 as select a from (select a from v2) d", CYCLE, ["v1", "v2", "v3"]),
     ("through-union", "alter view v1 as select a from t union all select a from v3", CYCLE, ["v1", "v2", "v3"]),
     ("message", "alter view v1 as select a from v2",
@@ -74,7 +77,7 @@ def main():
             run = isql(f"{sql};\ncommit;\n", db)
             err = " | ".join(l.strip() for l in run.stderr.splitlines() if l.strip() and not l.startswith("After line"))
             got = "error: " + err if err else "ok"
-            answers = {v: isql(f"set heading off;\nselect count(*) from {v};\n", db) for v in views}
+            answers = {v: isql(f"set heading off;\nselect count(*) from (select a from {v});\nselect max(a) from {v};\n", db) for v in views}
             broken = [v for v, r in answers.items() if r.stderr.strip()]
             ok = (got == "ok" if want == "ok" else want[len("error: "):] in got) and not broken
             failed += not ok

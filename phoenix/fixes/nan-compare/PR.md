@@ -26,7 +26,7 @@ A second commit fixes NaN as text, which printed as `an`. `float_to_text()` stri
 
 NaN goes in through a parameter, since a string can't be cast to it. On master 27 fail and every result has to match with and without the index; with the change all 50 pass.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa, full suite on macOS arm64, compared with master on the same build tree: the only test failing just with the change was `core_3323`, a lock-manager test with concurrent isql workers; on three alternating reruns it failed once on master and once with the change. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
