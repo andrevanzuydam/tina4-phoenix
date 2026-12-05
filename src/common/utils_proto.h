@@ -55,6 +55,7 @@ namespace fb_utils
 	bool implicit_domain(const char* domain_name) noexcept;
 	bool implicit_integrity(const char* integ_name) noexcept;
 	bool implicit_pk(const char* pk_name) noexcept;
+	bool implicit_fk(const char* fk_name) noexcept;
 	int name_length(const TEXT* const name) noexcept;
 	int name_length_limit(const TEXT* const name, size_t bufsize) noexcept;
 	bool readenv(const char* env_name, Firebird::string& env_value);

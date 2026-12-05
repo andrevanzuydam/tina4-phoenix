@@ -130,6 +130,10 @@ inline constexpr int IMPLICIT_DOMAIN_PREFIX_LEN = 4;
 inline constexpr const char* IMPLICIT_PK_PREFIX = "RDB$PRIMARY";
 inline constexpr int IMPLICIT_PK_PREFIX_LEN = 11;
 
+// Automatically created indices for FKs.
+inline constexpr const char* IMPLICIT_FK_PREFIX = "RDB$FOREIGN";
+inline constexpr int IMPLICIT_FK_PREFIX_LEN = 11;
+
 // The invisible "id zero" generator.
 inline constexpr const char* MASTER_GENERATOR = ""; //Was "RDB$GENERATORS";
 

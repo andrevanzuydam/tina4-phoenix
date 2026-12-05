@@ -2733,6 +2733,29 @@ static void list_foreign()
 			ISQL_ri_action_print (REFC.RDB$DELETE_RULE, " ON DELETE", true);
 		}
 
+		// Name the index if it was given one, so the script builds the same index.
+		FOR IDX IN RDB$INDICES
+			WITH IDX.RDB$SCHEMA_NAME EQUIV NULLIF(indexName1.schema.c_str(), '') AND
+				 IDX.RDB$PACKAGE_NAME MISSING AND
+				 IDX.RDB$INDEX_NAME EQ indexName1.object.c_str()
+		{
+			const bool explicit_index = !fb_utils::implicit_fk(IDX.RDB$INDEX_NAME) &&
+				constraintName != indexName1.object;
+			const bool descending_index = !IDX.RDB$INDEX_TYPE.NULL && IDX.RDB$INDEX_TYPE == 1;
+			if (explicit_index || descending_index)
+			{
+				isqlGlob.printf(
+					" USING %sINDEX %s",
+					(descending_index ? "DESCENDING " : ""),
+					IUTILS_name_to_string(indexName1.object).c_str());
+			}
+		}
+		END_FOR
+		ON_ERROR
+			ISQL_errmsg(fbStatus);
+			return;
+		END_ERROR
+
 		isqlGlob.printf("%s%s", isqlGlob.global_Term, NEWLINE);
 	}
 	END_FOR

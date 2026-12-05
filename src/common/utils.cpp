@@ -210,6 +210,16 @@ bool implicit_pk(const char* pk_name) noexcept
 
 
 // ***********************************
+// i m p l i c i t _ f k
+// ***********************************
+// Determines if an index is of the form RDB$FOREIGN<n[...n]>[<spaces>]
+bool implicit_fk(const char* fk_name) noexcept
+{
+	return implicit_name(fk_name, IMPLICIT_FK_PREFIX, IMPLICIT_FK_PREFIX_LEN);
+}
+
+
+// ***********************************
 // i m p l i c i t _ n a m e
 // ***********************************
 // Determines if a name is of the form prefix<n[...n]>[<spaces>]

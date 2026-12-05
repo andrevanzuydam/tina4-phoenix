@@ -6440,6 +6440,29 @@ static processing_state show_table(const QualifiedMetaString& name, bool isView)
 							ISQL_ri_action_print (REFC.RDB$DELETE_RULE, " On Delete", false);
 						}
 
+						FOR IDX IN RDB$INDICES
+						WITH IDX.RDB$SCHEMA_NAME EQUIV NULLIF(indexName1.schema.c_str(), '') AND
+							 IDX.RDB$PACKAGE_NAME MISSING AND
+							 IDX.RDB$INDEX_NAME = indexName1.object.c_str()
+						{
+							const bool explicit_index = !fb_utils::implicit_fk(IDX.RDB$INDEX_NAME) &&
+								constraintName != indexName1.object;
+							const bool descending_index = !IDX.RDB$INDEX_TYPE.NULL && IDX.RDB$INDEX_TYPE == 1;
+							if (explicit_index || descending_index)
+							{
+								isqlGlob.printf(" uses explicit %s index",
+												descending_index ? "descending" : "ascending");
+							}
+
+							if (explicit_index)
+								isqlGlob.printf(" %s", IUTILS_name_to_string(indexName1.object).c_str());
+						}
+						END_FOR
+						ON_ERROR
+							ISQL_errmsg (fbStatus);
+							return ps_ERR;
+						END_ERROR
+
 						isqlGlob.printf(NEWLINE);
 					}
 					END_FOR
