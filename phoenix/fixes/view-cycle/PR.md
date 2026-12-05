@@ -31,7 +31,7 @@ The message is JRD 1028 (`isc_view_cycle`). My PR for #1560 also adds a message 
 
 Each case also selects every view's column afterwards. On master 12 fail; with the change all 20 pass.
 
-firebird-qa: the 197 tests that alter, recreate or create-or-alter a view fail the same 8 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 197 tests that alter, recreate or create-or-alter a view fail the same 8 tests on master and with this change. Full suite: the same 81 failures as master, nothing new (one timing test, `gh_8219`, passed this time and fails on master). The fork's CI: 23 of 23 green.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

@@ -190,3 +190,19 @@ Open bugs #4087 to #4465, master `9ee1900666` (upstream moved to `5a3023e640` du
 | [#4263](https://github.com/FirebirdSQL/firebird/issues/4263) `collate unicode =` on a CI_AI field is case-insensitive | 2013 | **Fixed** - case-sensitive now (0 rows for 'c' vs 'C'). | Close-out to draft |
 | [#3951](https://github.com/FirebirdSQL/firebird/issues/3951) Trailing spaces through an updatable view | 2011 | CHAR padding: the view column comes from `rdb$user` (CHAR). By design. | Leave |
 | [#4420](https://github.com/FirebirdSQL/firebird/issues/4420), [#4465](https://github.com/FirebirdSQL/firebird/issues/4465) | 2013 | Lexer splits tokens without spaces (by design); status vector limit (dyemanov: design). | Leave |
+
+## Batch 13 (2026-12-05)
+
+Open bugs #4494 to #4726, upstream master `36fcb9c344`, embedded. Most of this stretch is improvements and feature requests.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#4722](https://github.com/FirebirdSQL/firebird/issues/4722) MERGE sets ROW_COUNT to 1 | 2014 | **Still there** - 10 updated + 40 inserted gives ROW_COUNT 1 (the request's record counts say 50). No upstream PR. | **Fixed** on `fix/merge-row-count` |
+| [#4538](https://github.com/FirebirdSQL/firebird/issues/4538) ALTER COLUMN TYPE ignores a new character set | 2013 | **Fixed** - ISO8859_1 to ISO8859_2 changes the column's character set (id 21 to 22). | Close-out to draft |
+| [#4719](https://github.com/FirebirdSQL/firebird/issues/4719) Spelling: "supress", "priviledge" | 2014 | **Fixed** - neither word is left anywhere in `src`. | Close-out to draft |
+| [#4602](https://github.com/FirebirdSQL/firebird/issues/4602) LIKE on CHAR doesn't ignore padding | 2013 | By design per dyemanov (pattern match, padding significant); reporter agreed. | Leave |
+| [#4522](https://github.com/FirebirdSQL/firebird/issues/4522) SQL error -206 | 2013 | A support question (the value was a typo, `-3,- 3`), per dyemanov. | Leave |
+| [#4618](https://github.com/FirebirdSQL/firebird/issues/4618) HAVING query "crashes" | 2013 | A slow IN subquery, not a crash, per dyemanov and Sean Leyne. | Leave |
+| [#4631](https://github.com/FirebirdSQL/firebird/issues/4631) FK to a table without REFERENCES | 2013 | Privilege design discussion. | firebird-devel |
+| [#4611](https://github.com/FirebirdSQL/firebird/issues/4611) DDL in autonomous transaction asserts | 2013 | Debug-build assert only (dyemanov); our builds are release. | Not checked |
+| [#4712](https://github.com/FirebirdSQL/firebird/issues/4712), [#4721](https://github.com/FirebirdSQL/firebird/issues/4721) | 2014 | Invalid trigger left in cache (needs the reporter's database); optimizer plan with 1.2m rows. | Not checked yet |
