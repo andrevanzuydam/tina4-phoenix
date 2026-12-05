@@ -17,7 +17,9 @@ When an insert or update breaks a view's WITH CHECK OPTION, the error names a co
 
 9 cases on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/view-check-option)): update and insert through a view, a view over a view with its own CHECK OPTION failing on either level, and controls - named and unnamed table CHECK constraints, and inserts and updates that pass. On master 4 fail; with the change all 9 pass, and each error still carries SQLSTATE 23000 and SQLCODE -297.
 
-firebird-qa, full suite on macOS arm64, compared with master on the same build tree. Two tests fail only with the change because they pin the old 6.0 text: `core_4315` and `functional/view/create/test_08`. Their update is on my firebird-qa fork ([fix/check-option-message](https://github.com/andrevanzuydam/firebird-qa/tree/fix/check-option-message)), and both pass with it on this branch. I'll open that PR in firebird-qa once this one is accepted. One more, `gh_9192`, is a CPU-time ratio. It failed once with the change and then passed twice on alternating reruns; master passed all three. The fork's CI: CI_RESULT.
+firebird-qa, full suite on macOS arm64, compared with master on the same build tree. Two tests fail only with the change because they pin the old 6.0 text: `core_4315` and `functional/view/create/test_08`. Their update is on my firebird-qa fork ([fix/check-option-message](https://github.com/andrevanzuydam/firebird-qa/tree/fix/check-option-message)), and both pass with it on this branch. I'll open that PR in firebird-qa once this one is accepted. One more, `gh_9192`, is a CPU-time ratio. It failed once with the change and then passed twice on alternating reruns; master passed all three. The fork's CI builds Linux, Windows, macOS and Android green ([run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47501088231)).
+
+The new message is JRD 1028. My PR for #3129 also adds one as 1028, so whichever lands second needs 1029.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
