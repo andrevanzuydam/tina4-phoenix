@@ -22,7 +22,7 @@ The change: when the failure comes before `relation` is set, the catch looks up 
 
 On master 6 crash and RECREATE loses the table; with the change all 12 pass.
 
-firebird-qa: SUBSET_RESULT. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 123 tests that set AUTODDL OFF fail the same 8 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
