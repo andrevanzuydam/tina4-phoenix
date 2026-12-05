@@ -1,0 +1,6 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-1213.fdb' user sysdba;
+set list on;
+-- 1213
+select count(*) as c_1213 from rdb$database where bin_and(2, 2 + 4) <> 0;
+C_1213                          1
