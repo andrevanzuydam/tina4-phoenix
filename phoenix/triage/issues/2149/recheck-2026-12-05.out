@@ -1,0 +1,26 @@
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
+create database '/tmp/triage-2149.fdb' user sysdba;
+create table t (id int not null primary key, v int);
+create index t_v on t (v);
+insert into t values (1, 10);
+commit;
+set term ^;
+create procedure p returns (n int) as begin select count(*) from t where v = 10 plan (t index (t_v)) into :n; suspend; end^
+create trigger t_bi for t before insert as declare n int; begin select count(*) from t where id = new.id plan (t index (rdb$primary1)) into :n; end^
+set term ;^
+commit;
+select * from p;
+           N 
+============ 
+           1 
+-- gbak -b, then gbak -c -i
+gbak: WARNING:there is no index "PUBLIC"."RDB$PRIMARY1" for table "PUBLIC"."T"
+gbak: WARNING:    there is no index "PUBLIC"."T_V" for table "PUBLIC"."T"
+gbak: WARNING:    index "PUBLIC"."T_V" cannot be used in the specified plan
+restore exit 0
+PROCS                           1
+TRIGS                           1
+IDX                             RDB$PRIMARY1
+RDB$INDEX_INACTIVE              1
+IDX                             T_V
+RDB$INDEX_INACTIVE              1
