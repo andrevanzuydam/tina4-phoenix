@@ -75,3 +75,19 @@ Open bugs filed after #1337, oldest first, checked on master `9ee1900666` (6.0.0
 | [#1916](https://github.com/FirebirdSQL/firebird/issues/1916) Index of many unicode characters | 2007 | **Can't reproduce.** 63,454 single code points through an indexed UNICODE column, and U+FDFA up to six times. | Close-out drafted on `triage/<n>` |
 | [#2157](https://github.com/FirebirdSQL/firebird/issues/2157) Unknown SYSTEM context variable | 2008 | **Still there**, arguably by design: SYSTEM raises, USER_SESSION returns NULL. | Leave |
 | [#2243](https://github.com/FirebirdSQL/firebird/issues/2243) Double minus zero in indices | 2008 | **Can't reproduce.** `-0e0` and `0e0` match both ways through an index; a unique index refuses the pair. | Close-out drafted on `triage/<n>` |
+
+## Batch 5 (2026-12-05)
+
+Open bugs from #2084 on, oldest first, same master `9ee1900666`, embedded. Scripts in `triage/repro/<n>.sql`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#2084](https://github.com/FirebirdSQL/firebird/issues/2084) Error position in a derived table | 2007 | **Fixed** - line 4, column 8 as asked. | Close-out drafted on `triage/2084` |
+| [#2149](https://github.com/FirebirdSQL/firebird/issues/2149) Restore with inactive indices and explicit plans | 2008 | **Fixed** - restore warns and completes, PSQL kept. | Close-out drafted on `triage/2149` |
+| [#2227](https://github.com/FirebirdSQL/firebird/issues/2227) Object INDEX in use after RECREATE | 2008 | **Fixed** - the same error twice, DROP works. | Close-out drafted on `triage/2227` |
+| [#2288](https://github.com/FirebirdSQL/firebird/issues/2288) Zero-length identifier on DROP | 2008 | **Fixed** - "Zero length identifiers are not allowed". | Close-out drafted on `triage/2288` |
+| [#2591](https://github.com/FirebirdSQL/firebird/issues/2591) MAX over a float column with NaN | 2008 | **Still there, and wider**: MIN wrong too, WHERE differs with an index, NaN prints as `an`. | **Fixed** on `fix/nan-compare` |
+| [#2264](https://github.com/FirebirdSQL/firebird/issues/2264) INTO assigns the same variable twice | 2008 | **Still there** (`into :n, :n` gives the last). Rejecting it would break the common "into :dummy, :dummy" idiom. | Design - leave unless a maintainer wants a warning |
+| [#2857](https://github.com/FirebirdSQL/firebird/issues/2857) LIST delimiter from a column | 2009 | Not checked: asfernandes and dyemanov call a per-row delimiter valid since 2.5. | Leave |
+| [#3140](https://github.com/FirebirdSQL/firebird/issues/3140) LPAD truncates a longer string | 2009 | Documented behaviour, same as Oracle, PostgreSQL and MySQL. | Leave |
+| [#1625](https://github.com/FirebirdSQL/firebird/issues/1625), [#1902](https://github.com/FirebirdSQL/firebird/issues/1902), [#2008](https://github.com/FirebirdSQL/firebird/issues/2008) | 2007 | #1625 can't reproduce (batch 4). #1902 (DISTINCT with ORDER BY on another column) and #2008 (VARCHAR arrays in the slice API) are behaviour and API changes. | firebird-devel material |

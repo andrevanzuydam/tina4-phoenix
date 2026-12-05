@@ -16,6 +16,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [Nested parentheses: quadratic parser memory](fixes/parser-trial-memory.md) | none upstream | `fix/parser-trial-memory` (`855d6cf410`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47487201163) | matches master ([comparison](fixes/parser-trial-memory/qa-2026-12-05.md)); Linux checked | - | drafted in [PR.md](fixes/parser-trial-memory/PR.md) | **proven, waiting on Andre's read** |
 | [DEFAULT not checked against its type](fixes/default-type-check.md) | #1497, #4455 | `fix/default-type-check` (`74f9a299db`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47500134363) | running against master `9ee1900666` | - | drafted in [PR.md](fixes/default-type-check/PR.md) | **proving** - tests 49/49, restore checked |
 | [View CHECK OPTION names an empty constraint](fixes/view-check-option.md) | #1560 | `fix/view-check-option` (`4b82b8465d`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47501088231) | queued after #1497; firebird-qa fork `fix/check-option-message` (`8a503ad1`) updates 2 tests | - | drafted in [PR.md](fixes/view-check-option/PR.md) | **proving** - tests 9/9 |
+| [Floating-point NaN compares inconsistently](fixes/nan-compare.md) | #2591 | `fix/nan-compare` (`d102b72f37`) | [running](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47503194741) | queued after #1560 | - | drafted in [PR.md](fixes/nan-compare/PR.md) | **proving** - tests 50/50 |
 
 ## Close-out comments waiting on Andre (checked 2026-12-05)
 
@@ -26,6 +27,10 @@ Run on master `9ee1900666` (6.0.0.2548), embedded; each draft, script and output
 | #1625 Subquery in CASE | can't reproduce | the reported query runs, no "context already in use" | `triage/1625` |
 | #1916 Index of many unicode characters | can't reproduce | 63,454 single code points through a UNICODE index; U+FDFA up to six times | `triage/1916` |
 | #2243 Double minus zero in indices | can't reproduce | `-0e0`/`0e0` stored and searched both ways through an index; unique index refuses the pair | `triage/2243` |
+| #2084 Wrong error position in a derived table | fixed | unknown column reported at line 4, column 8 | `triage/2084` |
+| #2227 "Object INDEX is in use" after a failed RECREATE | fixed | second RECREATE gives the same key-size error; DROP works | `triage/2227` |
+| #2149 Restore with `-i` and explicit PSQL plans | fixed | `gbak -c -i` warns and completes; procedure, trigger, inactive indices kept | `triage/2149` |
+| #2288 Message for zero-length identifiers on DROP | fixed | DROP stops in the parser, as CREATE does | `triage/2288` |
 
 ## Comments that let an issue close (rechecked 2026-12-05)
 
