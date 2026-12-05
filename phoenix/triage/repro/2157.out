@@ -1,0 +1,14 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #2157: unknown variable in the SYSTEM namespace
+set list on;
+select rdb$get_context('SYSTEM', 'UNKNOWN') as v from rdb$database;
+
+Statement failed, SQLSTATE = HY000
+Context variable 'UNKNOWN' is not found in namespace 'SYSTEM'
+After line 2 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2157.sql
+select rdb$get_context('USER_SESSION', 'UNKNOWN') as v from rdb$database;
+
+V                               <null>
+
+

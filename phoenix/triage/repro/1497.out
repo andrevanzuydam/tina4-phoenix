@@ -1,0 +1,10 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #1497: DEFAULT '' on a DATE column is accepted, and fails only when used
+create table q (id int, fromdate date default '');
+commit;
+insert into q (id) values (1);
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+After line 3 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/1497.sql
+select * from q;

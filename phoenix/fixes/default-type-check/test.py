@@ -1,0 +1,130 @@
+"""Tests for checking a constant DEFAULT against its column, domain or parameter type (#1497, #4455).
+
+    uv run --project phoenix/bench python phoenix/fixes/default-type-check/test.py <engine root>
+
+Embedded engine of the tree given. The exit code is the number of failed cases.
+"""
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve()
+os.environ["FIREBIRD"] = str(ROOT)
+os.environ.pop("FIREBIRD_BOOT_BUILD", None)
+
+from firebird.driver import create_database, driver_config  # noqa: E402
+
+driver_config.fb_client_library.value = str(ROOT / "lib/libfbclient.dylib")
+
+CONVERSION = "error: conversion error from string"
+RANGE = "error: numeric value is out of range"
+TRUNCATION = "error: string right truncation"
+
+SETUP = [
+    "create domain d_date date",
+    "create domain d_small smallint",
+    "create domain d_small2 smallint",
+    "create table host (id int, d date, s smallint)",
+]
+
+# name, DDL, expected: "ok" or "error: <text the error must contain>"
+DDL = [
+    # #1497 and #4455 themselves
+    ("1497-date-empty", "create table t1 (id int, fromdate date default '')", CONVERSION),
+    ("4455-domain-smallint", "create domain d1 smallint default 'foo'", CONVERSION),
+    # the other places a DEFAULT is written
+    ("table-time", "create table t2 (t time default 'noon')", CONVERSION),
+    ("table-int-string", "create table t3 (i int default 'abc')", CONVERSION),
+    ("table-boolean", "create table t4 (b boolean default 'maybe')", CONVERSION),
+    ("smallint-overflow", "create table t5 (s smallint default 99999)", RANGE),
+    ("negative-overflow", "create table t6 (s smallint default -99999)", RANGE),
+    ("varchar-too-long", "create table t7 (v varchar(3) default 'abcd')", TRUNCATION),
+    ("char-too-long", "create table t8 (c char(2) default 'abc')", TRUNCATION),
+    ("add-column", "alter table host add d2 date default 'x'", CONVERSION),
+    ("alter-column", "alter table host alter d set default 'x'", CONVERSION),
+    ("alter-column-range", "alter table host alter s set default 40000", RANGE),
+    ("domain-column", "create table t9 (d d_date default 'x')", CONVERSION),
+    ("alter-domain", "alter domain d_date set default 'x'", CONVERSION),
+    ("alter-domain-small", "alter domain d_small set default 99999", RANGE),
+    # the check uses the domain's type after the change, in a later statement or the same one
+    ("alter-domain-widened", "alter domain d_small type int", "ok"),
+    ("alter-domain-new-type", "alter domain d_small set default 99999", "ok"),
+    ("alter-domain-same-stmt", "alter domain d_small2 set default 99999 type int", "ok"),
+    ("procedure-param", "create procedure p1 (a date = 'x') as begin end", CONVERSION),
+    ("function-param", "create function f1 (a int = 'x') returns int as begin return a; end", CONVERSION),
+    ("package-param",
+     "create package pk1 as begin procedure pp (a date = 'x'); end", CONVERSION),
+    # controls - must stay accepted
+    ("date-now", "create table c1 (d date default 'NOW')", "ok"),
+    ("date-today", "create table c2 (d date default 'TODAY', ts timestamp default 'YESTERDAY')", "ok"),
+    ("date-literal", "create table c3 (d date default '2020-01-31', dl date default date '2020-02-01')", "ok"),
+    ("current-date", "create table c4 (d date default current_date, t timestamp default current_timestamp)", "ok"),
+    ("null", "create table c5 (d date default null)", "ok"),
+    ("smallint-min", "create table c6 (s smallint default -32768, m smallint default 32767)", "ok"),
+    ("numeric-rounds", "create table c7 (n numeric(5,2) default 1.234)", "ok"),
+    ("int-from-string", "create table c8 (i int default '12', b bigint default -9223372036854775808)", "ok"),
+    ("char-fits", "create table c9 (v varchar(3) default 'ab', c char(3) default 'abc  ')", "ok"),
+    ("blob", "create table c10 (b blob sub_type text default 'any length of text at all')", "ok"),
+    ("user", "create table c11 (u varchar(63) default user, r varchar(63) default current_role)", "ok"),
+    ("boolean", "create table c12 (b boolean default true, s boolean default 'true')", "ok"),
+    ("decfloat-int128", "create table c13 (f decfloat(34) default -1.5e300, i int128 default -170141183460469231731687303715884105727)", "ok"),
+    ("double", "create table c14 (d double precision default -1.5e300, f float default 2.5)", "ok"),
+    ("domain-ok", "create domain c_d date default 'TOMORROW'", "ok"),
+    ("domain-column-ok", "create table c15 (d d_date default '2021-03-04')", "ok"),
+    ("alter-column-ok", "alter table host alter d set default '2022-05-06'", "ok"),
+    ("alter-domain-ok", "alter domain d_date set default 'NOW'", "ok"),
+    ("procedure-param-ok", "create procedure c_p (a date = '2020-01-01', b int = -5) as begin end", "ok"),
+    ("function-param-ok", "create function c_f (a int = '7') returns int as begin return a; end", "ok"),
+]
+
+# the defaults that were accepted must still work when used
+USE = [
+    ("use-defaults", "insert into c3 default values returning d", "2020-01-31"),
+    ("use-numeric", "insert into c7 default values returning n", "1.23"),
+    ("use-int", "insert into c8 default values returning i", "12"),
+    ("use-char", "insert into c9 default values returning c", "abc"),
+    ("use-smallint", "insert into c6 default values returning s", "-32768"),
+    ("use-domain", "insert into c15 default values returning d", "2021-03-04"),
+    ("use-procedure", "execute procedure c_p", None),
+    ("use-function", "select c_f() from rdb$database", "7"),
+]
+
+
+def run(con, sql):
+    try:
+        cur = con.cursor()
+        cur.execute(sql)
+        row = cur.fetchone() if cur.description else None
+        con.commit()
+        return "ok" if row is None else str(row[0]).strip()
+    except Exception as e:
+        con.rollback()
+        return "error: " + " | ".join(line.strip() for line in str(e).splitlines() if line.strip())
+
+
+def main():
+    failed = 0
+    with tempfile.TemporaryDirectory() as work:
+        con = create_database(str(Path(work) / "d.fdb"), user="SYSDBA")
+        for sql in SETUP:
+            con.execute_immediate(sql)
+            con.commit()
+        for name, sql, want in DDL + USE:
+            got = run(con, sql)
+            if want is None:
+                ok = got == "ok"
+            elif want.startswith("error:"):
+                ok = got.startswith("error:") and want[len("error: "):] in got
+            else:
+                ok = got == want or (want == "ok" and not got.startswith("error:"))
+            failed += not ok
+            print(f"{'PASS' if ok else 'FAIL'}  {name:<22} {got:.100}" + ("" if ok else f"   (expected {want})"))
+        con.drop_database()
+    total = len(DDL) + len(USE)
+    print(f"{total - failed} passed, {failed} failed")
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())
