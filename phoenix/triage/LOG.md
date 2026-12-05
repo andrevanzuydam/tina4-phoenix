@@ -33,7 +33,7 @@ From #1090 onwards, oldest first. Same snapshot (`d361290`, SuperServer, macOS a
 
 ## Batch 3 (2026-12-05)
 
-The first open issues filed after #724, oldest first. Same snapshot (`d361290`, SuperServer, macOS arm64). Feature requests in this stretch (#1025, #1012, #1032, #1040, #1099, #1045, #1146, #1126, #1091, #1086, #1058, #1119, #1158, #1027, #1208, #1176, #1155, #1159, #1150, #1046, #1115, #1118, #1114, #1112, #1270, #1280, #1317) are firebird-devel material and weren't checked one by one.
+The first open issues filed after #724, oldest first. Same snapshot (`d361290`, SuperServer, macOS arm64). Feature requests in this stretch (#1025, #1012, #1032, #1040, #1099, #1045, #1146, #1126, #1091, #1086, #1058, #1119, #1158, #1027, #1208, #1176, #1155, #1159, #1150, #1046, #1115, #1118, #1114, #1112, #1270, #1280, #1317) are firebird-devel material and weren't checked one by one; so are the improvement requests (#1209, #1145, #1006, #545, #1070, #1195, #1216, #1269, #1312, #1337).
 
 | Issue | Filed | Type | Result | Branch | Draft |
 |---|---|---|---|---|---|
