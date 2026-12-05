@@ -1,0 +1,20 @@
+-- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
+-- engine: 6.0.0, SuperServer, Darwin arm64
+-- #813: after widening a domain, a value only the new width allows broke the SELECT
+create domain dom_test varchar(2);
+create table tbl_test (f1 smallint not null, f2 dom_test);
+insert into tbl_test values (1, 'ab');
+commit;
+alter domain dom_test type varchar(3);
+commit;
+insert into tbl_test values (2, 'ab');
+insert into tbl_test values (3, 'abc');
+commit;
+select * from tbl_test;
+
+     F1 F2     
+======= ====== 
+      1 ab     
+      2 ab     
+      3 abc    
+
