@@ -3565,7 +3565,29 @@ RseNode* RseNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 
 				coalesceNode = FB_NEW_POOL(pool) CoalesceNode(pool, stack);
 
-				aliasNode = FB_NEW_POOL(pool) DsqlAliasNode(pool, field->dsqlName, coalesceNode);
+				// Unless it's a FULL join, the COALESCE is always the value of one side: in an
+				// INNER join both are equal, in a LEFT (RIGHT) join the right (left) side has no
+				// row when the other is NULL. Use that side when it's described the same, so a
+				// condition on the column can be checked on its stream and use its index (CORE-5040).
+				ValueExprNode* usingValue = coalesceNode;
+
+				if (rse_jointype != FULL_JOIN && stack->items.getCount() == 2)
+				{
+					ValueExprNode* const side = stack->items[rse_jointype == RIGHT_JOIN ? 1 : 0];
+
+					dsc coalesceDesc, sideDesc;
+					DsqlDescMaker::fromNode(dsqlScratch, &coalesceDesc, coalesceNode);
+					DsqlDescMaker::fromNode(dsqlScratch, &sideDesc, side);
+
+					if (DSC_EQUIV(&coalesceDesc, &sideDesc, true) &&
+						coalesceDesc.dsc_length == sideDesc.dsc_length &&
+						coalesceDesc.isNullable() == sideDesc.isNullable())
+					{
+						usingValue = side;
+					}
+				}
+
+				aliasNode = FB_NEW_POOL(pool) DsqlAliasNode(pool, field->dsqlName, usingValue);
 				aliasNode->implicitJoin = impJoinLeft;
 
 				impJoinLeft->value = aliasNode;
