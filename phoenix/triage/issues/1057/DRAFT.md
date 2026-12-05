@@ -15,4 +15,6 @@ select coalesce(1, 1), coalesce(cast(null as bigint), 1) from rdb$database;
   -> 1, 1
 ```
 
+Rechecked on master `9ee1900666` (6.0.0.2548), SuperServer, macOS arm64, on 2026-12-05: same result.
+
 Checked with help from Claude (AI); I ran and reviewed the script and results.
