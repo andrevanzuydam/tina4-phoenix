@@ -32,7 +32,7 @@ The live stack and the error-context copy are unchanged.
 | Linux arm64 (CI build, Docker, 3 GB limit), 7,000 / 32,000 pairs | killed by the OOM killer | 0.10 s / 0.73 s, no kill |
 | statements that go through trial parses - scalar, parenthesised and nested subqueries, derived tables, a parenthesised query, a union in parentheses, `IN`/`EXISTS` with a parenthesised subquery, a syntax error | same results | same results |
 
-firebird-qa, full suite on macOS arm64: master and this branch fail the same tests by name, apart from timing tests that flip with run order (`gh_9191` passed 6 of 6 when rerun on both). Unit tests pass. The fork's CI builds Linux, Windows, macOS and Android: **[CI run link - add once green]**.
+firebird-qa, full suite on macOS arm64: master and this branch fail the same tests by name, apart from timing tests that flip with run order (`gh_9191` passed 6 of 6 when rerun on both). Unit tests pass. The fork's CI builds Linux, Windows, macOS and Android green: [https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47487201163](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47487201163).
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

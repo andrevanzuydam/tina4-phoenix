@@ -144,6 +144,22 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 
 **Measured, 2026-12-05:** no upstream issue found. Linux (CI builds in Docker, both arm64 and x86-64): memory flat (~28-100 MB) and time roughly linear up to 6,000 nested pairs, then at 7,000 memory jumps past 3 GB within two seconds and the OOM killer ends the server - a cliff, not a curve. macOS arm64: fine to 16,000 with flat memory. Ruled out: `char` signedness (x86-64 fails the same way) and 16-bit state numbers (`Yshort` is `int`). A sample on macOS puts all the time inside `Parser::parseAux()` (btyacc's loop; the grammar has 167 shift/reduce and 10 reduce/reduce conflicts, resolved by trial parsing that copies the parse stack). Later the same day (Andre allowed gdb): the backtrace put the growth in `Parser::yyNewState` from `parseAux` - nested trial-parse saves, each a full stack copy. Not Linux-only: macOS's peak footprint is quadratic too (8,000 pairs 5.4 GB) and its memory compressor hides it from RSS. btyacc generates identical tables on both. Fixed on `fix/parser-trial-memory` - see `fixes/parser-trial-memory.md`.
 
+## 2026-12-05 - Nine issues closed out, two more fixes, one design question
+
+**Posted:** nine close-out comments on Andre's go-ahead (#735, #774, #1057, #724, #813, #582, #1275, #2251, #4581), each rerun on master `9ee1900666` the same morning. Links in `PRS.md`.
+
+**Fixed and proven locally** (held, no upstream PR yet):
+- **#567** - comparing exact numerics of different scales overflowed in `CVT2_compare`'s int64 case; now compared through `Int128`. 15 tests, 11 red on master. CI 23 of 23. `fixes/numeric-compare-scale.md`.
+- **#1497 (dup #4455)** - a constant DEFAULT is now converted to its column, domain or parameter type when it's defined, so `date default ''` fails the DDL instead of every insert. 49 tests, 18 red on master. A backup with bad defaults still restores, because gbak writes stored defaults directly (measured). `fixes/default-type-check.md`.
+- **#1560** - a view's WITH CHECK OPTION violation named an empty constraint ("CHECK constraint  on view"); new message `check_option`, same SQLSTATE and SQLCODE. 9 tests, 4 red on master. Two firebird-qa tests pin the old text and are updated on our firebird-qa fork (`fix/check-option-message`). `fixes/view-check-option.md`.
+
+**One brief for two issues:** #1739 (a procedure's parameters change under its caller; the backup then won't restore) and #1496 (a procedure keeps a column's old default) are the same gap - a change doesn't reach what's compiled against it. The engine already rechecks dependents for domain changes (`MET_change_fields`, `dfw_arg_check_blr`); routine changes don't. That's a design choice for firebird-devel, not a quick PR: `fixes/stale-dependents.md`.
+
+**Found:**
+- Adding an engine message means `impl/msg/jrd.h` (next number) and `src/include/gen/Firebird.pas` (the `isc_` constant, 335544320 + facility offset), as upstream's recent commits do.
+- A fix that changes message text will break the firebird-qa tests that pin it; search `tests/` for the old text before the run and fix them on our firebird-qa fork in the same breath.
+- Batch 4 triage (`triage/LOG.md`): #1625, #1916 and #2243 don't reproduce; #1509 (ROWS messages) needs the parser's ROWS-to-FIRST/SKIP rewrite changed first; #1923 is down to a naming choice.
+
 ## Plan
 
 - [x] Fork as `andrevanzuydam/tina4-phoenix`, `phoenix` branch, notes
@@ -159,6 +175,9 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - [ ] gpre quoted keywords: the #791 comment, then the PR (Andre reads both)
 - [x] Parameter types: tests red, fix green on `fix/parameter-types-in-expressions`
 - [ ] Parameter types: fork CI, firebird-qa, then the pull request (Andre reads it)
+- [x] #567, #1497 and #1560 fixed and green locally; firebird-qa and CI per `PRS.md`
+- [ ] firebird-devel mail for `fixes/stale-dependents.md` (#1739, #1496) - Andre reads it first
+- [ ] Close-out comments for #1625, #1916, #2243 - Andre reads them first
 - [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
 - [ ] Experiments: read-only tablespace, per-schema default tablespace, trimmed ICU

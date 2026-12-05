@@ -1,32 +1,19 @@
--- isql: UA-T6.0.0.2535 Firebird 6.0 d361290
--- engine: 6.0.0, SuperServer, Darwin arm64
+-- master 9ee1900666 (6.0.0.2548), embedded, macOS arm64, 2026-12-05
 -- #2243: -0e0 and 0e0 through an index
 create table a (pz double precision);
 insert into a values (0e0);
 commit;
 set list on;
 select count(*) as no_index_eq_minus_zero from a where pz = -0e0;
-
 NO_INDEX_EQ_MINUS_ZERO          1
-
-
 create index a_pz on a (pz);
 commit;
 select count(*) as index_eq_minus_zero from a where pz = -0e0;
-
 INDEX_EQ_MINUS_ZERO             1
-
-
 select count(*) as index_eq_plus_zero from a where pz = 0e0;
-
 INDEX_EQ_PLUS_ZERO              1
-
-
 select count(*) as index_gt_minus_one from a where pz > -1e0;
-
 INDEX_GT_MINUS_ONE              1
-
-
 -- a unique index must refuse -0e0 next to 0e0
 create table u (pz double precision unique);
 insert into u values (0e0);
@@ -34,10 +21,18 @@ insert into u values (cast(0 as double precision) / cast(-1 as double precision)
 Statement failed, SQLSTATE = 23000
 violation of PRIMARY or UNIQUE KEY constraint "INTEG_1" on table "PUBLIC"."U"
 -Problematic key value is ("PZ" = 0.000000000000000)
-After line 14 in file /Users/mac/projects/tina4-phoenix/phoenix/triage/repro/2243.sql
+After line 15 in file 2243.sql
 commit;
 select count(*) as rows_in_unique from u;
-
 ROWS_IN_UNIQUE                  1
-
-
+-- the other way round: -0e0 stored and indexed, searched with 0e0
+create table b (pz double precision);
+create index b_pz on b (pz);
+insert into b values (cast(0 as double precision) / cast(-1 as double precision));
+commit;
+select count(*) as minus_stored_found_by_plus from b where pz = 0e0;
+MINUS_STORED_FOUND_BY_PLUS      1
+select count(*) as minus_stored_found_by_minus from b where pz = -0e0;
+MINUS_STORED_FOUND_BY_MINUS     1
+select count(*) as minus_stored_below_one from b where pz < 1e0 and pz > -1e0;
+MINUS_STORED_BELOW_ONE          1

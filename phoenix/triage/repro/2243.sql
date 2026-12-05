@@ -15,3 +15,11 @@ insert into u values (0e0);
 insert into u values (cast(0 as double precision) / cast(-1 as double precision));
 commit;
 select count(*) as rows_in_unique from u;
+-- the other way round: -0e0 stored and indexed, searched with 0e0
+create table b (pz double precision);
+create index b_pz on b (pz);
+insert into b values (cast(0 as double precision) / cast(-1 as double precision));
+commit;
+select count(*) as minus_stored_found_by_plus from b where pz = 0e0;
+select count(*) as minus_stored_found_by_minus from b where pz = -0e0;
+select count(*) as minus_stored_below_one from b where pz < 1e0 and pz > -1e0;
