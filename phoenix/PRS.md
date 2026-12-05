@@ -77,20 +77,20 @@ Each rerun on master `9ee1900666` (6.0.0.2548) the same day; drafts on `triage/<
 
 Not on this list: #1036 (constants) - mostly shipped as package constants, but not usable in `DEFAULT`; its draft says so and leaves closing to the maintainers.
 
-## Close-out comments, third round (drafted 2026-12-05, not posted)
+## Close-out comments, third round (posted 2026-12-05)
 
-Each rerun on master `9ee1900666` (6.0.0.2548); drafts on `triage/<n>` carry the script, its output and `DRAFT.md`. **Waiting for Andre to read them.**
+Each rerun on master `9ee1900666` (6.0.0.2548); drafts on `triage/<n>` carry the script, its output and `DRAFT.md`. **Posted 2026-12-05** on Andre's go-ahead ("Post all eight").
 
 | Issue | Verdict | How it was checked | Comment |
 |---|---|---|---|
-| #4010 Duplicate keys with NULLs in a unique index | fixed (as far as a script shows) | second (1, 2, NULL) refused; index and natural scan both 1 row; constraint rebuilds | drafted on `triage/4010` |
-| #4177 GTT recreate with self FK bugchecks | fixed | recreate works, PK and FK there | drafted on `triage/4177` |
-| #4249 17-segment index blocks later indexes | fixed | refused as before; next `create table t2 (x int unique)` works | drafted on `triage/4249` |
-| #4263 `collate unicode =` on a CI_AI column | fixed | `= 'c'` 0 rows, `= 'C'` 1, same as LIKE | drafted on `triage/4263` |
-| #4538 ALTER COLUMN TYPE ignores a new charset | fixed | ISO8859_1 to ISO8859_2 | drafted on `triage/4538` |
-| #4719 "supress", "priviledge" | fixed (source) | neither word anywhere in `src` | drafted on `triage/4719` |
-| #4858 RETURNING rdb$db_key without an alias | fixed | procedure compiles, returns new Z and an 8-byte DB_KEY | drafted on `triage/4858` |
-| #5011 CTE final alias matching an earlier part | fixed | returns 1, no "cyclic dependencies" | drafted on `triage/5011` |
+| #4010 Duplicate keys with NULLs in a unique index | fixed (as far as a script shows) | second (1, 2, NULL) refused; index and natural scan both 1 row; constraint rebuilds | [posted](https://github.com/FirebirdSQL/firebird/issues/4010#issuecomment-7441477869) |
+| #4177 GTT recreate with self FK bugchecks | fixed | recreate works, PK and FK there | [posted](https://github.com/FirebirdSQL/firebird/issues/4177#issuecomment-7441478416) |
+| #4249 17-segment index blocks later indexes | fixed | refused as before; next `create table t2 (x int unique)` works | [posted](https://github.com/FirebirdSQL/firebird/issues/4249#issuecomment-7441479007) |
+| #4263 `collate unicode =` on a CI_AI column | fixed | `= 'c'` 0 rows, `= 'C'` 1, same as LIKE | [posted](https://github.com/FirebirdSQL/firebird/issues/4263#issuecomment-7441479521) |
+| #4538 ALTER COLUMN TYPE ignores a new charset | fixed | ISO8859_1 to ISO8859_2 | [posted](https://github.com/FirebirdSQL/firebird/issues/4538#issuecomment-7441480023) |
+| #4719 "supress", "priviledge" | fixed (source) | neither word anywhere in `src` | [posted](https://github.com/FirebirdSQL/firebird/issues/4719#issuecomment-7441480488) |
+| #4858 RETURNING rdb$db_key without an alias | fixed | procedure compiles, returns new Z and an 8-byte DB_KEY | [posted](https://github.com/FirebirdSQL/firebird/issues/4858#issuecomment-7441480959) |
+| #5011 CTE final alias matching an earlier part | fixed | returns 1, no "cyclic dependencies" | [posted](https://github.com/FirebirdSQL/firebird/issues/5011#issuecomment-7441481557) |
 
 Taken off this list: **#4067** - on the recheck it's a crash, not fixed (see the log).
 
@@ -155,3 +155,4 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - "Fixed, PR on its way" comments posted on #791, #739, #567, #547, #5748, #6432 on Andre's go-ahead ("Post all six"); links in triage/CLAIMS.md. #1497 and #1560 wait for firebird-qa and CI.
 - 2026-12-05 - #1497 and #1560 fixed and green locally; firebird-qa and CI running. #1739 and #1496 grouped into one firebird-devel brief, `fixes/stale-dependents.md` (no PR).
 - 2026-12-05 - Eight close-outs drafted on `triage/<n>` (#4010, #4177, #4249, #4263, #4538, #4719, #4858, #5011), not posted. #4067 dropped from the list: with `SET AUTODDL OFF`, a CREATE TABLE that fails (unknown domain, duplicate column, record too big) followed by a CREATE TABLE of the same name in the same transaction crashes the engine (isql exit 139, embedded, master `9ee1900666`). No upstream issue found for the crash itself.
+- 2026-12-05 - Close-outs posted for #4010, #4177, #4249, #4263, #4538, #4719, #4858, #5011 ("Post all eight").
