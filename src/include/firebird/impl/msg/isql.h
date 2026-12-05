@@ -213,3 +213,7 @@ FB_IMPL_MSG_SYMBOL(ISQL, 213, NO_CONSTANT, "There are no constant @1 in this dat
 FB_IMPL_MSG_SYMBOL(ISQL, 214, NO_TABLESPACE, "There is no tablespace @1 in this database")
 FB_IMPL_MSG_SYMBOL(ISQL, 215, NO_TABLESPACES, "There are no tablespaces in this database")
 FB_IMPL_MSG_SYMBOL(ISQL, 216, MSG_TABLESPACES, "Tablespaces:")
+FB_IMPL_MSG_SYMBOL(ISQL, 217, HLP_SETWARNINGS, "    SET WARNINGS           -- toggle display of warnings")
+FB_IMPL_MSG_SYMBOL(ISQL, 218, HLP_SETSQLDA, "    SET SQLDA_DISPLAY      -- toggle display of the raw SQLVAR information")
+FB_IMPL_MSG_SYMBOL(ISQL, 219, HLP_SETLOCALTIMEOUT, "    SET LOCAL_TIMEOUT <n>  -- set the next statement's timeout to <n> milliseconds")
+FB_IMPL_MSG_SYMBOL(ISQL, 220, HLP_SETEXECPATH, "    SET EXEC_PATH_DISPLAY BLR|OFF -- toggle display of a statement's execution path")
