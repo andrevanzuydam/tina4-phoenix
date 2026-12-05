@@ -24,7 +24,7 @@ isql accepts four SET commands that its READMEs document but `HELP SET` never li
 
 12 checks on the `HELP SET` and `SET` output of the build's own isql ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-help-set)). On master 6 fail; with the change all 12 pass.
 
-Two firebird-qa tests pin this output, `functional/basic/isql/test_00` and `test_autoterm_01`. Their 6.0 expectations are updated on my firebird-qa fork ([fix/isql-help-set](https://github.com/andrevanzuydam/firebird-qa/tree/fix/isql-help-set)), and both pass with it. I'll open that PR in firebird-qa once this one is accepted. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+Two firebird-qa tests pin this output, `functional/basic/isql/test_00` and `test_autoterm_01`. Their 6.0 expectations are updated on my firebird-qa fork ([fix/isql-help-set](https://github.com/andrevanzuydam/firebird-qa/tree/fix/isql-help-set)), and both pass with it. I'll open that PR in firebird-qa once this one is accepted. Full suite: the same failures as master apart from those two tests. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

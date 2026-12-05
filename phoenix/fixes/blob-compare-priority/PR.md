@@ -28,7 +28,7 @@ A behaviour change to note: `cast('abc' as blob sub_type text) = 1` now raises "
 
 On master 10 fail; with the change all 17 pass.
 
-firebird-qa: of the 524 tests that mention blobs, none fail beyond master's list. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 524 tests that mention blobs, none fail beyond master's list. Full suite: the same failures as master, nothing new. One test, `dtt_recursive_calls`, failed once because another test wrote to firebird.log while it was watching; it passes 3 of 3 on its own. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
