@@ -2074,9 +2074,11 @@ public:
 	bool dsqlFieldFinder(FieldFinder& visitor) override;
 	ValueExprNode* dsqlFieldRemapper(FieldRemapper& visitor) override;
 
-	bool unmappable(const MapNode* /*mapNode*/, StreamType /*shellStream*/) const override
+	// A subquery that doesn't read the shell stream doesn't depend on the mapping, so a
+	// comparison with it can be delivered into a UNION's branches or an aggregate's WHERE.
+	bool unmappable(const MapNode* /*mapNode*/, StreamType shellStream) const override
 	{
-		return false;
+		return !containsStream(shellStream);
 	}
 
 	bool possiblyUnknown() const override
