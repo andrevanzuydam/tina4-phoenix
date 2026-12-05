@@ -5419,24 +5419,6 @@ ValueExprNode* DerivedExprNode::pass1(thread_db* tdbb, CompilerScratch* csb)
 	csb->dump("\n");
 #endif
 
-	// An expression that reads one of these streams and can't have a value when they have
-	// no row (not COALESCE, CASE, IS NULL...) is already NULL then without this node. Drop
-	// the node, so that a conjunct on the expression can be distributed into the derived
-	// table as soon as its own streams are active, as for views (CORE-3981). Plain fields
-	// keep the node: cursor fields rely on its check of the record number (CORE-4488).
-
-	if (!nodeIs<FieldNode>(arg) && !arg->possiblyUnknown())
-	{
-		SortedStreamList argStreams;
-		arg->collectStreams(argStreams);
-
-		for (const auto stream : newStreams)
-		{
-			if (argStreams.exist(stream))
-				return arg;
-		}
-	}
-
 	for (const auto stream : newStreams)
 		markVariant(csb, stream);
 
