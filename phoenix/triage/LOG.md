@@ -131,3 +131,16 @@ Open bugs #3144 to #3440, same master `9ee1900666`, embedded.
 | [#3352](https://github.com/FirebirdSQL/firebird/issues/3352) ACOS argument out of range | 2010 | **Fixed** - the report's query returns 0. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7437263241) |
 | [#3440](https://github.com/FirebirdSQL/firebird/issues/3440) ALTER VIEW of related views in one transaction | 2010 | **Fixed** - both ALTERs commit. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/3440#issuecomment-7437263595) |
 | [#3151](https://github.com/FirebirdSQL/firebird/issues/3151) rand() in a subquery | 2009 | Uncorrelated subqueries are now evaluated once, so every row gets the same `rand()` with or without the derived table. By design since v3. | Leave |
+
+## Batch 9 (2026-12-05)
+
+Open bugs #3327 to #3551, same master `9ee1900666`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#3386](https://github.com/FirebirdSQL/firebird/issues/3386) isql doesn't show some SET options | 2010 | **Still there** - HELP SET misses EXEC_PATH_DISPLAY, LOCAL_TIMEOUT, SQLDA_DISPLAY, WARNINGS; SET misses the dialect. | **Fixed** on `fix/isql-help-set` |
+| [#3441](https://github.com/FirebirdSQL/firebird/issues/3441) Leading spaces in gbak messages 200 and 265 | 2010 | **Still there**, but gbak prints `ERROR:` with no space after it, so that space is the only separator. Removing it gives `ERROR:missing...`. | Leave - comment if asked |
+| [#3540](https://github.com/FirebirdSQL/firebird/issues/3540) Record size with computed fields | 2010 | **Fixed** - `select *` over three VARCHAR(25000) computed columns works; backup and restore succeed. | Close-out to draft |
+| [#3442](https://github.com/FirebirdSQL/firebird/issues/3442) "Use CONNECT or CREATE DATABASE" with -input | 2010 | By design; hvlad: use `-quiet`. | Leave |
+| [#3490](https://github.com/FirebirdSQL/firebird/issues/3490) Error codes differ for the same "doesn't exist" | 2010 | A design discussion (DSQL vs DYN codes). | firebird-devel |
+| [#3327](https://github.com/FirebirdSQL/firebird/issues/3327), [#3361](https://github.com/FirebirdSQL/firebird/issues/3361), [#3551](https://github.com/FirebirdSQL/firebird/issues/3551) | 2010 | Intermittent (#3327), Java client attachment (#3361), client-side cursor code (#3551) - no plain recipe. | Not checked |

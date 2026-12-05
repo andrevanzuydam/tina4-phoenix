@@ -22,6 +22,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [ALTER VIEW makes views select from each other](fixes/view-cycle.md) | #3129 | `fix/view-cycle` (`a347132573`) | running | view-DDL tests match master; full suite queued after #2856 | - | drafted in [PR.md](fixes/view-cycle/PR.md) | **proving** - tests 17/17 |
 | [WITH CHECK OPTION on a view of a procedure crashes the engine](fixes/view-check-option-procedure.md) | #3191 | `fix/view-check-option-procedure` (`6dadd4c278`) | running | queued after #3129 | - | drafted in [PR.md](fixes/view-check-option-procedure/PR.md) | **proving** - tests 9/9 |
 | [A long numeric string won't convert to DOUBLE](fixes/long-string-to-double.md) | #3242 | `fix/long-string-to-double` (`3c2b7ba90a`) | running | queued after #3191 | - | drafted in [PR.md](fixes/long-string-to-double/PR.md) | **proving** - tests 21/21, 5,000-string comparison |
+| [isql HELP SET and SET leave things out](fixes/isql-help-set.md) | #3386 | `fix/isql-help-set` (`87240167b2`) | running | queued after #3242; firebird-qa fork `fix/isql-help-set` (`169e6483`) updates 2 tests | - | drafted in [PR.md](fixes/isql-help-set/PR.md) | **proving** - tests 12/12 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
