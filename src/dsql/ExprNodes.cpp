@@ -7018,7 +7018,11 @@ ValueExprNode* FieldNode::pass1(thread_db* tdbb, CompilerScratch* csb)
 			}
 		}
 
-		if (!view_refs)
+		// An expression on the view streams can still have a value when they have no row (COALESCE,
+		// CASE, IS NULL...), so under an outer join it must be evaluated based on the view dbkey too,
+		// as derived tables do - CORE-4959. Plain fields keep their NULL by themselves.
+
+		if (!view_refs || !(nodeIs<FieldNode>(sub) || nodeIs<RecordKeyNode>(sub)))
 		{
 			DerivedExprNode* derivedNode =
 				FB_NEW_POOL(*tdbb->getDefaultPool()) DerivedExprNode(*tdbb->getDefaultPool());
