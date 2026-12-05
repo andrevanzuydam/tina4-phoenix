@@ -167,7 +167,7 @@ Open bugs #3877 to #4070, same master `9ee1900666`, embedded.
 | Issue | Filed | Result | Next |
 |---|---|---|---|
 | [#4070](https://github.com/FirebirdSQL/firebird/issues/4070) FOR UPDATE OF with qualified columns | 2012 | **Still there** - "Token unknown" at the dot. No upstream PR. | **Fixed** on `fix/for-update-of-qualified` |
-| [#1361](https://github.com/FirebirdSQL/firebird/issues/1361) LIKE/SIMILAR TO patterns longer than the field | 2011 | **Fixed** - long LIKE, SIMILAR TO, STARTING, CONTAINING and = parameters give answers, not truncation errors. | Close-out to draft |
-| [#3879](https://github.com/FirebirdSQL/firebird/issues/3879) SIMILAR TO % with quantifiers | 2011 | **Fixed** (consistent) - `%?`, `%*`, `%+` and `%{1,2}` are all refused now. | Close-out to draft |
-| [#3908](https://github.com/FirebirdSQL/firebird/issues/3908) isql aborts on NULL + 2 | 2011 | **Fixed** - the update leaves NULL, no abort. | Close-out to draft |
-| [#3647](https://github.com/FirebirdSQL/firebird/issues/3647), [#3540](https://github.com/FirebirdSQL/firebird/issues/3540) | 2010 | **Fixed** (batches 9-10). | Close-outs to draft |
+| [#1361](https://github.com/FirebirdSQL/firebird/issues/1361) LIKE/SIMILAR TO patterns longer than the field | 2011 | **Fixed** - long LIKE, SIMILAR TO, STARTING, CONTAINING and = parameters give answers, not truncation errors. | Close-out drafted on `triage/1361` |
+| [#3879](https://github.com/FirebirdSQL/firebird/issues/3879) SIMILAR TO % with quantifiers | 2011 | **Fixed** (consistent) - `%?`, `%*`, `%+` and `%{1,2}` are all refused now. | Close-out drafted on `triage/3879` |
+| [#3908](https://github.com/FirebirdSQL/firebird/issues/3908) isql aborts on NULL + 2 | 2011 | **Fixed** - the update leaves NULL, no abort. | Close-out drafted on `triage/3908` |
+| [#3647](https://github.com/FirebirdSQL/firebird/issues/3647), [#3540](https://github.com/FirebirdSQL/firebird/issues/3540) | 2010 | **Fixed** (batches 9-10). | Close-outs drafted on `triage/3647`, `triage/3540` |
