@@ -102,6 +102,7 @@ static const UCHAR nonnull_validation_blr[] =
 	blr_eoc
 };
 
+static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const dsc& target);
 static void checkDeferredDdlInReadOnlyReplica(thread_db* tdbb);
 static void checkForeignKeyTempScope(thread_db* tdbb,
 	const QualifiedName&	childRelName, const QualifiedName& masterIndexName);
@@ -182,6 +183,63 @@ void ExecInSecurityDb::executeInSecurityDb(jrd_tra* localTransaction)
 
 //----------------------
 
+
+// Check that a constant DEFAULT value can be stored in its column, domain or parameter, so a
+// value that can't is rejected when it's defined and not by every statement that uses it.
+static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const dsc& target)
+{
+	const auto negate = nodeAs<NegateNode>(node);
+	const auto literal = nodeAs<LiteralNode>(negate ? negate->arg.getObject() : node);
+
+	if (!literal || target.isUnknown() || target.isBlob() || target.dsc_dtype == dtype_array)
+		return;
+
+	dsc source = literal->litDesc;
+	impure_value value;
+
+	if (negate)
+	{
+		EVL_make_value(tdbb, &source, &value);
+
+		switch (value.vlu_desc.dsc_dtype)
+		{
+			case dtype_long:
+				if (value.vlu_misc.vlu_long == MIN_SLONG)
+					return;
+				value.vlu_misc.vlu_long = -value.vlu_misc.vlu_long;
+				break;
+
+			case dtype_int64:
+				if (value.vlu_misc.vlu_int64 == MIN_SINT64)
+					return;
+				value.vlu_misc.vlu_int64 = -value.vlu_misc.vlu_int64;
+				break;
+
+			case dtype_int128:
+				value.vlu_misc.vlu_int128 = value.vlu_misc.vlu_int128.neg();
+				break;
+
+			case dtype_double:
+				value.vlu_misc.vlu_double = -value.vlu_misc.vlu_double;
+				break;
+
+			case dtype_dec128:
+				value.vlu_misc.vlu_dec128 = value.vlu_misc.vlu_dec128.neg();
+				break;
+
+			default:
+				return;
+		}
+
+		source = value.vlu_desc;
+	}
+
+	dsc desc = target;
+	HalfStaticArray<UCHAR, 128> buffer;
+	desc.dsc_address = buffer.getBuffer(desc.dsc_length);
+
+	MOV_move(tdbb, &source, &desc);
+}
 
 // Check if we are trying to execute prohibited DDL in read-only replica and raise an error if so.
 static void checkDeferredDdlInReadOnlyReplica(thread_db* tdbb)
@@ -1962,7 +2020,17 @@ DdlNode* CreateAlterFunctionNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	}
 
 	for (unsigned i = 0; i < parameters.getCount(); ++i)
-		parameters[i]->type->resolve(dsqlScratch);
+	{
+		ParameterClause* parameter = parameters[i];
+		parameter->type->resolve(dsqlScratch);
+
+		if (parameter->defaultClause)
+		{
+			dsc target;
+			DsqlDescMaker::fromField(&target, parameter->type);
+			checkDefaultValue(JRD_get_thread_data(), parameter->defaultClause->value, target);
+		}
+	}
 
 	if (returnType && returnType->type)
 		returnType->type->resolve(dsqlScratch);
@@ -3077,7 +3145,17 @@ DdlNode* CreateAlterProcedureNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	}
 
 	for (unsigned i = 0; i < parameters.getCount(); ++i)
-		parameters[i]->type->resolve(dsqlScratch);
+	{
+		ParameterClause* parameter = parameters[i];
+		parameter->type->resolve(dsqlScratch);
+
+		if (parameter->defaultClause)
+		{
+			dsc target;
+			DsqlDescMaker::fromField(&target, parameter->type);
+			checkDefaultValue(JRD_get_thread_data(), parameter->defaultClause->value, target);
+		}
+	}
 
 	for (unsigned i = 0; i < returns.getCount(); ++i)
 		returns[i]->type->resolve(dsqlScratch);
@@ -4940,6 +5018,10 @@ void CreateDomainNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 
 					ValueExprNode* node = doDsqlPass(dsqlScratch, defaultClause->value);
 
+					dsc target;
+					DsqlDescMaker::fromField(&target, type);
+					checkDefaultValue(tdbb, node, target);
+
 					GEN_expr(dsqlScratch, node);
 
 					dsqlScratch->appendUChar(blr_eoc);
@@ -5733,6 +5815,8 @@ void AlterDomainNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
 				"domain" << name.toQuotedString());
 		}
 
+		ValueExprNode* newDefault = nullptr;
+
 		MODIFY FLD
 			if (dropConstraint)
 			{
@@ -5811,6 +5895,7 @@ void AlterDomainNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
 				dsqlScratch->appendUChar(dsqlScratch->isVersion4() ? blr_version4 : blr_version5);
 
 				ValueExprNode* node = doDsqlPass(dsqlScratch, setDefault->value);
+				newDefault = node;
 
 				GEN_expr(dsqlScratch, node);
 
@@ -5956,6 +6041,16 @@ void AlterDomainNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
 					FLD.RDB$FIELD_PRECISION.NULL, FLD.RDB$FIELD_PRECISION,
 					FLD.RDB$COLLATION_ID.NULL, FLD.RDB$COLLATION_ID,
 					FLD.RDB$SEGMENT_LENGTH.NULL, FLD.RDB$SEGMENT_LENGTH);
+			}
+
+			if (newDefault)
+			{
+				// Check the new default against the type the domain has after this statement.
+				dsc target;
+				DSC_make_descriptor(&target, FLD.RDB$FIELD_TYPE, FLD.RDB$FIELD_SCALE,
+					FLD.RDB$FIELD_LENGTH, FLD.RDB$FIELD_SUB_TYPE, CSetId(FLD.RDB$CHARACTER_SET_ID),
+					CollId(FLD.RDB$COLLATION_ID));
+				checkDefaultValue(tdbb, newDefault, target);
 			}
 
 			if (renameTo.hasData())
@@ -7574,7 +7669,10 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 
 		if (clause->defaultValue)
 		{
-			if (defineDefault(tdbb, dsqlScratch, field, clause->defaultValue,
+			dsc target;
+			DsqlDescMaker::fromField(&target, field);
+
+			if (defineDefault(tdbb, dsqlScratch, target, clause->defaultValue,
 					fieldDefinition.defaultSource, defaultValue) &&
 				notNullFlag)
 			{
@@ -7618,10 +7716,11 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 }
 
 // Define a DEFAULT clause. Return true for DEFAULT NULL.
-bool RelationNode::defineDefault(thread_db* /*tdbb*/, DsqlCompilerScratch* dsqlScratch,
-	dsql_fld* /*field*/, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
+bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
+	const dsc& target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
 {
 	ValueExprNode* input = doDsqlPass(dsqlScratch, clause->value);
+	checkDefaultValue(tdbb, input, target);
 
 	// Generate the blr expression.
 
@@ -11131,7 +11230,7 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 					string defaultSource;
 					BlrDebugWriter::BlrData defaultValue;
 
-					defineDefault(tdbb, dsqlScratch, field, clause->defaultValue,
+					defineDefault(tdbb, dsqlScratch, origDom.dyn_dsc, clause->defaultValue,
 						defaultSource, defaultValue);
 
 					RFR.RDB$DEFAULT_SOURCE.NULL = FALSE;
