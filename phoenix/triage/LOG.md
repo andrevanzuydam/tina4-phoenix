@@ -171,3 +171,22 @@ Open bugs #3877 to #4070, same master `9ee1900666`, embedded.
 | [#3879](https://github.com/FirebirdSQL/firebird/issues/3879) SIMILAR TO % with quantifiers | 2011 | **Fixed** (consistent) - `%?`, `%*`, `%+` and `%{1,2}` are all refused now. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/3879#issuecomment-7438033006) |
 | [#3908](https://github.com/FirebirdSQL/firebird/issues/3908) isql aborts on NULL + 2 | 2011 | **Fixed** - the update leaves NULL, no abort. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/3908#issuecomment-7438033384) |
 | [#3647](https://github.com/FirebirdSQL/firebird/issues/3647), [#3540](https://github.com/FirebirdSQL/firebird/issues/3540) | 2010 | **Fixed** (batches 9-10). | Close-outs posted: [#3647](https://github.com/FirebirdSQL/firebird/issues/3647#issuecomment-7438033733), [#3540](https://github.com/FirebirdSQL/firebird/issues/3540#issuecomment-7438034153) |
+
+## Batch 12 (2026-12-05)
+
+Open bugs #4087 to #4465, master `9ee1900666` (upstream moved to `5a3023e640` during the batch; nothing in it touches these).
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#4107](https://github.com/FirebirdSQL/firebird/issues/4107) Expression index reading its own table | 2012 | **Worse: crashes the engine** on the next insert. | **Fixed** on `fix/index-expression-self-read` |
+| [#4214](https://github.com/FirebirdSQL/firebird/issues/4214) isc_decode_timestamp sets tm_isdst = 0 | 2012 | **Still there** - summer times an hour out through mktime(). | **Fixed** on `fix/decode-timestamp-isdst` |
+| [#4332](https://github.com/FirebirdSQL/firebird/issues/4332) gbak usage text incomplete | 2012 | **Still there** - 18 switches don't name their value. | **Fixed** on `fix/gbak-usage-params` |
+| [#4388](https://github.com/FirebirdSQL/firebird/issues/4388) CI_AI collation: GROUP BY, DISTINCT, = disagree | 2013 | **Still there, wrong results** - 3 rows into a unique key, rebuilding it fails, DISTINCT 2, GROUP BY 3, = matches only itself. Key building and compare disagree on expansions (Ü/UE) in `lc_narrow.cpp`. | Fix candidate - needs its own session |
+| [#4206](https://github.com/FirebirdSQL/firebird/issues/4206) Array compare message mentions BLOB | 2012 | **Still there** - wording; a fix needs a new message number, already contested by #1560/#3129. | Later |
+| [#4010](https://github.com/FirebirdSQL/firebird/issues/4010) Duplicate keys with NULLs in a unique index | 2011 | **Fixed** - the duplicate is refused; index and natural scan agree. | Close-out to draft |
+| [#4067](https://github.com/FirebirdSQL/firebird/issues/4067) "cannot create index RDB$PRIMARYn" after a failed CREATE TABLE | 2012 | **Fixed** - after a record-size failure the next CREATE TABLE works. | Close-out to draft |
+| [#4177](https://github.com/FirebirdSQL/firebird/issues/4177) GTT recreate with self FK bugchecks | 2012 | **Fixed** - recreates, FK shown. | Close-out to draft |
+| [#4249](https://github.com/FirebirdSQL/firebird/issues/4249) Index with 17 segments blocks later indexes | 2012 | **Fixed** - the next CREATE TABLE with a PK works. | Close-out to draft |
+| [#4263](https://github.com/FirebirdSQL/firebird/issues/4263) `collate unicode =` on a CI_AI field is case-insensitive | 2013 | **Fixed** - case-sensitive now (0 rows for 'c' vs 'C'). | Close-out to draft |
+| [#3951](https://github.com/FirebirdSQL/firebird/issues/3951) Trailing spaces through an updatable view | 2011 | CHAR padding: the view column comes from `rdb$user` (CHAR). By design. | Leave |
+| [#4420](https://github.com/FirebirdSQL/firebird/issues/4420), [#4465](https://github.com/FirebirdSQL/firebird/issues/4465) | 2013 | Lexer splits tokens without spaces (by design); status vector limit (dyemanov: design). | Leave |

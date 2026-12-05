@@ -27,6 +27,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [FOR UPDATE OF doesn't take qualified columns](fixes/for-update-of-qualified.md) | #4070 | `fix/for-update-of-qualified` (`9f76816e36`) | running | FOR UPDATE tests match master; full suite queued after #3646 | - | drafted in [PR.md](fixes/for-update-of-qualified/PR.md) | **proving** - tests 11/11 |
 | [An expression index reading its own table crashes the engine](fixes/index-expression-self-read.md) | #4107 | `fix/index-expression-self-read` (`73cdc94e0a`) | running | queued after #4070 | - | drafted in [PR.md](fixes/index-expression-self-read/PR.md) | **proving** - tests 11/11 |
 | [isc_decode_timestamp() says "no daylight saving"](fixes/decode-timestamp-isdst.md) | #4214 | `fix/decode-timestamp-isdst` (`63aa7edd92`) | running | queued after #4107; unit tests pass | - | drafted in [PR.md](fixes/decode-timestamp-isdst/PR.md) | **proving** - tests 6/6 |
+| [gbak usage doesn't name switch values](fixes/gbak-usage-params.md) | #4332 | `fix/gbak-usage-params` (`1147cf7f55`) | running | queued after #4214 | - | drafted in [PR.md](fixes/gbak-usage-params/PR.md) | **proving** - tests 28/28 |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
@@ -123,6 +124,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - parser: firebird-qa matches master (gh_9191 timing, 6/6 on rerun); PR drafted, waiting on macOS x64 CI.
 - 2026-12-05 - #567: CI green 23/23; link in the PR draft.
 - 2026-12-05 - parser: CI green 23/23; link in the PR draft.
+- 2026-12-05 - upstream/master moved to `5a3023e640` (dyemanov, postfix for #9352: cvt2.cpp, ExprNodes.cpp). Every fix branch merges with it cleanly (git merge-tree); its new CVT2_same_strings() doesn't touch the comparison paths our fixes change. New fix branches start from it.
 - 2026-12-05 - Close-outs posted for #1361, #3879, #3908, #3647, #3540 ("Post all five").
 - 2026-12-05 - Upstream check (Andre: "Are we making sure we are not fixing things that have been fixed"): `upstream/master` still `9ee1900666`, no commits since our base; no upstream PR, open or closed, mentions any of the 17 issues fixed here (#791, #739, #547, #5748, #6432, #567, #1497, #1560, #2591, #2827, #2856, #3129, #3191, #3242, #3386, #3646, #4070) - the search was checked on #8176, where it finds #8177 and #9407. From now on each fix's brief records this check; if a PR exists we compare it with ours and back the better one.
 - 2026-12-05 - #1497: CI green 23/23 on the first commit; second commit's CI running.
