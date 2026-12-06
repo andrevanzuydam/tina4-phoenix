@@ -68,6 +68,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`isql -x` loses an external routine's hex body](fixes/isql-external-body-hex.md) | #6535 | `fix/isql-external-body-hex` (`9d698eb7e1`) | queued | isql extract subset (105 run) matches master | - | drafted in [PR.md](fixes/isql-external-body-hex/PR.md) | **proving** - tests 6/6 (4/6 master) |
 | [A UDR in an expression index crashes the garbage collector](fixes/udr-system-attachment.md) | #6843 | `fix/udr-system-attachment` (`2ee5a548cd`) | queued | UDR/computed/GC subset (171) running | - | drafted in [PR.md](fixes/udr-system-attachment/PR.md) | **proving** - tests 4/4 (2/4 upstream, server crash) |
 | [`isql -x` declares TYPE OF COLUMN on a view too early](fixes/isql-type-of-view-column.md) | #6862 | `fix/isql-type-of-view-column` (`6e5d31f561`) | queued | isql extract subset (112) running | - | drafted in [PR.md](fixes/isql-type-of-view-column/PR.md) | **proving** - tests 6/6 (0/6 master) |
+| [DROP TABLE / VIEW leave their default security class](fixes/drop-relation-default-class.md) | #6868 | `fix/drop-relation-default-class` (`110de2c617`) | queued | security/DROP subset (719) running | - | drafted in [PR.md](fixes/drop-relation-default-class/PR.md) | **proving** - tests 5/5 (1/5 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
