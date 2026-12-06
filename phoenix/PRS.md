@@ -45,6 +45,8 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`isql -x` writes routine bodies before the triggers they need](fixes/isql-extract-bodies-after-triggers.md) | #5078 | `fix/isql-extract-bodies-after-triggers` (`a29272a377`) | queued | isql -x subset (61) matches master | - | drafted in [PR.md](fixes/isql-extract-bodies-after-triggers/PR.md) | **proving** - tests 5/5 (2/5 upstream) |
 | [CI_AI narrow collation: =, GROUP BY, DISTINCT and keys disagree](fixes/ci-ai-expansion-compare.md) | #4388 | `fix/ci-ai-expansion-compare` (`52a09dfb51`) | queued | collation subset (364) matches master | - | drafted in [PR.md](fixes/ci-ai-expansion-compare/PR.md) | **proving** - tests 19/19 (10/19 upstream) |
 | [CREATE OR ALTER VIEW fails when another view uses its column's domain](fixes/view-shared-implicit-domain.md) | #5140 | `fix/view-shared-implicit-domain` (`a04b9a033c`) | queued | view subset (190) matches master | - | drafted in [PR.md](fixes/view-shared-implicit-domain/PR.md) | **proving** - tests 9/9 (2/9 upstream) |
+| [A column GRANT doesn't reach procedures and triggers compiled before it](fixes/column-security-class-cache.md) | #5392 | `fix/column-security-class-cache` (`92f3f9831c`) | queued | GRANT/REVOKE subset (197) matches master | - | drafted in [PR.md](fixes/column-security-class-cache/PR.md) | **proving** - tests 11/11 (8/11 upstream) |
+| [isql SHOW CHECK needs a table name](fixes/isql-show-check.md) | #5471 | `fix/isql-show-check` (`23b120497d`) | queued | SHOW subset (49) all pass | - | drafted in [PR.md](fixes/isql-show-check/PR.md) | **proving** - tests 7/7 (4/7 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
