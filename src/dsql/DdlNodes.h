@@ -1448,6 +1448,7 @@ public:
 		MetaName name;
 		Firebird::AutoPtr<Constraint> create;
 		bool silent = false;
+		bool existed = false;	// DROP: the constraint existed when its clause was read
 	};
 
 	struct Clause

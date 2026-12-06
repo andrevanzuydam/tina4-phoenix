@@ -10514,6 +10514,31 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 
 		std::optional<ULONG> pageSpaceId;
 
+		// Constraint drops are done after the other clauses, and a DROP column of the same
+		// statement may remove the constraint first (a CHECK or UNIQUE on that column). So note
+		// which of the constraints to drop exist before any clause runs - CORE-5446.
+		SortedObjectsArray<MetaName> existingDrops;
+
+		for (const auto& clause : clauses)
+		{
+			if (clause->type != Clause::TYPE_DROP_CONSTRAINT)
+				continue;
+
+			const auto& constraintName = static_cast<const DropConstraintClause*>(clause.getObject())->name;
+			AutoRequest request;
+
+			FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+				RC IN RDB$RELATION_CONSTRAINTS
+				WITH RC.RDB$CONSTRAINT_NAME EQ constraintName.c_str() AND
+					 RC.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
+					 RC.RDB$RELATION_NAME EQ name.object.c_str()
+			{
+				if (!existingDrops.exist(constraintName))
+					existingDrops.add(constraintName);
+			}
+			END_FOR
+		}
+
 		for (NestConst<Clause>* i = clauses.begin(); i != clauses.end(); ++i)
 		{
 			switch ((*i)->type)
@@ -10773,6 +10798,7 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 						CreateDropConstraint& dropConstraint = constraints.add();
 						dropConstraint.name = static_cast<const DropConstraintClause*>(i->getObject())->name;
 						dropConstraint.silent = static_cast<const DropConstraintClause*>(i->getObject())->silent;
+						dropConstraint.existed = existingDrops.exist(dropConstraint.name);
 					}
 
 					break;
@@ -10929,7 +10955,8 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 				}
 				END_FOR
 
-				if (!found)
+				// Gone since its clause was read: dropped with its column in this statement.
+				if (!found && !constraint->existed)
 				{
 					// msg 130: "CONSTRAINT %s does not exist."
 					status_exception::raise(Arg::PrivateDyn(130) << constraint->name);
