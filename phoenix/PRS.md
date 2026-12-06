@@ -80,6 +80,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`gbak -se -y` leaves errors out of the log](fixes/gbak-service-log-errors.md) | #7803 | `fix/gbak-service-log-errors` (`fe7b5463e4`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-service-log-errors/PR.md) | **proving** - tests 4/4 (2/4 upstream) |
 | [isql "Rolling back work." for SET TRANSACTION](fixes/isql-set-transaction-message.md) | #8013 | `fix/isql-set-transaction-message` (`8ed61ef382`) | queued | SET TRANSACTION subset (54) running | - | drafted in [PR.md](fixes/isql-set-transaction-message/PR.md) | **proving** - tests 5/5 (3/5 master) |
 | [instsvc doc example with -superserver](fixes/instsvc-doc-example.md) | #7994 | `fix/instsvc-doc-example` (`bd674f6332`) | n/a | n/a (documentation) | - | drafted in [PR.md](fixes/instsvc-doc-example/PR.md) | **done** - doc only |
+| [Grants to P1 and "p1" overwrite each other in the ACL](fixes/acl-name-case.md) | #8212 | `fix/acl-name-case` (`39a051a916`) | queued | GRANT / permission subset (147) running | - | drafted in [PR.md](fixes/acl-name-case/PR.md) | **proving** - tests 6/6 (4/6 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
