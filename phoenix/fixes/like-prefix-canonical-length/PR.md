@@ -13,7 +13,7 @@ Fixes #8359.
 
 8 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/like-prefix-canonical-length)) in a UTF8 database from a WIN1251 connection: `like 'Ават'`, `like 'Ав'`, an indexed column and an escaped %; a wildcard pattern, the WIN1251 column, ASCII and a UTF8 connection as before. On master 3 fail; with the change all 8 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 79 tests with LIKE / SIMILAR TO / STARTING WITH and a character set, 78 run; they fail the same 4 tests on master and with this change (gh_6915_hu_hu included in the passes). Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

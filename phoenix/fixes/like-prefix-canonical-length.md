@@ -12,6 +12,6 @@
 - WIN1251 connection: `like 'Ават'` (1), `like 'Ав'` (0), on an indexed column, an escaped %
 - unchanged: a wildcard, the WIN1251 column, ASCII, a UTF8 connection
 - [red 5/8](like-prefix-canonical-length/red-2026-12-06.md) on master `9ee1900666`, [green 8/8](like-prefix-canonical-length/green-2026-12-06.md)
-- firebird-qa: LIKE / character set subset, see PRS.md
+- firebird-qa: the 79 LIKE / charset tests (78 run) fail the same 4 as master; gh_6915_hu_hu passes
 
 **Branch.** `fix/like-prefix-canonical-length` (`049c443291`), PR text in [PR.md](like-prefix-canonical-length/PR.md), not posted.
