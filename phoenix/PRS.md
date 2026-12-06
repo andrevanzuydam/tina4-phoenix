@@ -73,6 +73,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [RDB$ERROR fails after an error inside EXECUTE STATEMENT](fixes/es-error-charset.md) | #7307 | `fix/es-error-charset` (`bfd04a6f17`) | queued | ES / RDB$ERROR subset (227) running | - | drafted in [PR.md](fixes/es-error-charset/PR.md) | **proving** - tests 6/6 (5/6 master) |
 | [decNumber project writes libtommath.bsc](fixes/decnumber-vcxproj-bsc.md) | #7595 | `fix/decnumber-vcxproj-bsc` (`1967cacd95`) | queued | n/a (Windows project file) | - | drafted in [PR.md](fixes/decnumber-vcxproj-bsc/PR.md) | **proving** - 3/3 (1/3 upstream); Windows CI |
 | [gbak can't restore with no page buffers](fixes/gbak-buffers-zero.md) | #7588 | `fix/gbak-buffers-zero` (`e6e437deec`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-buffers-zero/PR.md) | **proving** - tests 5/5 (3/5 master) |
+| [HASH(... USING CRC32) is byte-swapped](fixes/crc32-byte-order.md) | #7898 | `fix/crc32-byte-order` (`57a2fd7f8c`) | queued | HASH subset (22) running | - | drafted in [PR.md](fixes/crc32-byte-order/PR.md) - **changes stored CRC32 values, needs a maintainer decision** | **proving** - tests 5/5 (1/5 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
