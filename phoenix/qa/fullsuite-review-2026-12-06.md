@@ -17,3 +17,7 @@ So no full suite so far shows a failure caused by its fix. Still running or queu
 ## Flake noted later: core_6038 (2026-12-06, subsets)
 
 core_6038 diffs firebird.log across its run. In the 112-test isql extract subset it failed twice (on `fix/isql-type-of-view-column` and `fix/isql-collations-before-charsets`, both isql-only changes) with `Srp Server / connection shutdown / Database is shutdown` lines stamped inside its window, and passed 2/2 each time when run alone; on `fix/isql-external-body-hex` the same list passed it. Theory: a database shut down by an earlier test in the list logs late. Treat a lone core_6038 failure with those lines as a flake.
+
+## Hang noted: core_2668 (2026-12-06, #6868 subset)
+
+core_2668 force-shuts the database while an isql holds a lock and an EXECUTE STATEMENT ON EXTERNAL waits. In the 719-test subset on `fix/drop-relation-default-class` the service shutdown never returned (isql idle 12 minutes, pytest's signal timeout can't interrupt the service call). Run alone it passes in about 6 s on both upstream (sd-base) and the fix. It also failed once before on dvc-fix. Treat a stall there as the test, and keep it out of long subset lists; the subset was rerun without it.
