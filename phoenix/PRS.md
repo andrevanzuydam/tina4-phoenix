@@ -77,6 +77,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [Named parameters in EXECUTE STATEMENT ('CALL ...')](fixes/es-preparse-call.md) | #7825 | `fix/es-preparse-call` (`0f92209982`) | queued | ES subset (227) running | - | drafted in [PR.md](fixes/es-preparse-call/PR.md) | **proving** - tests 8/8 (3/8 master) |
 | [`isql -x` writes SUSPEND for an external procedure without outputs](fixes/isql-external-proc-no-outputs.md) | #7699 | `fix/isql-external-proc-no-outputs` (`37e2a4e869`) | queued | isql extract subset (105 run) matches master | - | drafted in [PR.md](fixes/isql-external-proc-no-outputs/PR.md) | **proving** - tests 2/2 (0/2 master) |
 | [CREATE DATABASE ... SET NAMES takes only a string](fixes/create-db-set-names-ident.md) | #7733 | `fix/create-db-set-names-ident` (`306b75128c`) | queued | CREATE DATABASE / SET NAMES subset (23) running | - | drafted in [PR.md](fixes/create-db-set-names-ident/PR.md) | **proving** - tests 5/5 (2/5 master) |
+| [`gbak -se -y` leaves errors out of the log](fixes/gbak-service-log-errors.md) | #7803 | `fix/gbak-service-log-errors` (`fe7b5463e4`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-service-log-errors/PR.md) | **proving** - tests 4/4 (2/4 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
