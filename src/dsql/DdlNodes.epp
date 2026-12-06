@@ -108,6 +108,8 @@ static void checkForeignKeyTempScope(thread_db* tdbb,
 static void checkLttNotInUse(thread_db* tdbb, jrd_tra* transaction, const LocalTemporaryTable* ltt);
 static bool checkObjectExist(thread_db* tdbb, const QualifiedName& name, int type);
 static void checkSpTrigDependency(thread_db* tdbb, const QualifiedName& relationName, const MetaName& fieldName);
+static void updateTypeOfColumnUsers(thread_db* tdbb, jrd_tra* transaction, const QualifiedName& relationName,
+	const char* fieldName, const char* sourceSchema, const char* source);
 static void checkViewDependency(thread_db* tdbb, jrd_tra* transaction,
 	const QualifiedName& relationName, const MetaName& fieldName);
 static void clearPermanentField(dsql_rel* relation, bool permanent);
@@ -309,6 +311,42 @@ static void checkRelationTempScope(thread_db* tdbb, const QualifiedName& childRe
 
 // Checks to see if the given field is referenced in a stored procedure or trigger.
 // If the field is referenced, throw.
+// Point the procedure parameters and function arguments declared TYPE OF COLUMN relation.field
+// to the field's new source - CORE-6257.
+static void updateTypeOfColumnUsers(thread_db* tdbb, jrd_tra* transaction, const QualifiedName& relationName,
+	const char* fieldName, const char* sourceSchema, const char* source)
+{
+	AutoRequest request;
+
+	FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+		PRM IN RDB$PROCEDURE_PARAMETERS
+		WITH PRM.RDB$RELATION_SCHEMA_NAME = relationName.schema.c_str() AND
+			 PRM.RDB$RELATION_NAME = relationName.object.c_str() AND
+			 PRM.RDB$FIELD_NAME = fieldName
+	{
+		MODIFY PRM USING
+			strcpy(PRM.RDB$FIELD_SOURCE_SCHEMA_NAME, sourceSchema);
+			strcpy(PRM.RDB$FIELD_SOURCE, source);
+		END_MODIFY
+	}
+	END_FOR
+
+	request.reset();
+
+	FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+		ARG IN RDB$FUNCTION_ARGUMENTS
+		WITH ARG.RDB$RELATION_SCHEMA_NAME = relationName.schema.c_str() AND
+			 ARG.RDB$RELATION_NAME = relationName.object.c_str() AND
+			 ARG.RDB$FIELD_NAME = fieldName
+	{
+		MODIFY ARG USING
+			strcpy(ARG.RDB$FIELD_SOURCE_SCHEMA_NAME, sourceSchema);
+			strcpy(ARG.RDB$FIELD_SOURCE, source);
+		END_MODIFY
+	}
+	END_FOR
+}
+
 static void checkSpTrigDependency(thread_db* tdbb, const QualifiedName& relationName, const MetaName& fieldName)
 {
 	AutoRequest request;
@@ -3431,6 +3469,9 @@ bool CreateAlterProcedureNode::executeAlter(thread_db* tdbb, DsqlCompilerScratch
 				strcpy(RFR.RDB$FIELD_SOURCE, PRM.RDB$FIELD_SOURCE);
 			}
 			END_MODIFY
+
+			updateTypeOfColumnUsers(tdbb, transaction, QualifiedName(RFR.RDB$RELATION_NAME, RFR.RDB$SCHEMA_NAME),
+				RFR.RDB$FIELD_NAME, PRM.RDB$FIELD_SOURCE_SCHEMA_NAME, PRM.RDB$FIELD_SOURCE);
 		}
 		END_FOR
 
@@ -11406,37 +11447,10 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 				END_MODIFY
 			}
 
+			updateTypeOfColumnUsers(tdbb, transaction, name, field->fld_name.c_str(),
+				RFR.RDB$FIELD_SOURCE_SCHEMA_NAME, RFR.RDB$FIELD_SOURCE);
+
 			AutoRequest request2;
-
-			FOR(REQUEST_HANDLE request2 TRANSACTION_HANDLE transaction)
-				PRM IN RDB$PROCEDURE_PARAMETERS
-				WITH PRM.RDB$SCHEMA_NAME = name.schema.c_str() AND
-					 PRM.RDB$RELATION_NAME = name.object.c_str() AND
-					 PRM.RDB$FIELD_NAME = field->fld_name.c_str()
-			{
-				MODIFY PRM USING
-					strcpy(PRM.RDB$FIELD_SOURCE_SCHEMA_NAME, RFR.RDB$FIELD_SOURCE_SCHEMA_NAME);
-					strcpy(PRM.RDB$FIELD_SOURCE, RFR.RDB$FIELD_SOURCE);
-				END_MODIFY
-			}
-			END_FOR
-
-			request2.reset();
-
-			FOR(REQUEST_HANDLE request2 TRANSACTION_HANDLE transaction)
-				ARG IN RDB$FUNCTION_ARGUMENTS
-				WITH ARG.RDB$SCHEMA_NAME = name.schema.c_str() AND
-					 ARG.RDB$RELATION_NAME = name.object.c_str() AND
-					 ARG.RDB$FIELD_NAME = field->fld_name.c_str()
-			{
-				MODIFY ARG USING
-					strcpy(ARG.RDB$FIELD_SOURCE_SCHEMA_NAME, RFR.RDB$FIELD_SOURCE_SCHEMA_NAME);
-					strcpy(ARG.RDB$FIELD_SOURCE, RFR.RDB$FIELD_SOURCE);
-				END_MODIFY
-			}
-			END_FOR
-
-			request2.reset();
 
 			FOR (REQUEST_HANDLE request2 TRANSACTION_HANDLE transaction)
 				RFR2 IN RDB$RELATION_FIELDS CROSS
@@ -11456,6 +11470,9 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 					strcpy(RFR2.RDB$FIELD_SOURCE, RFR.RDB$FIELD_SOURCE);
 				}
 				END_MODIFY
+
+				updateTypeOfColumnUsers(tdbb, transaction, QualifiedName(RFR2.RDB$RELATION_NAME, RFR2.RDB$SCHEMA_NAME),
+					RFR2.RDB$FIELD_NAME, RFR.RDB$FIELD_SOURCE_SCHEMA_NAME, RFR.RDB$FIELD_SOURCE);
 			}
 			END_FOR
 		}
