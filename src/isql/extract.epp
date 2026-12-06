@@ -2532,15 +2532,15 @@ static void listRelationComputed(LegacyTables flag, GetDefaultCharSetForSchemaFu
 					if (!FLD.RDB$CHARACTER_SET_ID.NULL)
 						char_set_id = FLD.RDB$CHARACTER_SET_ID;
 
-					if (char_set_id != getDefaultCharSetForSchemaFunc(relationName.schema))
+					// ALTER ... TYPE ... COMPUTED BY takes COLLATE, as CREATE TABLE does. Without it the
+					// column restored from this script lost its collation - CORE-6133. Its COLLATE is
+					// resolved against NONE unless CHARACTER SET is given, so both go together.
+					const auto defaultCharSet = getDefaultCharSetForSchemaFunc(relationName.schema);
+
+					if ((char_set_id != defaultCharSet || collation) &&
+						ISQL_get_character_sets(char_set_id, collation, -1, Get::BOTH, false, char_sets))
 					{
-						// Currently ALTER TABLE syntax doesn't allow collation here.
-						if (ISQL_get_character_sets(char_set_id, collation,
-								getDefaultCharSetForSchemaFunc(relationName.schema),
-								Get::CHARSET_ONLY, false, char_sets))
-						{
-							isqlGlob.prints(char_sets.c_str());
-						}
+						isqlGlob.prints(char_sets.c_str());
 					}
 
 					// CVC: Someone deleted the code that checks intchar when handling collations
