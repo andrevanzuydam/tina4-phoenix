@@ -2442,6 +2442,19 @@ unsigned Optimizer::distributeEqualities(BoolExprNodeStack& orgStack, unsigned b
 		if (!nodeIs<FieldNode>(node2))
 			continue;
 
+		// Text fields of different collations (or character sets) are equal by one of them only:
+		// a predicate on one field means something else on the other (LIKE '%bc%' under
+		// UNICODE_CI isn't LIKE '%bc%' under UNICODE), so they don't share a class - CORE-6094.
+		dsc desc1, desc2;
+		node1->getDesc(tdbb, csb, &desc1);
+		node2->getDesc(tdbb, csb, &desc2);
+
+		if ((desc1.isText() || desc1.isBlob()) && (desc2.isText() || desc2.isBlob()) &&
+			desc1.getTextType() != desc2.getTextType())
+		{
+			continue;
+		}
+
 		for (eq_class = classes.begin(); eq_class != classes.end(); ++eq_class)
 		{
 			if (searchStack(node1, *eq_class))
