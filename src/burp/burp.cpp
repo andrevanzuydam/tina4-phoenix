@@ -1588,6 +1588,14 @@ int gbak(Firebird::UtilSvc* uSvc)
 
 
 
+// A service run with -y writes its own log file: errors belong there too, not only in the
+// service status the client prints - #7803.
+static bool serviceLogsToFile(const BurpGlobals* tdgbl)
+{
+	return tdgbl->uSvc->isService() && tdgbl->sw_redirect == REDIRECT && tdgbl->output_file;
+}
+
+
 void BURP_abort(const Firebird::IStatus* status)
 {
 /**************************************
@@ -1616,7 +1624,7 @@ void BURP_abort(const Firebird::IStatus* status)
 	{
 		sa.setServiceStatus(burp_msg_fac, code, SafeArg());
 
-		if (!tdgbl->uSvc->isService())
+		if (!tdgbl->uSvc->isService() || serviceLogsToFile(tdgbl))
 			BURP_print(code);
 	}
 
@@ -1644,7 +1652,7 @@ void BURP_error(USHORT errcode, bool abort, const SafeArg& arg)
 
 	sa.setServiceStatus(burp_msg_fac, errcode, arg);
 
-	if (!tdgbl->uSvc->isService())
+	if (!tdgbl->uSvc->isService() || serviceLogsToFile(tdgbl))
 	{
 		BURP_msg_partial(true, 256);	// msg 256: gbak: ERROR:
 		BURP_msg_put(true, errcode, arg);
@@ -1874,7 +1882,7 @@ void BURP_print_status(const Firebird::IStatus* status_vector, bool serviceFlag,
 				sa.setServiceStatus(burp_msg_fac, secondNumber, SafeArg());
 			tdgbl->uSvc->started();
 
-			if (tdgbl->uSvc->isService())
+			if (tdgbl->uSvc->isService() && !serviceLogsToFile(tdgbl))
 			{
 				return;
 			}
