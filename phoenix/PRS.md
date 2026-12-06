@@ -6,10 +6,10 @@ Nothing in the "Upstream" columns is posted until Andre has read it.
 
 Each issue with a proven fix also gets a "fixed, PR on its way" comment (with the fetch to take it early); drafts and posted links in [triage/CLAIMS.md](triage/CLAIMS.md).
 
-| Fix | Issues | Branch (tip) | Fork CI | firebird-qa | Issue comment | Upstream PR | State |
-|---|---|---|---|---|---|---|---|
 > **Subset coverage (2026-12-06):** subset lists built with `--include='*_test.py'` covered `tests/bugs` only (functional tests are `test_*.py`). The full-suite column is what covers the rest - see phoenix/qa/fullsuite-review-2026-12-06.md.
 
+| Fix | Issues | Branch (tip) | Fork CI | firebird-qa | Issue comment | Upstream PR | State |
+|---|---|---|---|---|---|---|---|
 | [gpre quoted keywords](fixes/gpre-quoted-keywords.md) | #791 | `fix/gpre-quoted-keywords` (`6c2136c3f3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47127542344) | [baseline, done](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47306377351): 2,832 passed, 222 failed, 182 skipped, 8 errors (doubles as #791's) | drafted on `triage/791` | drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md) | **waiting on Andre** to post |
 | [Parameter types in expressions](fixes/parameter-types-in-expressions.md) | #547, #5748, #6432 | `fix/parameter-types-in-expressions` (`e18c594953`) | [22/23 + local arm64](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47336830914) | matches master, 77 each ([comparison](fixes/parameter-types-in-expressions/qa-2026-12-04.md)) | - | drafted in [PR.md](fixes/parameter-types-in-expressions/PR.md) | **waiting on Andre** |
 | [Remote profiler hang on macOS](fixes/remote-profiler-hang.md) | none open (gh_8176 test) | `fix/remote-profiler-hang` (`e7a185deb3`) | [green, 23/23](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47330193682) | gh_8176 passes 6/6 locally | - | [#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04 | **in review** |
