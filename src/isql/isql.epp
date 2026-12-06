@@ -478,6 +478,8 @@ bool Version_info = false;
 // Utility transaction handle
 static Firebird::ITransaction* D__trans = NULL;
 static Firebird::ITransaction* M__trans = NULL;
+// Has a user statement run in M__trans since it started? An unused one ends quietly - #8013.
+static bool M__trans_used = false;
 static int global_numbufs;	// # of cache buffers on connect
 static Firebird::IStatement* global_Stmt = NULL;
 static SCHAR Password[PASSWORD_LENGTH];
@@ -747,6 +749,9 @@ static bool startTransaction(Firebird::ITransaction** t, unsigned len = 0, const
 
 static bool M_Transaction()
 {
+	if (!M__trans)
+		M__trans_used = false;
+
 	if (DB && !M__trans && setValues.KeepTranParams)
 	{
 		M__trans = DB->execute(fbStatus, nullptr,
@@ -4649,7 +4654,16 @@ static processing_state end_trans()
 	// Give option of committing or rolling back before proceding unless
 	// the last command was a commit or rollback
 
-	if (M__trans)
+	if (M__trans && !M__trans_used)
+	{
+		// Nothing ran in it: no question, no "Rolling back work."
+		M__trans->rollback(fbStatus);
+		if (ISQL_errmsg(fbStatus))
+			ret = FAIL;
+		else
+			M__trans = NULL;
+	}
+	else if (M__trans)
 	{
 		if (Interactive)
 		{
@@ -6651,6 +6665,7 @@ static processing_state newtrans(const TEXT* statement)
 
 	M__trans = DB->execute(fbStatus, NULL, 0, statement, isqlGlob.SQL_dialect,
 		NULL, NULL, NULL, NULL);
+	M__trans_used = false;
 	if (ISQL_errmsg(fbStatus))
 	{
 		return FAIL;
@@ -8502,6 +8517,13 @@ static processing_state process_statement(const std::string& str)
 
 	// Find out what kind of statement this is
 	const unsigned statement_type = global_Stmt->getType(fbStatus);
+
+	// DDL under AUTODDL runs in D__trans; SET TRANSACTION replaces M__trans.
+	if (statement_type != isc_info_sql_stmt_start_trans &&
+		!(setValues.Autocommit && statement_type == isc_info_sql_stmt_ddl))
+	{
+		M__trans_used = true;
+	}
 	if (failed())
 	{
 		ISQL_errmsg(fbStatus);
