@@ -1704,6 +1704,17 @@ void BURP_error_redirect(const Firebird::IStatus* status_vector, USHORT errcode,
 void BURP_exit_local(int code, BurpGlobals* tdgbl)
 {
 	tdgbl->exit_code = code;
+
+	// Run through the service manager, gbak's client only sees the output unless the failure is in
+	// the service status too: it would print the error and exit with 0 - CORE-5520.
+	if (code == FINI_ERROR && tdgbl->uSvc->isService())
+	{
+		UtilSvc::StatusAccessor sa = tdgbl->uSvc->getStatusAccessor();
+
+		if (!sa || !(sa->getState() & Firebird::IStatus::STATE_ERRORS))
+			sa.setServiceStatus(burp_msg_fac, 83, SafeArg());	// msg 83 Exiting before completion due to errors
+	}
+
 	if (tdgbl->burp_throw)
 		throw Firebird::LongJump();
 }
