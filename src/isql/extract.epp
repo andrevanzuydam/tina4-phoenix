@@ -70,9 +70,10 @@ DATABASE DB = EXTERN COMPILETIME "yachts.lnk" RUNTIME isqlGlob.global_Db_name;
 
 static bool extract_rel_constraints(const QualifiedMetaString& relation_name);
 static void get_procedure_args(const QualifiedMetaString& proc_name,
-	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc);
+	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc, bool header = false);
 static void get_function_args_ods12(const QualifiedMetaString& func_name, USHORT,
-	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc);
+	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc, bool header = false);
+static bool isView(const QualifiedMetaString& name);
 static processing_state list_all_grants(bool, const SCHAR*);
 static void list_all_tables(LegacyTables flag, GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc);
 static void list_all_triggers();
@@ -713,8 +714,28 @@ static bool extract_rel_constraints(const QualifiedMetaString& relation_name)
 }
 
 
+// Is the relation a view? Routine headers are extracted before views exist - #6862.
+static bool isView(const QualifiedMetaString& name)
+{
+	bool view = false;
+
+	FOR REL IN RDB$RELATIONS
+		WITH REL.RDB$SCHEMA_NAME EQUIV NULLIF(name.schema.c_str(), '') AND
+			 REL.RDB$RELATION_NAME = name.object.c_str() AND
+			 REL.RDB$VIEW_BLR NOT MISSING
+	{
+		view = true;
+	}
+	END_FOR
+	ON_ERROR
+		ISQL_errmsg(fbStatus);
+	END_ERROR
+
+	return view;
+}
+
 static void get_procedure_args(const QualifiedMetaString& proc_name,
-	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc)
+	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc, bool header)
 {
 /**************************************
  *
@@ -793,7 +814,9 @@ static void get_procedure_args(const QualifiedMetaString& proc_name,
 
 			isqlGlob.printf("%s ", IUTILS_name_to_string(parameterName).c_str());
 
-			const bool basedOnColumn = relationName.object.hasData() && relationField.hasData();
+			// In a header the view doesn't exist yet: give the column's own type or domain instead.
+			const bool basedOnColumn = relationName.object.hasData() && relationField.hasData() &&
+				!(header && isView(relationName));
 			if (!fb_utils::implicit_domain(fieldName.object.c_str()) || FLD.RDB$SYSTEM_FLAG == 1 ||
 				basedOnColumn)
 			{
@@ -911,7 +934,7 @@ static void get_procedure_args(const QualifiedMetaString& proc_name,
 
 
 static void get_function_args_ods12(const QualifiedMetaString& func_name, USHORT out_arg,
-	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc)
+	GetDefaultCharSetForSchemaFunc getDefaultCharSetForSchemaFunc, bool header)
 {
 /**************************************
  *
@@ -989,7 +1012,9 @@ static void get_function_args_ods12(const QualifiedMetaString& func_name, USHORT
 				isqlGlob.printf("%s ", IUTILS_name_to_string(argumentName).c_str());
 			}
 
-			const bool basedOnColumn = relationName.object.hasData() && relationField.hasData();
+			// In a header the view doesn't exist yet: give the column's own type or domain instead.
+			const bool basedOnColumn = relationName.object.hasData() && relationField.hasData() &&
+				!(header && isView(relationName));
 			if (!fb_utils::implicit_domain(fieldName.object.c_str()) || FLD.RDB$SYSTEM_FLAG == 1 ||
 				basedOnColumn)
 			{
@@ -1419,7 +1444,7 @@ static void list_procedure_headers(GetDefaultCharSetForSchemaFunc getDefaultChar
 
 		isqlGlob.printf(create_procedure, IUTILS_name_to_string(name).c_str());
 
-		get_procedure_args(name, getDefaultCharSetForSchemaFunc);
+		get_procedure_args(name, getDefaultCharSetForSchemaFunc, true);
 
 		isqlGlob.printf("AS %s", NEWLINE);
 
@@ -2968,7 +2993,7 @@ static void list_functions_ods12_headers(GetDefaultCharSetForSchemaFunc getDefau
 		isqlGlob.printf(aggregate ? create_aggregate_function : create_function,
 			IUTILS_name_to_string(name).c_str());
 
-		get_function_args_ods12(name, FUN.RDB$RETURN_ARGUMENT, getDefaultCharSetForSchemaFunc);
+		get_function_args_ods12(name, FUN.RDB$RETURN_ARGUMENT, getDefaultCharSetForSchemaFunc, true);
 
 		if (!aggregate && !FUN.RDB$DETERMINISTIC_FLAG.NULL && FUN.RDB$DETERMINISTIC_FLAG)
 			isqlGlob.printf("DETERMINISTIC %s", NEWLINE);
