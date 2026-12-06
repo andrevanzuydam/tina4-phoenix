@@ -329,6 +329,38 @@ bool SubSelectFinder::visit(ExprNode* node)
 }
 
 
+// Look for a value that changes at each evaluation (GEN_ID, NEXT VALUE FOR, a system function that
+// isn't deterministic) in a derived table's select list, before it's processed. Subqueries are left
+// to SubSelectFinder.
+static bool findVolatileValue(ExprNode* node)
+{
+	if (!node || node->getKind() == ExprNode::KIND_REC_SOURCE)
+		return false;
+
+	if (nodeIs<GenIdNode>(node))
+		return true;
+
+	if (const auto sysFuncNode = nodeAs<SysFuncCallNode>(node))
+	{
+		const auto function = SysFunction::lookup(sysFuncNode->name);
+
+		if (function && !function->isDeterministic())
+			return true;
+	}
+
+	NodeRefsHolder holder;
+	node->getChildren(holder, true);
+
+	for (auto i : holder.refs)
+	{
+		if (findVolatileValue(*i))
+			return true;
+	}
+
+	return false;
+}
+
+
 /**
 
  	PASS1_make_context
@@ -1154,9 +1186,14 @@ RseNode* PASS1_derived_table(DsqlCompilerScratch* dsqlScratch, SelectExprNode* i
 		//   Good thing is that only 1 recordstream is made for the sub-select, but
 		//   the worse thing is that a UNION currently can't be used in
 		//   deciding the JOIN order.
+		// The same for a value that changes at each evaluation, as GEN_ID: the derived table's
+		// column must keep the value of its row however often it's referenced - CORE-2240.
 		bool foundSubSelect = false;
 		if (auto queryNode = nodeAs<RseNode>(query))
-			foundSubSelect = SubSelectFinder::find(dsqlScratch->getPool(), queryNode->dsqlSelectList);
+		{
+			foundSubSelect = SubSelectFinder::find(dsqlScratch->getPool(), queryNode->dsqlSelectList) ||
+				findVolatileValue(queryNode->dsqlSelectList);
+		}
 
 		if (foundSubSelect)
 		{

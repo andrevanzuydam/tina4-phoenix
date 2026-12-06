@@ -5252,8 +5252,11 @@ static void genDeliverUnmapped(CompilerScratch* csb,
 				{
 					// Check also the expression inside the map, because aggregate
 					// functions aren't allowed to be delivered to the WHERE clause.
+					// Neither is a value that changes at each evaluation (GEN_ID, RAND...):
+					// the delivered copy would test another value than the one returned.
 					const auto value = map->sourceList[fieldId];
-					okNode = value->unmappable(map, shellStream);
+					okNode = value->unmappable(map, shellStream) &&
+						value->deterministic(JRD_get_thread_data());
 
 					if (okNode)
 						*newChildren[indexArg] = map->sourceList[fieldId];
