@@ -66,6 +66,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [UPDATE through a view WITH CHECK OPTION needs every column granted](fixes/view-trigger-column-grant.md) | #6491 | `fix/view-trigger-column-grant` (`4e483868eb`) | queued | view/grant subset (26 run) and every "no permission" test (54 run) match master | - | drafted in [PR.md](fixes/view-trigger-column-grant/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 | [TYPE OF COLUMN on a view keeps a deleted domain](fixes/type-of-view-column-source.md) | #6499, #6500 | `fix/type-of-view-column-source` (`7f9470ad7d`) | queued | TYPE OF / ALTER subset (273 run) matches master | - | drafted in [PR.md](fixes/type-of-view-column-source/PR.md) | **proving** - tests 5/5 (1/5 master, 3 crashes) |
 | [`isql -x` loses an external routine's hex body](fixes/isql-external-body-hex.md) | #6535 | `fix/isql-external-body-hex` (`9d698eb7e1`) | queued | isql extract subset (105 run) matches master | - | drafted in [PR.md](fixes/isql-external-body-hex/PR.md) | **proving** - tests 6/6 (4/6 master) |
+| [A UDR in an expression index crashes the garbage collector](fixes/udr-system-attachment.md) | #6843 | `fix/udr-system-attachment` (`2ee5a548cd`) | queued | UDR/computed/GC subset (171) running | - | drafted in [PR.md](fixes/udr-system-attachment/PR.md) | **proving** - tests 4/4 (2/4 upstream, server crash) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
