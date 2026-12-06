@@ -12,6 +12,6 @@
 - table and view, a table with SELECT and column UPDATE grants, RECREATE TABLE, a GTT
 - unchanged: another table keeps its grants and default class
 - [red 1/5](drop-relation-default-class/red-2026-12-06.md) on master `9ee1900666`, [green 5/5](drop-relation-default-class/green-2026-12-06.md)
-- firebird-qa: security class / privilege / DROP / RECREATE subset, see PRS.md
+- firebird-qa: 695 of the 719 security / DROP / RECREATE tests run, the same 29 failures as master; core_2668 run alone passes on both
 
 **Branch.** `fix/drop-relation-default-class` (`110de2c617`), PR text in [PR.md](drop-relation-default-class/PR.md), not posted.

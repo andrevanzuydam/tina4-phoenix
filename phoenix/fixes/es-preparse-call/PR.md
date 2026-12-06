@@ -13,7 +13,7 @@ Fixes #7825.
 
 8 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/es-preparse-call)): named inputs, named arguments (`in_a => :a`), swapped names, a procedure without outputs, a string literal containing `:bb:`, positional CALL and EXECUTE PROCEDURE unchanged, and named outputs refused. On master 5 fail; with the change all 8 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 227 tests with EXECUTE STATEMENT or RDB$ERROR, 216 run; they fail the same tests as master, plus core_2140, which fails on every branch cut from 36fcb9c344 (it expects `:x` in EXECUTE STATEMENT to be rejected). Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

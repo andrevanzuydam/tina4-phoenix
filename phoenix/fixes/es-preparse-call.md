@@ -12,6 +12,6 @@
 - CALL with named inputs, with named arguments (`in_a => :a`), names swapped, a procedure without outputs, a `':bb:'` string literal left alone
 - unchanged: positional CALL, EXECUTE PROCEDURE with names; named markers in output positions refused
 - [red 3/8](es-preparse-call/red-2026-12-06.md) on master `9ee1900666`, [green 8/8](es-preparse-call/green-2026-12-06.md)
-- firebird-qa: EXECUTE STATEMENT / RDB$ERROR subset, see PRS.md
+- firebird-qa: the 227 ES / RDB$ERROR tests (216 run) fail the same as master plus core_2140 (base drift from 36fcb9c344)
 
 **Branch.** `fix/es-preparse-call` (`0f92209982`), PR text in [PR.md](es-preparse-call/PR.md), not posted.

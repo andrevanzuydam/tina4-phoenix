@@ -13,7 +13,7 @@ Fixes #6868. Also fixes #8002 (the same residue, reported for regular and extern
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/drop-relation-default-class)): no classes left after dropping a table and a view, a table with grants, a recreated table and a GTT; another table keeps its grants and default class. On master 4 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 719 tests touching security classes, privileges, DROP or RECREATE, 695 run (core_2668 left out: it stalled once in the long list and passes alone on master and with this change); they fail the same 29 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
