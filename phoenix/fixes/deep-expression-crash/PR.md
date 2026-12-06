@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #739. Also fixes #6467 (CORE-6223, its duplicate).
+Fixes #739. Also fixes #6467 (CORE-6223, its duplicate) and #6763 (10,000 ORs; on master 100,000 ORs crash, with the change they get the stack error).
 
 On Linux and macOS a deep enough expression still crashes the whole server process: `select 1+1+...+1 from rdb$database` with 200,000 terms on Linux, 20,000 on macOS, and much shallower `||` chains, nested `CASE` or `COALESCE`. #8255 catches the overflow with an SEH frame, which only exists on Windows. This makes the recursion stop with the existing `isc_err_stack_limit` ("stack size insufficient to execute current request") on POSIX too.
 
