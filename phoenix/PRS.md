@@ -78,6 +78,8 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`isql -x` writes SUSPEND for an external procedure without outputs](fixes/isql-external-proc-no-outputs.md) | #7699 | `fix/isql-external-proc-no-outputs` (`37e2a4e869`) | queued | isql extract subset (105 run) matches master | - | drafted in [PR.md](fixes/isql-external-proc-no-outputs/PR.md) | **proving** - tests 2/2 (0/2 master) |
 | [CREATE DATABASE ... SET NAMES takes only a string](fixes/create-db-set-names-ident.md) | #7733 | `fix/create-db-set-names-ident` (`306b75128c`) | queued | CREATE DATABASE / SET NAMES subset (22 run) matches master | - | drafted in [PR.md](fixes/create-db-set-names-ident/PR.md) | **proving** - tests 5/5 (2/5 master) |
 | [`gbak -se -y` leaves errors out of the log](fixes/gbak-service-log-errors.md) | #7803 | `fix/gbak-service-log-errors` (`fe7b5463e4`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-service-log-errors/PR.md) | **proving** - tests 4/4 (2/4 upstream) |
+| [isql "Rolling back work." for SET TRANSACTION](fixes/isql-set-transaction-message.md) | #8013 | `fix/isql-set-transaction-message` (`8ed61ef382`) | queued | SET TRANSACTION subset (54) running | - | drafted in [PR.md](fixes/isql-set-transaction-message/PR.md) | **proving** - tests 5/5 (3/5 master) |
+| [instsvc doc example with -superserver](fixes/instsvc-doc-example.md) | #7994 | `fix/instsvc-doc-example` (`bd674f6332`) | n/a | n/a (documentation) | - | drafted in [PR.md](fixes/instsvc-doc-example/PR.md) | **done** - doc only |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
