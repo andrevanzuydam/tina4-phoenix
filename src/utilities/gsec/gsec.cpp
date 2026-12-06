@@ -835,7 +835,9 @@ static bool get_switches(Firebird::UtilSvc::ArgvType& argv,
 	for (FB_SIZE_T argc = 1; argc < argv.getCount(); ++argc)
 	{
 		const char* string = argv[argc];
-		if (*string == '?' || strcmp(string, "-?") == 0)
+		// A '?' word asks for help only where no switch waits for its value:
+		// "-pw ??" is a password - #8313.
+		if ((*string == '?' && last_sw == IN_SW_GSEC_0) || strcmp(string, "-?") == 0)
 			user_data->op = HELP_OPER;
 		else if (*string != '-')
 		{
