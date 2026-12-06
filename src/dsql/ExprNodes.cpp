@@ -8701,6 +8701,12 @@ void DsqlMapNode::setParameterName(dsql_par* parameter) const
 	}
 	else if ((fieldNode = nodeAs<FieldNode>(nestNode)))
 		nameAlias = fieldNode->dsqlField->fld_name.c_str();
+	else
+	{
+		// Any other expression names the column as it does outside a UNION (a function by
+		// its name: RDB$GET_CONTEXT, UPPER...) - CORE-5924.
+		nestNode->setParameterName(parameter);
+	}
 
 	const dsql_ctx* context = NULL;
 	const dsql_fld* field;
