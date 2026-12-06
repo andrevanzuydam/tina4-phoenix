@@ -274,7 +274,7 @@ Sort* SortedStream::init(thread_db* tdbb) const
 				if (IS_INTL_DATA(&item->desc) && isKey(&item->desc))
 				{
 					INTL_string_to_key(tdbb, INTL_INDEX_TYPE(&item->desc), from, &to,
-						(m_map->flags & FLAG_UNIQUE ? INTL_KEY_UNIQUE : INTL_KEY_SORT));
+						intlKeyType(&item->desc));
 				}
 				else
 				{
@@ -566,7 +566,7 @@ void SortedStream::mapData(thread_db* tdbb, Request* request, UCHAR* data) const
 						memset(to.dsc_address, 0, to.dsc_length);
 
 						INTL_string_to_key(tdbb, INTL_INDEX_TYPE(&item.desc), &from, &to,
-							(m_map->flags & FLAG_UNIQUE ? INTL_KEY_UNIQUE : INTL_KEY_SORT));
+							intlKeyType(&item.desc));
 
 						recDesc = &to;
 					}
@@ -619,4 +619,22 @@ void SortedStream::mapData(thread_db* tdbb, Request* request, UCHAR* data) const
 
 		VIO_copy_record(tdbb, relation, tempRecord, record);
 	}
+}
+
+// The key type of an INTL string in the sort key. The last key sorts the full way (case and
+// accents too), which keeps the order of rows equal by the collation fixed. A key that has
+// another key after it uses the comparison key, so that values equal by its collation (a and A
+// in UNICODE_CI) leave the order to the next key - CORE-5940.
+USHORT SortedStream::intlKeyType(const dsc* desc) const
+{
+	if (m_map->flags & FLAG_UNIQUE)
+		return INTL_KEY_UNIQUE;
+
+	for (const auto& item : m_map->items)
+	{
+		if (isKey(&item.desc) && item.desc.dsc_address > desc->dsc_address)
+			return INTL_KEY_UNIQUE;
+	}
+
+	return INTL_KEY_SORT;
 }

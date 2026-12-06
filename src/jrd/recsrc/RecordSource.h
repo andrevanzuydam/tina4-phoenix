@@ -871,6 +871,8 @@ namespace Jrd
 			return ((ULONG)(IPTR) desc->dsc_address < m_map->keyLength);
 		}
 
+		USHORT intlKeyType(const dsc* desc) const;
+
 		static bool hasVolatileKey(const dsc* desc)
 		{
 			// International type text has a computed key.
