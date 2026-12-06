@@ -340,6 +340,12 @@ static int svc_api_gbak(Firebird::UtilSvc* uSvc, const Switches& switches)
 		}
 	}
 
+	// We are here because -se is on the command line. No service name now means another
+	// switch took -se as its value ("-par -se svc"): stop, or the service manager would run
+	// this command line again, -se included, and recurse - #9228.
+	if (service.isEmpty())
+		BURP_error(273, true);	// msg 273: service name parameter missing
+
 	const Firebird::string* dbName = flag_restore ? &files[1] : &files[0];
 
 	FbLocalStatus status;
