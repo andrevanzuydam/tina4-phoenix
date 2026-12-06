@@ -610,6 +610,7 @@ int gbak(Firebird::UtilSvc* uSvc)
 	tdgbl->gbl_sw_ignore_limbo = false;
 	tdgbl->gbl_sw_blk_factor = 0;
 	tdgbl->gbl_sw_no_reserve = false;
+	tdgbl->gbl_sw_page_buffers_set = false;
 	tdgbl->gbl_sw_old_descriptions = false;
 	tdgbl->gbl_sw_mode = false;
 	tdgbl->gbl_sw_skip_count = 0;
@@ -721,7 +722,7 @@ int gbak(Firebird::UtilSvc* uSvc)
 			}
 			break;
 		case IN_SW_BURP_BU:
-			if (tdgbl->gbl_sw_page_buffers)
+			if (tdgbl->gbl_sw_page_buffers_set)
 				BURP_error(333, true, SafeArg() << in_sw_tab->in_sw_name << tdgbl->gbl_sw_page_buffers);
 			if (++itr >= argc)
 			{
@@ -729,11 +730,13 @@ int gbak(Firebird::UtilSvc* uSvc)
 				// msg 258 page buffers parameter missing
 			}
 			tdgbl->gbl_sw_page_buffers = get_number(argv[itr]);
-			if (!tdgbl->gbl_sw_page_buffers)
+			// 0 is allowed: it clears the page buffers value in the restored header
+			if (!tdgbl->gbl_sw_page_buffers && strcmp(argv[itr], "0") != 0)
 			{
 				BURP_error(259, true, argv[itr]);
 				// msg 259 expected page buffers, encountered "%s"
 			}
+			tdgbl->gbl_sw_page_buffers_set = true;
 			break;
 		case IN_SW_BURP_MODE:
 			if (tdgbl->gbl_sw_mode)
@@ -1384,7 +1387,7 @@ int gbak(Firebird::UtilSvc* uSvc)
 
 	if (sw_replace == IN_SW_BURP_B)
 	{
-		if (tdgbl->gbl_sw_page_buffers)
+		if (tdgbl->gbl_sw_page_buffers_set)
 			BURP_error(260, true); // msg 260 page buffers is allowed only on restore or create
 
 		int errNum = IN_SW_BURP_0;

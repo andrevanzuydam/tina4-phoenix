@@ -1122,6 +1122,7 @@ public:
 	const SCHAR*	gbl_sw_password;
 	SLONG		gbl_sw_skip_count;
 	SLONG		gbl_sw_page_buffers;
+	bool		gbl_sw_page_buffers_set;	// -buffers given, 0 included - #7588
 	burp_fil*	gbl_sw_files;
 	burp_fil*	gbl_sw_backup_files;
 	int			gbl_sw_par_workers;

@@ -1033,7 +1033,7 @@ void create_database(BurpGlobals* tdgbl, Firebird::IProvider* provider, const TE
 	if (!tdgbl->gbl_sw_replica.has_value())
 		tdgbl->gbl_sw_replica = replica_mode;
 
-	if (tdgbl->gbl_sw_page_buffers)
+	if (tdgbl->gbl_sw_page_buffers_set)
 		page_buffers = tdgbl->gbl_sw_page_buffers;
 
 	Firebird::ClumpletWriter dpb(Firebird::ClumpletReader::dpbList, MAX_DPB_SIZE);
