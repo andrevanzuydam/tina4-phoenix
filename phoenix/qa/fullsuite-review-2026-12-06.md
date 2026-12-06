@@ -1,0 +1,15 @@
+# Full firebird-qa suites, tests failing only with a fix (2026-12-06)
+
+Each fix engine is cut from upstream `36fcb9c344`; the comparison is master `9ee1900666` (`num-base`). Every test failing with a fix and not on master was rerun alone on that fix's engine.
+
+| Suite (fix) | Only with the fix | Rerun alone | Verdict |
+|---|---|---|---|
+| all twelve below | core_2140 | fails on every fix engine and on `ctr-fix`, passes on master | **Base drift**: `36fcb9c344` is "Feature #9204 - Named parameters"; the test expects "Column unknown X" for `:x` in EXECUTE STATEMENT, which is now valid |
+| merge (#4722) | core_3323 | fails, and fails on `ctr-fix` too (ISQL workers end with -13, not 1) | **Base drift** - not the fix |
+| dep (derived-table pushdown, #5169) | gh_4314 | fails: the plan now reads the view's tables by index inside the outer join | **Expected** - the improvement; firebird-qa fork branch `fix/derived-expr-pushdown` (`f7851a90`) has the 6.x plan |
+| dbkey (#4852) | gh_9191 | passes | load flake |
+| shf (#5509) | core_0337, core_0366, gh_9191 | pass | load flakes |
+| dvc (#2667) | core_2668, read_consist_sttm_restart_max_limit | pass | load flakes |
+| fkidx, ctr (#4067), voj (#5250), dnr (#5262), usj (#5327), usq (#5267), csf (#5646) | only core_2140 | - | base drift |
+
+So no full suite so far shows a failure caused by its fix. Still running or queued: csn (#5036), xbt (#5078), cia (#4388), vsd (#5140), csc (#5392), shc (#5471), upc (#5483), cwd (#5550), gpa (#5558), ovb (#5629), dcl (CHECK cleanup), dcc (#5717), rcp (#5775).
