@@ -594,6 +594,29 @@ Request* Statement::getUserRequest(thread_db* tdbb, USHORT level)
 
 // Check that we have enough rights to access all resources this request touches including
 // resources it used indirectly via procedures or triggers.
+// The security class to check for an access item. A column's class can change after the request
+// was compiled: the first GRANT on the column gives it its own class instead of the table's
+// default one, which a cached procedure or trigger still names - CORE-5108.
+static MetaName currentSecurityName(thread_db* tdbb, const AccessItem& access)
+{
+	if (access.acc_type == obj_column && access.acc_col_name.hasData())
+	{
+		const auto relation = MetadataCache::getVersioned<Cached::Relation>(tdbb, access.acc_name,
+			CacheFlag::AUTOCREATE);
+
+		if (relation)
+		{
+			const SSHORT id = MET_lookup_field(tdbb, relation, access.acc_col_name);
+			const jrd_fld* field;
+
+			if (id >= 0 && (field = MET_get_field(relation, id)) && field->fld_security_name.hasData())
+				return field->fld_security_name;
+		}
+	}
+
+	return access.acc_security_name;
+}
+
 void Statement::verifyAccess(thread_db* tdbb)
 {
 	if (flags & FLAG_INTERNAL)
@@ -689,7 +712,7 @@ void Statement::verifyAccess(thread_db* tdbb)
 			UserId* effectiveUser = userName.hasData() ? attachment->getUserId(userName) : attachment->att_ss_user;
 			AutoSetRestore<UserId*> userIdHolder(&attachment->att_ss_user, effectiveUser);
 
-			const SecurityClass* sec_class = SCL_get_class(tdbb, access.acc_security_name);
+			const SecurityClass* sec_class = SCL_get_class(tdbb, currentSecurityName(tdbb, access));
 
 			if (routine->getName().package.isEmpty())
 			{
@@ -757,7 +780,7 @@ void Statement::verifyAccess(thread_db* tdbb)
 		UserId* effectiveUser = userName.hasData() ? attachment->getUserId(userName) : attachment->att_ss_user;
 		AutoSetRestore<UserId*> userIdHolder(&attachment->att_ss_user, effectiveUser);
 
-		const SecurityClass* sec_class = SCL_get_class(tdbb, access->acc_security_name);
+		const SecurityClass* sec_class = SCL_get_class(tdbb, currentSecurityName(tdbb, *access));
 
 		SCL_check_access(tdbb, sec_class, objType, objName,
 			access->acc_mask, access->acc_type, true, access->acc_name, access->acc_col_name);
@@ -888,7 +911,7 @@ void Statement::verifyTriggerAccess(thread_db* tdbb, const jrd_rel* ownerRelatio
 			UserId* effectiveUser = userName.hasData() ? attachment->getUserId(userName) : attachment->att_ss_user;
 			AutoSetRestore<UserId*> userIdHolder(&attachment->att_ss_user, effectiveUser);
 
-			const SecurityClass* sec_class = SCL_get_class(tdbb, access->acc_security_name);
+			const SecurityClass* sec_class = SCL_get_class(tdbb, currentSecurityName(tdbb, *access));
 
 			SCL_check_access(tdbb, sec_class, id_trigger, t->statement->triggerName, access->acc_mask,
 				access->acc_type, true, access->acc_name, access->acc_col_name);
