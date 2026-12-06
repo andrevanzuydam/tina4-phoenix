@@ -2900,6 +2900,7 @@ static void pass1_union_auto_cast(DsqlCompilerScratch* dsqlScratch, ExprNode* in
 					{
 						castNode = FB_NEW_POOL(*tdbb->getDefaultPool()) CastNode(
 							*tdbb->getDefaultPool());
+						castNode->artificial = true;	// not the user's: the column keeps the source's name
 
 						castNode->dsqlField = FB_NEW_POOL(*tdbb->getDefaultPool()) dsql_fld(
 							*tdbb->getDefaultPool());

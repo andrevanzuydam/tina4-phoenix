@@ -8704,7 +8704,13 @@ void DsqlMapNode::setParameterName(dsql_par* parameter) const
 	else
 	{
 		// Any other expression names the column as it does outside a UNION (a function by
-		// its name: RDB$GET_CONTEXT, UPPER...) - CORE-5924.
+		// its name: RDB$GET_CONTEXT, UPPER...), looking through the CAST the UNION adds
+		// to unify the branches' types - CORE-5924.
+		const CastNode* castNode;
+
+		while ((castNode = nodeAs<CastNode>(nestNode)) && castNode->artificial)
+			nestNode = castNode->source;
+
 		nestNode->setParameterName(parameter);
 	}
 
