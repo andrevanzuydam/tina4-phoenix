@@ -1434,8 +1434,9 @@ static ISC_STATUS transliterateException(thread_db* tdbb, const Exception& ex, F
 }
 
 
-// Transliterate status vector to the client charset.
-void JRD_transliterate(thread_db* tdbb, Firebird::IStatus* vector) noexcept
+// Transliterate status vector to the client charset, or back from it when fromClient is set:
+// EXECUTE STATEMENT gets errors of its internal statements in the client charset - #7307.
+void JRD_transliterate(thread_db* tdbb, Firebird::IStatus* vector, bool fromClient) noexcept
 {
 	const Jrd::Attachment* attachment = tdbb->getAttachment();
 	CSetId charSet;
@@ -1473,8 +1474,11 @@ void JRD_transliterate(thread_db* tdbb, Firebird::IStatus* vector) noexcept
 					try
 					{
 						UCharBuffer& b(buffers.add());
-						UCHAR* p = b.getBuffer(len + 1);
-						len = INTL_convert_bytes(tdbb, charSet, p, len, CS_METADATA, str, len, ERR_post);
+						const FB_SIZE_T outLen = fromClient ? len * 4 : len;
+						UCHAR* p = b.getBuffer(outLen + 1);
+						len = fromClient ?
+							INTL_convert_bytes(tdbb, CS_METADATA, p, outLen, charSet, str, len, ERR_post) :
+							INTL_convert_bytes(tdbb, charSet, p, outLen, CS_METADATA, str, len, ERR_post);
 						p[len] = '\0';
 						str = p;
 					}
@@ -1495,8 +1499,11 @@ void JRD_transliterate(thread_db* tdbb, Firebird::IStatus* vector) noexcept
 					try
 					{
 						UCharBuffer& b(buffers.add());
-						UCHAR* p = b.getBuffer(len + 1);
-						len = INTL_convert_bytes(tdbb, charSet, p, len, CS_METADATA, str, len, ERR_post);
+						const FB_SIZE_T outLen = fromClient ? len * 4 : len;
+						UCHAR* p = b.getBuffer(outLen + 1);
+						len = fromClient ?
+							INTL_convert_bytes(tdbb, CS_METADATA, p, outLen, charSet, str, len, ERR_post) :
+							INTL_convert_bytes(tdbb, charSet, p, outLen, CS_METADATA, str, len, ERR_post);
 						p[len] = '\0';
 						str = p;
 					}

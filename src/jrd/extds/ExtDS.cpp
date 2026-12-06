@@ -38,6 +38,7 @@
 #include "../tra.h"
 
 #include "../blb_proto.h"
+#include "../jrd_proto.h"
 #include "../exe_proto.h"
 #include "../err_proto.h"
 #include "../evl_proto.h"
@@ -2550,6 +2551,11 @@ void Statement::raise(FbStatusVector* status, thread_db* tdbb, const char* sWher
 		const string* sQuery)
 {
 	m_error = true;
+
+	// An internal statement's error came through the API, its strings in the client charset;
+	// the engine keeps them in the metadata charset - #7307.
+	if (status && m_provider.getName() == INTERNAL_PROVIDER_NAME)
+		JRD_transliterate(tdbb, status, true);
 
 	if (!m_connection.getWrapErrors(status->getErrors()))
 	{
