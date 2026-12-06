@@ -169,3 +169,12 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-05 - #5262 fixed on `fix/default-no-index-rebuild` (a temporary backtrace found `modifyField` rebuilding the column's indices for every clause). Batch 15 also: #5240, #5187, #5252, #5265, #5121 fixed on master (close-outs to draft), #5110 covered by `fix/view-cycle` (#3129), #5277 joins #4631 for firebird-devel, #5317 by design.
 - 2026-12-05 - Optimization from the #5250 work: derived tables now get views' filter pushdown (`fix/derived-expr-pushdown`), decided in DSQL. The first try, in the engine, broke cursor NULLs after a positioned DELETE (core_4488) and DB_KEY joins (core_4528/4809); reverted with a new commit, no force-push.
 - 2026-12-06 - #5169 turned out to be the derived-table pushdown (fixed on that branch). #5327 fixed on `fix/using-join-column`: USING/NATURAL columns use the matching side instead of COALESCE unless FULL or described differently; dyemanov had called it as designed. #5114 fixed on master.
+
+## Sync with upstream (checked 2026-12-06)
+
+Upstream master `7c2e0f50f7`. Every `fix/*` branch merges cleanly into it on its own; they're 1 to 16 commits behind, and none of those upstream commits touches a file we change. Merged one after another (alphabetical) onto upstream, three collide with each other - the one that lands second needs a merge of master first:
+- `fix/derived-expr-pushdown` and `fix/cursor-subquery-field`: both add a static helper above `DerivedFieldNode::genBlr` in ExprNodes.cpp - keep both.
+- `fix/nan-compare` and `fix/blob-compare-priority`: both add a static helper at the same place in cvt2.cpp - keep both.
+- `fix/view-cycle` and `fix/view-check-option`: both take message 1028 (`isc_view_cycle` / `isc_check_option`) - the second one moves to 1029 and regenerates the message headers.
+
+Files changed by more than one branch: DdlNodes.epp (7), ExprNodes.cpp (4), cvt2.cpp (3), extract.epp, StmtNodes.cpp, ExprNodes.h, cvt.cpp, msg/jrd.h, Firebird.pas (2 each). Before posting a PR: rerun this check, merge upstream master into the branch if it conflicts (no force-push).
