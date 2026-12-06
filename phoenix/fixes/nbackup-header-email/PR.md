@@ -13,7 +13,7 @@ nbackup's header still gives `skidder@bssys.com`, which no longer takes mail. Th
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/nbackup-header-email)): no addresses, names, funding line and usage still printed. On master 2 fail; with the change all 5 pass.
 
-firebird-qa: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 13 tests that mention nbackup (10 run) fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

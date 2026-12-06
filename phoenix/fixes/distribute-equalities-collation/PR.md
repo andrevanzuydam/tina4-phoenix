@@ -15,7 +15,7 @@ The change: field equalities between text (or blob) values of different text typ
 
 8 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/distribute-equalities-collation)): the issue's LEFT JOIN with LIKE, inner join, `=`, CONTAINING, a different character set; same-collation results and plan (both indexes) unchanged. On master 3 fail; with the change all 8 pass.
 
-firebird-qa: of the 1,027 join and collation tests, 953 run; they fail the same 46 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 1,027 join and collation tests, 965 run; they fail the same 46 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

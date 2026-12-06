@@ -12,6 +12,6 @@
 - the issue's LEFT JOIN with LIKE, inner join, `=`, CONTAINING, another character set (WIN1252 PXW_INTL)
 - unchanged: same-collation join results, a case-sensitive same-collation miss, and the plan still using both indexes
 - [red 5/8](distribute-equalities-collation/red-2026-12-06.md) on upstream `36fcb9c344`, [green 8/8](distribute-equalities-collation/green-2026-12-06.md)
-- firebird-qa: the 1,027 join and collation tests (953 run) fail the same 46 as master
+- firebird-qa: the 1,027 join and collation tests (965 run) fail the same 46 as master
 
 **Branch.** `fix/distribute-equalities-collation` (`0222d42464`), PR text in [PR.md](distribute-equalities-collation/PR.md), not posted.
