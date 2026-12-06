@@ -32,6 +32,7 @@ SELECTS = [
     ("stored-function", "f(a)", "t"),
     ("cast-and-arithmetic", "cast(a as bigint), a + 1, s || 'x'", "t"),
     ("coalesce-case-subquery", "coalesce(a, 0), case when a > 0 then 1 end, (select 1 from rdb$database)", "t"),
+    ("literals-of-other-lengths", "'ab', power(3, 2)", "rdb$database union all select 'abcdef', power(3, 2) from rdb$database"),
     # unchanged kinds
     ("fields-literals-aggregate", "a, 'lit', 5, count(*)", "t group by a"),
 ]
@@ -49,7 +50,7 @@ def main():
         db = Path(work) / "t.fdb"
         subprocess.run([ISQL, "-q", "-user", "SYSDBA"], input=f"create database '{db}';\n{SETUP}", capture_output=True, text=True, env=ENV)
         for name, cols, src in SELECTS:
-            single = names(db, f"select {cols} from {src}")
+            single = names(db, f"select {cols} from {src.split(' union all ')[0]}")
             union = names(db, f"select {cols} from {src} union all select {cols} from {src}")
             blank = any(not n or not a for n, a in union)
             ok = union == single and not blank

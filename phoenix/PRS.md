@@ -58,6 +58,8 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [EXCEPTION with a non-ASCII replacing message on NONE](fixes/exception-message-none.md) | #5988 | `fix/exception-message-none` (`3c6fc66cc8`) | queued | exception subset (68) matches master | - | drafted in [PR.md](fixes/exception-message-none/PR.md) | **proving** - tests 8/8 (6/8 upstream) |
 | [ROW_COUNT keeps counting across positioned UPDATEs](fixes/positioned-row-count.md) | #6065 | `fix/positioned-row-count` (`b75e1b0c07`) | queued | ROW_COUNT subset (688) matches master (3 load flakes pass on rerun) | - | drafted in [PR.md](fixes/positioned-row-count/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 | [UNION result columns made of functions have no name](fixes/union-column-names.md) | #6182 | `fix/union-column-names` (`71867ed0d0`) | queued | UNION/HAVING subset (346) running | - | drafted in [PR.md](fixes/union-column-names/PR.md) | **proving** - tests 6/6 (1/6 upstream) |
+| [ORDER BY a case-insensitive column, then another](fixes/sort-ci-multi-key.md) | #6196 | `fix/sort-ci-multi-key` (`ddf22ebb45`) | queued | collation subset (294) matches master | - | drafted in [PR.md](fixes/sort-ci-multi-key/PR.md) | **proving** - tests 10/10 (4/10 upstream) |
+| [ALTER TRIGGER of a missing trigger says "Column unknown"](fixes/alter-missing-trigger.md) | #6197 | `fix/alter-missing-trigger` (`46ac8d5678`) | queued | trigger subset (117) matches master | - | drafted in [PR.md](fixes/alter-missing-trigger/PR.md) | **proving** - tests 7/7 (6/7 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 

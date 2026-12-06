@@ -367,4 +367,7 @@ The issues left "not checked" or "fix candidate" in earlier batches, oldest firs
 | [#6181](https://github.com/FirebirdSQL/firebird/issues/6181) CREATE OR ALTER FUNCTION over a legacy UDF keeps RDB$LEGACY_FLAG | 2018 | **Fixed** - the flag is 0 afterwards and the function runs. | Close-out to draft |
 | [#6182](https://github.com/FirebirdSQL/firebird/issues/6182) UNION columns of functions have no name | 2018 | **Still there** - empty name and alias for RDB$GET_CONTEXT, UPPER, CAST, ADD, CASE... | **Fixed** on `fix/union-column-names` |
 | [#6186](https://github.com/FirebirdSQL/firebird/issues/6186) Reverse LIKE with '%' | 2018 | Needs the attached database (.7z). | Waiting |
+| [#6193](https://github.com/FirebirdSQL/firebird/issues/6193) USAGE vs ALTER on sequences | 2018 | A privilege design question (romansimakov, mrotteveel, sim1984 discussing). | firebird-devel |
+| [#6196](https://github.com/FirebirdSQL/firebird/issues/6196) ORDER BY a CI column, then another | 2018 | **Still there** - a1, a3, A2. | **Fixed** on `fix/sort-ci-multi-key` |
+| [#6197](https://github.com/FirebirdSQL/firebird/issues/6197) ALTER of a missing trigger with OLD | 2018 | **Still there** - "Column unknown OLD.I". | **Fixed** on `fix/alter-missing-trigger` |
 
