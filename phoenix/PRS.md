@@ -43,6 +43,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [A derived table column made of GEN_ID changes at each reference](fixes/derived-volatile-column.md) | #2667 | `fix/derived-volatile-column` (`c1bfca6a22`) | queued | GEN_ID/RAND/UNION/HAVING subset (573) matches master | - | drafted in [PR.md](fixes/derived-volatile-column/PR.md) | **proving** - tests 19/19 (6/19 upstream) |
 | [A UTF8 column can be changed to fewer bytes of NONE](fixes/charset-none-capacity.md) | #5036 | `fix/charset-none-capacity` (`340cc5f647`) | queued | ALTER TYPE/DOMAIN subset (62) matches master | - | drafted in [PR.md](fixes/charset-none-capacity/PR.md) | **proving** - tests 13/13 (7/13 upstream) |
 | [`isql -x` writes routine bodies before the triggers they need](fixes/isql-extract-bodies-after-triggers.md) | #5078 | `fix/isql-extract-bodies-after-triggers` (`a29272a377`) | queued | isql -x subset (61) matches master | - | drafted in [PR.md](fixes/isql-extract-bodies-after-triggers/PR.md) | **proving** - tests 5/5 (2/5 upstream) |
+| [CI_AI narrow collation: =, GROUP BY, DISTINCT and keys disagree](fixes/ci-ai-expansion-compare.md) | #4388 | `fix/ci-ai-expansion-compare` (`52a09dfb51`) | queued | collation subset (364) matches master | - | drafted in [PR.md](fixes/ci-ai-expansion-compare/PR.md) | **proving** - tests 19/19 (10/19 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
