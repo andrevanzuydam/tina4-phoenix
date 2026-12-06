@@ -12,6 +12,6 @@
 - procedure `x'000100'`, function `x'410A00'`, trigger `x'0102'`
 - unchanged: a text body with a quote, a procedure with no body, the script replaying without errors
 - [red 4/6](isql-external-body-hex/red-2026-12-06.md) on master `9ee1900666`, [green 6/6](isql-external-body-hex/green-2026-12-06.md)
-- firebird-qa: isql extract subset, see PRS.md
+- firebird-qa: the 112 extract tests (105 run) fail the same 5 as master
 
 **Branch.** `fix/isql-external-body-hex` (`9d698eb7e1`), PR text in [PR.md](isql-external-body-hex/PR.md), not posted.

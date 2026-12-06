@@ -15,7 +15,7 @@ The change: `SHOW_print_external_body` reads the whole body and writes `x'...'` 
 
 6 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-external-body-hex)): extract, replay into a new database and compare stored bodies byte for byte - hex bodies on a procedure, a function and a trigger; a text body with a quote and a procedure without a body unchanged; the script replays without errors. On master 2 fail; with the change all 6 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 112 tests that run isql -x or extract metadata, 105 run; they fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
