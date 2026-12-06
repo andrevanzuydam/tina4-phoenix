@@ -18,6 +18,8 @@
 - red 6/19 on upstream `36fcb9c344`, [green 19/19](derived-volatile-column/green-2026-12-06.md)
 - firebird-qa: the 573 tests with GEN_ID, NEXT VALUE, RAND, GEN_UUID, UNION or HAVING fail the same 22 as master (core_5210 and core_3095 left out: the macOS driver segfault)
 
+**Also fixes** [#6061](https://github.com/FirebirdSQL/firebird/issues/6061) (2018, same shape: `select * from (select gen_id(g, 1) genvalue from t) where mod(genvalue, 2) = 0` returned 3, 5, 7...; measured 2, 4, 6, 8, 10 on the fix).
+
 **Not covered.** Stored functions and UDFs not declared DETERMINISTIC are left as they are: most functions don't declare it, and wrapping every derived table that calls one would keep it out of join ordering. A view's column made of GEN_ID still changes at each reference (the engine expands views, not DSQL) - noted in [UNREPORTED.md](../triage/UNREPORTED.md).
 
 **Branch.** `fix/derived-volatile-column` (`c1bfca6a22`), PR text in [PR.md](derived-volatile-column/PR.md), not posted.

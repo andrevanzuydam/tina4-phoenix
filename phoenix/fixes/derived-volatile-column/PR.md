@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #2667.
+Fixes #2667. Also fixes #6061 (the same WHERE on a GEN_ID column, measured 2, 4, 6, 8, 10 instead of 3, 5, 7).
 
 DSQL merges a simple derived table into the outer query, so a column like `gen_id(g, 1) as f` is evaluated at each reference: `select f, f` gives 2 and 1, and `where mod(f, 2) = 0` returns odd values, as the WHERE tests another evaluation than the one returned. As asfernandes quoted (SQL:2008 7.12), a derived table's column is evaluated once per row.
 
