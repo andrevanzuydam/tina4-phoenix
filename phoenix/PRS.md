@@ -62,6 +62,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [ALTER TRIGGER of a missing trigger says "Column unknown"](fixes/alter-missing-trigger.md) | #6197 | `fix/alter-missing-trigger` (`46ac8d5678`) | queued | trigger subset (117) matches master | - | drafted in [PR.md](fixes/alter-missing-trigger/PR.md) | **proving** - tests 7/7 (6/7 upstream) |
 | [`isql -x` drops the collation of computed columns](fixes/isql-computed-collation.md) | #6382 | `fix/isql-computed-collation` (`87136ed838`) | queued | isql -x subset (61) matches master | - | drafted in [PR.md](fixes/isql-computed-collation/PR.md) | **proving** - tests 12/12 (8/12 upstream) |
 | [Predicate copied across text fields of different collations](fixes/distribute-equalities-collation.md) | #6343 | `fix/distribute-equalities-collation` (`0222d42464`) | queued | join/collation subset (1,074) running | - | to draft | **proving** - tests 8/8 (5/8 upstream) |
+| [ROW_COUNT after MERGE in PSQL](fixes/merge-row-count-psql.md) | unreported (draft issue read) | `fix/merge-row-count-psql` (`596e86e735`) | queued | MERGE/ROW_COUNT subset (79) matches master | - | drafted in [PR.md](fixes/merge-row-count-psql/PR.md) | **proving** - tests 9/9 (5/9 master); issue to post first |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
@@ -200,4 +201,3 @@ Upstream master `7c2e0f50f7`. Every `fix/*` branch merges cleanly into it on its
 - `fix/view-cycle` and `fix/view-check-option`: both take message 1028 (`isc_view_cycle` / `isc_check_option`) - the second one moves to 1029 and regenerates the message headers.
 
 Files changed by more than one branch: DdlNodes.epp (7), ExprNodes.cpp (4), cvt2.cpp (3), extract.epp, StmtNodes.cpp, ExprNodes.h, cvt.cpp, msg/jrd.h, Firebird.pas (2 each). Before posting a PR: rerun this check, merge upstream master into the branch if it conflicts (no force-push).
-| [ROW_COUNT after MERGE in PSQL](fixes/merge-row-count-psql.md) | unreported (draft issue read) | `fix/merge-row-count-psql` (`596e86e735`) | queued | MERGE/ROW_COUNT subset (79) matches master | - | drafted in [PR.md](fixes/merge-row-count-psql/PR.md) | **proving** - tests 9/9 (5/9 master); issue to post first |
