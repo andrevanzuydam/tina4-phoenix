@@ -55,6 +55,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [ALTER TABLE DROP CONSTRAINT c, DROP column fails](fixes/drop-constraint-and-column.md) | #5717 | `fix/drop-constraint-and-column` (`73ca2561fd`) | queued | DROP CONSTRAINT subset (32) matches master | - | drafted in [PR.md](fixes/drop-constraint-and-column/PR.md) | **proving** - tests 8/8 (3/8 upstream) |
 | [Renaming a column leaves its privileges on the old name](fixes/rename-column-privileges.md) | #5775 | `fix/rename-column-privileges` (`cae3f054ff`) | queued | GRANT/rename subset (208) matches master | - | drafted in [PR.md](fixes/rename-column-privileges/PR.md) | **proving** - tests 10/10 (4/10 upstream) |
 | [gbak through the service manager exits 0 after an error](fixes/gbak-service-exit-code.md) | #5789 | `fix/gbak-service-exit-code` (`f1ec614d3f`) | queued | gbak subset (164) matches master | - | drafted in [PR.md](fixes/gbak-service-exit-code/PR.md) | **proving** - tests 6/6 (5/6 upstream) |
+| [EXCEPTION with a non-ASCII replacing message on NONE](fixes/exception-message-none.md) | #5988 | `fix/exception-message-none` (`3c6fc66cc8`) | queued | exception subset (68) matches master | - | drafted in [PR.md](fixes/exception-message-none/PR.md) | **proving** - tests 8/8 (6/8 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
