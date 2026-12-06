@@ -25,3 +25,7 @@ core_2668 force-shuts the database while an isql holds a lock and an EXECUTE STA
 ## Residue noted: RDB$DB_CREATORS (2026-12-06)
 
 The first #8385 test granted CREATE DATABASE to TMP_BOSS and dropped the user without revoking it; the grant stays in the engine's security database and `isql -x` lists it, so core_4122 failed on sd-base, cdl-fix and cdl-qa. Revoked on all three; the test revokes before DROP USER now. Any fix test that grants database-level privileges must revoke them.
+
+## Guard added: empty subset lists (2026-12-06)
+
+A subset list built with `--include='*_test.py'` came out empty for #9103 (its tests are named `test_*.py`), and an empty list makes qa.sh run the whole suite. The run was stopped within a minute. The subset template (`dec-sub.sh`, copied for every subset) now refuses an empty list, and lists are built with `--include='*.py'`.

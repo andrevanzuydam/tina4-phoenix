@@ -13,7 +13,7 @@ Fixes #8959.
 
 7 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/double-to-bigint-range)): `power(2e0, 63)`, the report's literal and an INSERT into a BIGINT column are out of range; -2^63, 2^62, 9.3e18 and the string cast as before. On master (arm64) 3 fail; with the change all 7 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 92 tests with BIGINT/INT128/DOUBLE casts or overflow, 89 run; they fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

@@ -12,7 +12,7 @@
 - `power(2e0, 63)`, the report's literal, an INSERT into a BIGINT column: out of range
 - unchanged: -2^63 fits, 2^62, 9.3e18 refused, the string cast
 - [red 4/7](double-to-bigint-range/red-2026-12-06.md) on master `9ee1900666` (arm64), [green 7/7](double-to-bigint-range/green-2026-12-06.md)
-- firebird-qa: numeric cast / overflow subset, see PRS.md
+- firebird-qa: the 92 numeric cast tests (89 run) fail the same 5 as master
 
 The report's literal now gives "out of range" rather than 9223372036854774784; that remaining inaccuracy is #8647's.
 
