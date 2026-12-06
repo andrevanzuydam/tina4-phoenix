@@ -200,3 +200,4 @@ Upstream master `7c2e0f50f7`. Every `fix/*` branch merges cleanly into it on its
 - `fix/view-cycle` and `fix/view-check-option`: both take message 1028 (`isc_view_cycle` / `isc_check_option`) - the second one moves to 1029 and regenerates the message headers.
 
 Files changed by more than one branch: DdlNodes.epp (7), ExprNodes.cpp (4), cvt2.cpp (3), extract.epp, StmtNodes.cpp, ExprNodes.h, cvt.cpp, msg/jrd.h, Firebird.pas (2 each). Before posting a PR: rerun this check, merge upstream master into the branch if it conflicts (no force-push).
+| [ROW_COUNT after MERGE in PSQL](fixes/merge-row-count-psql.md) | unreported (draft issue read) | `fix/merge-row-count-psql` (`596e86e735`) | queued | MERGE/ROW_COUNT subset (79) matches master | - | drafted in [PR.md](fixes/merge-row-count-psql/PR.md) | **proving** - tests 9/9 (5/9 master); issue to post first |
