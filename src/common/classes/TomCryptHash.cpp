@@ -162,7 +162,11 @@ void Crc32HashContext::update(const void* data, FB_SIZE_T length)
 
 void Crc32HashContext::finish(dsc& result)
 {
-	crc32_finish(&statePtr->ctx, &hash, sizeof hash);
+	// crc32_finish writes the checksum as big-endian bytes; read them as such, not as a native
+	// integer, so the value is the standard CRC-32 on every platform - #7898.
+	UCHAR bytes[4];
+	crc32_finish(&statePtr->ctx, bytes, sizeof bytes);
+	hash = (SLONG) (((ULONG) bytes[0] << 24) | ((ULONG) bytes[1] << 16) | ((ULONG) bytes[2] << 8) | bytes[3]);
 	result.makeLong(0, &hash);
 }
 
