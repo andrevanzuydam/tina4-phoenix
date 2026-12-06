@@ -13,7 +13,7 @@ Fixes #7733.
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/create-db-set-names-ident)) reading the new attachment's character set: `set names win1251` and `set names utf8` work; `'win1251'` and `"WIN1251"` as before; an unknown name gets "bad parameters on attach or create database" rather than "Token unknown". On master 3 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 23 tests with CREATE DATABASE and SET NAMES or a connection charset, 22 run; they fail the same 1 test on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

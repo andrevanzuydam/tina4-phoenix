@@ -11,6 +11,6 @@
 **Proof.** [test.py](create-db-set-names-ident/test.py), reading the new attachment's character set:
 - `set names win1251`, `set names utf8`; unchanged `'win1251'`, `"WIN1251"`; an unknown name refused
 - [red 2/5](create-db-set-names-ident/red-2026-12-06.md) on master `9ee1900666`, [green 5/5](create-db-set-names-ident/green-2026-12-06.md)
-- firebird-qa: CREATE DATABASE / SET NAMES subset, see PRS.md
+- firebird-qa: the 23 CREATE DATABASE / SET NAMES tests (22 run) fail the same 1 as master; the full suite covers the grammar change at large
 
 **Branch.** `fix/create-db-set-names-ident` (`306b75128c`), PR text in [PR.md](create-db-set-names-ident/PR.md), not posted.
