@@ -2295,18 +2295,20 @@ dsc* evlBin(thread_db* tdbb, const SysFunction* function, const NestValueArray& 
 
 
 template <typename TARGET>
-void evlBinShift2(TARGET& acc, Function func, TARGET target, int shift)
+void evlBinShift2(TARGET& acc, Function func, TARGET target, SINT64 shift, int bits)
 {
 	const int rotshift = shift % sizeof(SINT64);
 
+	// A shift by the width of the value or more moves every bit out: SHL gives zero and SHR
+	// gives the sign. The processor would take the count modulo the width instead - CORE-5230.
 	switch (func)
 	{
 		case funBinShl:
-			acc = target << shift;
+			acc = shift < bits ? target << (int) shift : (target << (bits - 1)) << 1;
 			break;
 
 		case funBinShr:
-			acc = target >> shift;
+			acc = target >> (int) MIN(shift, bits - 1);
 			break;
 
 		case funBinShlRot:
@@ -2350,12 +2352,12 @@ dsc* evlBinShift(thread_db* tdbb, const SysFunction* function, const NestValueAr
 	const Function func = (Function)(IPTR) function->misc;
 	if (value1->isInt128())
 	{
-		evlBinShift2(impure->vlu_misc.vlu_int128, func, MOV_get_int128(tdbb, value1, 0), shift);
+		evlBinShift2(impure->vlu_misc.vlu_int128, func, MOV_get_int128(tdbb, value1, 0), shift, 128);
 		impure->vlu_desc.makeInt128(0, &impure->vlu_misc.vlu_int128);
 	}
 	else
 	{
-		evlBinShift2(impure->vlu_misc.vlu_int64, func, MOV_get_int64(tdbb, value1, 0), shift);
+		evlBinShift2(impure->vlu_misc.vlu_int64, func, MOV_get_int64(tdbb, value1, 0), shift, 64);
 		impure->vlu_desc.makeInt64(0, &impure->vlu_misc.vlu_int64);
 	}
 
