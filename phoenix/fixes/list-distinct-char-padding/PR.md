@@ -13,7 +13,7 @@ With DISTINCT, `AggNode::execute` reads values back from the sort using `asb->de
 
 8 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/list-distinct-char-padding)): LIST(DISTINCT) and LISTAGG(DISTINCT) of a UTF8 CHAR(7) give 15 characters; MAX/MIN(DISTINCT), LIST without DISTINCT, WIN1250 CHAR, UTF8 VARCHAR and COUNT(DISTINCT) as before. On master 2 fail; with the change all 8 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 183 tests with LIST, LISTAGG or DISTINCT, 172 run; they fail the same 14 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

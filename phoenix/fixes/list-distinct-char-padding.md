@@ -12,6 +12,6 @@
 - LIST(DISTINCT) and LISTAGG(DISTINCT) of UTF8 CHAR(7): 15; MAX/MIN(DISTINCT) keep CHAR(7)
 - unchanged: LIST without DISTINCT, WIN1250 CHAR, UTF8 VARCHAR, COUNT(DISTINCT)
 - [red 6/8](list-distinct-char-padding/red-2026-12-06.md) on master `9ee1900666`, [green 8/8](list-distinct-char-padding/green-2026-12-06.md)
-- firebird-qa: LIST / LISTAGG / DISTINCT subset, see PRS.md
+- firebird-qa: the 183 LIST / DISTINCT tests (172 run) fail the same 14 as master
 
 **Branch.** `fix/list-distinct-char-padding` (`19ccc64f96`), PR text in [PR.md](list-distinct-char-padding/PR.md), not posted.
