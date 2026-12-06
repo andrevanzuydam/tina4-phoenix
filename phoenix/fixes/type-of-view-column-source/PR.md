@@ -15,7 +15,7 @@ The change: `updateTypeOfColumnUsers` moves RDB$PROCEDURE_PARAMETERS and RDB$FUN
 
 5 cases ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/type-of-view-column-source)), each checking that every TYPE OF COLUMN source exists and the routine runs from a new connection: the issue's procedure under a view, a table under a view, a function argument on a view column, #6500's view altered before its procedure, and TYPE OF COLUMN on the table itself (unchanged). On master 4 fail, three of them by crashing; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 280 tests with TYPE OF COLUMN, ALTER COLUMN or ALTER PROCEDURE, 273 run; they fail the same 13 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

@@ -12,6 +12,6 @@
 - the issue's procedure under a view, a table under a view, a function argument on a view column, #6500's view altered before its procedure
 - unchanged: TYPE OF COLUMN on the table itself
 - [red 1/5](type-of-view-column-source/red-2026-12-06.md) on master `9ee1900666` (three engine crashes), [green 5/5](type-of-view-column-source/green-2026-12-06.md)
-- firebird-qa: TYPE OF COLUMN, ALTER COLUMN and ALTER PROCEDURE subset, see PRS.md
+- firebird-qa: the 280 TYPE OF COLUMN, ALTER COLUMN and ALTER PROCEDURE tests (273 run) fail the same 13 as master
 
 **Branch.** `fix/type-of-view-column-source` (`7f9470ad7d`, two commits), PR text in [PR.md](type-of-view-column-source/PR.md), not posted.
