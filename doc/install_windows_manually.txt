@@ -53,8 +53,11 @@ A feature of Firebird is the option to run multiple Firebird services
 simultaneously. To do this you need to make appropriate changes to the
 firebird.conf file and then run instsvc with the -name option. For example:
 
-  instsvc install -auto -superserver -guardian -name secondservice
+  instsvc install -auto -guardian -name secondservice
   instsvc start -name secondservice
+
+The server architecture comes from the ServerMode setting in firebird.conf;
+instsvc has no switch for it.
 
 The install_service.bat will do this automatically for
 you. After modifying the firebird.conf file just pass the servicename as a
