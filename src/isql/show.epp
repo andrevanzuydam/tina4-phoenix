@@ -1917,6 +1917,8 @@ processing_state SHOW_metadata(const FrontendParser::AnyShowNode& node)
 
 					notFoundName = node.name.value();
 				}
+				else
+					key = NO_CHECKS;
 
 				if (!key)
 					key = NO_TABLE;
@@ -2814,14 +2816,14 @@ static processing_state show_check(const std::optional<QualifiedMetaString>& nam
  **************************************
  *
  * Functional description
- *	Show check constraints for the named object
+ *	Show check constraints for the named table, the named check constraint
+ *	or, with no name, of all tables.
  *
  **************************************/
 	bool first = true;
 
-	if (!name)
-		return ps_ERR;
-	// Query gets the check clauses for triggers stored for check constraints
+	// Query gets the check clauses for triggers stored for check constraints:
+	// of the named table, or of every table when there's no name.
 
 	FOR TRG IN RDB$TRIGGERS CROSS
 		CHK IN RDB$CHECK_CONSTRAINTS WITH
@@ -2829,19 +2831,33 @@ static processing_state show_check(const std::optional<QualifiedMetaString>& nam
 		TRG.RDB$SCHEMA_NAME EQUIV CHK.RDB$SCHEMA_NAME AND
 		TRG.RDB$TRIGGER_NAME EQ CHK.RDB$TRIGGER_NAME AND
 		//CHK.RDB$TRIGGER_NAME STARTING WITH "CHECK" AND
-		TRG.RDB$SYSTEM_FLAG EQ int(fb_sysflag_check_constraint) AND
-		TRG.RDB$RELATION_NAME EQ name->object.c_str()
-		SORTED BY CHK.RDB$SCHEMA_NAME, CHK.RDB$CONSTRAINT_NAME
+		TRG.RDB$SYSTEM_FLAG EQ int(fb_sysflag_check_constraint)
+		SORTED BY TRG.RDB$RELATION_NAME, CHK.RDB$SCHEMA_NAME, CHK.RDB$CONSTRAINT_NAME
 	{
 		const QualifiedMetaString constraintName(CHK.RDB$CONSTRAINT_NAME, CHK.RDB$SCHEMA_NAME);
 
-		if (name->schema.hasData() && name->schema != constraintName.schema)
-			continue;
+		if (name)
+		{
+			fb_utils::exact_name(TRG.RDB$RELATION_NAME);
+
+			if (name->object != TRG.RDB$RELATION_NAME ||
+				(name->schema.hasData() && name->schema != constraintName.schema))
+			{
+				continue;
+			}
+		}
 
 		// Use print_blob to print the blob
 		first = false;
 
-		isqlGlob.printf("CONSTRAINT %s:%s  ", IUTILS_name_to_string(constraintName.object).c_str(), NEWLINE);
+		if (name)
+			isqlGlob.printf("CONSTRAINT %s:%s  ", IUTILS_name_to_string(constraintName.object).c_str(), NEWLINE);
+		else
+		{
+			const QualifiedMetaString relationName(TRG.RDB$RELATION_NAME, TRG.RDB$SCHEMA_NAME);
+			isqlGlob.printf("CONSTRAINT %s ON %s:%s  ", IUTILS_name_to_string(constraintName.object).c_str(),
+				IUTILS_name_to_string(relationName).c_str(), NEWLINE);
+		}
 
 		if (!TRG.RDB$TRIGGER_SOURCE.NULL)
 			SHOW_print_metadata_text_blob (isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
@@ -2852,6 +2868,41 @@ static processing_state show_check(const std::optional<QualifiedMetaString>& nam
 		ISQL_errmsg(fbStatus);
 		return ps_ERR;
 	END_ERROR
+
+	// No table of that name has checks: the name may be a check constraint's - CORE-5190.
+
+	if (first && name)
+	{
+		FOR FIRST 1 TRG IN RDB$TRIGGERS CROSS
+			CHK IN RDB$CHECK_CONSTRAINTS WITH
+			TRG.RDB$TRIGGER_TYPE EQ 1 AND
+			TRG.RDB$SCHEMA_NAME EQUIV CHK.RDB$SCHEMA_NAME AND
+			TRG.RDB$TRIGGER_NAME EQ CHK.RDB$TRIGGER_NAME AND
+			TRG.RDB$SYSTEM_FLAG EQ int(fb_sysflag_check_constraint) AND
+			CHK.RDB$CONSTRAINT_NAME EQ name->object.c_str()
+			SORTED BY CHK.RDB$SCHEMA_NAME
+		{
+			const QualifiedMetaString constraintName(CHK.RDB$CONSTRAINT_NAME, CHK.RDB$SCHEMA_NAME);
+
+			if (name->schema.hasData() && name->schema != constraintName.schema)
+				continue;
+
+			first = false;
+
+			const QualifiedMetaString relationName(TRG.RDB$RELATION_NAME, TRG.RDB$SCHEMA_NAME);
+			isqlGlob.printf("CONSTRAINT %s ON %s:%s  ", IUTILS_name_to_string(constraintName.object).c_str(),
+				IUTILS_name_to_string(relationName).c_str(), NEWLINE);
+
+			if (!TRG.RDB$TRIGGER_SOURCE.NULL)
+				SHOW_print_metadata_text_blob (isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+			isqlGlob.printf(NEWLINE);
+		}
+		END_FOR
+		ON_ERROR
+			ISQL_errmsg(fbStatus);
+			return ps_ERR;
+		END_ERROR
+	}
 
 	if (first)
 		return (OBJECT_NOT_FOUND);

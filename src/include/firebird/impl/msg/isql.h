@@ -213,3 +213,4 @@ FB_IMPL_MSG_SYMBOL(ISQL, 213, NO_CONSTANT, "There are no constant @1 in this dat
 FB_IMPL_MSG_SYMBOL(ISQL, 214, NO_TABLESPACE, "There is no tablespace @1 in this database")
 FB_IMPL_MSG_SYMBOL(ISQL, 215, NO_TABLESPACES, "There are no tablespaces in this database")
 FB_IMPL_MSG_SYMBOL(ISQL, 216, MSG_TABLESPACES, "Tablespaces:")
+FB_IMPL_MSG_SYMBOL(ISQL, 217, NO_CHECKS, "There are no check constraints in this database")
