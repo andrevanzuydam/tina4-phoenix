@@ -894,7 +894,10 @@ void beforeDeleteRelationField(thread_db* tdbb, Record* record)
 			 DEP.RDB$DEPENDENT_TYPE = obj_trigger AND
 			 DEP.RDB$DEPENDED_ON_TYPE = obj_relation AND
 			 CHK.RDB$SCHEMA_NAME = DEP.RDB$DEPENDENT_SCHEMA_NAME AND
-			 CHK.RDB$TRIGGER_NAME = DEP.RDB$DEPENDENT_NAME
+			 CHK.RDB$TRIGGER_NAME = DEP.RDB$DEPENDENT_NAME AND
+			 // only the constraint whose check trigger reads the dropped field
+			 CHK.RDB$SCHEMA_NAME = RCL.RDB$SCHEMA_NAME AND
+			 CHK.RDB$CONSTRAINT_NAME = RCL.RDB$CONSTRAINT_NAME
 	{
 		static const CachedRequestId request4CacheId;
 		AutoCacheRequest request4(tdbb, request4CacheId);
