@@ -45,6 +45,7 @@
 
 #include "firebird.h"
 #include <cmath>
+#include <sstream>
 #include <stdio.h>
 #include "../jrd/intl.h"
 #include <stdlib.h>
@@ -425,6 +426,7 @@ static void do_isql();
 static processing_state drop_db();
 static processing_state edit(const TEXT*);
 static processing_state end_trans();
+static bool isTransactionEnd(const std::string&);
 static processing_state escape(const TEXT*);
 static processing_state execSetDebugCommand();
 static processing_state frontend(const std::string&);
@@ -4325,16 +4327,23 @@ static void do_isql()
 
 		if (!isqlGlob.global_Db_name[0] && (ret == CONT))
 		{
-			if (!Quiet)
-			{
-				IUTILS_msg_get(NO_DB, errbuf);
-				STDERROUT(errbuf);
-			}
-
-			if (!Interactive && setValues.BailOnError)
-				ret = FAIL;
-			else
+			// A COMMIT or ROLLBACK has nothing to end without a database (as after DROP DATABASE):
+			// skip it instead of stopping a script under BAIL - CORE-5272.
+			if (isTransactionEnd(FrontendLexer::stripComments(statement.withoutSemicolon)))
 				ret = SKIP;
+			else
+			{
+				// Under BAIL the script stops here, so say why even when quiet.
+				const bool bail = !Interactive && setValues.BailOnError;
+
+				if (!Quiet || bail)
+				{
+					IUTILS_msg_get(NO_DB, errbuf);
+					STDERROUT(errbuf);
+				}
+
+				ret = bail ? FAIL : SKIP;
+			}
 		}
 
 		switch (ret)
@@ -4625,6 +4634,41 @@ static processing_state edit(const TEXT* file)
 	return rc;
 }
 
+
+// Is the statement a plain COMMIT or ROLLBACK, with optional WORK and RETAIN?
+static bool isTransactionEnd(const std::string& statement)
+{
+	std::istringstream words(statement);
+	std::string word;
+	const auto upper = [](std::string& w) {
+		for (auto& c : w)
+			c = toupper(static_cast<unsigned char>(c));
+	};
+
+	if (!(words >> word))
+		return false;
+
+	upper(word);
+
+	if (word != "COMMIT" && word != "ROLLBACK")
+		return false;
+
+	bool work = false, retain = false;
+
+	while (words >> word)
+	{
+		upper(word);
+
+		if (!work && !retain && word == "WORK")
+			work = true;
+		else if (!retain && word == "RETAIN")
+			retain = true;
+		else
+			return false;
+	}
+
+	return true;
+}
 
 static processing_state end_trans()
 {
