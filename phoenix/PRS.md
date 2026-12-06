@@ -70,6 +70,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`isql -x` declares TYPE OF COLUMN on a view too early](fixes/isql-type-of-view-column.md) | #6862 | `fix/isql-type-of-view-column` (`6e5d31f561`) | queued | isql extract subset (105 run) matches master apart from core_6038, a flake (firebird.log Srp shutdown lines; passed 2/2 rerun alone) | - | drafted in [PR.md](fixes/isql-type-of-view-column/PR.md) | **proving** - tests 6/6 (0/6 master) |
 | [DROP TABLE / VIEW leave their default security class](fixes/drop-relation-default-class.md) | #6868 | `fix/drop-relation-default-class` (`110de2c617`) | queued | security/DROP subset (719) running | - | drafted in [PR.md](fixes/drop-relation-default-class/PR.md) | **proving** - tests 5/5 (1/5 master) |
 | [`isql -x` writes ALTER CHARACTER SET before its collation](fixes/isql-collations-before-charsets.md) | #7315 | `fix/isql-collations-before-charsets` (`205ef8f02f`) | queued | isql extract subset (105 run) matches master apart from core_6038, the same order-dependent flake (passed 2/2 alone) | - | drafted in [PR.md](fixes/isql-collations-before-charsets/PR.md) | **proving** - tests 3/3 (1/3 master) |
+| [RDB$ERROR fails after an error inside EXECUTE STATEMENT](fixes/es-error-charset.md) | #7307 | `fix/es-error-charset` (`bfd04a6f17`) | queued | ES / RDB$ERROR subset (227) running | - | drafted in [PR.md](fixes/es-error-charset/PR.md) | **proving** - tests 6/6 (5/6 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
