@@ -1137,6 +1137,19 @@ static SecurityClass::flags_t squeeze_acl(Acl& acl, const QualifiedName& user, S
 						hit = false;
 					break;
 
+				case id_package:
+					// A package grantee (GRANT ... TO PACKAGE) - CORE-5280.
+					if (user_type != obj_package_header)
+						hit = false;
+
+					if (check_string(a, user.schema))
+						hit = false;
+					a += *a + 1;
+
+					if (check_string(a, user.object))
+						hit = false;
+					break;
+
 				case id_function:
 					if (user_type != obj_udf)
 						hit = false;
