@@ -65,6 +65,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [nbackup header gives a dead e-mail address](fixes/nbackup-header-email.md) | #6470 | `fix/nbackup-header-email` (`2c5d244e80`) | queued | nbackup subset (10 run) matches master | - | drafted in [PR.md](fixes/nbackup-header-email/PR.md) | **proving** - tests 5/5 (3/5 master) |
 | [UPDATE through a view WITH CHECK OPTION needs every column granted](fixes/view-trigger-column-grant.md) | #6491 | `fix/view-trigger-column-grant` (`4e483868eb`) | queued | view/grant subset (26 run) and every "no permission" test (54 run) match master | - | drafted in [PR.md](fixes/view-trigger-column-grant/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 | [TYPE OF COLUMN on a view keeps a deleted domain](fixes/type-of-view-column-source.md) | #6499, #6500 | `fix/type-of-view-column-source` (`7f9470ad7d`) | queued | TYPE OF / ALTER subset (277) running | - | drafted in [PR.md](fixes/type-of-view-column-source/PR.md) | **proving** - tests 5/5 (1/5 master, 3 crashes) |
+| [`isql -x` loses an external routine's hex body](fixes/isql-external-body-hex.md) | #6535 | `fix/isql-external-body-hex` (`9d698eb7e1`) | queued | isql extract subset (112) running | - | drafted in [PR.md](fixes/isql-external-body-hex/PR.md) | **proving** - tests 6/6 (4/6 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
