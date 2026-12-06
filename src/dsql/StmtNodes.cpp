@@ -8600,6 +8600,8 @@ void MergeNode::genBlr(DsqlCompilerScratch* dsqlScratch)
 		if (notMatched->overrideClause.has_value())
 			dsqlScratch->appendUChar(UCHAR(notMatched->overrideClause.value()));
 
+		dsqlScratch->putBlrMarkers(MARK_MERGE);
+
 		GEN_expr(dsqlScratch, notMatched->storeRelation);
 
 		dsqlScratch->appendUChar(blr_begin);
@@ -10733,7 +10735,9 @@ const StmtNode* StoreNode::store(thread_db* tdbb, Request* request, WhichTrigger
 		case Request::req_evaluate:
 			if (!(marks & MARK_AVOID_COUNTERS))
 			{
-				if (!nodeIs<ForNode>(parentStmt))
+				// A MERGE's INSERT isn't the body of its FOR but is counted with the MERGE's
+				// other rows: the FOR resets the counters when it opens.
+				if (!nodeIs<ForNode>(parentStmt) && !(marks & MARK_MERGE))
 					request->req_records_affected.clear();
 
 				request->req_records_affected.bumpModified(false);
