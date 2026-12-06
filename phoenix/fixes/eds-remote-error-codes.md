@@ -12,6 +12,6 @@
 - attach to a missing file (the OS error)
 - unchanged: a prepare error and a fetch error keep all their codes and messages
 - [red 2/3](eds-remote-error-codes/red-2026-12-06.md) on upstream `36fcb9c344`, [green 3/3](eds-remote-error-codes/green-2026-12-06.md)
-- firebird-qa: EXECUTE STATEMENT subset, see PRS.md
+- firebird-qa: the 227 ES tests (216 run) fail the same as master plus core_2140 (base drift from 36fcb9c344)
 
 **Branch.** `fix/eds-remote-error-codes` (`067dfa3ade`), PR text in [PR.md](eds-remote-error-codes/PR.md), not posted.
