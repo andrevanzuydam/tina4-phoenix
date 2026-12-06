@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #6197.
+Fixes #6197. Also fixes #8984 (ALTER TRIGGER of a missing trigger reported "Column unknown NEW.DUMMY"; now "Trigger ... not found").
 
 `CreateAlterTriggerNode::checkPermission` raises "not found" only when it couldn't find a trigger type; when ALTER TRIGGER gives the type itself, a missing trigger goes unnoticed and its body is compiled without OLD/NEW, failing with "Column unknown".
 
