@@ -29,3 +29,7 @@ The first #8385 test granted CREATE DATABASE to TMP_BOSS and dropped the user wi
 ## Guard added: empty subset lists (2026-12-06)
 
 A subset list built with `--include='*_test.py'` came out empty for #9103 (its tests are named `test_*.py`), and an empty list makes qa.sh run the whole suite. The run was stopped within a minute. The subset template (`dec-sub.sh`, copied for every subset) now refuses an empty list, and lists are built with `--include='*.py'`.
+
+## Coverage note: subset lists (2026-12-06)
+
+Every subset list built today with `grep ... --include='*_test.py'` matched only `tests/bugs/*_test.py`; firebird-qa's functional tests are named `test_*.py` and were left out. The counts in the PR drafts ("of the N tests ... M run") are accurate for what ran, but the coverage is the bugs suite only. Each fix's full-suite run (QA_RESULT) covers the functional tests; until it's in, "matches master" means the bugs-suite subset. Lists built from now on use `--include='*.py'`.
