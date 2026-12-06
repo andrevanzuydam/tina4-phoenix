@@ -21,3 +21,7 @@ core_6038 diffs firebird.log across its run. In the 112-test isql extract subset
 ## Hang noted: core_2668 (2026-12-06, #6868 subset)
 
 core_2668 force-shuts the database while an isql holds a lock and an EXECUTE STATEMENT ON EXTERNAL waits. In the 719-test subset on `fix/drop-relation-default-class` the service shutdown never returned (isql idle 12 minutes, pytest's signal timeout can't interrupt the service call). Run alone it passes in about 6 s on both upstream (sd-base) and the fix. It also failed once before on dvc-fix. Treat a stall there as the test, and keep it out of long subset lists; the subset was rerun without it.
+
+## Residue noted: RDB$DB_CREATORS (2026-12-06)
+
+The first #8385 test granted CREATE DATABASE to TMP_BOSS and dropped the user without revoking it; the grant stays in the engine's security database and `isql -x` lists it, so core_4122 failed on sd-base, cdl-fix and cdl-qa. Revoked on all three; the test revokes before DROP USER now. Any fix test that grants database-level privileges must revoke them.

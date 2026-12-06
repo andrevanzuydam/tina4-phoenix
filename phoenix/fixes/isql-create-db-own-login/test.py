@@ -44,7 +44,7 @@ def main():
                 m = re.search(r"^U\s+(\S+)", r.stdout, re.M)
                 got = m.group(1) if m else " ".join(r.stderr.split())[:100]
                 cases.append((name, got == want, got))
-            subprocess.run([ISQL, "-q", "-user", "SYSDBA", "-password", "masterkey", base], input="drop user tmp_boss;\ncommit;\n",
+            subprocess.run([ISQL, "-q", "-user", "SYSDBA", "-password", "masterkey", base], input="revoke create database from user tmp_boss;\ndrop user tmp_boss;\ncommit;\n",
                            capture_output=True, text=True, env=ENV)
     finally:
         subprocess.run([str(QA), "stop", str(ROOT)], capture_output=True)

@@ -13,7 +13,7 @@ Fixes #8385.
 
 3 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-create-db-own-login)) through the server, reading CURRENT_USER in the new database: the statement's TMP_BOSS wins over a command-line SYSDBA; with no USER in the statement the command-line SYSDBA is used; with no command line the statement's user. On master the first fails; with the change all 3 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 62 tests with CREATE DATABASE, 59 run; they fail the same tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

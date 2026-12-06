@@ -12,6 +12,6 @@
 - command line SYSDBA, statement `user tmp_boss password '123'`: TMP_BOSS
 - unchanged: command line SYSDBA and no USER in the statement: SYSDBA; no command line: TMP_BOSS
 - [red 2/3](isql-create-db-own-login/red-2026-12-06.md) on upstream `36fcb9c344`, [green 3/3](isql-create-db-own-login/green-2026-12-06.md)
-- firebird-qa: CREATE DATABASE subset, see PRS.md
+- firebird-qa: the 62 CREATE DATABASE tests (59 run) match master. core_4122 first failed with an extra GRANT: this test's `grant create database to tmp_boss` stayed in RDB$DB_CREATORS after DROP USER. The test now revokes it; core_4122 passes
 
 **Branch.** `fix/isql-create-db-own-login` (`cdbf38e1a0`), PR text in [PR.md](isql-create-db-own-login/PR.md), not posted.
