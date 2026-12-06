@@ -13,7 +13,7 @@ gsec took every argument starting with '?' as a help request, so `-pw ??` showed
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/gsec-question-mark-password)) through the server: `-pw ??` and `-pw ?abc` set passwords that log in, a plain password as before, and `gsec ?` / `gsec -?` still print the usage. On master 2 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 5 tests that use gsec pass with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

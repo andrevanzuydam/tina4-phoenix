@@ -13,7 +13,7 @@ grant.epp merges a relation's ACL entries per grantee (`squeeze_acl`) using `che
 
 6 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/acl-name-case)) through the server: P1 and "p1", JOE and "joe" each update the column granted to them, and each is still refused the other's column. On master 2 fail; with the change all 6 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 147 tests with GRANT, REVOKE, permission errors or ACLs, 139 run; they fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

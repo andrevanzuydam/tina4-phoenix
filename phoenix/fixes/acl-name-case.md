@@ -12,6 +12,6 @@
 - P1 and "p1" each update their column; JOE and "joe" each update their column
 - still refused: JOE on N2, "joe" on N1 (now at column level, as it should be)
 - [red 4/6](acl-name-case/red-2026-12-06.md) on upstream `36fcb9c344`, [green 6/6](acl-name-case/green-2026-12-06.md)
-- firebird-qa: GRANT / REVOKE / permission subset, see PRS.md
+- firebird-qa: the 147 GRANT / permission tests (139 run) fail the same 5 as master
 
 **Branch.** `fix/acl-name-case` (`39a051a916`), PR text in [PR.md](acl-name-case/PR.md), not posted.
