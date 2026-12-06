@@ -623,6 +623,7 @@ ULONG IntlUtil::toLower(Firebird::CharSet* cs, ULONG srcLen, const UCHAR* src, U
 ULONG IntlUtil::toUpper(Firebird::CharSet* cs, ULONG srcLen, const UCHAR* src, ULONG dstLen, UCHAR* dst,
 	const ULONG* exceptions)
 {
+	const ULONG origSrcLen = srcLen;
 	const ULONG utf16_length = cs->getConvToUnicode().convertLength(srcLen);
 	Firebird::HalfStaticArray<UCHAR, BUFFER_SMALL> utf16_str;
 	UCHAR* utf16_ptr;
@@ -642,7 +643,50 @@ ULONG IntlUtil::toUpper(Firebird::CharSet* cs, ULONG srcLen, const UCHAR* src, U
 		exceptions);
 
 	// convert to original character set
-	return cs->getConvFromUnicode().convert(srcLen, upper_str.begin(), dstLen, dst);
+	try
+	{
+		return cs->getConvFromUnicode().convert(srcLen, upper_str.begin(), dstLen, dst);
+	}
+	catch (const Firebird::status_exception&)
+	{
+		// A character whose upper case the character set doesn't have stays as it is, as one
+		// without an upper case does: WIN1252 0x83 (f with hook) has U+0191 as upper case,
+		// which WIN1252 lacks - CORE-5202. The intermediate may have been dst, so the
+		// original is converted again from src.
+		Firebird::HalfStaticArray<UCHAR, BUFFER_SMALL> orig_str;
+		const ULONG origLen = cs->getConvToUnicode().convert(origSrcLen, src, utf16_length,
+			orig_str.getBuffer(utf16_length));
+
+		if (origLen != srcLen)
+			throw;
+
+		USHORT* const upper = reinterpret_cast<USHORT*>(upper_str.begin());
+		const USHORT* const orig = reinterpret_cast<const USHORT*>(orig_str.begin());
+		bool changed = false;
+
+		for (ULONG i = 0; i < srcLen / sizeof(USHORT); ++i)
+		{
+			if (upper[i] == orig[i] || (upper[i] >= 0xD800 && upper[i] <= 0xDFFF))
+				continue;
+
+			UCHAR one[sizeof(ULONG) * 2];
+
+			try
+			{
+				cs->getConvFromUnicode().convert(sizeof(USHORT), &upper[i], sizeof(one), one);
+			}
+			catch (const Firebird::status_exception&)
+			{
+				upper[i] = orig[i];
+				changed = true;
+			}
+		}
+
+		if (!changed)
+			throw;
+
+		return cs->getConvFromUnicode().convert(srcLen, upper_str.begin(), dstLen, dst);
+	}
 }
 
 
