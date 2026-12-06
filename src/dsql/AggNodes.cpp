@@ -570,7 +570,13 @@ dsc* AggNode::execute(thread_db* tdbb, Request* request) const
 			else
 				desc.dsc_address = data + (IPTR) asb->desc.dsc_address;
 
-			aggPass(tdbb, request, &desc);
+			// A value read back from the sort has its column's byte length: cut a multi-byte
+			// CHAR to its characters, as a value read from a record is - #8811.
+			dsc itemDesc = desc;
+			if (itemDesc.dsc_dtype == dtype_text)
+				INTL_adjust_text_descriptor(tdbb, &itemDesc);
+
+			aggPass(tdbb, request, &itemDesc);
 		}
 	}
 
