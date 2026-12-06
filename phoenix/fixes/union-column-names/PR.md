@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #6182.
+Fixes #6182. Also fixes #8543 (isql shows blank or second-SELECT names for unaliased UNION columns; with the change all are CONSTANT, measured with its two queries).
 
 `DsqlMapNode::setParameterName` names a UNION's columns only for a few node kinds (aggregates, aliases, literals, DB_KEY, derived fields, fields). Functions, CAST, arithmetic, concatenation, COALESCE, CASE and subqueries get an empty name and alias, though alone they're described as RDB$GET_CONTEXT, UPPER, CAST, ADD, ...
 
