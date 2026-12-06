@@ -4130,12 +4130,15 @@ void CreateAlterTriggerNode::checkPermission(thread_db* tdbb)
 	{
 		AutoRequest requestHandle;
 		auto* metaTransaction = tdbb->getAttachment()->getMetaTransaction(tdbb);
+		bool found = false;
 
 		FOR (REQUEST_HANDLE requestHandle TRANSACTION_HANDLE metaTransaction)
 			TRG IN RDB$TRIGGERS
 			WITH TRG.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
 				 TRG.RDB$TRIGGER_NAME EQ name.object.c_str()
 		{
+			found = true;
+
 			if (!type.has_value() && !TRG.RDB$TRIGGER_TYPE.NULL)
 				type = TRG.RDB$TRIGGER_TYPE;
 
@@ -4144,7 +4147,9 @@ void CreateAlterTriggerNode::checkPermission(thread_db* tdbb)
 		}
 		END_FOR
 
-		if (!type.has_value())
+		// An ALTER that gives the trigger type must still find the trigger, before its body is
+		// compiled without the table's OLD and NEW contexts ("Column unknown") - CORE-5941.
+		if (!found || !type.has_value())
 			status_exception::raise(Arg::Gds(isc_dyn_trig_not_found) << name.toQuotedString());
 	}
 
