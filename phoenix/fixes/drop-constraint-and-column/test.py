@@ -5,6 +5,7 @@
 Uses the tree's own isql, embedded, a fresh database per case. Constraint drops are carried out after the
 other clauses, and dropping the column already removes a CHECK or UNIQUE constraint on it, so the statement
 failed with "CONSTRAINT ... does not exist". A constraint that never existed must still be refused.
+(That dropping a column keeps CHECKs on other columns is fix/drop-column-check-cleanup's test.)
 Exit code = failed cases.
 """
 import os
@@ -31,8 +32,6 @@ CASES = [
      "alter table t drop constraint u_foo, drop foo;", None, "0/0"),
     ("unique-reversed-order", "create table t (abc int not null, foo int, constraint u_foo unique (foo));",
      "alter table t drop foo, drop constraint u_foo;", None, "0/0"),
-    ("check-keeps-other", "create table t (abc int not null, foo int, constraint c_foo check (foo > 0), constraint c_abc check (abc > 0));",
-     "alter table t drop constraint c_foo, drop foo;", None, "0/1"),
     ("fk-on-column", "create table p (id int not null primary key);\ncreate table t (abc int, foo int, constraint fk_foo foreign key (foo) references p (id));",
      "alter table t drop constraint fk_foo, drop foo;", None, "0/0"),
     ("data-kept", "create table t (abc int not null, foo int, constraint u_foo unique (foo));\ninsert into t values (1, 1);",

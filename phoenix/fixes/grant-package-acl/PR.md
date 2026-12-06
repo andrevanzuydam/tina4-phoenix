@@ -15,7 +15,7 @@ The change: `squeeze_acl` handles `id_package` like `id_procedure` (grantee type
 
 11 checks, embedded ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/grant-package-acl)): the issue's column grant succeeds and the package keeps its access; a second package, a later user grant, REVOKE from one package leaves the other. On master the process aborts at the column grant; with the change all 11 pass.
 
-firebird-qa: SUBSET_PR. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 197 tests with GRANT, REVOKE or packages fail the same tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

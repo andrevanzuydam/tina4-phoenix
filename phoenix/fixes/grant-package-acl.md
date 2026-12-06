@@ -13,6 +13,6 @@
 - a grant to a second package, a grant to a user afterwards, the first package still reads
 - REVOKE from the package denies it; the other package is unaffected; RDB$USER_PRIVILEGES lists the remaining package grant
 - red: the process aborts at the column grant on upstream `36fcb9c344`; [green 11/11](grant-package-acl/green-2026-12-06.md)
-- firebird-qa: SUBSET_RESULT
+- firebird-qa: the 197 tests with GRANT, REVOKE or packages fail the same 4 as master
 
 **Branch.** `fix/grant-package-acl` (`80d6601d79`), PR text in [PR.md](grant-package-acl/PR.md), not posted.
