@@ -219,13 +219,15 @@ int EXTRACT_ddl(LegacyTables flag, const QualifiedMetaString& tabname)
 		list_foreign();
 		list_views();
 		list_exceptions();
-		list_functions_ods12_bodies(getDefaultCharSetForSchema);
-		list_procedure_bodies(getDefaultCharSetForSchema);
-		list_package_bodies();
 		listDomainConstraints();
 		list_check();
 		listRelationComputed(flag, getDefaultCharSetForSchema);
 		list_all_triggers();
+		// Routine bodies go after the triggers: a body may insert into a view that only its
+		// triggers make updatable, and everything before needs only the headers - CORE-4779.
+		list_functions_ods12_bodies(getDefaultCharSetForSchema);
+		list_procedure_bodies(getDefaultCharSetForSchema);
+		list_package_bodies();
 		list_all_grants(true, isqlGlob.global_Term);
 		SHOW_maps(true, std::nullopt);
 		SHOW_comments(false); // Let's make this an option later.
