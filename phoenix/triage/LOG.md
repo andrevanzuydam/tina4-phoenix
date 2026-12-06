@@ -104,7 +104,7 @@ Open bugs from #2264 to #2841, oldest first, same master `9ee1900666`, embedded.
 | [#2472](https://github.com/FirebirdSQL/firebird/issues/2472) isql -x and dependent computed fields | 2008 | **Fixed** - created as `COMPUTED BY (NULL)`, real expression set after all tables; the script replays. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/2472#issuecomment-7436524814) |
 | [#2709](https://github.com/FirebirdSQL/firebird/issues/2709) BUGCHECK on the second COMMIT of failed DDL | 2009 | **Can't reproduce** - the FK across charsets commits, no bugcheck. | [Close-out posted](https://github.com/FirebirdSQL/firebird/issues/2709#issuecomment-7436525156) |
 | [#2827](https://github.com/FirebirdSQL/firebird/issues/2827) isql -x semicolon and line comment | 2009 | **Still there, and wider** - views, procedures, functions, triggers, packages, CHECKs. | **Fixed** on `fix/isql-extract-line-comment` |
-| [#2667](https://github.com/FirebirdSQL/firebird/issues/2667), [#2679](https://github.com/FirebirdSQL/firebird/issues/2679), [#2752](https://github.com/FirebirdSQL/firebird/issues/2752), [#2841](https://github.com/FirebirdSQL/firebird/issues/2841) | 2008-09 | Not checked yet: #2667 (gen_id in a derived table evaluated per reference), #2679 needs the attached backup, #2752 (trigger state through nested views), #2841 (ROW_COUNT after EXECUTE STATEMENT - hvlad unsure it should). | Next batch |
+| [#2667](https://github.com/FirebirdSQL/firebird/issues/2667), [#2679](https://github.com/FirebirdSQL/firebird/issues/2679), [#2752](https://github.com/FirebirdSQL/firebird/issues/2752), [#2841](https://github.com/FirebirdSQL/firebird/issues/2841) | 2008-09 | Checked 2026-12-06 (batch 17): #2667 fixed on `fix/derived-volatile-column`; #2752 fixed on master; #2841 a design question; #2679 needs the attached backup. | See batch 17 |
 
 ## Batch 7 (2026-12-05)
 
@@ -266,4 +266,17 @@ Open bugs #5311 onwards, master `9ee1900666` embedded (`num-base`), fixes cut fr
 | [#5679](https://github.com/FirebirdSQL/firebird/issues/5679) Trailing CR compares differently with an index | 2016 | **Still there** - `c1 <= 'C1#'` finds rows 1,4 natural, 1 through the index: index keys drop trailing blanks, so CR sorts after them. | firebird-devel - key format |
 | [#5483](https://github.com/FirebirdSQL/firebird/issues/5483) UPPER of WIN1252 0x83 | 2016 | **Still there** - "Cannot transliterate character between character sets"; LOWER works. | Fix candidate |
 | [#5578](https://github.com/FirebirdSQL/firebird/issues/5578) CASE of string literals gives CHAR | 2016 | dyemanov: the standard's result-type rules. | Leave |
+
+## Batch 17 (2026-12-06) - oldest open first
+
+The issues left "not checked" or "fix candidate" in earlier batches, oldest first. Master `9ee1900666` embedded (`num-base`), fixes cut from upstream `36fcb9c344`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#2667](https://github.com/FirebirdSQL/firebird/issues/2667) GEN_ID in a derived table | 2009 | **Still there, wrong results** - `select f, f` gives 2 and 1; also NEXT VALUE, RAND, GEN_UUID, CTEs; `where mod(f, 2) = 0` returns odd values. | **Fixed** on `fix/derived-volatile-column` |
+| [#2752](https://github.com/FirebirdSQL/firebird/issues/2752) Trigger shows active, works inactive | 2009 | **Fixed** - after the failed COMMIT and ROLLBACK, all four triggers are active and T1_BU fires (F12 = 'F11 = 2'). The COMMIT error names the column `<unknown>` (in UNREPORTED.md). | Close-out to draft |
+| [#2841](https://github.com/FirebirdSQL/firebird/issues/2841) ROW_COUNT after EXECUTE STATEMENT | 2009 | Still 0; hvlad: not sure a dynamic statement should set it, use EXECUTE BLOCK. A design question. | firebird-devel |
+| [#5031](https://github.com/FirebirdSQL/firebird/issues/5031) CHECK OPTION depends on the select list | 2015 | **Still there, wrong results** - a view of `n1` only refuses `n1 - 1` then `n1 + 1`, which a view of `id, n1` accepts. The check trigger finds the base row by matching OLD's view columns, so with `n1` alone it also checks other rows with the same `n1`. Matching by `OLD.RDB$DB_KEY` doesn't work: in the system trigger it isn't the base row's key (tried, violations then passed). asfernandes assigned. | Design-heavy - the check trigger needs the base row's identity |
+| [#5036](https://github.com/FirebirdSQL/firebird/issues/5036) UTF8 column to fewer bytes of NONE | 2015 | **Still there, data lost** - the ALTER is accepted, then a 16-byte row can't be read. | **Fixed** on `fix/charset-none-capacity` |
+| [#5078](https://github.com/FirebirdSQL/firebird/issues/5078) `isql -x` and a procedure writing to a trigger-updatable view | 2015 | **Still there** - the script fails: "cannot update read-only view". | **Fixed** on `fix/isql-extract-bodies-after-triggers` |
 
