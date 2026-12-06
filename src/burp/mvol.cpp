@@ -1501,6 +1501,11 @@ static DESC next_volume( DESC handle, ULONG mode, bool full_buffer)
 {
 	BurpGlobals* tdgbl = BurpGlobals::getSpecific();
 
+	// A restore from stdin has no next volume: the end of the pipe is the end of the backup.
+	// Asking for another file would read the name from that same stdin - #9187.
+	if (tdgbl->stdIoMode && mode == MODE_READ)
+		BURP_error(50, true);	// msg 50 unexpected end of file on backup file
+
 	// We must close the old handle before the user inserts
 	// another tape, or something.
 
