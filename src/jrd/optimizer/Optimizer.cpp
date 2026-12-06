@@ -3721,6 +3721,10 @@ ValueExprNode* Optimizer::optimizeLikeSimilar(ComparativeBoolNode* cmpNode)
 		patternCanonicalLen = matchTextType->canonical(p_count, p,
 			patternCanonicalLen, patternCanonical.getBuffer(patternCanonicalLen));
 
+		// The buffer was sized from the byte length; walk only what canonical() wrote,
+		// or a pattern of multi-byte characters runs past its last character - #8359.
+		patternCanonical.shrink(patternCanonicalLen);
+
 		for (const UCHAR* patternPtr = patternCanonical.begin(); patternPtr < patternCanonical.end(); )
 		{
 			// if there are escape characters, skip past them and don't treat the next char as a wildcard
