@@ -4,8 +4,8 @@
 
 Uses the tree's own isql, embedded. A parameter declared TYPE OF COLUMN V.C copies V.C's RDB$FIELD_SOURCE.
 When V.C's source changed - the procedure under the view got a domain, or the table under the view had its
-column moved to a domain - the view's column followed but the parameter kept the old implicit domain
-(RDB$n), which the change deleted. The procedure then crashed the engine from a new connection. Each case
+column moved to a domain, or the view was altered (#6500) - the view's column followed but the parameter
+kept the old implicit domain (RDB$n), which the change (or the next ALTER of the procedure) deleted. The procedure then crashed the engine from a new connection. Each case
 checks every TYPE OF COLUMN source exists and the procedure or function runs in a new connection.
 Exit code = failed cases.
 """
@@ -67,6 +67,18 @@ commit;
 alter table t alter c type dtext;
 commit;
 """, "select f('x') from rdb$database", "got x"),
+    ("6500-view-altered-then-procedure", """
+set term ^;
+create procedure gl_user returns (id integer, unev varchar(30)) as begin suspend; end^
+create view v (id, unev) as select id, unev from gl_user^
+create procedure q returns (x type of column v.id, y type of column v.unev) as begin x = 7; suspend; end^
+commit^
+create or alter view v (id, unev) as select 1, cast('a' as varchar(30)) from rdb$database^
+commit^
+create or alter procedure gl_user returns (id integer, unev varchar(30)) as begin id = 1; suspend; end^
+commit^
+set term ;^
+""", "select x from q", "7"),
     # unchanged: TYPE OF COLUMN on the table itself
     ("table-column-itself", """
 create domain dtext as varchar(20);
