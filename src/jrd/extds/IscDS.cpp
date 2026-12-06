@@ -76,12 +76,24 @@ void IscProvider::getRemoteError(const FbStatusVector* status, string& err) cons
 
 	while (p < end - 1)
 	{
-		const ISC_STATUS code = *p ? p[1] : 0;
+		// Only a gds argument carries an error code; SQLSTATE and OS error arguments
+		// would print a pointer or an errno as one - #8257.
+		while (p < end - 1 && *p == isc_arg_sql_state)
+			p += 2;
+
+		if (p >= end - 1)
+			break;
+
+		const bool gds = (*p == isc_arg_gds);
+		const ISC_STATUS code = gds ? p[1] : 0;
 		if (!m_api.interpret(buff, sizeof(buff), &p))
 			break;
 
 		string rem_err;
-		rem_err.printf("%lu : %s\n", code, buff);
+		if (gds)
+			rem_err.printf("%lu : %s\n", code, buff);
+		else
+			rem_err.printf("%s\n", buff);
 		err += rem_err;
 	}
 }
