@@ -3705,7 +3705,9 @@ SINT64 CVT_get_int64(const dsc* desc, SSHORT scale, DecimalStatus decSt, ErrorFu
 		   of the significant (sometimes miscalled "mantissa") of the
 		   double, and thus will have no effect on the sum. */
 
-		if (d < (double) QUAD_MIN_real || (double) QUAD_MAX_real < d)
+		// (double) QUAD_MAX_real rounds up to 2^63, which no SINT64 holds: a value equal to it
+		// must fail too, or the cast is undefined (INT64_MIN on x86, saturated on ARM) - #8959.
+		if (d < (double) QUAD_MIN_real || d >= -(double) QUAD_MIN_real)
 			err(Arg::Gds(isc_arith_except) << Arg::Gds(isc_numeric_out_of_range));
 
 		return (SINT64) d;
