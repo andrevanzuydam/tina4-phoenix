@@ -3770,7 +3770,14 @@ const StmtNode* EraseNode::erase(thread_db* tdbb, Request* request, WhichTrigger
 			impure->sta_state = 0;
 
 			if (!(marks & MARK_AVOID_COUNTERS))
+			{
+				// A positioned DELETE (WHERE CURRENT OF) has no FOR of its own to reset the
+				// counters, so it starts its own count - CORE-5803.
+				if (marks & StmtNode::MARK_POSITIONED)
+					request->req_records_affected.clear();
+
 				request->req_records_affected.bumpModified(false);
+			}
 
 			if (!statement)
 				break;
@@ -9521,7 +9528,14 @@ const StmtNode* ModifyNode::modify(thread_db* tdbb, Request* request, WhichTrigg
 	{
 		case Request::req_evaluate:
 			if (!(marks & MARK_AVOID_COUNTERS))
+			{
+				// A positioned UPDATE (WHERE CURRENT OF) has no FOR of its own to reset the
+				// counters, so it starts its own count - CORE-5803.
+				if (marks & StmtNode::MARK_POSITIONED)
+					request->req_records_affected.clear();
+
 				request->req_records_affected.bumpModified(false);
+			}
 
 			if (relation && impure->sta_state == 0 && forNode && forNode->isWriteLockMode(request))
 				request->req_operation = Request::req_return;
