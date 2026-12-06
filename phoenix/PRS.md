@@ -90,8 +90,9 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [LIST(DISTINCT) pads a multi-byte CHAR](fixes/list-distinct-char-padding.md) | #8811 | `fix/list-distinct-char-padding` (`19ccc64f96`) | queued | LIST / DISTINCT subset (172 run) matches master | - | drafted in [PR.md](fixes/list-distinct-char-padding/PR.md) | **proving** - tests 8/8 (6/8 master) |
 | [DOUBLE -> BIGINT at 2^63 flips sign](fixes/double-to-bigint-range.md) | #8959 | `fix/double-to-bigint-range` (`152ba040fc`) | queued | numeric cast subset (89 run) matches master | - | drafted in [PR.md](fixes/double-to-bigint-range/PR.md) | **proving** - tests 7/7 (4/7 master) |
 | [isql per-table stats garble a declared temporary table](fixes/isql-pertable-unnamed.md) | #9103 | `fix/isql-pertable-unnamed` (`f5e4793f6e`) | queued | per-table subset (3 run) all pass | - | drafted in [PR.md](fixes/isql-pertable-unnamed/PR.md) | **proving** - tests 3/3 (2/3 master) |
-| [gbak recurses endlessly when -se loses its value](fixes/gbak-se-swallowed.md) | #9228 | `fix/gbak-se-swallowed` (`23f10e6300`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-se-swallowed/PR.md) | **proving** - tests 6/6 (2/6 upstream) |
+| [gbak recurses endlessly when -se loses its value](fixes/gbak-se-swallowed.md) | #9228 | `fix/gbak-se-swallowed` (`23f10e6300`) | queued | gbak subset (207) matches master | - | drafted in [PR.md](fixes/gbak-se-swallowed/PR.md) | **proving** - tests 6/6 (2/6 upstream) |
 | [gbak -c stdin asks stdin for the next volume](fixes/gbak-stdin-no-next-volume.md) | #9187 | `fix/gbak-stdin-no-next-volume` (`f081272733`) | queued | gbak subset (207) queued after #9228 | - | drafted in [PR.md](fixes/gbak-stdin-no-next-volume/PR.md) | **proving** - tests 4/4 (2/4 upstream) |
+| [Reading a blob after a seek over the network runs past its end](fixes/remote-blob-seek-segment.md) | #9101 | `fix/remote-blob-seek-segment` (`b2ff96b0f5`) | queued | blob subset (47) queued | - | drafted in [PR.md](fixes/remote-blob-seek-segment/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
