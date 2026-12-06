@@ -16,6 +16,6 @@
 - still refused: SET ID without the grant, no UPDATE grant at all, the CHECK OPTION violation, the owner lacking base columns
 - unchanged: the plain view, INSERT through the CHECK OPTION view
 - [red 5/8](view-trigger-column-grant/red-2026-12-06.md) on upstream `36fcb9c344`, [green 8/8](view-trigger-column-grant/green-2026-12-06.md)
-- firebird-qa: views with grants or CHECK OPTION subset, see PRS.md
+- firebird-qa: views with grants or CHECK OPTION, 26 run, all pass; every "no permission" test, 54 run, the same 1 failure as master
 
 **Branch.** `fix/view-trigger-column-grant` (`4e483868eb`), PR text in [PR.md](view-trigger-column-grant/PR.md), not posted.

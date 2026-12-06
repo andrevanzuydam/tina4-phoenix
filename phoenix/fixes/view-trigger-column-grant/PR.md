@@ -15,7 +15,7 @@ The change: assignments made by `pass1ExpandView` are marked `viewCopy`, and pas
 
 8 cases ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/view-trigger-column-grant)) through the server with a non-privileged user: the issue's CHECK OPTION view and a view with a user trigger now update; SET of an ungranted column, no UPDATE grant, a CHECK OPTION violation and a view owner without the base table's columns are still refused; the plain view and INSERT are unchanged. On master 3 fail; with the change all 8 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 27 tests with views and grants or CHECK OPTION (26 run) all pass, and the 59 that expect a "no permission" refusal (54 run) fail the same 1 test on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
