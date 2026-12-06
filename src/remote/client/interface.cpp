@@ -7004,15 +7004,20 @@ int Blob::seekCached(int mode, int offset)
 		}
 		else
 		{
+			// The server packed this stream blob in pieces of max_segment bytes (see
+			// rem_port::sendInlineBlob), so count those - num_segments is the number of
+			// putSegment calls that wrote it, which can be more - #9101.
+			const auto chunks = (blob->rbl_info.total_length + blob->rbl_info.max_segment - 1) /
+				blob->rbl_info.max_segment;
 			const auto seg = offset / blob->rbl_info.max_segment + 1;
-			fb_assert(seg <= blob->rbl_info.num_segments);
+			fb_assert(seg <= chunks);
 
 			blob->rbl_ptr = blob->rbl_buffer + offset + 2 * seg;
 			fb_assert(blob->rbl_ptr < blob->rbl_data.end());
 
 			blob->rbl_length = blob->rbl_data.end() - blob->rbl_ptr;
 
-			if (seg < blob->rbl_info.num_segments)
+			if (seg < chunks)
 				blob->rbl_fragment_length = blob->rbl_info.max_segment - offset % blob->rbl_info.max_segment;
 			else
 				blob->rbl_fragment_length = blob->rbl_length;
