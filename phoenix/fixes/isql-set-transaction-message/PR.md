@@ -13,7 +13,7 @@ isql keeps a user transaction open, started at connect and again before a statem
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-set-transaction-message)): SET TRANSACTION first, after a COMMIT, and twice print nothing and keep their committed rows; an uncommitted INSERT or a SELECT before SET TRANSACTION still print the message (and the INSERT is rolled back). On master 2 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 54 tests with SET TRANSACTION or "Rolling back work", 49 run; they fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

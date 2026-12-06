@@ -12,6 +12,6 @@
 - SET TRANSACTION first, after a COMMIT, twice: no message, work kept
 - unchanged: uncommitted INSERT or a SELECT before SET TRANSACTION still print it (and the INSERT is rolled back)
 - [red 3/5](isql-set-transaction-message/red-2026-12-06.md) on master `9ee1900666`, [green 5/5](isql-set-transaction-message/green-2026-12-06.md)
-- firebird-qa: SET TRANSACTION subset, see PRS.md
+- firebird-qa: the 54 SET TRANSACTION tests (49 run) fail the same 5 as master
 
 **Branch.** `fix/isql-set-transaction-message` (`8ed61ef382`), PR text in [PR.md](isql-set-transaction-message/PR.md), not posted.
