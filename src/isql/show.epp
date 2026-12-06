@@ -1707,6 +1707,68 @@ void SHOW_grant_roles(const SCHAR* terminator, bool* first, const TEXT* optional
 }
 
 
+// Print the body of an external routine as a string literal: quoted text, or x'...' when it
+// holds bytes a quoted string can't carry (it was written as a hex literal) - CORE-6293.
+void SHOW_print_external_body(FILE* fp, ISC_QUAD* blobid)
+{
+	string body;
+
+	if (!UserBlob::blobIsNull(*blobid))
+	{
+		Firebird::IBlob* blob = DB->openBlob(fbStatus, fbTrans, blobid, 0, nullptr);
+		if (ISQL_errmsg(fbStatus))
+			return;
+
+		SCHAR buffer[BUFFER_LENGTH512];
+
+		while (true)
+		{
+			unsigned int length;
+			const int cc = blob->getSegment(fbStatus, sizeof(buffer), buffer, &length);
+			if (cc == Firebird::IStatus::RESULT_NO_DATA || cc == Firebird::IStatus::RESULT_ERROR)
+				break;
+
+			body.append(buffer, length);
+		}
+
+		blob->close(fbStatus);
+	}
+
+	bool binary = false;
+
+	for (const UCHAR c : body)
+	{
+		if (c < ' ' && c != '\t' && c != '\n' && c != '\r')
+		{
+			binary = true;
+			break;
+		}
+	}
+
+	if (binary)
+	{
+		fputs("x'", fp);
+
+		for (const UCHAR c : body)
+			fprintf(fp, "%02X", c);
+	}
+	else
+	{
+		fputc('\'', fp);
+
+		for (const char c : body)
+		{
+			if (c == '\'')
+				fputc(c, fp);
+
+			fputc(c, fp);
+		}
+	}
+
+	fputc('\'', fp);
+}
+
+
 void SHOW_print_metadata_text_blob(FILE* fp, ISC_QUAD* blobid, bool escape_squote, bool avoid_end_in_single_line_comment)
 {
 /**************************************

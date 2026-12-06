@@ -1504,9 +1504,9 @@ static void list_procedure_bodies(GetDefaultCharSetForSchemaFunc getDefaultCharS
 
 			if (!PRC.RDB$PROCEDURE_SOURCE.NULL)
 			{
-				isqlGlob.printf("%sAS '", NEWLINE);
-				SHOW_print_metadata_text_blob(isqlGlob.Out, &PRC.RDB$PROCEDURE_SOURCE, true);
-				isqlGlob.printf("'%s", NEWLINE);
+				isqlGlob.printf("%sAS ", NEWLINE);
+				SHOW_print_external_body(isqlGlob.Out, &PRC.RDB$PROCEDURE_SOURCE);
+				isqlGlob.printf("%s", NEWLINE);
 			}
 		}
 		else if (!PRC.RDB$PROCEDURE_SOURCE.NULL)
@@ -1640,9 +1640,9 @@ static void list_all_triggers()
 
 			if (!TRG.RDB$TRIGGER_SOURCE.NULL)
 			{
-				isqlGlob.printf("%sAS '", NEWLINE);
-				SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE, true);
-				isqlGlob.printf("'%s", NEWLINE);
+				isqlGlob.printf("%sAS ", NEWLINE);
+				SHOW_print_external_body(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+				isqlGlob.printf("%s", NEWLINE);
 			}
 		}
 		else if (!TRG.RDB$TRIGGER_SOURCE.NULL)
@@ -1720,9 +1720,9 @@ static void list_all_triggers()
 
 			if (!TRG.RDB$TRIGGER_SOURCE.NULL)
 			{
-				isqlGlob.printf("%sAS '", NEWLINE);
-				SHOW_print_metadata_text_blob(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE, true);
-				isqlGlob.printf("'%s", NEWLINE);
+				isqlGlob.printf("%sAS ", NEWLINE);
+				SHOW_print_external_body(isqlGlob.Out, &TRG.RDB$TRIGGER_SOURCE);
+				isqlGlob.printf("%s", NEWLINE);
 			}
 		}
 		else if (!TRG.RDB$TRIGGER_SOURCE.NULL)
@@ -3046,9 +3046,9 @@ static void list_functions_ods12_bodies(GetDefaultCharSetForSchemaFunc getDefaul
 
 			if (!FUN.RDB$FUNCTION_SOURCE.NULL)
 			{
-				isqlGlob.printf("%sAS '", NEWLINE);
-				SHOW_print_function_source_blob(isqlGlob.Out, &FUN.RDB$FUNCTION_SOURCE, true);
-				isqlGlob.printf("'%s", NEWLINE);
+				isqlGlob.printf("%sAS ", NEWLINE);
+				SHOW_print_external_body(isqlGlob.Out, &FUN.RDB$FUNCTION_SOURCE);
+				isqlGlob.printf("%s", NEWLINE);
 			}
 		}
 		else if (!FUN.RDB$FUNCTION_SOURCE.NULL)

@@ -38,6 +38,7 @@ processing_state	SHOW_ddl_grants(const std::optional<Firebird::QualifiedMetaStri
 processing_state	SHOW_grants(const std::optional<Firebird::QualifiedMetaString>&,
 	const SCHAR*, ObjectType, const TEXT*);
 void	SHOW_grant_roles(const SCHAR*, bool*, const TEXT*);
+void	SHOW_print_external_body(FILE*, ISC_QUAD*);
 void	SHOW_print_metadata_text_blob(FILE*, ISC_QUAD*, bool escape_squote = false,
 	bool avoid_end_in_single_line_comment = false);
 void	SHOW_print_function_source_blob(FILE*, ISC_QUAD*, bool escape_squote = false,
