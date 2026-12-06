@@ -367,6 +367,7 @@ AssignmentNode* AssignmentNode::copy(thread_db* tdbb, NodeCopier& copier) const
 	node->asgnTo = copier.copy(tdbb, asgnTo);
 	node->missing = copier.copy(tdbb, missing);
 	node->missing2 = copier.copy(tdbb, missing2);
+	node->viewCopy = viewCopy;
 	return node;
 }
 
@@ -398,7 +399,11 @@ AssignmentNode* AssignmentNode::pass1(thread_db* tdbb, CompilerScratch* csb)
 			missing = field->fld_missing_value;
 	}
 
-	doPass1(tdbb, csb, asgnFrom.getAddress());
+	{	// scope
+		// The engine's own copy of a view's row reads columns the user didn't name - CORE-6247.
+		AutoSetRestore<bool> autoValidateExpr(&csb->csb_validate_expr, csb->csb_validate_expr || viewCopy);
+		doPass1(tdbb, csb, asgnFrom.getAddress());
+	}
 
 	{	// scope
 		AutoSetRestore<ExprNode*> autoCurrentAssignTarget(&csb->csb_currentAssignTarget, asgnTo);
@@ -9255,7 +9260,13 @@ ModifyNode* ModifyNode::pass1(thread_db* tdbb, CompilerScratch* csb)
 	doPass1(tdbb, csb, statement.getAddress());
 	doPass1(tdbb, csb, subMod.getAddress());
 	pass1Validations(tdbb, csb, validations);
-	doPass1(tdbb, csb, mapView.getAddress());
+
+	{
+		// mapView copies every column of a view with triggers from OLD to NEW. It's the engine's
+		// copy, not the user's update, so it needs no column privileges - CORE-6247.
+		AutoSetRestore<bool> autoValidateExpr(&csb->csb_validate_expr, true);
+		doPass1(tdbb, csb, mapView.getAddress());
+	}
 
 	AutoSetRestore<bool> autoReturningExpr(&csb->csb_returning_expr, true);
 	doPass1(tdbb, csb, statement2.getAddress());
@@ -13562,6 +13573,7 @@ static StmtNode* pass1ExpandView(thread_db* tdbb, CompilerScratch* csb, StreamTy
 				FB_NEW_POOL(*tdbb->getDefaultPool()) AssignmentNode(*tdbb->getDefaultPool());
 			assign->asgnTo = PAR_gen_field(tdbb, newStream, newId);
 			assign->asgnFrom = PAR_gen_field(tdbb, orgStream, id);
+			assign->viewCopy = true;
 
 			stack.push(assign);
 		}

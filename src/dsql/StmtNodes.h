@@ -150,6 +150,7 @@ public:
 	NestConst<ValueExprNode> asgnTo;
 	NestConst<ValueExprNode> missing;
 	NestConst<ValueExprNode> missing2;
+	bool viewCopy = false;		// the engine copies a view's row: no privilege on what it reads
 };
 
 
