@@ -13,7 +13,7 @@ Fixes #7315.
 
 3 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-collations-before-charsets)): extract and replay a database whose ISO8859_1 and WIN1252 defaults are user collations; the replay runs, the defaults and the user collations come back. On master 2 fail; with the change all 3 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 112 tests that run isql -x or extract metadata, 105 run; they fail the same 5 tests on master and with this change, plus core_6038 once (Srp shutdown lines in firebird.log from an earlier test), which passed twice when rerun alone. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

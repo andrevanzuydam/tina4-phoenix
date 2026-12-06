@@ -11,6 +11,6 @@
 **Proof.** [test.py](isql-collations-before-charsets/test.py): extract, replay, compare:
 - user collations set as defaults of ISO8859_1 and WIN1252, one more collation on its own
 - [red 1/3](isql-collations-before-charsets/red-2026-12-06.md) on master `9ee1900666`, [green 3/3](isql-collations-before-charsets/green-2026-12-06.md)
-- firebird-qa: isql extract subset, see PRS.md
+- firebird-qa: the 112 extract tests (105 run) fail the same 5 as master; core_6038 failed once on Srp lines in firebird.log and passed 2/2 rerun alone
 
 **Branch.** `fix/isql-collations-before-charsets` (`205ef8f02f`), PR text in [PR.md](isql-collations-before-charsets/PR.md), not posted.

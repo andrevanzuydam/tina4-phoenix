@@ -13,3 +13,7 @@ Each fix engine is cut from upstream `36fcb9c344`; the comparison is master `9ee
 | fkidx, ctr (#4067), voj (#5250), dnr (#5262), usj (#5327), usq (#5267), csf (#5646) | only core_2140 | - | base drift |
 
 So no full suite so far shows a failure caused by its fix. Still running or queued: csn (#5036), xbt (#5078), cia (#4388), vsd (#5140), csc (#5392), shc (#5471), upc (#5483), cwd (#5550), gpa (#5558), ovb (#5629), dcl (CHECK cleanup), dcc (#5717), rcp (#5775).
+
+## Flake noted later: core_6038 (2026-12-06, subsets)
+
+core_6038 diffs firebird.log across its run. In the 112-test isql extract subset it failed twice (on `fix/isql-type-of-view-column` and `fix/isql-collations-before-charsets`, both isql-only changes) with `Srp Server / connection shutdown / Database is shutdown` lines stamped inside its window, and passed 2/2 each time when run alone; on `fix/isql-external-body-hex` the same list passed it. Theory: a database shut down by an earlier test in the list logs late. Treat a lone core_6038 failure with those lines as a flake.
