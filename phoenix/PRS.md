@@ -84,6 +84,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [gsec ignores a password starting with '?'](fixes/gsec-question-mark-password.md) | #8313 | `fix/gsec-question-mark-password` (`f158e4927b`) | queued | gsec subset (5 run) all pass | - | drafted in [PR.md](fixes/gsec-question-mark-password/PR.md) | **proving** - tests 5/5 (3/5 upstream) |
 | [EXECUTE STATEMENT ON EXTERNAL prints bogus error codes](fixes/eds-remote-error-codes.md) | #8257 | `fix/eds-remote-error-codes` (`067dfa3ade`) | queued | ES subset (227) running | - | drafted in [PR.md](fixes/eds-remote-error-codes/PR.md) | **proving** - tests 3/3 (2/3 upstream) |
 | [LIKE without wildcards fails on UTF8 from WIN1251](fixes/like-prefix-canonical-length.md) | #8359 | `fix/like-prefix-canonical-length` (`76f8641767`) | queued | LIKE / charset subset running | - | drafted in [PR.md](fixes/like-prefix-canonical-length/PR.md) | **proving** - tests 8/8 (5/8 master) |
+| [isql CREATE DATABASE with its own USER fails under -user](fixes/isql-create-db-own-login.md) | #8385 | `fix/isql-create-db-own-login` (`cdbf38e1a0`) | queued | CREATE DATABASE subset running | - | drafted in [PR.md](fixes/isql-create-db-own-login/PR.md) | **proving** - tests 3/3 (2/3 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
