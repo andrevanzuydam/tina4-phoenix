@@ -76,6 +76,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [HASH(... USING CRC32) is byte-swapped](fixes/crc32-byte-order.md) | #7898 | `fix/crc32-byte-order` (`57a2fd7f8c`) | queued | HASH subset (20 run) matches master | - | drafted in [PR.md](fixes/crc32-byte-order/PR.md) - **changes stored CRC32 values, needs a maintainer decision** | **proving** - tests 5/5 (1/5 master) |
 | [Named parameters in EXECUTE STATEMENT ('CALL ...')](fixes/es-preparse-call.md) | #7825 | `fix/es-preparse-call` (`0f92209982`) | queued | ES subset (227) running | - | drafted in [PR.md](fixes/es-preparse-call/PR.md) | **proving** - tests 8/8 (3/8 master) |
 | [`isql -x` writes SUSPEND for an external procedure without outputs](fixes/isql-external-proc-no-outputs.md) | #7699 | `fix/isql-external-proc-no-outputs` (`37e2a4e869`) | queued | isql extract subset (112) running | - | drafted in [PR.md](fixes/isql-external-proc-no-outputs/PR.md) | **proving** - tests 2/2 (0/2 master) |
+| [CREATE DATABASE ... SET NAMES takes only a string](fixes/create-db-set-names-ident.md) | #7733 | `fix/create-db-set-names-ident` (`306b75128c`) | queued | CREATE DATABASE / SET NAMES subset (23) running | - | drafted in [PR.md](fixes/create-db-set-names-ident/PR.md) | **proving** - tests 5/5 (2/5 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
