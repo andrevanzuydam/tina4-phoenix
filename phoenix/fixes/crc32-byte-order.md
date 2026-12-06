@@ -13,6 +13,6 @@
 **Proof.** [test.py](crc32-byte-order/test.py) against Python's zlib:
 - 'Firebird', '123456789', a binary value, a 70,000-byte blob; '' unchanged (0)
 - [red 1/5](crc32-byte-order/red-2026-12-06.md) on master `9ee1900666`, [green 5/5](crc32-byte-order/green-2026-12-06.md)
-- firebird-qa: HASH / CRC32 subset, see PRS.md; no test pins CRC32 values (gh_7767 only names it)
+- firebird-qa: the 22 HASH tests (20 run) fail the same 1 as master; no test pins CRC32 values (gh_7767 only names it)
 
 **Branch.** `fix/crc32-byte-order` (`57a2fd7f8c`), PR text in [PR.md](crc32-byte-order/PR.md), not posted.

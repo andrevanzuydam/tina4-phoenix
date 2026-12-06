@@ -15,7 +15,7 @@ Fixes #7898.
 
 5 checks against Python's zlib ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/crc32-byte-order)): 'Firebird', the '123456789' check value, a binary value, a 70,000-byte blob, and the empty string. On master 4 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 22 tests that use HASH, 20 run; they fail the same 1 test on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

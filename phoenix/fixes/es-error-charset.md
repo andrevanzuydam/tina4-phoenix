@@ -12,6 +12,6 @@
 - RDB$ERROR(MESSAGE) of the Cyrillic exception through EXECUTE STATEMENT and directly
 - an ASCII error (divide by zero) through EXECUTE STATEMENT
 - [red 5/6](es-error-charset/red-2026-12-06.md) on master `9ee1900666`, [green 6/6](es-error-charset/green-2026-12-06.md)
-- firebird-qa: EXECUTE STATEMENT / RDB$ERROR subset, see PRS.md
+- firebird-qa: the 227 ES / RDB$ERROR tests (216 run) fail the same as master plus core_2140 (base drift from 36fcb9c344)
 
 **Branch.** `fix/es-error-charset` (`bfd04a6f17`), PR text in [PR.md](es-error-charset/PR.md), not posted.

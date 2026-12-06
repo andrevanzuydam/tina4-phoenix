@@ -12,6 +12,6 @@
 - `-buffers 0` gives 0, `-buffers 75` gives 75, no switch keeps 2048
 - a non-number is still refused; `-buffers` on a backup is refused ("only on restore or create")
 - [red 3/5](gbak-buffers-zero/red-2026-12-06.md) on master `9ee1900666`, [green 5/5](gbak-buffers-zero/green-2026-12-06.md)
-- firebird-qa: gbak / backup / restore subset, see PRS.md
+- firebird-qa: the 207 gbak tests (192 run) fail the same 15 as master
 
 **Branch.** `fix/gbak-buffers-zero` (`e6e437deec`), PR text in [PR.md](gbak-buffers-zero/PR.md), not posted.

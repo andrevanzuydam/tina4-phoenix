@@ -15,7 +15,7 @@ The change: `JRD_transliterate` gets a `fromClient` direction (output buffer siz
 
 6 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/es-error-charset)) with WIN1251 and UTF8 connections: RDB$ERROR(MESSAGE) of a Cyrillic exception through EXECUTE STATEMENT and directly, and of an ASCII error through EXECUTE STATEMENT. On master the WIN1251 EXECUTE STATEMENT case fails; with the change all 6 pass, and the client still receives the message in its own charset.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 227 tests with EXECUTE STATEMENT or RDB$ERROR, 216 run; they fail the same tests as master, plus core_2140, which fails on every branch cut from 36fcb9c344 (named parameters). Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

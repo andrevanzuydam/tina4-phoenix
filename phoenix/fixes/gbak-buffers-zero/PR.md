@@ -13,7 +13,7 @@ gbak used `gbl_sw_page_buffers == 0` to mean "switch not given", so `-buffers 0`
 
 5 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/gbak-buffers-zero)) from a database with 2048 page buffers: `-buffers 0` restores 0, `-buffers 75` restores 75, no switch keeps 2048, a non-number is refused, and `-buffers` on a backup is refused. On master 2 fail; with the change all 5 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 207 gbak, backup and restore tests, 192 run; they fail the same 15 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
