@@ -3721,9 +3721,10 @@ ValueExprNode* Optimizer::optimizeLikeSimilar(ComparativeBoolNode* cmpNode)
 		patternCanonicalLen = matchTextType->canonical(p_count, p,
 			patternCanonicalLen, patternCanonical.getBuffer(patternCanonicalLen));
 
-		// The buffer was sized from the byte length; walk only what canonical() wrote,
-		// or a pattern of multi-byte characters runs past its last character - #8359.
-		patternCanonical.shrink(patternCanonicalLen);
+		// The buffer is sized from the byte length, so it can hold more positions than the
+		// pattern has characters: stop at the pattern's last character - #8359.
+		const ULONG patternChars = patternCharset->length(patternDesc->dsc_length,
+			patternDesc->dsc_address, true);
 
 		for (const UCHAR* patternPtr = patternCanonical.begin(); patternPtr < patternCanonical.end(); )
 		{
@@ -3746,10 +3747,14 @@ ValueExprNode* Optimizer::optimizeLikeSimilar(ComparativeBoolNode* cmpNode)
 				break;
 			}
 
+			const ULONG charIndex = (patternPtrStart - patternCanonical.begin()) / canWidth;
+			if (charIndex >= patternChars)
+				break;
+
 			q += patternCharset->substring(patternDesc->dsc_length,
 					patternDesc->dsc_address,
 					literal->litDesc.dsc_length - (q - literal->litDesc.dsc_address), q,
-					(patternPtrStart - patternCanonical.begin()) / canWidth, 1);
+					charIndex, 1);
 		}
 
 		literal->litDesc.dsc_length = q - literal->litDesc.dsc_address;
