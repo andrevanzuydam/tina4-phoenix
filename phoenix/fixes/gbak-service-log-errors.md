@@ -12,6 +12,6 @@
 - a backup of a missing database and a restore onto an existing file: errors in the -y log; still on the console
 - unchanged: a verbose backup logs its lines and no ERROR
 - [red 2/4](gbak-service-log-errors/red-2026-12-06.md) on upstream `36fcb9c344`, [green 4/4](gbak-service-log-errors/green-2026-12-06.md)
-- firebird-qa: gbak subset, see PRS.md
+- firebird-qa: the 207 gbak tests (192 run) fail the same 15 as master
 
 **Branch.** `fix/gbak-service-log-errors` (`fe7b5463e4`), PR text in [PR.md](gbak-service-log-errors/PR.md), not posted.

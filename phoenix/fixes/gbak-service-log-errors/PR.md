@@ -13,7 +13,7 @@ With `-se` the server-side gbak writes the `-y` file, but `BURP_print_status`, `
 
 4 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/gbak-service-log-errors)) through the service manager: a backup of a missing database and a restore onto an existing file put their errors in the `-y` log and still on the console; a verbose backup logs as before with no ERROR. On master 2 fail; with the change all 4 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 207 gbak, backup and restore tests, 192 run; they fail the same 15 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
