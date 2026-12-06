@@ -248,3 +248,17 @@ Open bugs #5101 to #5310, master `9ee1900666` embedded (`num-base`), fixes cut f
 | [#5327](https://github.com/FirebirdSQL/firebird/issues/5327) USING column hides the index | 2015 | **Still there** - 204,661 fetches through the USING column, 69,001 qualified; dyemanov: as designed. | **Fixed** on `fix/using-join-column` (68,215) |
 | [#5267](https://github.com/FirebirdSQL/firebird/issues/5267) Unioned view, condition against a singleton subquery | 2015 | **Still there** - both union branches read NATURAL with `v.x = (select ...)`, the literal uses both indices. | **Fixed** on `fix/union-subquery-pushdown` (205,894 to 3,480 fetches on 200,000 rows) |
 | [#5217](https://github.com/FirebirdSQL/firebird/issues/5217) Union view put first in the join order | 2015 | dyemanov: complex sources go first by design. | Leave |
+
+## Batch 16 (2026-12-06)
+
+Open bugs #5311 onwards, master `9ee1900666` embedded (`num-base`), fixes cut from upstream `36fcb9c344`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#5509](https://github.com/FirebirdSQL/firebird/issues/5509) BIN_SHL and BIN_SHR with a shift of 64 or more | 2016 | **Still there** - `bin_shr(120, 64)` gives 120, `bin_shl(1, 65)` 2; a count past 32 bits is cut, also on INT128. No upstream PR. | **Fixed** on `fix/bin-shift-width` |
+| [#5487](https://github.com/FirebirdSQL/firebird/issues/5487) Recursive CTE with an alias equal to the root part | 2016 | **Fixed** - the issue's query returns 1, 2, 3. | Close-out to draft |
+| [#5434](https://github.com/FirebirdSQL/firebird/issues/5434) Cast of text with more than nine digits to integer | 2016 | **Fixed** - `cast('25992.90000' as integer)` gives 25993, and to DECIMAL(9,2) with 15 digits works. | Close-out to draft |
+| [#5360](https://github.com/FirebirdSQL/firebird/issues/5360) LPAD and RPAD in one statement | 2016 | **Fixed** - no "block size exceeds implementation restriction" (6.0's longer strings). | Close-out to draft |
+| [#5630](https://github.com/FirebirdSQL/firebird/issues/5630) Several COMPUTED columns in one CREATE TABLE | 2016 | **Fixed** - every RDB$COMPUTED_SOURCE is right, also several added in one ALTER TABLE. | Close-out to draft |
+| [#5529](https://github.com/FirebirdSQL/firebird/issues/5529) INSERT RETURNING through a view with a trigger | 2016 | asfernandes: views with triggers run user logic; the engine can only read the original source. | Leave |
+
