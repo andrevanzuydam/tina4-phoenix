@@ -12,6 +12,6 @@
 - COMMIT, COMMIT WORK, ROLLBACK, ROLLBACK WORK, COMMIT RETAIN, both, and a commented COMMIT after DROP DATABASE: the second database runs, exit 0
 - still stopped, now with "Use CONNECT or CREATE DATABASE to specify a database": a SELECT, ROLLBACK TO SAVEPOINT, `commit everything`
 - red 0/10 on upstream `36fcb9c344`, [green 10/10](isql-commit-without-db/green-2026-12-06.md)
-- firebird-qa: SUBSET_RESULT
+- firebird-qa: the 415 tests with DROP DATABASE or SET BAIL fail the same tests as master, apart from core_5488_session_idle (a trace line's timing) and gh_6875 (a performance threshold, 1,010 ms against 559 ms) - both pass when rerun alone
 
 **Branch.** `fix/isql-commit-without-db` (`9ffcc998bc`), PR text in [PR.md](isql-commit-without-db/PR.md), not posted.

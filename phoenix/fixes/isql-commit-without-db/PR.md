@@ -15,7 +15,7 @@ The change: a plain COMMIT or ROLLBACK (optionally WORK/RETAIN) without a databa
 
 10 cases with `isql -q` and SET BAIL ON ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-commit-without-db)): COMMIT/ROLLBACK forms after DROP DATABASE let the script go on; a SELECT, ROLLBACK TO SAVEPOINT and a malformed COMMIT still stop it, with the message. On master all 10 fail; with the change all 10 pass.
 
-firebird-qa: SUBSET_PR. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 415 tests with DROP DATABASE or SET BAIL fail the same tests on master and with this change (two timing tests passed on rerun). Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

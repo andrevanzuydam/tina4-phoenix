@@ -12,6 +12,6 @@
 - the issue's 0x83, 'aƒbc' to 'AƒBC' (length kept), UPPER in a WHERE
 - unchanged: é, ÿ to Ÿ, ASCII in WIN1252; ISO8859_1 é and 0xFF (its own case table, already fine); UTF8 ƒ to Ƒ; LOWER of 0x83
 - red 8/12 on upstream `36fcb9c344`, [green 12/12](upper-unmappable-char/green-2026-12-06.md)
-- firebird-qa: SUBSET_RESULT
+- firebird-qa: the 891 tests with UPPER, LOWER or character sets fail the same tests as master apart from core_5489, core_5637 and gh_8663 under load - all three pass when rerun alone
 
 **Branch.** `fix/upper-unmappable-char` (`4d3ed4ad26`), PR text in [PR.md](upper-unmappable-char/PR.md), not posted.

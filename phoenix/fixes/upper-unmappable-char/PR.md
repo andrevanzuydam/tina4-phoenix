@@ -15,7 +15,7 @@ The change: if that conversion fails, characters whose upper case doesn't conver
 
 12 checks through isql with hex values ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/upper-unmappable-char)): 0x83 alone, in 'aƒbc', its length, in a WHERE; unchanged é, ÿ, ASCII, ISO8859_1, UTF8 ƒ, LOWER. On master 4 fail; with the change all 12 pass.
 
-firebird-qa: SUBSET_PR. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the 891 tests with UPPER, LOWER or character sets fail the same tests on master and with this change (three timing tests passed on rerun). Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
