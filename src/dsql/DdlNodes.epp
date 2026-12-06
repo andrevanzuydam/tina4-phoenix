@@ -12844,6 +12844,9 @@ void CreateAlterViewNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				}
 
 				fieldDefinition.modify(tdbb, transaction);
+
+				updateTypeOfColumnUsers(tdbb, transaction, name, fieldStr,
+					fieldDefinition.fieldSource.schema.c_str(), fieldDefinition.fieldSource.object.c_str());
 			}
 			else
 			{
