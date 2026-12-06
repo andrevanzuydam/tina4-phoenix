@@ -1,6 +1,8 @@
-# ROW_COUNT after MERGE in PSQL counts only the last inserted row (unreported)
+# ROW_COUNT after MERGE in PSQL counts only the last inserted row - SUPERSEDED, duplicate of #4722
 
-**Upstream check (2026-12-06).** No issue or PR covers it. Found while fixing #6065. Draft issue at the bottom of [UNREPORTED.md](../triage/UNREPORTED.md); Andre read it 2026-12-06, not posted yet. Branch cut from `36fcb9c344`.
+**Superseded.** This is #4722, fixed the day before on `fix/merge-row-count` ([record](merge-row-count.md)). That fix keeps the BLR unchanged (StoreNode::pass2 picks up MARK_MERGE from the enclosing FOR), so procedures already stored in a database get it too; this one writes a new marker and needs them recompiled. Keep the other one. This branch and test stay only as a second confirmation; nothing here goes upstream.
+
+**Upstream check (2026-12-06).** No issue or PR covers it. Found while fixing #6065. Missed: #4722 is this bug. Branch cut from `36fcb9c344`.
 
 **Problem.** In an EXECUTE BLOCK, a MERGE that updates 5 rows and inserts 2 leaves ROW_COUNT at 1. An insert-only MERGE of 2 rows also gives 1. The same MERGE from isql reports "Records affected: 7".
 

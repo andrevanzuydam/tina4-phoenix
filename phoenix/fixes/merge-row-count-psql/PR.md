@@ -1,3 +1,5 @@
+# SUPERSEDED - do not post. Duplicate of #4722, fixed on `fix/merge-row-count`; see ../merge-row-count/PR.md
+
 # Pull request draft - not posted
 
 **Title:** Fix #NNNN - ROW_COUNT after MERGE in PSQL counts only the last inserted row
