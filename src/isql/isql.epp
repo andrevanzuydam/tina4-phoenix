@@ -9245,7 +9245,7 @@ void PerTableStats::printStats(Firebird::IAttachment* att)
 
 	s = h;
 	USHORT relId = MAX_USHORT;
-	FB_SIZE_T lenName;
+	FB_SIZE_T lenName = lenTable;
 	for (const auto& item : m_stat)
 	{
 		if (relId != item.relId)
@@ -9264,7 +9264,12 @@ void PerTableStats::printStats(Firebird::IAttachment* att)
 				s += '|';
 			}
 			else
+			{
+				// No name for it (a declared local temporary table): show its id, and
+				// place the counters after it as after a name - #9103.
 				s.printf("%-*d|", lenTable, item.relId);
+				lenName = lenTable;
+			}
 
 			for (unsigned i = 0; i < ITEM_COUNT; i++)
 			{
