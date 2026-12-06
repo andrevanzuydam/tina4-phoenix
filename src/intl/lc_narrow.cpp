@@ -601,7 +601,10 @@ SSHORT LC_NARROW_compare(texttype* obj, ULONG l1, const BYTE* s1, ULONG l2, cons
 				save_tertiary = (col1->Tertiary - col2->Tertiary);
 		}
 		else if (((stat1.stat_flags & LC_HAVE_WAITING) XOR
-				  (stat2.stat_flags & LC_HAVE_WAITING)) && !save_quandary)
+				  (stat2.stat_flags & LC_HAVE_WAITING)) && !save_quandary &&
+				 // An accent insensitive key has no level to tell an expansion (U-umlaut) from the
+				 // letters it expands to (UE), so the comparison mustn't either - CORE-4060.
+				 !(impl->texttype_flags & TEXTTYPE_secondary_insensitive))
 		{
 			if (impl->texttype_flags & TEXTTYPE_expand_before)
 				save_quandary = (stat1.stat_flags & LC_HAVE_WAITING) ? -1 : 1;
