@@ -1297,24 +1297,11 @@ static bool check_string(const UCHAR* acl, const MetaName& name)
  * Functional description
  *      Check a string against an acl string.  If they don't match,
  *      return true.
+ *      Names are compared exactly, as SCL compares them when checking access:
+ *      P1 and "p1" are different objects - #8212.
  *
  **************************************/
-	// JPN: Since Kanji User names are not allowed, No need to fix this UPPER loop.
+	const FB_SIZE_T length = *acl++;
 
-	USHORT l = *acl++;
-	const TEXT* string = name.c_str();
-	if (l)
-	{
-		do
-		{
-			const UCHAR c1 = *acl++;
-			const TEXT c2 = *string++;
-			if (UPPER7(c1) != UPPER7(c2))
-			{
-				return true;
-			}
-		} while (--l);
-	}
-
-	return (*string && *string != ' ') ? true : false;
+	return name.compare(reinterpret_cast<const TEXT*>(acl), length) != 0;
 }
