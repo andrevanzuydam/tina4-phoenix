@@ -75,6 +75,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [gbak can't restore with no page buffers](fixes/gbak-buffers-zero.md) | #7588 | `fix/gbak-buffers-zero` (`e6e437deec`) | queued | gbak subset (207) running | - | drafted in [PR.md](fixes/gbak-buffers-zero/PR.md) | **proving** - tests 5/5 (3/5 master) |
 | [HASH(... USING CRC32) is byte-swapped](fixes/crc32-byte-order.md) | #7898 | `fix/crc32-byte-order` (`57a2fd7f8c`) | queued | HASH subset (22) running | - | drafted in [PR.md](fixes/crc32-byte-order/PR.md) - **changes stored CRC32 values, needs a maintainer decision** | **proving** - tests 5/5 (1/5 master) |
 | [Named parameters in EXECUTE STATEMENT ('CALL ...')](fixes/es-preparse-call.md) | #7825 | `fix/es-preparse-call` (`0f92209982`) | queued | ES subset (227) running | - | drafted in [PR.md](fixes/es-preparse-call/PR.md) | **proving** - tests 8/8 (3/8 master) |
+| [`isql -x` writes SUSPEND for an external procedure without outputs](fixes/isql-external-proc-no-outputs.md) | #7699 | `fix/isql-external-proc-no-outputs` (`37e2a4e869`) | queued | isql extract subset (112) running | - | drafted in [PR.md](fixes/isql-external-proc-no-outputs/PR.md) | **proving** - tests 2/2 (0/2 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
