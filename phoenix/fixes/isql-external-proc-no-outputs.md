@@ -11,6 +11,6 @@
 **Proof.** [test.py](isql-external-proc-no-outputs/test.py): extract, replay, compare name:type:outputs:engine
 - an external procedure with no outputs and one with outputs; PSQL executable and selectable ones
 - [red 0/2](isql-external-proc-no-outputs/red-2026-12-06.md) on master `9ee1900666`, [green 2/2](isql-external-proc-no-outputs/green-2026-12-06.md)
-- firebird-qa: isql extract subset, see PRS.md
+- firebird-qa: the 112 extract tests (105 run) fail the same 5 as master
 
 **Branch.** `fix/isql-external-proc-no-outputs` (`37e2a4e869`), PR text in [PR.md](isql-external-proc-no-outputs/PR.md), not posted.

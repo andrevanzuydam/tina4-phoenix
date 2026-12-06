@@ -13,7 +13,7 @@ External procedures are stored as selectable (RDB$PROCEDURE_TYPE 1) even when th
 
 2 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-external-proc-no-outputs)): extract and replay a database with external procedures with and without outputs and PSQL executable and selectable ones; the replay runs and every procedure comes back with the same type, outputs and engine. On master both fail; with the change both pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 112 tests that run isql -x or extract metadata, 105 run; they fail the same 5 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
