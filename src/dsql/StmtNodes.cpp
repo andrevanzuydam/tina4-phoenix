@@ -6679,9 +6679,12 @@ void ExceptionNode::setError(thread_db* tdbb) const
 
 		if (desc)
 		{
+			// As the parameters below and the stored message, the text is passed on as it is:
+			// converting it to the metadata (UTF8) character set refused the bytes of a NONE
+			// connection with "Malformed string" - CORE-5722.
 			MoveBuffer temp;
 			UCHAR* string = NULL;
-			const USHORT length = MOV_make_string2(tdbb, desc, CS_METADATA, &string, temp);
+			const USHORT length = MOV_make_string2(tdbb, desc, ttype_none, &string, temp);
 			message.assign(string, MIN(length, XCP_MESSAGE_LENGTH));
 		}
 	}
