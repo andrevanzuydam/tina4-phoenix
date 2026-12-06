@@ -63,6 +63,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [`isql -x` drops the collation of computed columns](fixes/isql-computed-collation.md) | #6382 | `fix/isql-computed-collation` (`87136ed838`) | queued | isql -x subset (61) matches master | - | drafted in [PR.md](fixes/isql-computed-collation/PR.md) | **proving** - tests 12/12 (8/12 upstream) |
 | [Predicate copied across text fields of different collations](fixes/distribute-equalities-collation.md) | #6343 | `fix/distribute-equalities-collation` (`0222d42464`) | queued | join/collation subset (965 run) matches master | - | drafted in [PR.md](fixes/distribute-equalities-collation/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 | [nbackup header gives a dead e-mail address](fixes/nbackup-header-email.md) | #6470 | `fix/nbackup-header-email` (`2c5d244e80`) | queued | nbackup subset (10 run) matches master | - | drafted in [PR.md](fixes/nbackup-header-email/PR.md) | **proving** - tests 5/5 (3/5 master) |
+| [UPDATE through a view WITH CHECK OPTION needs every column granted](fixes/view-trigger-column-grant.md) | #6491 | `fix/view-trigger-column-grant` (`4e483868eb`) | queued | view/grant subset (27) running | - | drafted in [PR.md](fixes/view-trigger-column-grant/PR.md) | **proving** - tests 8/8 (5/8 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
