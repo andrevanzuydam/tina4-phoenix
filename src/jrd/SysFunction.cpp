@@ -5733,6 +5733,12 @@ dsc* evlOverlay(thread_db* tdbb, const SysFunction* function, const NestValueArr
 	const auto resultTextType = DataTypeUtil::getResultTextType(value, placing);
 	const CharSet* cs = INTL_charset_lookup(tdbb, resultTextType);
 
+	// The blobs are read as the result's blob type. impure->vlu_desc isn't set yet on the first
+	// call, and as a non-blob it would ask for a text blob: a binary one went through the
+	// binary-to-text filter and came back as dots - CORE-5356.
+	dsc blobResultDesc;
+	blobResultDesc.makeBlob(DataTypeUtil::getResultBlobSubType(value, placing), resultTextType);
+
 	MoveBuffer temp1;
 	UCHAR* str1;
 	ULONG len1;
@@ -5740,7 +5746,7 @@ dsc* evlOverlay(thread_db* tdbb, const SysFunction* function, const NestValueArr
 	if (value->isBlob())
 	{
 		UCharBuffer bpb;
-		BLB_gen_bpb_from_descs(value, &impure->vlu_desc, bpb);
+		BLB_gen_bpb_from_descs(value, &blobResultDesc, bpb);
 
 		blb* blob = blb::open2(tdbb, tdbb->getRequest()->req_transaction,
 			reinterpret_cast<bid*>(value->dsc_address), bpb.getCount(), bpb.begin());
@@ -5761,7 +5767,7 @@ dsc* evlOverlay(thread_db* tdbb, const SysFunction* function, const NestValueArr
 	if (placing->isBlob())
 	{
 		UCharBuffer bpb;
-		BLB_gen_bpb_from_descs(placing, &impure->vlu_desc, bpb);
+		BLB_gen_bpb_from_descs(placing, &blobResultDesc, bpb);
 
 		blb* blob = blb::open2(tdbb, tdbb->getRequest()->req_transaction,
 			reinterpret_cast<bid*>(placing->dsc_address), bpb.getCount(), bpb.begin());
