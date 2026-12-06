@@ -1426,7 +1426,8 @@ static void list_procedure_headers(GetDefaultCharSetForSchemaFunc getDefaultChar
 		prc_t proc_type = PRC.RDB$PROCEDURE_TYPE.NULL ? prc_legacy : (prc_t) PRC.RDB$PROCEDURE_TYPE;
 
 		// We'll assume for safety that prc_legacy can be mapped to prc_selectable.
-		if (proc_type == prc_executable)
+		// SUSPEND needs outputs: an external procedure without them is still marked selectable - #7699.
+		if (proc_type == prc_executable || (!PRC.RDB$PROCEDURE_OUTPUTS.NULL && PRC.RDB$PROCEDURE_OUTPUTS == 0))
 			isqlGlob.printf(body_execut_proc, Procterm, NEWLINE);
 		else
 			isqlGlob.printf(body_select_proc, Procterm, NEWLINE);
