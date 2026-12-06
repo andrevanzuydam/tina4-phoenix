@@ -83,6 +83,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [Grants to P1 and "p1" overwrite each other in the ACL](fixes/acl-name-case.md) | #8212 | `fix/acl-name-case` (`39a051a916`) | queued | GRANT / permission subset (139 run) matches master | - | drafted in [PR.md](fixes/acl-name-case/PR.md) | **proving** - tests 6/6 (4/6 upstream) |
 | [gsec ignores a password starting with '?'](fixes/gsec-question-mark-password.md) | #8313 | `fix/gsec-question-mark-password` (`f158e4927b`) | queued | gsec subset (5 run) all pass | - | drafted in [PR.md](fixes/gsec-question-mark-password/PR.md) | **proving** - tests 5/5 (3/5 upstream) |
 | [EXECUTE STATEMENT ON EXTERNAL prints bogus error codes](fixes/eds-remote-error-codes.md) | #8257 | `fix/eds-remote-error-codes` (`067dfa3ade`) | queued | ES subset (227) running | - | drafted in [PR.md](fixes/eds-remote-error-codes/PR.md) | **proving** - tests 3/3 (2/3 upstream) |
+| [LIKE without wildcards fails on UTF8 from WIN1251](fixes/like-prefix-canonical-length.md) | #8359 | `fix/like-prefix-canonical-length` (`76f8641767`) | queued | LIKE / charset subset running | - | drafted in [PR.md](fixes/like-prefix-canonical-length/PR.md) | **proving** - tests 8/8 (5/8 master) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 

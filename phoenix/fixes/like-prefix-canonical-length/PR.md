@@ -1,0 +1,20 @@
+# Pull request draft - not posted
+
+**Title:** Fix #8359 - String right truncation error when preparing a query with a LIKE predicate without wildcards with UTF8 encoding and connection charset WIN1251.
+**From:** `andrevanzuydam/tina4-phoenix:fix/like-prefix-canonical-length` (`76f8641767`) **into** `FirebirdSQL/firebird:master`
+
+---
+
+Fixes #8359.
+
+`optimizeLikeSimilar` sizes `patternCanonical` from the pattern's byte length in the match charset, then walks the whole buffer although `canonical()` writes less when characters take several bytes. With no wildcard to stop at, the loop runs past the last character and asks `substring` for one the pattern doesn't have - "string right truncation, expected length 0, actual 1" for `name_utf8 like 'Ават'` from a WIN1251 connection. The change shrinks the buffer to the length `canonical()` returns.
+
+## Testing
+
+8 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/like-prefix-canonical-length)) in a UTF8 database from a WIN1251 connection: `like 'Ават'`, `like 'Ав'`, an indexed column and an escaped %; a wildcard pattern, the WIN1251 column, ASCII and a UTF8 connection as before. On master 3 fail; with the change all 8 pass.
+
+firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+
+Prepared with help from Claude (AI); I reviewed the change and ran the tests.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
