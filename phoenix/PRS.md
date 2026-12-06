@@ -53,6 +53,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [OVERLAY on a binary blob corrupts the first row](fixes/overlay-binary-blob.md) | #5629 | `fix/overlay-binary-blob` (`66b1f02a3b`) | queued | OVERLAY subset (9) matches master | - | drafted in [PR.md](fixes/overlay-binary-blob/PR.md) | **proving** - tests 11/11 (5/11 upstream) |
 | [Dropping a column erases every CHECK constraint of its table](fixes/drop-column-check-cleanup.md) | not reported (ISSUE.md) | `fix/drop-column-check-cleanup` (`90196807b2`) | queued | CHECK subset (108) matches master | - | drafted in [PR.md](fixes/drop-column-check-cleanup/PR.md) | **proving** - tests 7/7 (3/7 upstream); issue to file first |
 | [ALTER TABLE DROP CONSTRAINT c, DROP column fails](fixes/drop-constraint-and-column.md) | #5717 | `fix/drop-constraint-and-column` (`73ca2561fd`) | queued | DROP CONSTRAINT subset (32) matches master | - | drafted in [PR.md](fixes/drop-constraint-and-column/PR.md) | **proving** - tests 8/8 (3/8 upstream) |
+| [Renaming a column leaves its privileges on the old name](fixes/rename-column-privileges.md) | #5775 | `fix/rename-column-privileges` (`cae3f054ff`) | queued | GRANT/rename subset (208) matches master | - | drafted in [PR.md](fixes/rename-column-privileges/PR.md) | **proving** - tests 10/10 (4/10 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 
