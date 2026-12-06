@@ -39,6 +39,7 @@ Each issue with a proven fix also gets a "fixed, PR on its way" comment (with th
 | [A condition on a USING column can't use an index](fixes/using-join-column.md) | #5327 | `fix/using-join-column` (`54900813b3`) | queued | USING/NATURAL subset (121) matches master apart from core_4809, updated on firebird-qa fork `fix/using-join-column` (`f27c32fb`) | - | drafted in [PR.md](fixes/using-join-column/PR.md) | **proving** - tests 24/24, 204,661 to 68,215 fetches |
 | [A UNION view ignores its indices when compared with a subquery](fixes/union-subquery-pushdown.md) | #5267 | `fix/union-subquery-pushdown` (`d640567419`) | queued | UNION/HAVING subset (346) matches master | - | drafted in [PR.md](fixes/union-subquery-pushdown/PR.md) | **proving** - tests 20/20, 205,894 to 3,480 fetches |
 | [BIN_SHL and BIN_SHR wrap a shift of 64 or more](fixes/bin-shift-width.md) | #5509 | `fix/bin-shift-width` (`3321da62d8`) | queued | BIN_ subset (22) matches master | - | drafted in [PR.md](fixes/bin-shift-width/PR.md) | **proving** - tests 28/28 (16/28 upstream) |
+| [A cursor field computed by a subquery can be read only once](fixes/cursor-subquery-field.md) | #5646 | `fix/cursor-subquery-field` (`1f58ef4a62`) | queued | cursor/LATERAL/derived subset (182) matches master | - | drafted in [PR.md](fixes/cursor-subquery-field/PR.md) | **proving** - tests 20/20 (4/20 upstream) |
 
 ## Close-out comments, second round (checked 2026-12-05)
 

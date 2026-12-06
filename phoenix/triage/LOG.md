@@ -261,4 +261,9 @@ Open bugs #5311 onwards, master `9ee1900666` embedded (`num-base`), fixes cut fr
 | [#5360](https://github.com/FirebirdSQL/firebird/issues/5360) LPAD and RPAD in one statement | 2016 | **Fixed** - no "block size exceeds implementation restriction" (6.0's longer strings). | Close-out to draft |
 | [#5630](https://github.com/FirebirdSQL/firebird/issues/5630) Several COMPUTED columns in one CREATE TABLE | 2016 | **Fixed** - every RDB$COMPUTED_SOURCE is right, also several added in one ALTER TABLE. | Close-out to draft |
 | [#5529](https://github.com/FirebirdSQL/firebird/issues/5529) INSERT RETURNING through a view with a trigger | 2016 | asfernandes: views with triggers run user logic; the engine can only read the original source. | Leave |
+| [#5646](https://github.com/FirebirdSQL/firebird/issues/5646) Cursor field computed by a subquery read twice | 2016 | **Still there** - "context already in use" on the second `c.id_1`; asfernandes thought a new BLR verb was needed. | **Fixed** on `fix/cursor-subquery-field` (renumbered contexts, no new verb) |
+| [#5626](https://github.com/FirebirdSQL/firebird/issues/5626) Exception parameter after numeric overflow | 2016 | **Fixed** - the failed assignment leaves the old value (33), no -32536. | Close-out to draft |
+| [#5679](https://github.com/FirebirdSQL/firebird/issues/5679) Trailing CR compares differently with an index | 2016 | **Still there** - `c1 <= 'C1#'` finds rows 1,4 natural, 1 through the index: index keys drop trailing blanks, so CR sorts after them. | firebird-devel - key format |
+| [#5483](https://github.com/FirebirdSQL/firebird/issues/5483) UPPER of WIN1252 0x83 | 2016 | **Still there** - "Cannot transliterate character between character sets"; LOWER works. | Fix candidate |
+| [#5578](https://github.com/FirebirdSQL/firebird/issues/5578) CASE of string literals gives CHAR | 2016 | dyemanov: the standard's result-type rules. | Leave |
 
