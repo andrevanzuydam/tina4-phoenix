@@ -289,7 +289,9 @@ bool PREPARSE_execute(CheckStatusWrapper* status, Why::YAttachment** ptrAtt,
 							token = getToken(pos, tks);
 							if (token != pp_symbols[PP_NAMES].symbol)
 								generate_error(token, UNEXPECTED_TOKEN);
-							token = getToken(pos, tks, STRING);
+							// A character set name is an identifier, quoted or not - #7733.
+							token = getToken(pos, tks,
+								(pos < tks.getCount() && strchr(quotes, tks[pos].text[0])) ? STRING : SYMBOL);
 
 							dpbWriter.insertString(isc_dpb_lc_ctype, token.ToString());
 							matched = true;

@@ -2465,6 +2465,7 @@ db_initial_option($alterDatabaseNode)
 	| ROLE valid_symbol_name
 	| ROLE utf_string
 	| PASSWORD utf_string
+	| SET NAMES valid_symbol_name
 	| SET NAMES utf_string
 	;
 
