@@ -4106,19 +4106,33 @@ static processing_state create_db(const FrontendParser::CreateDatabaseNode& node
 	// Disconnect from the database and cleanup
 	ISQL_disconnect_database(false);
 
+	// Clauses the statement gives itself win over isql's command line: a second USER
+	// makes the client refuse with "Different logins in connect and attach packets" - #8385.
+	bool ownUser = false, ownPassword = false, ownRole = false;
+
+	for (std::size_t i = 1; i < node.args.size(); ++i)
+	{
+		std::string word = node.args[i].rawText;
+		std::transform(word.begin(), word.end(), word.begin(), [](unsigned char c) { return std::toupper(c); });
+
+		ownUser = ownUser || word == "USER";
+		ownPassword = ownPassword || word == "PASSWORD";
+		ownRole = ownRole || word == "ROLE";
+	}
+
 	for (const auto createWithRole : {true, false})
 	{
 		std::string statement = "create database " + node.args[0].rawText;
 
 		// If there are global parameters, we will set them into the create statement.
 
-		if (global_usr)
+		if (global_usr && !ownUser)
 			statement += std::string(" USER ") + isqlGlob.User;
 
-		if (global_psw)
+		if (global_psw && !ownUser && !ownPassword)
 			statement += std::string(" PASSWORD '") + Password + "'";
 
-		if (global_role && createWithRole)
+		if (global_role && createWithRole && !ownUser && !ownRole)
 			statement += std::string(" ROLE ") + isqlGlob.Role;
 
 		if (setValues.ISQL_charset)
