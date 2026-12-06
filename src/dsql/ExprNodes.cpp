@@ -8885,6 +8885,92 @@ void DerivedFieldNode::setParameterName(dsql_par* parameter) const
 	parameter->par_rel_alias = context->ctx_alias.hasData() ? context->ctx_alias.front().object : MetaName();
 }
 
+static void renumberInnerContexts(DsqlCompilerScratch* dsqlScratch, ExprNode* node);
+
+// Give new numbers to the contexts a record source declares, down its FROM.
+static void renumberDeclaredContexts(DsqlCompilerScratch* dsqlScratch, RecordSourceNode* source)
+{
+	if (!source)
+		return;
+
+	if (const auto rse = nodeAs<RseNode>(source))
+	{
+		if (rse->dsqlStreams)
+		{
+			for (auto item : rse->dsqlStreams->items)
+				renumberDeclaredContexts(dsqlScratch, item);
+		}
+
+		return;
+	}
+
+	if (const auto unionSource = nodeAs<UnionSourceNode>(source))
+	{
+		// The union's own context is the one of its map, as UnionSourceNode::genBlr finds it.
+		ValueExprNode* mapItem = unionSource->dsqlParentRse->dsqlSelectList->items[0];
+
+		if (const auto derivedField = nodeAs<DerivedFieldNode>(mapItem))
+			mapItem = derivedField->value;
+
+		if (const auto cast = nodeAs<CastNode>(mapItem))
+			mapItem = cast->source;
+
+		const auto mapNode = nodeAs<DsqlMapNode>(mapItem);
+
+		if (mapNode && !unionSource->recursive && mapNode->context->ctx_context <= MAX_UCHAR)
+			mapNode->context->ctx_context = dsqlScratch->contextNumber++;
+
+		for (auto clause : unionSource->dsqlClauses->items)
+		{
+			renumberDeclaredContexts(dsqlScratch, clause);
+			renumberInnerContexts(dsqlScratch, clause);
+		}
+
+		return;
+	}
+
+	const auto context = source->dsqlContext;
+
+	if (context && context->ctx_context <= MAX_UCHAR)
+	{
+		context->ctx_context = dsqlScratch->contextNumber++;
+
+		for (auto windowMap : context->ctx_win_maps)
+			windowMap->context = dsqlScratch->contextNumber++;
+	}
+
+	if (const auto aggregate = nodeAs<AggregateSourceNode>(source))
+	{
+		renumberDeclaredContexts(dsqlScratch, aggregate->dsqlRse);
+		renumberInnerContexts(dsqlScratch, aggregate->dsqlRse);
+		renumberInnerContexts(dsqlScratch, aggregate->dsqlGroup);
+	}
+	else if (const auto procedure = nodeAs<ProcedureSourceNode>(source))
+		renumberInnerContexts(dsqlScratch, procedure->inputSources);
+}
+
+// Give new numbers to the contexts declared by the subqueries inside an expression. Their fields
+// share the context, so they follow; contexts the expression only refers to are left alone.
+static void renumberInnerContexts(DsqlCompilerScratch* dsqlScratch, ExprNode* node)
+{
+	if (!node)
+		return;
+
+	if (const auto subQuery = nodeAs<SubQueryNode>(node))
+		renumberDeclaredContexts(dsqlScratch, subQuery->rse);
+
+	NodeRefsHolder holder;
+	node->getChildren(holder, true);
+
+	for (auto i : holder.refs)
+	{
+		if (*i && (*i)->getKind() == ExprNode::KIND_REC_SOURCE && !nodeIs<RseNode>(*i))
+			continue;	// a source already handled or only referred to, as by RDB$DB_KEY
+
+		renumberInnerContexts(dsqlScratch, *i);
+	}
+}
+
 void DerivedFieldNode::genBlr(DsqlCompilerScratch* dsqlScratch)
 {
 	// ASF: If we are not referencing a field, we should evaluate the expression based on
@@ -8934,6 +9020,10 @@ void DerivedFieldNode::genBlr(DsqlCompilerScratch* dsqlScratch)
 		dsqlScratch->appendUChar(1);
 		GEN_stuff_context(dsqlScratch, nodeAs<FieldNode>(val)->dsqlContext);
 	}
+
+	// The value is generated again at each reference, so a subquery in it must declare new
+	// contexts each time, or the second reference reuses the first one's - CORE-5373.
+	renumberInnerContexts(dsqlScratch, value);
 
 	GEN_expr(dsqlScratch, value);
 }
