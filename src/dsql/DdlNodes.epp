@@ -10616,6 +10616,24 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 					}
 					END_FOR
 
+					// Privileges granted on the column (UPDATE (col), REFERENCES (col)) name it too.
+					// Left behind, isql -x writes a GRANT on a column that doesn't exist, and the next
+					// GRANT on the table rebuilds the column's ACL without them - CORE-5506.
+					AutoRequest request3;
+
+					FOR(REQUEST_HANDLE request3 TRANSACTION_HANDLE transaction)
+						PRIV IN RDB$USER_PRIVILEGES
+						WITH PRIV.RDB$RELATION_SCHEMA_NAME EQ name.schema.c_str() AND
+							 PRIV.RDB$RELATION_NAME EQ name.object.c_str() AND
+							 PRIV.RDB$FIELD_NAME EQ clause->fromName.c_str() AND
+							 PRIV.RDB$OBJECT_TYPE EQ obj_relation
+					{
+						MODIFY PRIV
+							strcpy(PRIV.RDB$FIELD_NAME, clause->toName.c_str());
+						END_MODIFY
+					}
+					END_FOR
+
 					break;
 				}
 
