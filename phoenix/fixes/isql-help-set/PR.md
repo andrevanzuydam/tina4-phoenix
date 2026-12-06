@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #3386.
+Fixes #3386. Also fixes #6824 (the same HELP SET gaps, reported again in 2021).
 
 isql accepts four SET commands that its READMEs document but `HELP SET` never lists: `SET EXEC_PATH_DISPLAY`, `SET LOCAL_TIMEOUT`, `SET SQLDA_DISPLAY` and `SET WARNINGS`. And `SET` doesn't show the SQL dialect.
 
