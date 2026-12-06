@@ -2177,7 +2177,7 @@ void Statement::preprocess(const string& sql, string& ret)
 	else
 	{
 		passAsIs = !(ident == "INSERT" || ident == "UPDATE" ||  ident == "DELETE" ||
-			ident == "MERGE" || ident == "SELECT" || ident == "WITH");
+			ident == "MERGE" || ident == "SELECT" || ident == "WITH" || ident == "CALL");
 	}
 
 	if (passAsIs)
