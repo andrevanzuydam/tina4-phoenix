@@ -205,8 +205,9 @@ int EXTRACT_ddl(LegacyTables flag, const QualifiedMetaString& tabname)
 		list_create_db();
 		list_filters();
 		list_schemas();
-		list_charsets();
+		// Collations first: ALTER CHARACTER SET ... SET DEFAULT COLLATION may name one - #7315.
 		list_collations();
+		list_charsets();
 		list_generators();
 		list_domains(getDefaultCharSetForSchema);
 		list_tablespaces();
