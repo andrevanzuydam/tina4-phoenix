@@ -5,7 +5,7 @@
 
 ---
 
-Fixes #6868.
+Fixes #6868. Also fixes #8002 (the same residue, reported for regular and external tables; its RDB$USER_PRIVILEGES half doesn't reproduce on master either).
 
 `DropRelationNode::execute` deletes the relation's RDB$SECURITY_CLASS but not its RDB$DEFAULT_CLASS, the `SQL$DEFAULTn` class created for its columns, so each CREATE/DROP of a table or view leaves one row in RDB$SECURITY_CLASSES. The change deletes the default class too when it's a `SQL$DEFAULT` class (they're numbered per relation). On master RDB$USER_PRIVILEGES comes back to its starting count, so I didn't find anything to change there.
 
