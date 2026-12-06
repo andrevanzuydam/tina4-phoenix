@@ -12107,6 +12107,13 @@ void DropRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 		{
 			deleteSecurityClass(tdbb, transaction, R.RDB$SECURITY_CLASS);
 		}
+
+		// The relation's own default class for its columns (SQL$DEFAULTn) goes with it - #6868.
+		if (!R.RDB$DEFAULT_CLASS.NULL &&
+			!strncmp(R.RDB$DEFAULT_CLASS, DEFAULT_CLASS, strlen(DEFAULT_CLASS)))
+		{
+			deleteSecurityClass(tdbb, transaction, R.RDB$DEFAULT_CLASS);
+		}
 	}
 	END_FOR
 
