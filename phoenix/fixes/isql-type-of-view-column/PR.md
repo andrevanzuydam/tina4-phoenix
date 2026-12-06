@@ -15,7 +15,7 @@ The change: `get_procedure_args` and `get_function_args_ods12` take a `header` f
 
 6 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/isql-type-of-view-column)): extract and replay a database with procedures and a function typed on view columns (implicit INTEGER, VARCHAR, a CI domain) and one on a table column; the replay runs, the routines return the same results, and RDB$PROCEDURE_PARAMETERS / RDB$FUNCTION_ARGUMENTS name the view columns again. On master all 6 fail (the replay stops); with the change all 6 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 112 tests that run isql -x or extract metadata, 105 run; they fail the same 5 tests on master and with this change, plus core_6038 once (Srp lines in firebird.log, unrelated to extract), which passed twice when rerun alone. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

@@ -15,6 +15,6 @@
 - the UDR in an index lookup and in a SELECT
 - the garbage collector after UPDATE and DELETE of 20,000 rows: server alive, database usable
 - [red 2/4](udr-system-attachment/red-2026-12-06.md) on upstream `36fcb9c344` (server crash), [green 4/4](udr-system-attachment/green-2026-12-06.md)
-- firebird-qa: UDR, computed and garbage collection subset, see PRS.md
+- firebird-qa: the 171 UDR, computed and garbage collection tests (162 run) fail the same 11 as master
 
 **Branch.** `fix/udr-system-attachment` (`2ee5a548cd`), PR text in [PR.md](udr-system-attachment/PR.md), not posted.

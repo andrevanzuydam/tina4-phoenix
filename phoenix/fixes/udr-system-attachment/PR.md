@@ -15,7 +15,7 @@ The change: register only when the attachment has a provider (a new `Attachment:
 
 4 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/udr-system-attachment)) on SuperServer: the UDR in an index lookup and a SELECT, then UPDATE and DELETE of 20,000 rows and the garbage collector run - server alive and the database usable. On master the server crashes (2 fail); with the change all 4 pass.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: of the 171 tests with UDRs, computed columns or garbage collection, 162 run; they fail the same 11 tests on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

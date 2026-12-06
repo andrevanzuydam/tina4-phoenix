@@ -13,6 +13,6 @@
 - RDB$PROCEDURE_PARAMETERS / RDB$FUNCTION_ARGUMENTS still name V_TEST.X etc. after the replay
 - unchanged: TYPE OF COLUMN on a table
 - [red 0/6](isql-type-of-view-column/red-2026-12-06.md) on master `9ee1900666`, [green 6/6](isql-type-of-view-column/green-2026-12-06.md)
-- firebird-qa: isql extract subset, see PRS.md
+- firebird-qa: the 112 extract tests (105 run) fail the same 5 as master; core_6038 failed once on Srp lines in firebird.log and passed 2/2 rerun alone
 
 **Branch.** `fix/isql-type-of-view-column` (`6e5d31f561`), PR text in [PR.md](isql-type-of-view-column/PR.md), not posted.
