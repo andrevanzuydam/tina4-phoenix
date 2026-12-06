@@ -812,6 +812,11 @@ public:
 		return att_provider;
 	}
 
+	bool hasProvider() const noexcept
+	{
+		return att_provider != nullptr;
+	}
+
 	bool qualifyNewName(thread_db* tdbb, QualifiedName& name,
 		const Firebird::ObjectsArray<Firebird::MetaString>* schemaSearchPath = nullptr);
 

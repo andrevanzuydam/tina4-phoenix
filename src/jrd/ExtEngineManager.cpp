@@ -642,8 +642,13 @@ ExtEngineManager::ExternalContextImpl::ExternalContextImpl(thread_db* tdbb,
 
 	clientCharSet = INTL_charset_lookup(tdbb, internalAttachment->att_client_charset)->getName();
 
-	externalAttachment = MasterInterfacePtr()->registerAttachment
-		(internalAttachment->getProvider(), internalAttachment->getInterface());
+	// A system attachment (the garbage collector evaluating an expression index, say) has no
+	// provider or interface to register: the routine runs without an external attachment.
+	if (internalAttachment->hasProvider())
+	{
+		if (const auto iface = internalAttachment->getInterface())
+			externalAttachment = MasterInterfacePtr()->registerAttachment(internalAttachment->getProvider(), iface);
+	}
 }
 
 ExtEngineManager::ExternalContextImpl::~ExternalContextImpl()
@@ -670,7 +675,8 @@ void ExtEngineManager::ExternalContextImpl::releaseTransaction()
 
 void ExtEngineManager::ExternalContextImpl::setTransaction(thread_db* tdbb)
 {
-	ITransaction* newTransaction = tdbb->getTransaction() ? tdbb->getTransaction()->getInterface(true) : NULL;
+	ITransaction* newTransaction = externalAttachment && tdbb->getTransaction() ?
+		tdbb->getTransaction()->getInterface(true) : NULL;
 
 	if (newTransaction == internalTransaction)
 		return;
@@ -696,14 +702,18 @@ IExternalEngine* ExtEngineManager::ExternalContextImpl::getEngine(CheckStatusWra
 Firebird::IAttachment* ExtEngineManager::ExternalContextImpl::getAttachment(
 	CheckStatusWrapper* /*status*/)
 {
-	externalAttachment->addRef();
+	if (externalAttachment)
+		externalAttachment->addRef();
+
 	return externalAttachment;
 }
 
 Firebird::ITransaction* ExtEngineManager::ExternalContextImpl::getTransaction(
 	CheckStatusWrapper* /*status*/)
 {
-	externalTransaction->addRef();
+	if (externalTransaction)
+		externalTransaction->addRef();
+
 	return externalTransaction;
 }
 
