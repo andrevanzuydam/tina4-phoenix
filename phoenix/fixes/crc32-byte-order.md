@@ -8,7 +8,7 @@
 
 **Fix.** Read the four bytes into an array and assemble them in order. The result is the standard CRC-32 on every platform; the type stays INTEGER (signed).
 
-**Compatibility.** Every CRC32 value computed on a little-endian server changes. Anybody who stored them, or compares with values from other tools, sees a difference - the PR and release notes have to say so, and the maintainers may want it only in 6.0.
+**Position (Andre, 2026-12-06): correctness first.** CRC32 must return the standard CRC-32 everywhere; the old value was wrong and platform-dependent, so it isn't kept. The PR carries a release-note line: values stored from little-endian servers are byte-reversed and can be converted or recomputed.
 
 **Proof.** [test.py](crc32-byte-order/test.py) against Python's zlib:
 - 'Firebird', '123456789', a binary value, a 70,000-byte blob; '' unchanged (0)

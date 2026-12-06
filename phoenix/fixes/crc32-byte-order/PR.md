@@ -9,7 +9,9 @@ Fixes #7898.
 
 `Crc32HashContext::finish` hands a native SLONG to libtomcrypt's `crc32_finish`, which writes the checksum as big-endian bytes, so on little-endian platforms `HASH(... USING CRC32)` returns the standard CRC-32 with its bytes reversed (and on a big-endian platform it would return the standard value). The change reads the bytes into an array and assembles them in order; the result type stays INTEGER.
 
-**Compatibility:** every CRC32 value computed on a little-endian server changes. Stored values, or values compared with other tools, will differ after this - it probably belongs in 6.0 only, with a release note.
+CRC32 should return the standard CRC-32 - the value zlib and every other tool give - on every platform. Today it doesn't on little-endian servers, and it would on big-endian ones, so the current result isn't a stable format to preserve.
+
+**Note for the release notes:** values computed and stored on little-endian servers before this change are byte-reversed; they can be converted, or recomputed with the fixed function.
 
 ## Testing
 
