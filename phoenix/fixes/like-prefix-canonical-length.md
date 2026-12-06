@@ -6,7 +6,7 @@
 
 **Cause (read in source).** `Optimizer::optimizeLikeSimilar` builds the STARTING WITH prefix: it sizes `patternCanonical` from the pattern's byte length in the match charset (`getBuffer(n)` sets the count), calls `canonical()`, which writes fewer bytes when characters take several bytes, and then walks the whole buffer. Past the last real character it asks `substring` for a character the original pattern doesn't have, into a buffer already full.
 
-**Fix.** `patternCanonical.shrink(patternCanonicalLen)` after `canonical()`.
+**Fix.** The loop stops at the pattern's last character (`patternCharset->length()`). A first attempt cut the buffer to `canonical()`'s length instead; the QA subset caught it - gh_6915_hu_hu: with hu_HU contractions `canonical()` doesn't count one unit per character, the prefix came out short and `LIKE 'cs%'` scanned 120,000 index keys. The second commit replaces it.
 
 **Proof.** [test.py](like-prefix-canonical-length/test.py), UTF8 database:
 - WIN1251 connection: `like 'Ават'` (1), `like 'Ав'` (0), on an indexed column, an escaped %
@@ -14,4 +14,4 @@
 - [red 5/8](like-prefix-canonical-length/red-2026-12-06.md) on master `9ee1900666`, [green 8/8](like-prefix-canonical-length/green-2026-12-06.md)
 - firebird-qa: LIKE / character set subset, see PRS.md
 
-**Branch.** `fix/like-prefix-canonical-length` (`76f8641767`), PR text in [PR.md](like-prefix-canonical-length/PR.md), not posted.
+**Branch.** `fix/like-prefix-canonical-length` (`049c443291`), PR text in [PR.md](like-prefix-canonical-length/PR.md), not posted.
