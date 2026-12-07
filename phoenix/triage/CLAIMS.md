@@ -331,3 +331,11 @@ Prepared with help from Claude (AI); I reviewed it and ran the tests.
 Text in `fixes/view-shared-implicit-domain/ISSUE-COMMENT.md`, with "The pull request is #9418." in place of the fetch commands.
 
 Posted 2026-12-07: [#5140](https://github.com/FirebirdSQL/firebird/issues/5140#issuecomment-7497046837), [#3440](https://github.com/FirebirdSQL/firebird/issues/3440#issuecomment-7497047495), [#6384](https://github.com/FirebirdSQL/firebird/issues/6384#issuecomment-7497048095)
+
+## #9418 (links the firebird-qa tests)
+
+The three firebird-qa tests are up as their own pull requests: FirebirdSQL/firebird-qa#57 (`core_3060`, #3440), FirebirdSQL/firebird-qa#58 (`core_4844`, #5140) and FirebirdSQL/firebird-qa#59 (`core_6135`, #6384). Each fails on master and passes with this change, so they should go in after it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/pull/9418#issuecomment-7497147652)
