@@ -1,6 +1,6 @@
 # #9280 - review pack for Andre (first upstream contribution under the gate)
 
-Nothing here is posted. Read the code, the PR text and the proof; nothing goes upstream until you say so.
+**Parked 2026-12-07** until the metrics client with C/C++ support is merged and released; the metrics section is then rerun with it. Nothing here is posted. Read the code, the PR text and the proof; nothing goes upstream until you say so.
 
 ## Why this one
 
