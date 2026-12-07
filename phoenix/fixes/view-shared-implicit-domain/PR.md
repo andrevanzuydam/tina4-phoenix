@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted 2026-12-07 as [#9418](https://github.com/FirebirdSQL/firebird/pull/9418)
 
 **Title:** Fix #5140, #3440 and #6384 - an implicit domain erased while a view on a view still uses it
 **From:** `andrevanzuydam/tina4-phoenix:fix/view-shared-implicit-domain` (`26c58918bc`) **into** `FirebirdSQL/firebird:master`
