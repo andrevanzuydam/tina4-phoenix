@@ -4,7 +4,7 @@ Nobody builds Firebird on Windows here, so the builds come from GitHub Actions. 
 
 ## 1. Get the two builds
 
-- **The fix:** take the `firebird-windows-x64-zip` artifact from the fork's CI run on `fix/parallel-index-session-settings` (`95fb81da24`): https://github.com/andrevanzuydam/tina4-phoenix/actions. That run shows as "queued" only because its two macOS jobs wait on GitHub's macOS runners; the Windows jobs finished and their artifacts are there (run 47741383272).
+- **The fix:** take the `firebird-windows-x64-zip` artifact from the fork's CI run on `fix/parallel-index-session-settings` (`95fb81da24`): https://github.com/andrevanzuydam/tina4-phoenix/actions. That run shows as "queued" only because its two macOS jobs wait on GitHub's macOS runners; the Windows jobs finished and their artifacts are there (run 47741383272, direct link: https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47741383272/artifacts/16028929822).
 - **Master:** take `Firebird-6.0.0.2550-0-7c2e0f5-windows-x64.zip` (or whatever is newest) from https://github.com/FirebirdSQL/snapshots/releases/tag/snapshot-master. It's newer than our base `36fcb9c344`, but #9280 is still open, so the bug is still in it.
 
 Unzip them into two folders, say `C:\fb-master` and `C:\fb-fix`.

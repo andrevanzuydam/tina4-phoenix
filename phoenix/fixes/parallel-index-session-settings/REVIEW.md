@@ -117,6 +117,7 @@ The fix adds no branches: complexity doesn't move anywhere in the file, and no o
 - The first master run with 4 workers was cut short by a stuck server (refusing logins from 05:36); it was force-stopped, and the complete rerun is the 81 above.
 - **Linux arm64** (Ubuntu 24.04 in Docker, clang, upstream CI's Ubuntu recipe), master `36fcb9c344` and the fix built side by side, the firebird-qa test's SQL run embedded ([scripts and output](linux-2026-12-07/)): master's indices find **11,424 of 30,000** with 4 and with 8 workers, the fix finds **30,000** in every count. The same numbers as macOS.
 - **Windows x64** (Windows 11), master snapshot `6.0.0.2550-7c2e0f5` and the fork CI build of the fix (`95fb81da24`, run 47741383272), [gh9280.sql](gh9280.sql) run embedded with 4 workers ([output](windows-2026-12-07/)): master's indices find **11,424 of 30,000**, the fix finds all 30,000.
+- **Fork CI** ([run 47741383272](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47741383272), `95fb81da24`): 21 jobs green - Linux x86/x64/arm32/arm64 and Alpine, Windows x86/x64/arm64 (MSVC and Docker), Android, and the Ubuntu x64 clang job, which also runs the unit tests. The two macOS jobs are still waiting for GitHub runners; the local arm64 builds above stand in.
 
 ## The PR text
 
