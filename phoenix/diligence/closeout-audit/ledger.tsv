@@ -1,0 +1,4 @@
+issue	verdict	commit	note
+4858	HOLDS	94e9cc985f	CORE-4774 fix, duplicate of #5073; follow-up naming commit + duplicate; PSQL returning-into form has no firebird-qa test
+5011	HOLDS	b9c1f9fee1	CORE-5667 fix, duplicate of #5933; core_5667_test.py already runs this query; follow-up naming commit + duplicate
+3879	TO-AUDIT	-	closed by asfernandes 2026-12-05 (COMPLETED) after our close-out - audit anyway
