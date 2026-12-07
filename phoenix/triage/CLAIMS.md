@@ -192,3 +192,49 @@ To complete the record for this one:
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3879#issuecomment-7489043301)
+
+# Corrections (audit, 2026-12-07)
+
+From the close-out audit (phoenix/diligence/closeout-audit/SUMMARY.md). Each says what we claimed, why it was wrong and what still fails. Andre reads them first. #2709 waits for the regression issue it should link.
+
+## #1213 (correction)
+
+I said this was fixed, and that was wrong: my test ran in a dialect 3 database, and the report is about dialect 1. In a dialect 1 database on master, `bin_and(2, 2 + 4)` still fails with "Arguments for BIN_AND must be integral types", and so do BIN_OR and BIN_SHL with `+`/`-`. Please disregard my suggestion to close it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #1916 (correction)
+
+I was wrong to say this can be closed. My test created the index before inserting the data. The report creates it after, and on master (6.0.0.2550) a single U+FDFA in a `VARCHAR(6) CHARACTER SET UTF8 COLLATE UNICODE` column still makes `CREATE INDEX` fail. It's now "key size exceeds implementation restriction" rather than the consistency check, while inserting the same value into an already-indexed column works, so the key-length limit Adriano described is still there.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #2709 (correction)
+
+Sorry, I got this one wrong. On master the first COMMIT doesn't fail because the foreign key type check is skipped when both tables are created in the same transaction (an INTEGER column can reference a VARCHAR key that way too), so my script never reached the second-commit path this issue is about. On 3.0.14, 4.0.7 and 5.0.4 the second COMMIT fails cleanly with the same error and no bugcheck, but I haven't found the commit that changed that, so I withdraw the suggestion to close it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #3440 (correction)
+
+I said this was fixed, and that was wrong: my script stopped after the first pair of ALTER VIEWs, and the error comes from the second. With the full script from the report, master still fails at the commit with "cannot delete DOMAIN RDB$3, there are 1 dependencies". Please disregard my suggestion to close it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #3540 (correction)
+
+I said this was fixed, and that's not accurate. The example restores on master only because #7332 raised the record size limit to 1 MB. A table with 35 `computed by (cast('' as varchar(32000)))` columns works fine but its backup still fails to restore with "new record size of 1120082 bytes is too big", so gbak still counts computed fields while restoring. Please disregard my suggestion to close it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #4010 (correction)
+
+I said this was fixed, and I can't back that up. No commit changed it: 2.5's duplicate check already refused a second (1, 2, NULL), and 3.0, 4.0 and 5.0 do the same, so my script only shows what the engine always did. The report is about duplicates already in existing databases (hvlad suspected a damaged index), which a fresh script can't reach, so please disregard my suggestion to close it.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #4263 (correction)
+
+I was wrong to call this fixed. My test missed the condition given when this was reopened: with the database created as `default character set utf8 collation unicode_ci_ai` and isql connected with `-ch utf8`, `ci_ai_field collate unicode = 'c'` still finds both 'c' and 'C' while `like 'c'` finds one. That's on master (6.0.0.2550) and on 3.0.14 and 5.0.4, so this is still open.
+
+Prepared with help from Claude (AI); I reviewed it.

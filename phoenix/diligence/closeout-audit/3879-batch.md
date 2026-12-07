@@ -1,0 +1,20 @@
+# Close-out audit: 3879 (a7, 2026-12-07)
+
+asfernandes closed #3879 as COMPLETED on 2026-12-05 12:55, 22 minutes after our comment. He added the label `fix-version: 6.0 Alpha 1` and said nothing; there's no comment from him on the issue. Our claim holds for the four patterns in the report, but the behaviour isn't new in 6.0: it changed in 4.0.0 with the RE2 rewrite of SIMILAR TO. The label is a bit off and our comment didn't name a commit.
+
+Runs, 2026-12-07: embedded isql on the master engine (phoenix-slots/m, 6.0.0.2550, macOS arm64), and `phoenix/qa/old-red.sh` on the official images 3.0.14, 4.0.7 and 5.0.4. Scripts and output in the scratchpad `audit-a7/` (r.sql, red.out, t.sql, t2.sql).
+
+## #3879 [CORE3522] SIMILAR TO: inconsistent behaviour when using % with quantifiers
+
+**Verdict: HOLDS-NEEDS-TEST**
+
+- **Fixing commit:** `28e18749ff` (asfernandes, 2019-08-10) "WIP: Reimplementation of SIMILAR TO and SUBSTRING...SIMILAR using Google's re2 library", first in `v4.0.0` (T4_0_0_Beta2). Its parser (`SimilarToCompiler::parseFactor`, src/common/SimilarToRegex.cpp:235, unchanged since by blame) refuses `*`, `+` and `{}` on a primary that can match empty. `--grep CORE-3522` / `3879` find nothing (one unrelated hit: CORE-3879, fb_lock_print); found by `git log` and `blame` on SimilarToRegex.cpp.
+- **Red before green** (same four patterns, `'abc' similar to 'a%?'`, `'a%*'`, `'a%+'`, `'a%{1,2}'`):
+  - 3.0.14: `%?` gives 1; the other three are refused. That's the reporter's inconsistency, still there in the old implementation.
+  - 4.0.7, 5.0.4, master: all four refused with "Invalid SIMILAR TO pattern".
+  So the fix shipped in 4.0.0, not 6.0 Alpha 1 as the new label says.
+- **How `%?` gets refused (a nuance):** line 235 deliberately lets `?` through on a possibly-empty primary. `%?` fails later: `SimilarToRegex` always sets `COMP_FLAG_PREFER_FEWER`, so `%` becomes `.*?` and `?` adds `??`, and RE2 rejects `.*???` as a stacked repetition (the `regexp->ok()` check at line 118). So the four bare forms are consistent, but `%?` is consistent because of RE2, not because of the rule. One level up the old split is still there: `a(%)?` matches, `a(%)*`, `a(%)+` and `a(%){1,2}` are refused (master, measured). That's the engine's rule, "only `?` on something that can be empty", and it looks intended. It isn't what the reporter asked about (bare `%`), so it doesn't undo the close.
+- **Reporter's path:** matches. A SQL-level pattern question; we used isql, literal patterns, no parameters, so no driver typing was involved. Charset: our triage used a database with no default charset, old-red used UTF8, same results; RE2 is compiled with Latin1 or UTF8 by charset but the parse rule doesn't depend on it.
+- **Question answered:** yes for the reporter's question ("allow them all or disallow them all" for `%` with `?`, `*`, `+`, `{}`): all four are now refused. We replayed his four forms rather than the principle; the grouped `(%)` case above is the only place the principle still splits.
+- **The maintainer's close:** stands. He closed it COMPLETED with no comment, so nobody's asking for anything more. If Andre wants the record straight, a one-line follow-up could say it was fixed in 4.0.0 by `28e18749ff` (the re2 rewrite), not in 6.0. Optional; nothing in our claim was wrong.
+- **firebird-qa:** no test. Nothing in tests/ for gh_3879, core_3522 or "3879"/"CORE-3522" in a header; the SIMILAR TO tests that expect "Invalid SIMILAR TO pattern" (core_2153, core_2974, gh_6887) don't cover `%` with a quantifier. A `core_3522_test.py` (`isql_act`, `@pytest.mark.version('>=4.0')`) would run the four bare forms and expect "Invalid SIMILAR TO pattern" (SQLSTATE 42000) for each, plus `'abc' similar to 'a%'` = 1 as the control, so it can't pass on a broken pattern parser. Red on 3.0.14 (`%?` returns 1), green on 4.0.7 / 5.0.4 / master. Whether to pin `a(%)?` (accepted) vs `a(%)*` (refused) is a maintainer call; I'd leave it out, since it pins behaviour nobody has agreed is right.
