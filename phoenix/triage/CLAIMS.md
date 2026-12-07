@@ -133,3 +133,19 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/5558
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/6843#issuecomment-7487940452)
+
+# Corrections
+
+Where a close-out of ours was wrong. Plain and short: what we claimed, why it was wrong, what we'll do. Drafted 2026-12-07; Andre reads them first.
+
+## #3352 (reply to asfernandes)
+
+You're right, and thanks for checking it. The report's row happened to come out at exactly 1 on my machine, so the query said nothing about the rounding this issue is about, and I didn't find a commit that changed the code - I shouldn't have suggested closing it. I've withdrawn that, and I'm changing how I check these: a "fixed" from me will name the commit that fixed it from now on.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #1361 (reply to aafemt)
+
+Thanks - you're right. My script went through the Python driver, which sends each parameter as its own value's type, so it never sent the longer-than-the-column parameter this report describes. I'll retest with the parameter typed as the column and report what that shows, without suggesting a close unless I can point at the commit that fixed it.
+
+Prepared with help from Claude (AI); I reviewed it.
