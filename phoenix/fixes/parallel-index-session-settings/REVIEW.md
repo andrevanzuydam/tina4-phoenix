@@ -104,19 +104,15 @@ The fix adds no branches: complexity doesn't move anywhere in the file, and no o
 - Test (`test.py`, now 1, 4 and 8 workers): master `36fcb9c344` **9/15**, fix **15/15** - [red](red-2026-12-07.md), [green](green-2026-12-07.md).
 - firebird-qa, full suite, master and fix built from the same base and run side by side:
 
-First run, 2026-12-07 - **not a pass yet**, to be repeated before Andre's review:
-
 | Config | master `36fcb9c344` | fix | Failing only with the fix |
 |---|---|---|---|
-| `ParallelWorkers = 1` (QA default) | 80 failed of 3,232 | 82 failed | `core_5995`, `gh_8219` - to rerun alone on both (`gh_8219` was timing noise on earlier fixes) |
-| `ParallelWorkers = 4` | **incomplete**: hung on `gh_7304` (a parallel-workers test) and was stopped by the stall guard after 1,570 tests | 79 failed, complete; `gh_7304` failed, didn't hang | can't compare until master completes |
+| `ParallelWorkers = 4` | 81 failed of 3,232 | 79 failed | **none** (master alone fails `core_5075` and the timing test `gh_8219`) |
+| `ParallelWorkers = 1` (QA default) | 80 failed | 82 failed | `core_5995`, `gh_8219` - both **pass on both builds run alone** |
 
-Checked the same day, each test alone on a freshly started server:
-- `core_5995` and `gh_8219` **pass on master and on the fix**. `core_5995` had counted 4 trace sessions instead of its own 2 because earlier tests left traces open on that server; `gh_8219` is a CPU timing ratio (0.346 against a 0.33 limit) taken while two suites shared the machine.
-- `gh_7304` **fails the same way on master and on the fix** with 4 workers: the trace shows the sweep's workers starting transactions but never attaching, which the test expects to see. It isn't the fix.
-- Master's "hang" wasn't the code: that server had been refusing logins ("Authentication error") since 05:36 and ignored a normal stop, so every later test waited on it. It was force-stopped and restarted.
-
-Still to do: a clean full run of master with 4 workers, so the 4-worker comparison is complete.
+- `core_5995` counted 4 trace sessions instead of its own 2: earlier tests had left traces open on that server.
+- `gh_8219` is a CPU timing ratio (0.346 against a 0.33 limit), taken while two suites shared the machine.
+- `gh_7304` fails the same way on master and on the fix with 4 workers (the trace never shows the sweep's workers attaching); it's on master's own failing list too.
+- The first master run with 4 workers was cut short by a stuck server (refusing logins from 05:36); it was force-stopped, and the complete rerun is the 81 above.
 
 ## The PR text
 
@@ -152,7 +148,7 @@ With `ParallelWorkers` above 1, an expression or partial index built by a sessio
 
 The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
 
-firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: QA_RESULT
+firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: with `ParallelWorkers = 4`, master fails 81 of 3,232 tests and this branch 79, and no test fails only with the change. With the default `ParallelWorkers = 1`, master fails 80 and this branch 82; the two extra (`core_5995`, `gh_8219`) pass on both builds when run alone - a trace session left open by an earlier test, and a CPU timing ratio taken while two suites shared the machine.
 
 The parallel index code is the same in `v5.0-release` and the patch applies there as is (read in source), so 5.0 should have the same bug. I haven't built or run 5.0; I'm happy to send the backport as its own PR.
 

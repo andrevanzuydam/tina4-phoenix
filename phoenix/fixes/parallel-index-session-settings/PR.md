@@ -30,7 +30,7 @@ With `ParallelWorkers` above 1, an expression or partial index built by a sessio
 
 The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
 
-firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: QA_RESULT
+firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: with `ParallelWorkers = 4`, master fails 81 of 3,232 tests and this branch 79, and no test fails only with the change. With the default `ParallelWorkers = 1`, master fails 80 and this branch 82; the two extra (`core_5995`, `gh_8219`) pass on both builds when run alone - a trace session left open by an earlier test, and a CPU timing ratio taken while two suites shared the machine.
 
 The parallel index code is the same in `v5.0-release` and the patch applies there as is (read in source), so 5.0 should have the same bug. I haven't built or run 5.0; I'm happy to send the backport as its own PR.
 
