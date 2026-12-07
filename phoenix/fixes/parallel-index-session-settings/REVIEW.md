@@ -97,6 +97,8 @@ Measured 2026-12-07 with the metrics client built from tina4stack PR #176 (C/C++
 | Offenders | 20 (3 error, 17 warn) | the same 20 - only line numbers and the file's line count move |
 | Carbonah lint findings | 0 | 0 |
 
+Rerun the same day on the released tools, the metrics client 3.8.118 (with #175 and #176 merged) and Carbonah 0.4.0: the numbers above hold. The release counts offenders a little differently, so both files now show 22, five of them duplicated blocks; the list is the same on each side, only line numbers move. Carbonah still finds nothing.
+
 The fix adds no branches: complexity doesn't move anywhere in the file, and no offender is new. The maintainability index is the formula's floor for a file this size, before and after. `handler` was already the file's most complex function; we add two lines to it and no paths.
 
 ## Proof
