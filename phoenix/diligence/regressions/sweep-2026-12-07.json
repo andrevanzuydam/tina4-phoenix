@@ -1,0 +1,981 @@
+[
+ {
+  "slug": "acl-name-case",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "alter-missing-trigger",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6197-type-and-old"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "bin-shift-width",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "i128-shl-2pow32plus1",
+   "shl-1-2pow32",
+   "shl-1-64",
+   "shl-1-65",
+   "shl-neg1-64",
+   "shl-smallint-64",
+   "shr-120-2pow32plus1",
+   "shr-120-64",
+   "shr-120-65",
+   "shr-neg120-64",
+   "shr-neg120-65",
+   "table-bigint"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "blob-compare-priority",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "charset-none-capacity",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5036-domain-none-15",
+   "alter-domain",
+   "char-none-31",
+   "direct-none-15",
+   "direct-none-31",
+   "direct-octets-15"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "ci-ai-expansion-compare",
+  "regressions": [],
+  "only_50_fails": [
+   "pk-rebuild-works"
+  ],
+  "both_fail": [
+   "ae-eq-ci-ai",
+   "equal-rows-per-row",
+   "group-by",
+   "min-equals-max-in-group",
+   "oe-eq-ci-ai",
+   "pk-refuses-insert",
+   "ue-eq-ci-ai",
+   "ue-lower-eq-ci-ai",
+   "where-uses-index"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "column-security-class-cache",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "crc32-byte-order",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "7898-firebird",
+   "binary",
+   "check-value-123456789",
+   "long-blob"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "create-db-set-names-ident",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "7733-unquoted",
+   "unknown-charset-refused",
+   "unquoted-utf8"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "create-table-retry",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "cursor-subquery-field",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5646-procedure",
+   "aggregate-subquery",
+   "dbkey-beside-subquery",
+   "declared-cursor",
+   "derived-table-subquery",
+   "grouped-cursor-outer-ref",
+   "in-condition",
+   "nested-subquery",
+   "positioned-update",
+   "procedure-subquery",
+   "three-times",
+   "twice-in-expression",
+   "two-subquery-fields",
+   "union-max-subquery",
+   "union-subquery",
+   "window-subquery"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "dbkey-concatenation",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "decnumber-vcxproj-bsc",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "decode-timestamp-isdst",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "dst-end-day      tm_isdst  0, mktime 1761483600 vs 1761483600 (+0 s)",
+   "dst-start-day    tm_isdst  0, mktime 1743303600 vs 1743300000 (+3600 s)",
+   "sql-date         tm_isdst  0",
+   "summer-midnight  tm_isdst  0, mktime 1751324400 vs 1751320800 (+3600 s)",
+   "summer-noon      tm_isdst  0, mktime 1751367600 vs 1751364000 (+3600 s)",
+   "winter-noon      tm_isdst  0, mktime 1736769600 vs 1736769600 (+0 s)"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "deep-expression-crash",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "default-no-index-rebuild",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5262-set-default",
+   "drop-default",
+   "identity-increment",
+   "identity-restart",
+   "set-default-expression-index-column",
+   "set-default-long-string",
+   "set-default-unique"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "default-type-check",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "derived-expr-pushdown",
+  "regressions": [],
+  "only_50_fails": [
+   "expression-index-through-derived-table",
+   "gh_4314-view"
+  ],
+  "both_fail": [
+   "5169-as-reported",
+   "arith-derived-table",
+   "gh_4314-derived-table"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "derived-volatile-column",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "2667-as-reported",
+   "cte",
+   "f-and-f-plus-1",
+   "f-plus-1-first",
+   "gen-uuid",
+   "inside-expression",
+   "joined",
+   "next-value-for",
+   "per-row",
+   "rand",
+   "where-even",
+   "where-tests-returned-value",
+   "with-subquery"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "distribute-equalities-collation",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6343-left-join-like",
+   "inner-join-like",
+   "left-join-equals"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "double-to-bigint-range",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "8959-power-2-63",
+   "assign-to-column",
+   "report-literal"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "drop-column-check-cleanup",
+  "regressions": [
+   "both-checks-on-column-go",
+   "column-level-check",
+   "other-check-kept",
+   "two-other-checks-kept"
+  ],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "drop-constraint-and-column",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5717-check",
+   "5717-unique",
+   "data-kept",
+   "fk-on-column",
+   "unique-reversed-order"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "drop-relation-default-class",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6868-table-and-view",
+   "gtt",
+   "recreate-table",
+   "table-with-grants"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "drop-shared-implicit-domain",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "dsql-dynamic-text-as-none",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "eds-remote-error-codes",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "es-error-charset",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "7307-es-cyrillic (win1251)"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "es-preparse-call",
+  "regressions": [],
+  "only_50_fails": [
+   "7825-call-named",
+   "call-named-arguments",
+   "call-names-swapped",
+   "call-no-outputs",
+   "call-positional",
+   "call-string-with-colon"
+  ],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "exception-message-none",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5988-none-override",
+   "override-from-variable"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "fk-null-parent-key",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5248-as-reported",
+   "cascade-delete-leaves-null-child",
+   "no-action-delete",
+   "no-action-update",
+   "set-null-update"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "for-update-of-qualified",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "gbak-buffers-zero",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "7588-buffers-0",
+   "backup-with-buffers-refused"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "gbak-se-swallowed",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "gbak-service-exit-code",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5789-truncated-via-service"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "gbak-service-log-errors",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "gbak-stdin-no-next-volume",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "gbak-usage-params",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "-BU(FFERS)               '-BU(FFERS)            override page buffers default'",
+   "-CRYPT                   '-CRYPT                crypt plugin name'",
+   "-FA(CTOR)                '-FA(CTOR)             blocking factor'",
+   "-FE(TCH_PASSWORD)        '-FE(TCH_PASSWORD)     fetch password from file'",
+   "-FIX_FSS_D(ATA)          '-FIX_FSS_D(ATA)       fix malformed UNICODE_FSS data'",
+   "-FIX_FSS_M(ETADATA)      '-FIX_FSS_M(ETADATA)   fix malformed UNICODE_FSS metadata'",
+   "-INCLUDE(_DATA)          '-INCLUDE(_DATA)       backup data of table(s)'",
+   "-KEYHOLDER               '-KEYHOLDER            name of a key holder plugin'",
+   "-KEYNAME                 '-KEYNAME              name of a key to be used for encryption'",
+   "-P(AGE_SIZE)             '-P(AGE_SIZE)          override default page size'",
+   "-PAR(ALLEL)              '-PAR(ALLEL)           parallel workers'",
+   "-PAS(SWORD)              '-PAS(SWORD)           Firebird password'",
+   "-RO(LE)                  '-RO(LE)               Firebird SQL role'",
+   "-SE(RVICE)               '-SE(RVICE)            use services manager'",
+   "-SKIP_D(ATA)             '-SKIP_D(ATA)          skip data for table'",
+   "-USER                    '-USER                 Firebird user name'"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "grant-package-acl",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "gsec-question-mark-password",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "index-expression-self-read",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "isql-collations-before-charsets",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "isql-commit-without-db",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5550-commit",
+   "commented-commit",
+   "commit-and-rollback",
+   "commit-garbage-stops",
+   "commit-retain",
+   "commit-work",
+   "rollback",
+   "rollback-to-savepoint-stops",
+   "rollback-work-lower",
+   "select-stops-with-reason"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-computed-collation",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "isql-create-db-own-login",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "isql-external-body-hex",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "F_HEX",
+   "P_HEX"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-external-proc-no-outputs",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "7699-script-replays",
+   "procedures-match"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-extract-bodies-after-triggers",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5078-procedure",
+   "function",
+   "package"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-extract-line-comment",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "check-constraint         replay broke",
+   "function                 replay broke",
+   "package-body             replay broke",
+   "package-header           replay broke",
+   "procedure                replay broke",
+   "trigger                  replay broke",
+   "view-comment-then-blank  replay broke",
+   "view-line-comment        replay broke",
+   "view-on-commented-view   replay broke"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-fk-index",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "(H)       show MISSING, -x",
+   "FK_ASC    show MISSING, -x",
+   "FK_DESC   show MISSING, -x",
+   "FK_RULES  show MISSING, -x",
+   "rebuild   indexes from the -x script match the original"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-help-set",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "help-exec-path         not found",
+   "help-local-timeout     not found",
+   "help-sqlda             not found",
+   "help-warnings          not found",
+   "set-dialect            not found",
+   "set-dialect-changed    not found"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-pertable-unnamed",
+  "regressions": [],
+  "only_50_fails": [
+   "named-table-row",
+   "unnamed-after-named"
+  ],
+  "both_fail": [
+   "9103-unnamed-table-alone"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-set-transaction-message",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "8013-set-transaction-first",
+   "set-transaction-twice"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-show-check",
+  "regressions": [],
+  "only_50_fails": [
+   "schema-qualified-table"
+  ],
+  "both_fail": [
+   "5471-constraint-name",
+   "no-name-empty-database",
+   "no-name-lists-all"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "isql-type-of-view-column",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6862-script-replays",
+   "result-fx",
+   "result-rs",
+   "result-rt",
+   "result-rx",
+   "type-of-column-kept"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "like-prefix-canonical-length",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "8359-exact-cyrillic",
+   "indexed-column",
+   "two-cyrillic-no-match"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "list-distinct-char-padding",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "8811-list-distinct-utf8-char",
+   "listagg-distinct-utf8-char"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "long-string-to-double",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "merge-row-count",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "merge-row-count-psql",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "insert-only",
+   "insert-only-into-view",
+   "update-and-insert",
+   "update-and-insert-into-view"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "nan-compare",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "nbackup-header-email",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6470-no-bssys-address",
+   "no-broadview-address"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "numeric-compare-scale",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "overlay-binary-blob",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5629-first-row-403",
+   "all-rows",
+   "binary-placing-blob",
+   "first-byte-kept",
+   "insert-longer",
+   "single-row-query"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "parallel-index-session-settings",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "parameter-types-in-expressions",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "parser-trial-memory",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "positioned-row-count",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6065-three-updates",
+   "each-row-of-loop",
+   "update-then-delete"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "remote-blob-seek-segment",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "rename-column-privileges",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "sort-ci-multi-key",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6196-ci-ai-then-id",
+   "6196-ci-then-id",
+   "ci-ai-accents-then-id",
+   "ci-then-id-desc",
+   "ci-then-other-text",
+   "three-keys-ci-middle"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "type-of-view-column-source",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6499-procedure-under-view",
+   "6500-view-altered-then-procedure",
+   "function-argument-on-view",
+   "table-under-view"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "udr-system-attachment",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ },
+ {
+  "slug": "union-column-names",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "6182-get-context",
+   "cast-and-arithmetic",
+   "coalesce-case-subquery",
+   "literals-of-other-lengths",
+   "stored-function",
+   "system-functions"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "union-subquery-pushdown",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5267-as-reported",
+   "in-list-with-subquery",
+   "or-with-subquery",
+   "subquery-on-left",
+   "subquery-range",
+   "union-distinct"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "upper-unmappable-char",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "5483-win1252-0x83",
+   "win1252-in-where",
+   "win1252-length-kept",
+   "win1252-mixed"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "using-join-column",
+  "regressions": [],
+  "only_50_fails": [
+   "5327-qualified",
+   "natural-join"
+  ],
+  "both_fail": [
+   "5327-inner-using",
+   "5327-left-using",
+   "right-using"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "view-check-option",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed"
+  }
+ },
+ {
+  "slug": "view-check-option-procedure",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {}
+ },
+ {
+  "slug": "view-cycle",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "through-aggregate-subquery ok  | views failing",
+   "through-union-subquery ok  | views failing"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "view-outer-join-expr",
+  "regressions": [],
+  "only_50_fails": [
+   "expression-index-through-view",
+   "expression-index-under-left-join",
+   "filter-pushed-into-view",
+   "pk-through-view"
+  ],
+  "both_fail": [
+   "5250-as-reported",
+   "case-no-match",
+   "coalesce-no-match",
+   "full-join-no-match",
+   "iif-no-match",
+   "is-null-no-match",
+   "join-view-no-match",
+   "nested-view-no-match",
+   "outer-join-view-no-match",
+   "right-join-no-match"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "view-shared-implicit-domain",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [
+   "3440-as-reported",
+   "5140-as-reported",
+   "6384-as-reported",
+   "6384-backup-restore",
+   "6384-domain-in-other-schema",
+   "6384-no-leftover",
+   "6384-three-levels-new-type",
+   "6384-views-on-new-domain",
+   "backup-restore",
+   "dependent-altered-to-expression-no-leftover",
+   "dependent-altered-to-field-no-leftover",
+   "drop-dependent-removes-domain",
+   "four-levels",
+   "four-levels-no-leftover",
+   "level1-on-xint",
+   "level1-reads",
+   "two-dependents",
+   "union-variant",
+   "view-over-procedure"
+  ],
+  "errors": {}
+ },
+ {
+  "slug": "view-trigger-column-grant",
+  "regressions": [],
+  "only_50_fails": [],
+  "both_fail": [],
+  "errors": {
+   "5.0.4": "no cases parsed",
+   "master": "no cases parsed"
+  }
+ }
+]
