@@ -1,4 +1,4 @@
-# Issue - draft, not posted
+# Issue - posted 2026-12-07 as [FirebirdSQL/firebird#9416](https://github.com/FirebirdSQL/firebird/issues/9416)
 
 **Title:** Restore drops the RDB$DEPENDENCIES rows of computed fields, so the functions they use can be dropped (regression in 6.0)
 
