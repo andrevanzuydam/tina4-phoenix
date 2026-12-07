@@ -23,6 +23,8 @@ A view on a view takes the base view's field source for its column, so when that
 firebird-qa: new tests `core_3060_test.py`, `core_4844_test.py` and `core_6135_test.py` (6.0) fail on master and pass with this change. Full suite, master and this change built from the same base: 80 and 81 failures, the same tests apart from `gh_8219`, a timing ratio that fails on master too when run alone.
 
 ## Not covered
+- A column in another table declared on an implicit domain by its `RDB$n` name (contrived) now follows the domain's new type; master fails that commit instead.
+- Packaged routines are covered by the same repoint, but the tests only exercise standalone procedures and functions.
 
 - A procedure reading a view over the column, called in the attachment that ran ALTER COLUMN TYPE, still fails with "Statement format outdated"; so does a procedure over the column itself after TYPE domain -> domain or domain -> type. Master does the same, and a new attachment works. Changing `RDB$FIELD_SOURCE` of a column doesn't revalidate its dependents; that needs its own issue.
 - After TYPE domain -> domain, a view over a procedure returning `TYPE OF COLUMN` of the column keeps the old domain, as on master.
