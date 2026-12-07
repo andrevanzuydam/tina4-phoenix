@@ -25,3 +25,114 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 > - **Measured:** passes on master (6.0.0.2550) through firebird-qa; on 3.0.14 `'a%?'` still matches while the other three are refused, so the test is marked `>=4.0`.
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+## The nine from the close-out audit - drafts (2026-12-07)
+
+### core_2855_test.py (#3240)
+
+**Title:** Add test for #3240 (CORE-2855): a chain of simple CASE computed columns
+
+> Adds `tests/bugs/core_2855_test.py` for FirebirdSQL/firebird#3240, which has no test yet.
+>
+> - **Checks:** the reporter's six-level chain of simple-CASE computed columns can be created and read.
+> - **Fixed by:** `bf77761d84` (asfernandes, 2011), first released in 3.0.0.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa and on 3.0.8; on 2.5.9 CREATE TABLE fails with "request size limit exceeded". The searched-CASE form still hits the limit on master and isn't covered.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_1821_test.py (#2251)
+
+**Title:** Add test for #2251 (CORE-1821): blob parameters in a searched CASE
+
+> Adds `tests/bugs/core_1821_test.py` for FirebirdSQL/firebird#2251, which has no test yet.
+>
+> - **Checks:** `set sqlda_display` + `planonly` describe both parameters as BLOB subtype 1, and the statement runs through EXECUTE STATEMENT with the values read back.
+> - **Fixed by:** `828c4017be` "Refactored searched CASE.", first released in 3.0.0.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa and on 3.0.8; on 2.5.9 it fails with "Data type unknown" at prepare and inside EXECUTE STATEMENT.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_0429_test.py (#774)
+
+**Title:** Add test for #774 (CORE-429): DROP/ADD column after backup and restore
+
+> Adds `tests/bugs/core_0429_test.py` for FirebirdSQL/firebird#774, which has no test yet.
+>
+> - **Checks:** after a backup and restore, dropping and adding a column gives the new column a new implicit domain, not the old column's.
+> - **Fixed by:** `07c631f366` "Fixed CORE-3461: DDL operations fail after backup/restore" (2.5 backport `843dfc2c49`), first released in 2.5.1.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa, and the same statements are green on 2.5.9; I couldn't show it red, as no build older than 2.5.1 runs here.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_0467_test.py (#813)
+
+**Title:** Add test for #813 (CORE-467): the reporter's script
+
+> Adds `tests/bugs/core_0467_test.py` for FirebirdSQL/firebird#813, which has no test yet.
+>
+> - **Checks:** the reporter's script, verbatim, in one isql session.
+> - **Fixed by:** fixed on master (6.0) only; it still fails on 5.0.4.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa; on 5.0.4, 4.0.6 and 3.0.12 the insert of 'abc' fails with "string right truncation, expected length 2, actual 3", so the test is marked `>=6.0`.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_0251_test.py (#582)
+
+**Title:** Add test for #582 (CORE-251): a parameter longer than the column it's compared with
+
+> Adds `tests/bugs/core_0251_test.py` for FirebirdSQL/firebird#582, which has no test yet.
+>
+> - **Checks:** a client-sent parameter longer than the VARCHAR(10) column it's compared with returns rows instead of a truncation error (python_act, since isql can't bind parameters).
+> - **Fixed by:** `11d5d59243` "Fix for #8082 by making engine to use user buffers directly (#8145)", 6.0 only.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa; on 5.0.4 the three long-parameter queries fail with "expected length 10, actual 13", so the test is marked `>=6.0`. The same comparison through PSQL EXECUTE STATEMENT still fails on master - that's #1361, and the test covers only the client path.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_0882_test.py (#1275)
+
+**Title:** Add test for #1275 (CORE-882): revoking a privilege that wasn't granted
+
+> Adds `tests/bugs/core_0882_test.py` for FirebirdSQL/firebird#1275, which has no test yet.
+>
+> - **Checks:** the reporter's grant/revoke sequence, then that the role is still granted.
+> - **Fixed by:** `f9b7195280` "Fixed CORE-1083 - engine silently ignored attempt to revoke privilege", first released in 2.1.0.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa, and the same script is green on 2.5.9, 3.0.8 and 5.0.4; I couldn't show it red, as no build older than 2.1.0 runs here.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_1858_test.py (#2288)
+
+**Title:** Add test for #2288 (CORE-1858): zero-length and quoted names
+
+> Adds `tests/bugs/core_1858_test.py` for FirebirdSQL/firebird#2288, which has no test yet.
+>
+> - **Checks:** zero-length names are refused for a table, a view and a procedure, and names needing quotes are shown quoted.
+> - **Fixed by:** `3b8491a0bf` "Reject zero length identifiers in the scanner" (first released in 3.0.0) and, for the quoting, `cea9f33e96` (6.0).
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa; on 2.5.9 an empty name gives "Table  does not exist". Expected output differs for 3.x-5.x (unquoted names) and 6.0.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_2035_test.py (#2472)
+
+**Title:** Add test for #2472 (CORE-2035): `isql -x` order for COMPUTED BY referencing another table
+
+> Adds `tests/bugs/core_2035_test.py` for FirebirdSQL/firebird#2472, which has no test yet.
+>
+> - **Checks:** the metadata `isql -x` extracts replays into a fresh database, with ORDERS before ORDER_ITEMS.
+> - **Fixed by:** `44cf5c717b`, first released in 3.0.0.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa, and the extract-and-replay is clean on 3.0.14, 4.0.7 and 5.0.4; on 2.5.9 the replay fails with "Table unknown ORDER_ITEMS".
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_2574_test.py (#2984)
+
+**Title:** Add test for #2984 (CORE-2574): altering the structure of a system table
+
+> Adds `tests/bugs/core_2574_test.py` for FirebirdSQL/firebird#2984, which has no test yet.
+>
+> - **Checks:** SYSDBA can't add a foreign key to a monitoring table; the expected message per version.
+> - **Fixed by:** `1a9830ebd6` "Do not let SYSDBA modify structure of system tables", first released in 3.0.0.
+> - **Measured:** passes on master (6.0.0.2550) through firebird-qa; 3.0.14, 4.0.7 and 5.0.4 match the 5.x expectation; on 2.5.9 it's accepted up to 'persistent table "MON$STATEMENTS" cannot reference persistent table "T"'.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
