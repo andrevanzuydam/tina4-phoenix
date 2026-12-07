@@ -26,9 +26,9 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-## The nine from the close-out audit - drafts (2026-12-07)
+## The nine from the close-out audit - posted 2026-12-07 on Andre's "Open as drafted"
 
-### core_2855_test.py (#3240)
+### core_2855_test.py (#3240) - posted 2026-12-07 as [firebird-qa#48](https://github.com/FirebirdSQL/firebird-qa/pull/48)
 
 **Title:** Add test for #3240 (CORE-2855): a chain of simple CASE computed columns
 
@@ -40,7 +40,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_1821_test.py (#2251)
+### core_1821_test.py (#2251) - posted 2026-12-07 as [firebird-qa#49](https://github.com/FirebirdSQL/firebird-qa/pull/49)
 
 **Title:** Add test for #2251 (CORE-1821): blob parameters in a searched CASE
 
@@ -52,7 +52,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_0429_test.py (#774)
+### core_0429_test.py (#774) - posted 2026-12-07 as [firebird-qa#50](https://github.com/FirebirdSQL/firebird-qa/pull/50)
 
 **Title:** Add test for #774 (CORE-429): DROP/ADD column after backup and restore
 
@@ -64,7 +64,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_0467_test.py (#813)
+### core_0467_test.py (#813) - posted 2026-12-07 as [firebird-qa#51](https://github.com/FirebirdSQL/firebird-qa/pull/51)
 
 **Title:** Add test for #813 (CORE-467): the reporter's script
 
@@ -76,7 +76,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_0251_test.py (#582)
+### core_0251_test.py (#582) - posted 2026-12-07 as [firebird-qa#52](https://github.com/FirebirdSQL/firebird-qa/pull/52)
 
 **Title:** Add test for #582 (CORE-251): a parameter longer than the column it's compared with
 
@@ -88,7 +88,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_0882_test.py (#1275)
+### core_0882_test.py (#1275) - posted 2026-12-07 as [firebird-qa#53](https://github.com/FirebirdSQL/firebird-qa/pull/53)
 
 **Title:** Add test for #1275 (CORE-882): revoking a privilege that wasn't granted
 
@@ -100,7 +100,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_1858_test.py (#2288)
+### core_1858_test.py (#2288) - posted 2026-12-07 as [firebird-qa#54](https://github.com/FirebirdSQL/firebird-qa/pull/54)
 
 **Title:** Add test for #2288 (CORE-1858): zero-length and quoted names
 
@@ -112,7 +112,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_2035_test.py (#2472)
+### core_2035_test.py (#2472) - posted 2026-12-07 as [firebird-qa#55](https://github.com/FirebirdSQL/firebird-qa/pull/55)
 
 **Title:** Add test for #2472 (CORE-2035): `isql -x` order for COMPUTED BY referencing another table
 
@@ -124,7 +124,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-### core_2574_test.py (#2984)
+### core_2574_test.py (#2984) - posted 2026-12-07 as [firebird-qa#56](https://github.com/FirebirdSQL/firebird-qa/pull/56)
 
 **Title:** Add test for #2984 (CORE-2574): altering the structure of a system table
 
