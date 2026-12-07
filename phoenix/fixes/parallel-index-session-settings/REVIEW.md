@@ -115,6 +115,8 @@ The fix adds no branches: complexity doesn't move anywhere in the file, and no o
 - `gh_8219` is a CPU timing ratio (0.346 against a 0.33 limit), taken while two suites shared the machine.
 - `gh_7304` fails the same way on master and on the fix with 4 workers (the trace never shows the sweep's workers attaching); it's on master's own failing list too.
 - The first master run with 4 workers was cut short by a stuck server (refusing logins from 05:36); it was force-stopped, and the complete rerun is the 81 above.
+- **Linux arm64** (Ubuntu 24.04 in Docker, clang, upstream CI's Ubuntu recipe), master `36fcb9c344` and the fix built side by side, the firebird-qa test's SQL run embedded ([scripts and output](linux-2026-12-07/)): master's indices find **11,424 of 30,000** with 4 and with 8 workers, the fix finds **30,000** in every count. The same numbers as macOS.
+- **Windows** not run yet: the fork's CI has never started (forked workflows wait for a one-time OK in the Actions tab). [WINDOWS.md](WINDOWS.md) has the steps and [gh9280.sql](gh9280.sql) the script.
 
 ## The PR text
 
@@ -148,7 +150,7 @@ With `ParallelWorkers` above 1, an expression or partial index built by a sessio
 | 8 workers | each index finds 11,424 of 30,000 | 30,000 |
 | Default session building the same indices with 4 workers, after the run above | matches | matches |
 
-The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
+The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. On Linux arm64 (Ubuntu 24.04, clang) the same SQL gives the same numbers: 11,424 on master with 4 and 8 workers, 30,000 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
 
 firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: with `ParallelWorkers = 4`, master fails 81 of 3,232 tests and this branch 79, and no test fails only with the change. With the default `ParallelWorkers = 1`, master fails 80 and this branch 82; the two extra (`core_5995`, `gh_8219`) pass on both builds when run alone - a trace session left open by an earlier test, and a CPU timing ratio taken while two suites shared the machine.
 
