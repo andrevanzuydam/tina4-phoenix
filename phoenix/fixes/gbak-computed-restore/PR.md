@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted 2026-12-07 as [FirebirdSQL/firebird#9415](https://github.com/FirebirdSQL/firebird/pull/9415)
 
 **Title:** Fix #3540 - Incorrect record size when using computed fields
 **From:** `andrevanzuydam/tina4-phoenix:fix/gbak-computed-restore` (`9f34dbd571`) **into** `FirebirdSQL/firebird:master`
