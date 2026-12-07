@@ -6,3 +6,9 @@ issue	verdict	commit	note
 2288-tests	TEST	-	core_1858_test.py red 2.5.9 green master; both fixes pinned
 2472-tests	TEST	-	core_2035_test.py red 2.5.9 green master (python_act extract+replay)
 2984-tests	TEST	-	core_2574_test.py red 2.5.9 green master
+3908	HOLDS-UNPROVEN	-	nothing ever fixed: the posted script never reaches the update (unbalanced quote); with it fixed NULL + 2 gives NULL everywhere; wording must be "doesn't reproduce" (as Alex found in 2011); real dialect-1 database not tried
+4177	HOLDS-UNPROVEN	-	red on 2.5.9 (bugcheck 175, deadlock then hang on SS), green from 3.0.1 (Super and Classic); broader than GTTs (drop + recreate with self-referencing FK in one txn); no commit - 3.0.1 the oldest runnable
+4249	HOLDS	caa21df151	CORE-5677, first in 3.0.3; red 2.5.9/3.0.1/3.0.2 with a reconnect ("cannot create index RDB$2"), green 3.0.3+; our one-session test couldn't show it - correction + standard shape
+2227	HOLDS-6.0	7736734e91 (via cbc687dbe7)	our varchar(9000) test hit the DDL pre-check, not the reporter's runtime key-size error; with his sizes red on 2.5.9-5.0.4, green on master; red not shown on a pre-merge 6.0 build; #8714's symptom is gone on master too - our #9414 text overstates the link
+2276	WRONG	-	reporter's example green since 3.0 as a side effect of 4cb57947fd (CORE-3362); two UPDATE ... WHERE CURRENT OF in one FOR SELECT still give BLOB not found on 3.0.14, 5.0.4 and master
+3647	HOLDS-6.0	7736734e91 (via cbc687dbe7)	two isql sessions with working controls: red 2.5.9 (SC), 3.0.14 (SS+CS), 5.0.4; green master; trigger not the cause
