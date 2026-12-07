@@ -1,0 +1,3431 @@
+[
+ {
+  "branch": "fix/gpre-quoted-keywords",
+  "files": [
+   "src/gpre/gpre.cpp",
+   "src/gpre/msc.cpp"
+  ],
+  "base": {
+   "loc": 2342,
+   "complexity": 571,
+   "worst": 92,
+   "parse_health": 0.99,
+   "offenders": {
+    "complexity|src__gpre__gpre.cpp|main": 92.0,
+    "complexity|src__gpre__gpre.cpp|get_token": 91.0,
+    "complexity|src__gpre__gpre.cpp|skip_white": 71.0,
+    "complexity|src__gpre__gpre.cpp|pass2": 64.0,
+    "complexity|src__gpre__gpre.cpp|get_switches": 57.0,
+    "low_maintainability|src__gpre__gpre.cpp|": 50.0,
+    "complexity|src__gpre__gpre.cpp|finish_based": 21.0,
+    "large_file|src__gpre__gpre.cpp|": 20.84,
+    "complexity|src__gpre__gpre.cpp|nextchar": 17.0,
+    "complexity|src__gpre__gpre.cpp|pass1": 16.0,
+    "complexity|src__gpre__gpre.cpp|CPR_eol_token": 15.0,
+    "complexity|src__gpre__gpre.cpp|file_rename": 13.0,
+    "complexity|src__gpre__gpre.cpp|CPR_token": 12.0,
+    "too_many_functions|src__gpre__gpre.cpp|": 9.0,
+    "too_many_functions|src__gpre__msc.cpp|": 6.0,
+    "no_test_reference|src__gpre__gpre.cpp|": 20.84,
+    "no_test_reference|src__gpre__msc.cpp|": 2.58
+   },
+   "duplicate_lines": 38,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2344,
+   "complexity": 572,
+   "worst": 92,
+   "parse_health": 0.99,
+   "offenders": {
+    "complexity|src__gpre__gpre.cpp|main": 92.0,
+    "complexity|src__gpre__gpre.cpp|get_token": 91.0,
+    "complexity|src__gpre__gpre.cpp|skip_white": 71.0,
+    "complexity|src__gpre__gpre.cpp|pass2": 64.0,
+    "complexity|src__gpre__gpre.cpp|get_switches": 57.0,
+    "low_maintainability|src__gpre__gpre.cpp|": 50.0,
+    "complexity|src__gpre__gpre.cpp|finish_based": 21.0,
+    "large_file|src__gpre__gpre.cpp|": 20.84,
+    "complexity|src__gpre__gpre.cpp|nextchar": 17.0,
+    "complexity|src__gpre__gpre.cpp|pass1": 16.0,
+    "complexity|src__gpre__gpre.cpp|CPR_eol_token": 15.0,
+    "complexity|src__gpre__gpre.cpp|file_rename": 13.0,
+    "complexity|src__gpre__gpre.cpp|CPR_token": 12.0,
+    "too_many_functions|src__gpre__gpre.cpp|": 9.0,
+    "too_many_functions|src__gpre__msc.cpp|": 6.0,
+    "no_test_reference|src__gpre__gpre.cpp|": 20.84,
+    "no_test_reference|src__gpre__msc.cpp|": 2.6
+   },
+   "duplicate_lines": 38,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/parameter-types-in-expressions",
+  "files": [
+   "src/dsql/ExprNodes.cpp",
+   "src/dsql/ExprNodes.h"
+  ],
+  "base": {
+   "loc": 12590,
+   "complexity": 2795,
+   "worst": 87,
+   "parse_health": 0.989,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0
+   },
+   "duplicate_lines": 1235,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 12651,
+   "complexity": 2822,
+   "worst": 87,
+   "parse_health": 0.989,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0
+   },
+   "duplicate_lines": 1235,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 61,
+   "complexity": 27,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/remote-profiler-hang",
+  "files": [
+   "src/common/ipc/IpcMessage.h",
+   "src/common/ipc/IpcSharedSignal.h",
+   "src/common/ipc/tests/IpcChatTest.cpp",
+   "src/common/ipc/tests/IpcMessageTest.cpp"
+  ],
+  "base": {
+   "loc": 483,
+   "complexity": 75,
+   "worst": 12,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__common__ipc__IpcMessage.h|IpcMessageSender::send": 12.0,
+    "too_many_functions|src__common__ipc__IpcMessage.h|": 6.75,
+    "no_test_reference|src__common__ipc__IpcSharedSignal.h|": 1.16
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 491,
+   "complexity": 75,
+   "worst": 12,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__common__ipc__IpcMessage.h|IpcMessageSender::send": 12.0,
+    "too_many_functions|src__common__ipc__IpcMessage.h|": 6.75
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [
+   "no_test_reference|src__common__ipc__IpcSharedSignal.h|"
+  ],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 8,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/deep-expression-crash",
+  "files": [
+   "src/common/classes/Synchronize.cpp",
+   "src/common/classes/Synchronize.h",
+   "src/dsql/Nodes.h",
+   "src/dsql/pass1.cpp",
+   "src/jrd/evl_proto.h",
+   "src/jrd/par.cpp",
+   "src/jrd/tdbb.h"
+  ],
+  "base": {
+   "loc": 5412,
+   "complexity": 1136,
+   "worst": 82,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "low_maintainability|src__jrd__par.cpp|": 50.0,
+    "complexity|src__jrd__par.cpp|PAR_desc": 46.0,
+    "complexity|src__jrd__par.cpp|par_plan": 39.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 38.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__jrd__par.cpp|PAR_rse": 33.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_node_match": 31.0,
+    "complexity|src__jrd__par.cpp|PAR_datatype": 28.0,
+    "complexity|src__jrd__par.cpp|PAR_parse_node": 28.0,
+    "complexity|src__jrd__par.cpp|PAR_parseRecordSource": 23.0,
+    "too_many_functions|src__dsql__Nodes.h|": 38.5,
+    "large_file|src__dsql__pass1.cpp|": 21.6
+   },
+   "duplicate_lines": 176,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 5470,
+   "complexity": 1142,
+   "worst": 82,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "low_maintainability|src__jrd__par.cpp|": 50.0,
+    "complexity|src__jrd__par.cpp|PAR_desc": 46.0,
+    "complexity|src__jrd__par.cpp|par_plan": 39.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 38.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__jrd__par.cpp|PAR_rse": 33.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_node_match": 31.0,
+    "complexity|src__jrd__par.cpp|PAR_datatype": 28.0,
+    "complexity|src__jrd__par.cpp|PAR_parse_node": 28.0,
+    "complexity|src__jrd__par.cpp|PAR_parseRecordSource": 23.0,
+    "too_many_functions|src__dsql__Nodes.h|": 38.5,
+    "large_file|src__dsql__pass1.cpp|": 21.7
+   },
+   "duplicate_lines": 177,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 58,
+   "complexity": 6,
+   "worst": 0,
+   "duplicate_lines": 1
+  }
+ },
+ {
+  "branch": "fix/numeric-compare-scale",
+  "files": [
+   "src/jrd/cvt2.cpp"
+  ],
+  "base": {
+   "loc": 721,
+   "complexity": 205,
+   "worst": 136,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 136.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.6,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_get_binary_comparable_desc": 18.0,
+    "large_file|src__jrd__cvt2.cpp|": 7.21,
+    "no_test_reference|src__jrd__cvt2.cpp|": 7.21
+   },
+   "duplicate_lines": 102,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 727,
+   "complexity": 206,
+   "worst": 137,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 137.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.7,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_get_binary_comparable_desc": 18.0,
+    "large_file|src__jrd__cvt2.cpp|": 7.27,
+    "no_test_reference|src__jrd__cvt2.cpp|": 7.27
+   },
+   "duplicate_lines": 87,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__cvt2.cpp|CVT2_compare 136.0->137.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 6,
+   "complexity": 1,
+   "worst": 1,
+   "duplicate_lines": -15
+  }
+ },
+ {
+  "branch": "fix/parser-trial-memory",
+  "files": [
+   "src/dsql/Parser.h"
+  ],
+  "base": {
+   "loc": 333,
+   "complexity": 40,
+   "worst": 2,
+   "parse_health": 0.991,
+   "offenders": {
+    "too_many_functions|src__dsql__Parser.h|": 8.0,
+    "no_test_reference|src__dsql__Parser.h|": 3.33
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 340,
+   "complexity": 40,
+   "worst": 2,
+   "parse_health": 0.991,
+   "offenders": {
+    "too_many_functions|src__dsql__Parser.h|": 8.0,
+    "no_test_reference|src__dsql__Parser.h|": 3.4
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 7,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/default-type-check",
+  "files": [
+   "src/dsql/DdlNodes.h"
+  ],
+  "base": {
+   "loc": 2505,
+   "complexity": 286,
+   "worst": 39,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::dsqlPass": 39.0,
+    "too_many_functions|src__dsql__DdlNodes.h|": 48.0,
+    "large_file|src__dsql__DdlNodes.h|": 25.05,
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::privilegeName": 13.0,
+    "no_test_reference|src__dsql__DdlNodes.h|": 25.05
+   },
+   "duplicate_lines": 168,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2505,
+   "complexity": 286,
+   "worst": 39,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::dsqlPass": 39.0,
+    "too_many_functions|src__dsql__DdlNodes.h|": 48.0,
+    "large_file|src__dsql__DdlNodes.h|": 25.05,
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::privilegeName": 13.0,
+    "no_test_reference|src__dsql__DdlNodes.h|": 25.05
+   },
+   "duplicate_lines": 168,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/view-check-option",
+  "files": [
+   "src/dsql/StmtNodes.cpp",
+   "src/include/firebird/impl/msg/jrd.h"
+  ],
+  "base": {
+   "loc": 10110,
+   "complexity": 2308,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 61.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 403,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10112,
+   "complexity": 2309,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 61.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 403,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/nan-compare",
+  "files": [
+   "src/common/cvt.cpp",
+   "src/jrd/cvt2.cpp"
+  ],
+  "base": {
+   "loc": 3353,
+   "complexity": 949,
+   "worst": 136,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 136.0,
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 61.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.6,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "large_file|src__common__cvt.cpp|": 26.32
+   },
+   "duplicate_lines": 186,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 3356,
+   "complexity": 949,
+   "worst": 131,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 128.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 61.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "complexity|src__common__cvt.cpp|float_to_text": 21.0,
+    "large_file|src__common__cvt.cpp|": 26.39
+   },
+   "duplicate_lines": 180,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__common__cvt.cpp|float_to_text -->21.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 3,
+   "complexity": 0,
+   "worst": -5,
+   "duplicate_lines": -6
+  }
+ },
+ {
+  "branch": "fix/isql-extract-line-comment",
+  "files": []
+ },
+ {
+  "branch": "fix/drop-shared-implicit-domain",
+  "files": []
+ },
+ {
+  "branch": "fix/view-cycle",
+  "files": [
+   "src/include/firebird/impl/msg/jrd.h"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__jrd.h|": 10.29
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__jrd.h|": 10.3
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__include__firebird__impl__msg__jrd.h| 10.29->10.3"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/view-check-option-procedure",
+  "files": []
+ },
+ {
+  "branch": "fix/long-string-to-double",
+  "files": [
+   "src/common/cvt.cpp"
+  ],
+  "base": {
+   "loc": 2632,
+   "complexity": 744,
+   "worst": 131,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 61.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "large_file|src__common__cvt.cpp|": 26.32,
+    "complexity|src__common__cvt.cpp|float_to_text": 20.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec64": 16.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec128": 16.0
+   },
+   "duplicate_lines": 84,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2648,
+   "complexity": 749,
+   "worst": 131,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 66.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "large_file|src__common__cvt.cpp|": 26.48,
+    "complexity|src__common__cvt.cpp|float_to_text": 20.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec64": 16.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec128": 16.0
+   },
+   "duplicate_lines": 84,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__common__cvt.cpp|CVT_get_double 61.0->66.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 16,
+   "complexity": 5,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-help-set",
+  "files": [
+   "src/include/firebird/impl/msg/isql.h"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__isql.h|": 2.15
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__isql.h|": 2.19
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__include__firebird__impl__msg__isql.h| 2.15->2.19"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/blob-compare-priority",
+  "files": [
+   "src/jrd/cvt2.cpp"
+  ],
+  "base": {
+   "loc": 721,
+   "complexity": 205,
+   "worst": 136,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 136.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.6,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_get_binary_comparable_desc": 18.0,
+    "large_file|src__jrd__cvt2.cpp|": 7.21,
+    "no_test_reference|src__jrd__cvt2.cpp|": 7.21
+   },
+   "duplicate_lines": 102,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 736,
+   "complexity": 211,
+   "worst": 141,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__jrd__cvt2.cpp|CVT2_compare": 141.0,
+    "low_maintainability|src__jrd__cvt2.cpp|": 46.5,
+    "complexity|src__jrd__cvt2.cpp|CVT2_blob_compare": 35.0,
+    "complexity|src__jrd__cvt2.cpp|CVT2_get_binary_comparable_desc": 18.0,
+    "large_file|src__jrd__cvt2.cpp|": 7.36,
+    "no_test_reference|src__jrd__cvt2.cpp|": 7.36
+   },
+   "duplicate_lines": 102,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__cvt2.cpp|CVT2_compare 136.0->141.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 15,
+   "complexity": 6,
+   "worst": 5,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/for-update-of-qualified",
+  "files": []
+ },
+ {
+  "branch": "fix/index-expression-self-read",
+  "files": []
+ },
+ {
+  "branch": "fix/decode-timestamp-isdst",
+  "files": [
+   "src/common/classes/NoThrowTimeStamp.cpp"
+  ],
+  "base": {
+   "loc": 273,
+   "complexity": 43,
+   "worst": 10,
+   "parse_health": 1.0,
+   "offenders": {
+    "no_test_reference|src__common__classes__NoThrowTimeStamp.cpp|": 2.73
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 274,
+   "complexity": 43,
+   "worst": 10,
+   "parse_health": 1.0,
+   "offenders": {
+    "no_test_reference|src__common__classes__NoThrowTimeStamp.cpp|": 2.74
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 1,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/gbak-usage-params",
+  "files": [
+   "src/include/firebird/impl/msg/gbak.h"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__gbak.h|": 4.4
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__gbak.h|": 4.4
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/merge-row-count",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "base": {
+   "loc": 10155,
+   "complexity": 2324,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10164,
+   "complexity": 2328,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 43.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__dsql__StmtNodes.cpp|StoreNode::store 42.0->43.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 9,
+   "complexity": 4,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/dbkey-concatenation",
+  "files": [
+   "src/jrd/evl.cpp",
+   "src/jrd/optimizer/Retrieval.cpp"
+  ],
+  "base": {
+   "loc": 2301,
+   "complexity": 665,
+   "worst": 88,
+   "parse_health": 0.992,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchBoolean": 88.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::makeInversion": 73.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::analyzeNavigation": 61.0,
+    "low_maintainability|src__jrd__optimizer__Retrieval.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchDbKey": 44.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::getInversionCandidates": 41.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::makeIndexScanNode": 39.0,
+    "low_maintainability|src__jrd__evl.cpp|": 38.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::getInversion": 37.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchOnIndexes": 37.0,
+    "complexity|src__jrd__evl.cpp|EVL_make_value": 28.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::validateStarts": 24.0,
+    "complexity|src__jrd__evl.cpp|EVL_dbkey_bounds": 21.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::checkIndexCondition": 19.0,
+    "large_file|src__jrd__optimizer__Retrieval.cpp|": 18.87,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::betterInversion": 18.0,
+    "complexity|src__jrd__evl.cpp|EVL_validate": 17.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::applyNavigation": 16.0,
+    "complexity|src__jrd__evl.cpp|EVL_bitmap": 14.0
+   },
+   "duplicate_lines": 30,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2315,
+   "complexity": 678,
+   "worst": 88,
+   "parse_health": 0.992,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchBoolean": 88.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::makeInversion": 73.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::analyzeNavigation": 61.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchDbKey": 51.0,
+    "low_maintainability|src__jrd__optimizer__Retrieval.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::getInversionCandidates": 41.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::makeIndexScanNode": 39.0,
+    "low_maintainability|src__jrd__evl.cpp|": 38.1,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::getInversion": 37.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchOnIndexes": 37.0,
+    "complexity|src__jrd__evl.cpp|EVL_make_value": 28.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::validateStarts": 24.0,
+    "complexity|src__jrd__evl.cpp|EVL_dbkey_bounds": 21.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::checkIndexCondition": 19.0,
+    "large_file|src__jrd__optimizer__Retrieval.cpp|": 19.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::betterInversion": 18.0,
+    "complexity|src__jrd__evl.cpp|EVL_validate": 17.0,
+    "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::applyNavigation": 16.0,
+    "complexity|src__jrd__evl.cpp|EVL_bitmap": 15.0
+   },
+   "duplicate_lines": 30,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__evl.cpp|EVL_bitmap 14.0->15.0",
+   "complexity|src__jrd__optimizer__Retrieval.cpp|Retrieval::matchDbKey 44.0->51.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 14,
+   "complexity": 13,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-fk-index",
+  "files": [
+   "src/common/utils.cpp",
+   "src/common/utils_proto.h",
+   "src/jrd/constants.h"
+  ],
+  "base": {
+   "loc": 1827,
+   "complexity": 336,
+   "worst": 31,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__common__utils.cpp|isRunningCheck": 31.0,
+    "complexity|src__common__utils.cpp|sqlTypeToDscType": 24.0,
+    "complexity|src__common__utils.cpp|exactNumericToStr": 17.0,
+    "too_many_functions|src__common__utils.cpp|": 15.5,
+    "complexity|src__common__utils.cpp|PrivateNamespace::init": 14.0,
+    "complexity|src__common__utils.cpp|dpbItemUpper": 13.0,
+    "large_file|src__common__utils.cpp|": 12.22,
+    "complexity|src__common__utils.cpp|cmpStatus": 11.0,
+    "too_many_functions|src__common__utils_proto.h|": 5.5,
+    "no_test_reference|src__common__utils.cpp|": 12.22,
+    "no_test_reference|src__jrd__constants.h|": 3.41,
+    "no_test_reference|src__common__utils_proto.h|": 2.64
+   },
+   "duplicate_lines": 14,
+   "carbonah": [
+    "None: src__common__utils.cpp Polling with sleep in loop"
+   ]
+  },
+  "fix": {
+   "loc": 1834,
+   "complexity": 337,
+   "worst": 31,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__common__utils.cpp|isRunningCheck": 31.0,
+    "complexity|src__common__utils.cpp|sqlTypeToDscType": 24.0,
+    "complexity|src__common__utils.cpp|exactNumericToStr": 17.0,
+    "too_many_functions|src__common__utils.cpp|": 15.75,
+    "complexity|src__common__utils.cpp|PrivateNamespace::init": 14.0,
+    "complexity|src__common__utils.cpp|dpbItemUpper": 13.0,
+    "large_file|src__common__utils.cpp|": 12.26,
+    "complexity|src__common__utils.cpp|cmpStatus": 11.0,
+    "too_many_functions|src__common__utils_proto.h|": 5.5,
+    "no_test_reference|src__common__utils.cpp|": 12.26,
+    "no_test_reference|src__jrd__constants.h|": 3.43,
+    "no_test_reference|src__common__utils_proto.h|": 2.65
+   },
+   "duplicate_lines": 14,
+   "carbonah": [
+    "None: src__common__utils.cpp Polling with sleep in loop"
+   ]
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 7,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/create-table-retry",
+  "files": []
+ },
+ {
+  "branch": "fix/view-outer-join-expr",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "base": {
+   "loc": 10733,
+   "complexity": 2631,
+   "worst": 87,
+   "parse_health": 0.988,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10733,
+   "complexity": 2632,
+   "worst": 87,
+   "parse_health": 0.988,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 38.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1 37.0->38.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/fk-null-parent-key",
+  "files": [
+   "src/jrd/idx.cpp"
+  ],
+  "base": {
+   "loc": 1649,
+   "complexity": 382,
+   "worst": 61,
+   "parse_health": 0.999,
+   "offenders": {
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::handler": 61.0,
+    "low_maintainability|src__jrd__idx.cpp|": 50.0,
+    "complexity|src__jrd__idx.cpp|IDX_garbage_collect": 27.0,
+    "complexity|src__jrd__idx.cpp|check_partner_index": 20.0,
+    "complexity|src__jrd__idx.cpp|IDX_create_index": 18.0,
+    "complexity|src__jrd__idx.cpp|check_duplicates": 18.0,
+    "large_file|src__jrd__idx.cpp|": 16.49,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::IndexCreateTask": 15.0,
+    "complexity|src__jrd__idx.cpp|check_foreign_key": 15.0,
+    "too_many_functions|src__jrd__idx.cpp|": 14.25,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::init": 14.0,
+    "complexity|src__jrd__idx.cpp|cmpRecordKeys": 14.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify": 13.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify_check_constraints": 12.0,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::~Item": 11.0
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 1651,
+   "complexity": 385,
+   "worst": 61,
+   "parse_health": 0.999,
+   "offenders": {
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::handler": 61.0,
+    "low_maintainability|src__jrd__idx.cpp|": 50.0,
+    "complexity|src__jrd__idx.cpp|IDX_garbage_collect": 27.0,
+    "complexity|src__jrd__idx.cpp|check_partner_index": 23.0,
+    "complexity|src__jrd__idx.cpp|IDX_create_index": 18.0,
+    "complexity|src__jrd__idx.cpp|check_duplicates": 18.0,
+    "large_file|src__jrd__idx.cpp|": 16.51,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::IndexCreateTask": 15.0,
+    "complexity|src__jrd__idx.cpp|check_foreign_key": 15.0,
+    "too_many_functions|src__jrd__idx.cpp|": 14.25,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::init": 14.0,
+    "complexity|src__jrd__idx.cpp|cmpRecordKeys": 14.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify": 13.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify_check_constraints": 12.0,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::~Item": 11.0
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__idx.cpp|check_partner_index 20.0->23.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 3,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/default-no-index-rebuild",
+  "files": []
+ },
+ {
+  "branch": "fix/derived-expr-pushdown",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "base": {
+   "loc": 10733,
+   "complexity": 2631,
+   "worst": 87,
+   "parse_health": 0.988,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10765,
+   "complexity": 2646,
+   "worst": 87,
+   "parse_health": 0.989,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 32,
+   "complexity": 15,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/using-join-column",
+  "files": [
+   "src/jrd/RecordSourceNodes.cpp"
+  ],
+  "base": {
+   "loc": 3820,
+   "complexity": 971,
+   "worst": 65,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::parse": 65.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::planSet": 65.0,
+    "low_maintainability|src__jrd__RecordSourceNodes.cpp|": 50.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::dsqlPass": 36.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|genDeliverUnmapped": 35.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|AggregateSourceNode::genBlr": 28.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAlias": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|WindowSourceNode::parseWindow": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|findPossibleJoins": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::genBlr": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1Source": 23.0,
+    "too_many_functions|src__jrd__RecordSourceNodes.cpp|": 45.75,
+    "large_file|src__jrd__RecordSourceNodes.cpp|": 38.2,
+    "complexity|src__jrd__RecordSourceNodes.cpp|dsqlPassRelProc": 20.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RelationSourceNode::pass1Source": 18.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1": 17.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAliasList": 16.0
+   },
+   "duplicate_lines": 80,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 3834,
+   "complexity": 977,
+   "worst": 65,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::parse": 65.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::planSet": 65.0,
+    "low_maintainability|src__jrd__RecordSourceNodes.cpp|": 50.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::dsqlPass": 42.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|genDeliverUnmapped": 35.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|AggregateSourceNode::genBlr": 28.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAlias": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|WindowSourceNode::parseWindow": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|findPossibleJoins": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::genBlr": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1Source": 23.0,
+    "too_many_functions|src__jrd__RecordSourceNodes.cpp|": 45.75,
+    "large_file|src__jrd__RecordSourceNodes.cpp|": 38.34,
+    "complexity|src__jrd__RecordSourceNodes.cpp|dsqlPassRelProc": 20.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RelationSourceNode::pass1Source": 18.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1": 17.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAliasList": 16.0
+   },
+   "duplicate_lines": 80,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::dsqlPass 36.0->42.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 14,
+   "complexity": 6,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/union-subquery-pushdown",
+  "files": [
+   "src/dsql/ExprNodes.h"
+  ],
+  "base": {
+   "loc": 1896,
+   "complexity": 176,
+   "worst": 5,
+   "parse_health": 0.998,
+   "offenders": {
+    "too_many_functions|src__dsql__ExprNodes.h|": 39.75,
+    "large_file|src__dsql__ExprNodes.h|": 18.96,
+    "no_test_reference|src__dsql__ExprNodes.h|": 18.96
+   },
+   "duplicate_lines": 206,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 1896,
+   "complexity": 176,
+   "worst": 5,
+   "parse_health": 0.998,
+   "offenders": {
+    "too_many_functions|src__dsql__ExprNodes.h|": 39.75,
+    "large_file|src__dsql__ExprNodes.h|": 18.96,
+    "no_test_reference|src__dsql__ExprNodes.h|": 18.96
+   },
+   "duplicate_lines": 206,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/bin-shift-width",
+  "files": [
+   "src/jrd/SysFunction.cpp"
+  ],
+  "base": {
+   "loc": 5595,
+   "complexity": 1212,
+   "worst": 90,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__SysFunction.cpp|evlGetContext": 90.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncryptDecrypt": 65.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateAdd": 53.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateDiff": 52.0,
+    "low_maintainability|src__jrd__SysFunction.cpp|": 50.0,
+    "complexity|src__jrd__SysFunction.cpp|evlBlobAppend": 26.0,
+    "complexity|src__jrd__SysFunction.cpp|evlStdMath": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlPad": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlReplace": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlTrunc": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncodeDecodeHex": 22.0,
+    "complexity|src__jrd__SysFunction.cpp|evlFirstLastDay": 21.0,
+    "large_file|src__jrd__SysFunction.cpp|": 55.95,
+    "too_many_functions|src__jrd__SysFunction.cpp|": 46.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 5595,
+   "complexity": 1213,
+   "worst": 90,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__SysFunction.cpp|evlGetContext": 90.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncryptDecrypt": 65.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateAdd": 53.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateDiff": 52.0,
+    "low_maintainability|src__jrd__SysFunction.cpp|": 50.0,
+    "complexity|src__jrd__SysFunction.cpp|evlBlobAppend": 26.0,
+    "complexity|src__jrd__SysFunction.cpp|evlStdMath": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlPad": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlReplace": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlTrunc": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncodeDecodeHex": 22.0,
+    "complexity|src__jrd__SysFunction.cpp|evlFirstLastDay": 21.0,
+    "large_file|src__jrd__SysFunction.cpp|": 55.95,
+    "too_many_functions|src__jrd__SysFunction.cpp|": 46.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/cursor-subquery-field",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "base": {
+   "loc": 10733,
+   "complexity": 2631,
+   "worst": 87,
+   "parse_health": 0.988,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10796,
+   "complexity": 2655,
+   "worst": 87,
+   "parse_health": 0.989,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|TrimNode::execute": 32.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::getDesc": 29.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addSqlTime": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|LiteralNode::genConstant": 28.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::parse": 26.0,
+    "complexity|src__dsql__ExprNodes.cpp|WindowClause::dsqlPass": 25.0,
+    "complexity|src__dsql__ExprNodes.cpp|CastNode::perform": 24.0
+   },
+   "duplicate_lines": 1029,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 63,
+   "complexity": 24,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/derived-volatile-column",
+  "files": [
+   "src/dsql/pass1.cpp",
+   "src/jrd/RecordSourceNodes.cpp"
+  ],
+  "base": {
+   "loc": 5980,
+   "complexity": 1491,
+   "worst": 82,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::parse": 65.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::planSet": 65.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "low_maintainability|src__jrd__RecordSourceNodes.cpp|": 50.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 38.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::dsqlPass": 36.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|genDeliverUnmapped": 35.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_node_match": 31.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|AggregateSourceNode::genBlr": 28.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAlias": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|WindowSourceNode::parseWindow": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|findPossibleJoins": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::genBlr": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1Source": 23.0,
+    "too_many_functions|src__jrd__RecordSourceNodes.cpp|": 45.75
+   },
+   "duplicate_lines": 154,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 6005,
+   "complexity": 1502,
+   "worst": 82,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::parse": 65.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::planSet": 65.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "low_maintainability|src__jrd__RecordSourceNodes.cpp|": 50.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 39.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::dsqlPass": 36.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|genDeliverUnmapped": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_node_match": 31.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|AggregateSourceNode::genBlr": 28.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|PlanNode::dsqlPassAlias": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|WindowSourceNode::parseWindow": 27.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|findPossibleJoins": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|ProcedureSourceNode::genBlr": 23.0,
+    "complexity|src__jrd__RecordSourceNodes.cpp|RseNode::pass1Source": 23.0,
+    "too_many_functions|src__jrd__RecordSourceNodes.cpp|": 45.75
+   },
+   "duplicate_lines": 154,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__dsql__pass1.cpp|PASS1_derived_table 38.0->39.0",
+   "complexity|src__jrd__RecordSourceNodes.cpp|genDeliverUnmapped 35.0->36.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 25,
+   "complexity": 11,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/charset-none-capacity",
+  "files": []
+ },
+ {
+  "branch": "fix/isql-extract-bodies-after-triggers",
+  "files": []
+ },
+ {
+  "branch": "fix/ci-ai-expansion-compare",
+  "files": [
+   "src/intl/lc_narrow.cpp"
+  ],
+  "base": {
+   "loc": 717,
+   "complexity": 226,
+   "worst": 69,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_string_to_key": 69.0,
+    "low_maintainability|src__intl__lc_narrow.cpp|": 45.4,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_compare": 38.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_family2": 37.0,
+    "complexity|src__intl__lc_narrow.cpp|special_scan": 19.0,
+    "complexity|src__intl__lc_narrow.cpp|get_coltab_entry": 17.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_key_length": 16.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_family3": 14.0,
+    "large_file|src__intl__lc_narrow.cpp|": 7.17,
+    "no_test_reference|src__intl__lc_narrow.cpp|": 7.17
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 718,
+   "complexity": 227,
+   "worst": 69,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_string_to_key": 69.0,
+    "low_maintainability|src__intl__lc_narrow.cpp|": 45.4,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_compare": 39.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_family2": 37.0,
+    "complexity|src__intl__lc_narrow.cpp|special_scan": 19.0,
+    "complexity|src__intl__lc_narrow.cpp|get_coltab_entry": 17.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_key_length": 16.0,
+    "complexity|src__intl__lc_narrow.cpp|LC_NARROW_family3": 14.0,
+    "large_file|src__intl__lc_narrow.cpp|": 7.18,
+    "no_test_reference|src__intl__lc_narrow.cpp|": 7.18
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__intl__lc_narrow.cpp|LC_NARROW_compare 38.0->39.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 1,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/view-shared-implicit-domain",
+  "files": []
+ },
+ {
+  "branch": "fix/column-security-class-cache",
+  "files": [
+   "src/jrd/Statement.cpp"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__jrd__Statement.cpp|": 12.38
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__jrd__Statement.cpp|": 12.61
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__jrd__Statement.cpp| 12.38->12.61"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-show-check",
+  "files": [
+   "src/include/firebird/impl/msg/isql.h"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__isql.h|": 2.15
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__isql.h|": 2.16
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__include__firebird__impl__msg__isql.h| 2.15->2.16"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/upper-unmappable-char",
+  "files": [
+   "src/common/IntlUtil.cpp"
+  ],
+  "base": {
+   "loc": 691,
+   "complexity": 125,
+   "worst": 35,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__common__IntlUtil.cpp|IntlUtil::parseSpecificAttributes": 35.0,
+    "too_many_functions|src__common__IntlUtil.cpp|": 8.25,
+    "large_file|src__common__IntlUtil.cpp|": 6.91,
+    "no_test_reference|src__common__IntlUtil.cpp|": 6.91
+   },
+   "duplicate_lines": 41,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 724,
+   "complexity": 133,
+   "worst": 35,
+   "parse_health": 0.998,
+   "offenders": {
+    "complexity|src__common__IntlUtil.cpp|IntlUtil::parseSpecificAttributes": 35.0,
+    "complexity|src__common__IntlUtil.cpp|IntlUtil::toUpper": 11.0,
+    "too_many_functions|src__common__IntlUtil.cpp|": 8.25,
+    "large_file|src__common__IntlUtil.cpp|": 7.24,
+    "no_test_reference|src__common__IntlUtil.cpp|": 7.24
+   },
+   "duplicate_lines": 17,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__common__IntlUtil.cpp|IntlUtil::toUpper -->11.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 33,
+   "complexity": 8,
+   "worst": 0,
+   "duplicate_lines": -24
+  }
+ },
+ {
+  "branch": "fix/isql-commit-without-db",
+  "files": []
+ },
+ {
+  "branch": "fix/grant-package-acl",
+  "files": []
+ },
+ {
+  "branch": "fix/overlay-binary-blob",
+  "files": [
+   "src/jrd/SysFunction.cpp"
+  ],
+  "base": {
+   "loc": 5595,
+   "complexity": 1212,
+   "worst": 90,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__SysFunction.cpp|evlGetContext": 90.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncryptDecrypt": 65.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateAdd": 53.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateDiff": 52.0,
+    "low_maintainability|src__jrd__SysFunction.cpp|": 50.0,
+    "complexity|src__jrd__SysFunction.cpp|evlBlobAppend": 26.0,
+    "complexity|src__jrd__SysFunction.cpp|evlStdMath": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlPad": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlReplace": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlTrunc": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncodeDecodeHex": 22.0,
+    "complexity|src__jrd__SysFunction.cpp|evlFirstLastDay": 21.0,
+    "large_file|src__jrd__SysFunction.cpp|": 55.95,
+    "too_many_functions|src__jrd__SysFunction.cpp|": 46.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 5597,
+   "complexity": 1212,
+   "worst": 90,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__SysFunction.cpp|evlGetContext": 90.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncryptDecrypt": 65.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateAdd": 53.0,
+    "complexity|src__jrd__SysFunction.cpp|evlDateDiff": 52.0,
+    "low_maintainability|src__jrd__SysFunction.cpp|": 50.0,
+    "complexity|src__jrd__SysFunction.cpp|evlBlobAppend": 26.0,
+    "complexity|src__jrd__SysFunction.cpp|evlStdMath": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlPad": 24.0,
+    "complexity|src__jrd__SysFunction.cpp|evlReplace": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlTrunc": 23.0,
+    "complexity|src__jrd__SysFunction.cpp|evlEncodeDecodeHex": 22.0,
+    "complexity|src__jrd__SysFunction.cpp|evlFirstLastDay": 21.0,
+    "large_file|src__jrd__SysFunction.cpp|": 55.97,
+    "too_many_functions|src__jrd__SysFunction.cpp|": 46.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/drop-column-check-cleanup",
+  "files": []
+ },
+ {
+  "branch": "fix/drop-constraint-and-column",
+  "files": [
+   "src/dsql/DdlNodes.h"
+  ],
+  "base": {
+   "loc": 2505,
+   "complexity": 286,
+   "worst": 39,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::dsqlPass": 39.0,
+    "too_many_functions|src__dsql__DdlNodes.h|": 48.0,
+    "large_file|src__dsql__DdlNodes.h|": 25.05,
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::privilegeName": 13.0,
+    "no_test_reference|src__dsql__DdlNodes.h|": 25.05
+   },
+   "duplicate_lines": 168,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2506,
+   "complexity": 286,
+   "worst": 39,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::dsqlPass": 39.0,
+    "too_many_functions|src__dsql__DdlNodes.h|": 48.0,
+    "large_file|src__dsql__DdlNodes.h|": 25.06,
+    "complexity|src__dsql__DdlNodes.h|GrantRevokeNode::privilegeName": 13.0,
+    "no_test_reference|src__dsql__DdlNodes.h|": 25.06
+   },
+   "duplicate_lines": 168,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 1,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/rename-column-privileges",
+  "files": []
+ },
+ {
+  "branch": "fix/gbak-service-exit-code",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "base": {
+   "loc": 2197,
+   "complexity": 544,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.97,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.97
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2203,
+   "complexity": 548,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 22.03,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "no_test_reference|src__burp__burp.cpp|": 22.03
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 6,
+   "complexity": 4,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/exception-message-none",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "base": {
+   "loc": 10155,
+   "complexity": 2324,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10155,
+   "complexity": 2324,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/positioned-row-count",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "base": {
+   "loc": 10155,
+   "complexity": 2324,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 10163,
+   "complexity": 2326,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 57.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 409,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase 56.0->57.0",
+   "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify 70.0->71.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 8,
+   "complexity": 2,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/union-column-names",
+  "files": [
+   "src/dsql/ExprNodes.cpp",
+   "src/dsql/pass1.cpp"
+  ],
+  "base": {
+   "loc": 12893,
+   "complexity": 3151,
+   "worst": 87,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 38.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0
+   },
+   "duplicate_lines": 1103,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 12901,
+   "complexity": 3153,
+   "worst": 87,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect3": 87.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect3": 85.0,
+    "complexity|src__dsql__pass1.cpp|pass1_rse_impl": 82.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_make_context": 78.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::getDescDialect1": 76.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::makeDialect1": 69.0,
+    "complexity|src__dsql__ExprNodes.cpp|UdfCallNode::parse": 67.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::internalDsqlPass": 61.0,
+    "complexity|src__dsql__ExprNodes.cpp|ExtractNode::execute": 50.0,
+    "low_maintainability|src__dsql__pass1.cpp|": 50.0,
+    "complexity|src__dsql__ExprNodes.cpp|ArithmeticNode::addTimeStamp": 40.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_derived_table": 38.0,
+    "complexity|src__dsql__ExprNodes.cpp|FieldNode::pass1": 37.0,
+    "complexity|src__dsql__pass1.cpp|PASS1_expand_select_node": 36.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union_auto_cast": 36.0,
+    "complexity|src__dsql__ExprNodes.cpp|ValueIfNode::parse": 35.0,
+    "complexity|src__dsql__pass1.cpp|pass1_union": 33.0,
+    "complexity|src__dsql__ExprNodes.cpp|SubQueryNode::execute": 32.0
+   },
+   "duplicate_lines": 1103,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 8,
+   "complexity": 2,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/sort-ci-multi-key",
+  "files": [
+   "src/jrd/recsrc/RecordSource.h",
+   "src/jrd/recsrc/SortedStream.cpp"
+  ],
+  "base": {
+   "loc": 1836,
+   "complexity": 191,
+   "worst": 48,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__recsrc__SortedStream.cpp|SortedStream::mapData": 48.0,
+    "low_maintainability|src__jrd__recsrc__SortedStream.cpp|": 36.1,
+    "too_many_functions|src__jrd__recsrc__RecordSource.h|": 16.5,
+    "complexity|src__jrd__recsrc__SortedStream.cpp|SortedStream::init": 16.0,
+    "large_file|src__jrd__recsrc__RecordSource.h|": 14.35,
+    "no_test_reference|src__jrd__recsrc__RecordSource.h|": 14.35,
+    "no_test_reference|src__jrd__recsrc__SortedStream.cpp|": 4.01
+   },
+   "duplicate_lines": 38,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 1848,
+   "complexity": 194,
+   "worst": 47,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__jrd__recsrc__SortedStream.cpp|SortedStream::mapData": 47.0,
+    "low_maintainability|src__jrd__recsrc__SortedStream.cpp|": 36.3,
+    "too_many_functions|src__jrd__recsrc__RecordSource.h|": 16.5,
+    "complexity|src__jrd__recsrc__SortedStream.cpp|SortedStream::init": 15.0,
+    "large_file|src__jrd__recsrc__RecordSource.h|": 14.36,
+    "no_test_reference|src__jrd__recsrc__RecordSource.h|": 14.36,
+    "no_test_reference|src__jrd__recsrc__SortedStream.cpp|": 4.12
+   },
+   "duplicate_lines": 38,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 12,
+   "complexity": 3,
+   "worst": -1,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/alter-missing-trigger",
+  "files": []
+ },
+ {
+  "branch": "fix/isql-computed-collation",
+  "files": []
+ },
+ {
+  "branch": "fix/distribute-equalities-collation",
+  "files": [
+   "src/jrd/optimizer/Optimizer.cpp"
+  ],
+  "base": {
+   "loc": 2548,
+   "complexity": 683,
+   "worst": 84,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compile": 84.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkSorts": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::distributeEqualities": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateSort": 51.0,
+    "low_maintainability|src__jrd__optimizer__Optimizer.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::optimizeLikeSimilar": 46.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateRetrieval": 39.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateEquiJoin": 37.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileRelation": 21.0,
+    "large_file|src__jrd__optimizer__Optimizer.cpp|": 25.48,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateDistincts": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateSort": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkIndices": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::decomposeBoolean": 15.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|fieldEqual": 14.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileLocalTable": 14.0
+   },
+   "duplicate_lines": 50,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2556,
+   "complexity": 688,
+   "worst": 84,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compile": 84.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::distributeEqualities": 61.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkSorts": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateSort": 51.0,
+    "low_maintainability|src__jrd__optimizer__Optimizer.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::optimizeLikeSimilar": 46.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateRetrieval": 39.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateEquiJoin": 37.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileRelation": 21.0,
+    "large_file|src__jrd__optimizer__Optimizer.cpp|": 25.56,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateDistincts": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateSort": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkIndices": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::decomposeBoolean": 15.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|fieldEqual": 14.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileLocalTable": 14.0
+   },
+   "duplicate_lines": 50,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::distributeEqualities 56.0->61.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 8,
+   "complexity": 5,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/nbackup-header-email",
+  "files": [
+   "src/include/firebird/impl/msg/nbackup.h"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__nbackup.h|": 0.9
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__include__firebird__impl__msg__nbackup.h|": 0.9
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/view-trigger-column-grant",
+  "files": [
+   "src/dsql/StmtNodes.cpp",
+   "src/dsql/StmtNodes.h"
+  ],
+  "base": {
+   "loc": 11929,
+   "complexity": 2424,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 455,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 11938,
+   "complexity": 2425,
+   "worst": 73,
+   "parse_health": 0.986,
+   "offenders": {
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::parse": 73.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::dsqlPass": 71.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::modify": 70.0,
+    "complexity|src__dsql__StmtNodes.cpp|EraseNode::erase": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::genBlr": 56.0,
+    "complexity|src__dsql__StmtNodes.cpp|MergeNode::dsqlPass": 53.0,
+    "low_maintainability|src__dsql__StmtNodes.cpp|": 50.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::store": 42.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::parse": 34.0,
+    "complexity|src__dsql__StmtNodes.cpp|DeclareLocalTableNode::dsqlPass": 33.0,
+    "complexity|src__dsql__StmtNodes.cpp|StoreNode::internalDsqlPass": 32.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecProcedureNode::genBlr": 31.0,
+    "complexity|src__dsql__StmtNodes.cpp|BlockNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ForNode::execute": 30.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::parse": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ModifyNode::internalDsqlPass": 28.0,
+    "complexity|src__dsql__StmtNodes.cpp|ExecStatementNode::genBlr": 26.0,
+    "complexity|src__dsql__StmtNodes.cpp|preprocessAssignments": 26.0
+   },
+   "duplicate_lines": 455,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 9,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/type-of-view-column-source",
+  "files": []
+ },
+ {
+  "branch": "fix/isql-external-body-hex",
+  "files": [
+   "src/isql/show_proto.h"
+  ],
+  "base": {
+   "loc": 25,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1.0,
+   "offenders": {
+    "no_test_reference|src__isql__show_proto.h|": 0.25
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 26,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1.0,
+   "offenders": {
+    "no_test_reference|src__isql__show_proto.h|": 0.26
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 1,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/udr-system-attachment",
+  "files": [
+   "src/jrd/Attachment.h",
+   "src/jrd/ExtEngineManager.cpp"
+  ],
+  "base": {
+   "loc": 2586,
+   "complexity": 433,
+   "worst": 18,
+   "parse_health": 0.978,
+   "offenders": {
+    "too_many_functions|src__jrd__ExtEngineManager.cpp|": 23.5,
+    "too_many_functions|src__jrd__Attachment.h|": 19.0,
+    "large_file|src__jrd__ExtEngineManager.cpp|": 18.27,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Function::Function": 18.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::AggregateFunction::AggregateFunction": 18.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtProcedureNode::execute": 14.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Trigger::execute": 13.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Function::execute": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Trigger::setValues": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::makeTrigger": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::makeProcedure": 11.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2596,
+   "complexity": 439,
+   "worst": 18,
+   "parse_health": 0.978,
+   "offenders": {
+    "too_many_functions|src__jrd__ExtEngineManager.cpp|": 23.5,
+    "too_many_functions|src__jrd__Attachment.h|": 19.25,
+    "large_file|src__jrd__ExtEngineManager.cpp|": 18.33,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Function::Function": 18.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::AggregateFunction::AggregateFunction": 18.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtProcedureNode::execute": 14.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Trigger::execute": 13.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Function::execute": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::Trigger::setValues": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::makeTrigger": 12.0,
+    "complexity|src__jrd__ExtEngineManager.cpp|ExtEngineManager::makeProcedure": 11.0
+   },
+   "duplicate_lines": 247,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 10,
+   "complexity": 6,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-type-of-view-column",
+  "files": []
+ },
+ {
+  "branch": "fix/drop-relation-default-class",
+  "files": []
+ },
+ {
+  "branch": "fix/isql-collations-before-charsets",
+  "files": []
+ },
+ {
+  "branch": "fix/es-error-charset",
+  "files": [
+   "src/jrd/extds/ExtDS.cpp",
+   "src/jrd/jrd.cpp",
+   "src/jrd/jrd_proto.h"
+  ],
+  "base": {
+   "loc": 9117,
+   "complexity": 1869,
+   "worst": 116,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__jrd__jrd.cpp|DatabaseOptions::get": 116.0,
+    "complexity|src__jrd__jrd.cpp|JProvider::internalAttach": 107.0,
+    "complexity|src__jrd__jrd.cpp|JProvider::createDatabase": 61.0,
+    "low_maintainability|src__jrd__extds__ExtDS.cpp|": 50.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|getToken": 39.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::preprocess": 33.0,
+    "complexity|src__jrd__jrd.cpp|purge_attachment": 32.0,
+    "complexity|src__jrd__jrd.cpp|JRD_shutdown_database": 29.0,
+    "complexity|src__jrd__jrd.cpp|initAttachment": 24.0,
+    "complexity|src__jrd__jrd.cpp|JAttachment::internalDropDatabase": 23.0,
+    "complexity|src__jrd__jrd.cpp|release_attachment": 23.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::close": 21.0,
+    "complexity|src__jrd__jrd.cpp|unwindAttach": 21.0,
+    "too_many_functions|src__jrd__jrd.cpp|": 75.5,
+    "large_file|src__jrd__jrd.cpp|": 69.15
+   },
+   "duplicate_lines": 197,
+   "carbonah": [
+    "None: src__jrd__jrd.cpp Polling with sleep in loop",
+    "None: src__jrd__jrd.cpp Polling with sleep in loop",
+    "None: src__jrd__jrd.cpp Polling with sleep in loop"
+   ]
+  },
+  "fix": {
+   "loc": 9126,
+   "complexity": 1875,
+   "worst": 116,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__jrd__jrd.cpp|DatabaseOptions::get": 116.0,
+    "complexity|src__jrd__jrd.cpp|JProvider::internalAttach": 107.0,
+    "complexity|src__jrd__jrd.cpp|JProvider::createDatabase": 61.0,
+    "low_maintainability|src__jrd__extds__ExtDS.cpp|": 50.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|getToken": 39.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::preprocess": 33.0,
+    "complexity|src__jrd__jrd.cpp|purge_attachment": 32.0,
+    "complexity|src__jrd__jrd.cpp|JRD_shutdown_database": 29.0,
+    "complexity|src__jrd__jrd.cpp|initAttachment": 24.0,
+    "complexity|src__jrd__jrd.cpp|JAttachment::internalDropDatabase": 23.0,
+    "complexity|src__jrd__jrd.cpp|release_attachment": 23.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::close": 21.0,
+    "complexity|src__jrd__jrd.cpp|unwindAttach": 21.0,
+    "too_many_functions|src__jrd__jrd.cpp|": 75.5,
+    "large_file|src__jrd__jrd.cpp|": 69.21
+   },
+   "duplicate_lines": 200,
+   "carbonah": [
+    "None: src__jrd__jrd.cpp Polling with sleep in loop",
+    "None: src__jrd__jrd.cpp Polling with sleep in loop",
+    "None: src__jrd__jrd.cpp Polling with sleep in loop"
+   ]
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 9,
+   "complexity": 6,
+   "worst": 0,
+   "duplicate_lines": 3
+  }
+ },
+ {
+  "branch": "fix/decnumber-vcxproj-bsc",
+  "files": []
+ },
+ {
+  "branch": "fix/gbak-buffers-zero",
+  "files": [
+   "src/burp/burp.cpp",
+   "src/burp/burp.h"
+  ],
+  "base": {
+   "loc": 3280,
+   "complexity": 582,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.97,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "large_file|src__burp__burp.h|": 10.83,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "too_many_functions|src__burp__burp.h|": 7.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.97,
+    "no_test_reference|src__burp__burp.h|": 10.83
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 3283,
+   "complexity": 583,
+   "worst": 252,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 252.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.99,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "large_file|src__burp__burp.h|": 10.84,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "too_many_functions|src__burp__burp.h|": 7.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.99,
+    "no_test_reference|src__burp__burp.h|": 10.84
+   },
+   "duplicate_lines": 66,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__burp__burp.cpp|gbak 251.0->252.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 3,
+   "complexity": 1,
+   "worst": 1,
+   "duplicate_lines": -15
+  }
+ },
+ {
+  "branch": "fix/crc32-byte-order",
+  "files": [
+   "src/common/classes/TomCryptHash.cpp"
+  ],
+  "base": {
+   "loc": 105,
+   "complexity": 17,
+   "worst": 1,
+   "parse_health": 0.988,
+   "offenders": {
+    "no_test_reference|src__common__classes__TomCryptHash.cpp|": 1.05
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 107,
+   "complexity": 17,
+   "worst": 1,
+   "parse_health": 0.988,
+   "offenders": {
+    "no_test_reference|src__common__classes__TomCryptHash.cpp|": 1.07
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/es-preparse-call",
+  "files": [
+   "src/jrd/extds/ExtDS.cpp"
+  ],
+  "base": {
+   "loc": 2151,
+   "complexity": 524,
+   "worst": 39,
+   "parse_health": 0.997,
+   "offenders": {
+    "low_maintainability|src__jrd__extds__ExtDS.cpp|": 50.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|getToken": 39.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::preprocess": 33.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::close": 21.0,
+    "too_many_functions|src__jrd__extds__ExtDS.cpp|": 24.25,
+    "large_file|src__jrd__extds__ExtDS.cpp|": 21.51,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::setInParams": 18.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Provider::releaseConnection": 17.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::putConnection": 15.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::prepare": 13.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Manager::getConnection": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::Data::verify": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::doSetInParams": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::checkBoundConnection": 11.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Transaction::generateTPB": 11.0,
+    "no_test_reference|src__jrd__extds__ExtDS.cpp|": 21.51
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2151,
+   "complexity": 525,
+   "worst": 39,
+   "parse_health": 0.997,
+   "offenders": {
+    "low_maintainability|src__jrd__extds__ExtDS.cpp|": 50.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|getToken": 39.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::preprocess": 34.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::close": 21.0,
+    "too_many_functions|src__jrd__extds__ExtDS.cpp|": 24.25,
+    "large_file|src__jrd__extds__ExtDS.cpp|": 21.51,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::setInParams": 18.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Provider::releaseConnection": 17.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::putConnection": 15.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::prepare": 13.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Manager::getConnection": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::Data::verify": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Statement::doSetInParams": 12.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|ConnectionsPool::checkBoundConnection": 11.0,
+    "complexity|src__jrd__extds__ExtDS.cpp|Transaction::generateTPB": 11.0,
+    "no_test_reference|src__jrd__extds__ExtDS.cpp|": 21.51
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__extds__ExtDS.cpp|Statement::preprocess 33.0->34.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-external-proc-no-outputs",
+  "files": []
+ },
+ {
+  "branch": "fix/create-db-set-names-ident",
+  "files": [
+   "src/yvalve/preparse.cpp"
+  ],
+  "base": {
+   "loc": 275,
+   "complexity": 54,
+   "worst": 36,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__yvalve__preparse.cpp|PREPARSE_execute": 36.0,
+    "low_maintainability|src__yvalve__preparse.cpp|": 31.8,
+    "complexity|src__yvalve__preparse.cpp|getToken": 13.0,
+    "no_test_reference|src__yvalve__preparse.cpp|": 2.75
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 276,
+   "complexity": 56,
+   "worst": 38,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__yvalve__preparse.cpp|PREPARSE_execute": 38.0,
+    "low_maintainability|src__yvalve__preparse.cpp|": 32.0,
+    "complexity|src__yvalve__preparse.cpp|getToken": 13.0,
+    "no_test_reference|src__yvalve__preparse.cpp|": 2.76
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__yvalve__preparse.cpp|PREPARSE_execute 36.0->38.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 1,
+   "complexity": 2,
+   "worst": 2,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/gbak-service-log-errors",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "base": {
+   "loc": 2197,
+   "complexity": 544,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.97,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.97
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2201,
+   "complexity": 550,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 22.01,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 11.0,
+    "no_test_reference|src__burp__burp.cpp|": 22.01
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 4,
+   "complexity": 6,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-set-transaction-message",
+  "files": []
+ },
+ {
+  "branch": "fix/instsvc-doc-example",
+  "files": []
+ },
+ {
+  "branch": "fix/acl-name-case",
+  "files": []
+ },
+ {
+  "branch": "fix/gsec-question-mark-password",
+  "files": [
+   "src/utilities/gsec/gsec.cpp"
+  ],
+  "base": {
+   "loc": 1256,
+   "complexity": 275,
+   "worst": 115,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__utilities__gsec__gsec.cpp|get_switches": 115.0,
+    "complexity|src__utilities__gsec__gsec.cpp|gsec": 59.0,
+    "low_maintainability|src__utilities__gsec__gsec.cpp|": 49.8,
+    "large_file|src__utilities__gsec__gsec.cpp|": 12.56,
+    "complexity|src__utilities__gsec__gsec.cpp|get_line": 12.0,
+    "complexity|src__utilities__gsec__gsec.cpp|parse_cmd_line": 12.0,
+    "complexity|src__utilities__gsec__gsec.cpp|Display::list": 11.0,
+    "too_many_functions|src__utilities__gsec__gsec.cpp|": 9.75,
+    "no_test_reference|src__utilities__gsec__gsec.cpp|": 12.56
+   },
+   "duplicate_lines": 19,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 1256,
+   "complexity": 276,
+   "worst": 116,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__utilities__gsec__gsec.cpp|get_switches": 116.0,
+    "complexity|src__utilities__gsec__gsec.cpp|gsec": 59.0,
+    "low_maintainability|src__utilities__gsec__gsec.cpp|": 49.8,
+    "large_file|src__utilities__gsec__gsec.cpp|": 12.56,
+    "complexity|src__utilities__gsec__gsec.cpp|get_line": 12.0,
+    "complexity|src__utilities__gsec__gsec.cpp|parse_cmd_line": 12.0,
+    "complexity|src__utilities__gsec__gsec.cpp|Display::list": 11.0,
+    "too_many_functions|src__utilities__gsec__gsec.cpp|": 9.75,
+    "no_test_reference|src__utilities__gsec__gsec.cpp|": 12.56
+   },
+   "duplicate_lines": 19,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__utilities__gsec__gsec.cpp|get_switches 115.0->116.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 1,
+   "worst": 1,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/eds-remote-error-codes",
+  "files": [
+   "src/jrd/extds/IscDS.cpp"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__jrd__extds__IscDS.cpp|": 18.61
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__jrd__extds__IscDS.cpp|": 18.73
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__jrd__extds__IscDS.cpp| 18.61->18.73"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/like-prefix-canonical-length",
+  "files": [
+   "src/jrd/optimizer/Optimizer.cpp"
+  ],
+  "base": {
+   "loc": 2548,
+   "complexity": 683,
+   "worst": 84,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compile": 84.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkSorts": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::distributeEqualities": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateSort": 51.0,
+    "low_maintainability|src__jrd__optimizer__Optimizer.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::optimizeLikeSimilar": 46.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateRetrieval": 39.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateEquiJoin": 37.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileRelation": 21.0,
+    "large_file|src__jrd__optimizer__Optimizer.cpp|": 25.48,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateDistincts": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateSort": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkIndices": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::decomposeBoolean": 15.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|fieldEqual": 14.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileLocalTable": 14.0
+   },
+   "duplicate_lines": 50,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2553,
+   "complexity": 684,
+   "worst": 84,
+   "parse_health": 0.985,
+   "offenders": {
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compile": 84.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkSorts": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::distributeEqualities": 56.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateSort": 51.0,
+    "low_maintainability|src__jrd__optimizer__Optimizer.cpp|": 50.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::optimizeLikeSimilar": 47.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateRetrieval": 39.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateEquiJoin": 37.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileRelation": 21.0,
+    "large_file|src__jrd__optimizer__Optimizer.cpp|": 25.53,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateDistincts": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::generateAggregateSort": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::checkIndices": 17.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::decomposeBoolean": 15.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|fieldEqual": 14.0,
+    "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::compileLocalTable": 14.0
+   },
+   "duplicate_lines": 50,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__jrd__optimizer__Optimizer.cpp|Optimizer::optimizeLikeSimilar 46.0->47.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 5,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-create-db-own-login",
+  "files": []
+ },
+ {
+  "branch": "fix/list-distinct-char-padding",
+  "files": [
+   "src/dsql/AggNodes.cpp"
+  ],
+  "base": {
+   "loc": 3670,
+   "complexity": 819,
+   "worst": 61,
+   "parse_health": 0.991,
+   "offenders": {
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::parse": 61.0,
+    "complexity|src__dsql__AggNodes.cpp|SumAggNode::getDesc": 37.0,
+    "complexity|src__dsql__AggNodes.cpp|RegrAggNode::aggExecute": 29.0,
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::invoke": 27.0,
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::dsqlMatch": 21.0,
+    "too_many_functions|src__dsql__AggNodes.cpp|": 54.75,
+    "large_file|src__dsql__AggNodes.cpp|": 36.7
+   },
+   "duplicate_lines": 404,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 3673,
+   "complexity": 820,
+   "worst": 61,
+   "parse_health": 0.991,
+   "offenders": {
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::parse": 61.0,
+    "complexity|src__dsql__AggNodes.cpp|SumAggNode::getDesc": 37.0,
+    "complexity|src__dsql__AggNodes.cpp|RegrAggNode::aggExecute": 29.0,
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::invoke": 27.0,
+    "complexity|src__dsql__AggNodes.cpp|CustomAggNode::dsqlMatch": 21.0,
+    "too_many_functions|src__dsql__AggNodes.cpp|": 54.75,
+    "large_file|src__dsql__AggNodes.cpp|": 36.73
+   },
+   "duplicate_lines": 404,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 3,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/double-to-bigint-range",
+  "files": [
+   "src/common/cvt.cpp"
+  ],
+  "base": {
+   "loc": 2632,
+   "complexity": 744,
+   "worst": 131,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 61.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "large_file|src__common__cvt.cpp|": 26.32,
+    "complexity|src__common__cvt.cpp|float_to_text": 20.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec64": 16.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec128": 16.0
+   },
+   "duplicate_lines": 84,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2632,
+   "complexity": 744,
+   "worst": 131,
+   "parse_health": 1.0,
+   "offenders": {
+    "complexity|src__common__cvt.cpp|CVT_move_common": 131.0,
+    "complexity|src__common__cvt.cpp|CVT_string_to_datetime": 111.0,
+    "complexity|src__common__cvt.cpp|cvt_decompose": 65.0,
+    "complexity|src__common__cvt.cpp|CVT_get_double": 61.0,
+    "low_maintainability|src__common__cvt.cpp|": 50.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int64": 32.0,
+    "complexity|src__common__cvt.cpp|CVT_get_int128": 31.0,
+    "complexity|src__common__cvt.cpp|CVT_get_long": 29.0,
+    "complexity|src__common__cvt.cpp|integer_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|datetime_to_text": 25.0,
+    "complexity|src__common__cvt.cpp|CVT_get_quad": 22.0,
+    "large_file|src__common__cvt.cpp|": 26.32,
+    "complexity|src__common__cvt.cpp|float_to_text": 20.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec64": 16.0,
+    "complexity|src__common__cvt.cpp|CVT_get_dec128": 16.0
+   },
+   "duplicate_lines": 84,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/isql-pertable-unnamed",
+  "files": []
+ },
+ {
+  "branch": "fix/gbak-se-swallowed",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "base": {
+   "loc": 2197,
+   "complexity": 544,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 76.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.97,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.97
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 2199,
+   "complexity": 545,
+   "worst": 251,
+   "parse_health": 0.996,
+   "offenders": {
+    "complexity|src__burp__burp.cpp|gbak": 251.0,
+    "complexity|src__burp__burp.cpp|svc_api_gbak": 77.0,
+    "complexity|src__burp__burp.cpp|open_files": 56.0,
+    "low_maintainability|src__burp__burp.cpp|": 50.0,
+    "large_file|src__burp__burp.cpp|": 21.99,
+    "complexity|src__burp__burp.cpp|burp_usage": 14.0,
+    "complexity|src__burp__burp.cpp|BurpGlobals::print_stats": 13.0,
+    "too_many_functions|src__burp__burp.cpp|": 10.75,
+    "no_test_reference|src__burp__burp.cpp|": 21.99
+   },
+   "duplicate_lines": 81,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__burp__burp.cpp|svc_api_gbak 76.0->77.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 1,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/gbak-stdin-no-next-volume",
+  "files": [
+   "src/burp/mvol.cpp"
+  ],
+  "base": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__burp__mvol.cpp|": 21.9
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "parse_health": 1,
+   "offenders": {
+    "unparsed|src__burp__mvol.cpp|": 21.95
+   },
+   "duplicate_lines": 0,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "unparsed|src__burp__mvol.cpp| 21.9->21.95"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 0,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/remote-blob-seek-segment",
+  "files": [
+   "src/remote/client/interface.cpp"
+  ],
+  "base": {
+   "loc": 6980,
+   "complexity": 1216,
+   "worst": 82,
+   "parse_health": 0.995,
+   "offenders": {
+    "complexity|src__remote__client__interface.cpp|ResultSet::fetch": 82.0,
+    "complexity|src__remote__client__interface.cpp|analyze": 35.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::execute": 26.0,
+    "complexity|src__remote__client__interface.cpp|Blob::getSegment": 24.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::getLocalInfo": 23.0,
+    "complexity|src__remote__client__interface.cpp|batch_dsql_fetch": 23.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::openBlob": 22.0,
+    "too_many_functions|src__remote__client__interface.cpp|": 75.25,
+    "large_file|src__remote__client__interface.cpp|": 69.8
+   },
+   "duplicate_lines": 375,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 6982,
+   "complexity": 1216,
+   "worst": 82,
+   "parse_health": 0.995,
+   "offenders": {
+    "complexity|src__remote__client__interface.cpp|ResultSet::fetch": 82.0,
+    "complexity|src__remote__client__interface.cpp|analyze": 35.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::execute": 26.0,
+    "complexity|src__remote__client__interface.cpp|Blob::getSegment": 24.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::getLocalInfo": 23.0,
+    "complexity|src__remote__client__interface.cpp|batch_dsql_fetch": 23.0,
+    "complexity|src__remote__client__interface.cpp|Attachment::openBlob": 22.0,
+    "too_many_functions|src__remote__client__interface.cpp|": 75.25,
+    "large_file|src__remote__client__interface.cpp|": 69.82
+   },
+   "duplicate_lines": 375,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/dsql-dynamic-text-as-none",
+  "files": [
+   "src/dsql/DsqlRequests.cpp"
+  ],
+  "base": {
+   "loc": 760,
+   "complexity": 152,
+   "worst": 16,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::doExecute": 16.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlRequest::setupTimer": 14.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::fetch": 13.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::setCursor": 13.0,
+    "too_many_functions|src__dsql__DsqlRequests.cpp|": 8.75,
+    "large_file|src__dsql__DsqlRequests.cpp|": 7.6,
+    "no_test_reference|src__dsql__DsqlRequests.cpp|": 7.6
+   },
+   "duplicate_lines": 14,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 762,
+   "complexity": 154,
+   "worst": 16,
+   "parse_health": 0.997,
+   "offenders": {
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::doExecute": 16.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlRequest::setupTimer": 14.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::fetch": 13.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::setCursor": 13.0,
+    "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::metadataToFormat": 12.0,
+    "too_many_functions|src__dsql__DsqlRequests.cpp|": 8.75,
+    "large_file|src__dsql__DsqlRequests.cpp|": 7.62,
+    "no_test_reference|src__dsql__DsqlRequests.cpp|": 7.62
+   },
+   "duplicate_lines": 14,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [
+   "complexity|src__dsql__DsqlRequests.cpp|DsqlDmlRequest::metadataToFormat -->12.0"
+  ],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 2,
+   "complexity": 2,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/parallel-index-session-settings",
+  "files": [
+   "src/jrd/idx.cpp"
+  ],
+  "base": {
+   "loc": 1649,
+   "complexity": 382,
+   "worst": 61,
+   "parse_health": 0.999,
+   "offenders": {
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::handler": 61.0,
+    "low_maintainability|src__jrd__idx.cpp|": 50.0,
+    "complexity|src__jrd__idx.cpp|IDX_garbage_collect": 27.0,
+    "complexity|src__jrd__idx.cpp|check_partner_index": 20.0,
+    "complexity|src__jrd__idx.cpp|IDX_create_index": 18.0,
+    "complexity|src__jrd__idx.cpp|check_duplicates": 18.0,
+    "large_file|src__jrd__idx.cpp|": 16.49,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::IndexCreateTask": 15.0,
+    "complexity|src__jrd__idx.cpp|check_foreign_key": 15.0,
+    "too_many_functions|src__jrd__idx.cpp|": 14.25,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::init": 14.0,
+    "complexity|src__jrd__idx.cpp|cmpRecordKeys": 14.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify": 13.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify_check_constraints": 12.0,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::~Item": 11.0
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "fix": {
+   "loc": 1655,
+   "complexity": 382,
+   "worst": 61,
+   "parse_health": 0.999,
+   "offenders": {
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::handler": 61.0,
+    "low_maintainability|src__jrd__idx.cpp|": 50.0,
+    "complexity|src__jrd__idx.cpp|IDX_garbage_collect": 27.0,
+    "complexity|src__jrd__idx.cpp|check_partner_index": 20.0,
+    "complexity|src__jrd__idx.cpp|IDX_create_index": 18.0,
+    "complexity|src__jrd__idx.cpp|check_duplicates": 18.0,
+    "large_file|src__jrd__idx.cpp|": 16.55,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::IndexCreateTask": 15.0,
+    "complexity|src__jrd__idx.cpp|check_foreign_key": 15.0,
+    "too_many_functions|src__jrd__idx.cpp|": 14.25,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::init": 14.0,
+    "complexity|src__jrd__idx.cpp|cmpRecordKeys": 14.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify": 13.0,
+    "complexity|src__jrd__idx.cpp|IDX_modify_check_constraints": 12.0,
+    "complexity|src__jrd__idx.cpp|IndexCreateTask::Item::~Item": 11.0
+   },
+   "duplicate_lines": 60,
+   "carbonah": []
+  },
+  "new_or_worse_offenders": [],
+  "gone_offenders": [],
+  "new_carbonah": [],
+  "delta": {
+   "loc": 6,
+   "complexity": 0,
+   "worst": 0,
+   "duplicate_lines": 0
+  }
+ },
+ {
+  "branch": "fix/macos-arm64-event-block",
+  "files": []
+ },
+ {
+  "branch": "fix/pytest-9",
+  "files": []
+ }
+]

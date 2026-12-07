@@ -1,0 +1,2711 @@
+[
+ {
+  "fix": "gpre quoted keywords",
+  "branch": "fix/gpre-quoted-keywords",
+  "issues": [
+   "791"
+  ],
+  "state": "waiting on Andre to post",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gpre-quoted-keywords/PR.md)",
+  "tip": "6c2136c3f3",
+  "base": "182205ff3e",
+  "files": [
+   "src/gpre/gpre.cpp",
+   "src/gpre/msc.cpp"
+  ],
+  "shortstat": "2 files changed, 17 insertions(+), 7 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "791",
+    "state": "OPEN",
+    "reason": "",
+    "title": "GPRE bug with dialect 3 database [CORE445]",
+    "comments": 2,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Parameter types in expressions",
+  "branch": "fix/parameter-types-in-expressions",
+  "issues": [
+   "547",
+   "5748",
+   "6432"
+  ],
+  "state": "waiting on Andre",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/parameter-types-in-expressions/PR.md)",
+  "tip": "e18c594953",
+  "base": "182205ff3e",
+  "files": [
+   "src/dsql/ExprNodes.cpp",
+   "src/dsql/ExprNodes.h"
+  ],
+  "shortstat": "2 files changed, 103 insertions(+), 4 deletions(-)",
+  "commits": 5,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "36fcb9c344 Feature #9204 - Named parameters (#9315)",
+   "5a3023e640 Postfix for #9352: Partial index with a string predicate drops rows for a numeric comparison. It should recover the found regressions."
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "547",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Bad error messages on SELECT ? FROM [CORE218]",
+    "comments": 11,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "5748",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Parameter type inference does not work with explicit cast around CASE [CORE5478]",
+    "comments": 2,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "6432",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Length of INPUT parameter in SQLDA depends on whether it is enclosed in COALESCE() or no. [CORE6187]",
+    "comments": 8,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Remote profiler hang on macOS",
+  "branch": "fix/remote-profiler-hang",
+  "issues": [],
+  "state": "in review",
+  "upstream_pr_cell": "[#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04",
+  "tip": "e7a185deb3",
+  "base": "182205ff3e",
+  "files": [
+   "src/common/ipc/IpcMessage.h",
+   "src/common/ipc/IpcSharedSignal.h",
+   "src/common/ipc/tests/IpcChatTest.cpp",
+   "src/common/ipc/tests/IpcMessageTest.cpp"
+  ],
+  "shortstat": "4 files changed, 123 insertions(+), 2 deletions(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": []
+ },
+ {
+  "fix": "Deep expression crashes the server",
+  "branch": "fix/deep-expression-crash",
+  "issues": [
+   "739"
+  ],
+  "state": "ready to post - text approved, CI green (arm64 local)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/deep-expression-crash/PR.md)",
+  "tip": "236902e3ee",
+  "base": "5d98ffcee2",
+  "files": [
+   "src/common/classes/Synchronize.cpp",
+   "src/common/classes/Synchronize.h",
+   "src/dsql/Nodes.h",
+   "src/dsql/pass1.cpp",
+   "src/jrd/evl_proto.h",
+   "src/jrd/par.cpp",
+   "src/jrd/tdbb.h"
+  ],
+  "shortstat": "7 files changed, 80 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "739",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Stack overflow on large arithmeitcs in select [CORE395]",
+    "comments": 10,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Numbers of different scales overflow when compared",
+  "branch": "fix/numeric-compare-scale",
+  "issues": [
+   "567"
+  ],
+  "state": "proven, waiting on Andre's read",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/numeric-compare-scale/PR.md)",
+  "tip": "d0138b91cb",
+  "base": "9ee1900666",
+  "files": [
+   "src/jrd/cvt2.cpp"
+  ],
+  "shortstat": "1 file changed, 11 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "5a3023e640 Postfix for #9352: Partial index with a string predicate drops rows for a numeric comparison. It should recover the found regressions."
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "567",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Precision and scale are not checked in domain definition [CORE236]",
+    "comments": 4,
+    "last_comment": "andrevanzuydam 2026-12-05",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Nested parentheses: quadratic parser memory",
+  "branch": "fix/parser-trial-memory",
+  "issues": [],
+  "state": "proven, waiting on Andre's read",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/parser-trial-memory/PR.md)",
+  "tip": "855d6cf410",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/Parser.h",
+   "src/dsql/btyacc_fb.ske"
+  ],
+  "shortstat": "2 files changed, 89 insertions(+), 23 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "36fcb9c344 Feature #9204 - Named parameters (#9315)"
+  ],
+  "upstream_prs": [],
+  "issue_state": []
+ },
+ {
+  "fix": "DEFAULT not checked against its type",
+  "branch": "fix/default-type-check",
+  "issues": [
+   "1497",
+   "4455"
+  ],
+  "state": "proven - tests 56/56, restore checked, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/default-type-check/PR.md)",
+  "tip": "f353324c16",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/DdlNodes.epp",
+   "src/dsql/DdlNodes.h"
+  ],
+  "shortstat": "2 files changed, 117 insertions(+), 7 deletions(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "1497",
+    "state": "OPEN",
+    "reason": "",
+    "title": "DDL accepts default '' for a date type [CORE1075]",
+    "comments": 6,
+    "last_comment": "firebird-automations 2013-06-20",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "4455",
+    "state": "CLOSED",
+    "reason": "COMPLETED",
+    "title": "Default value can be of wrong type [CORE4128]",
+    "comments": 5,
+    "last_comment": "firebird-automations 2016-10-18",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "View CHECK OPTION names an empty constraint",
+  "branch": "fix/view-check-option",
+  "issues": [
+   "1560"
+  ],
+  "state": "proven, waiting on Andre's read (message number shared with #3129)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-check-option/PR.md)",
+  "tip": "4b82b8465d",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/StmtNodes.cpp",
+   "src/include/firebird/impl/msg/jrd.h",
+   "src/include/gen/Firebird.pas"
+  ],
+  "shortstat": "3 files changed, 7 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "36fcb9c344 Feature #9204 - Named parameters (#9315)"
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "1560",
+    "state": "OPEN",
+    "reason": "",
+    "title": "error message issue on updating view defined  with check option [CORE1138]",
+    "comments": 1,
+    "last_comment": "firebird-automations 2008-01-28",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Floating-point NaN compares inconsistently",
+  "branch": "fix/nan-compare",
+  "issues": [
+   "2591"
+  ],
+  "state": "proving - Android CI job hit Maven Central 429 twice (10 fork CI runs at once); rerun when quieter",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/nan-compare/PR.md)",
+  "tip": "d102b72f37",
+  "base": "9ee1900666",
+  "files": [
+   "src/common/cvt.cpp",
+   "src/jrd/cvt2.cpp"
+  ],
+  "shortstat": "2 files changed, 33 insertions(+), 20 deletions(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "5a3023e640 Postfix for #9352: Partial index with a string predicate drops rows for a numeric comparison. It should recover the found regressions."
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "2591",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Unexpected behaviour of Max(<float column>) if first row contains NAN [CORE2160]",
+    "comments": 10,
+    "last_comment": "firebird-automations 2008-11-18",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql -x breaks on a trailing line comment",
+  "branch": "fix/isql-extract-line-comment",
+  "issues": [
+   "2827"
+  ],
+  "state": "proven - tests 14/14, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-extract-line-comment/PR.md)",
+  "tip": "ca0db3a816",
+  "base": "9ee1900666",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 8 insertions(+), 8 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "2827",
+    "state": "OPEN",
+    "reason": "",
+    "title": "isql -ex semicolon and one-line comment problem [CORE2409]",
+    "comments": 5,
+    "last_comment": "firebird-automations 2009-04-15",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A routine using a column's generated domain can't be dropped",
+  "branch": "fix/drop-shared-implicit-domain",
+  "issues": [
+   "2856"
+  ],
+  "state": "proving - tests 14/14",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/drop-shared-implicit-domain/PR.md)",
+  "tip": "113c55911f",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 34 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "2856",
+    "state": "OPEN",
+    "reason": "",
+    "title": "System domains blocking dropping of objects [CORE2442]",
+    "comments": 4,
+    "last_comment": "firebird-automations 2009-04-29",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "ALTER VIEW makes views select from each other",
+  "branch": "fix/view-cycle",
+  "issues": [
+   "3129"
+  ],
+  "state": "proven - tests 20/20, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-cycle/PR.md)",
+  "tip": "59386b80e0",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/DdlNodes.epp",
+   "src/include/firebird/impl/msg/jrd.h",
+   "src/include/gen/Firebird.pas"
+  ],
+  "shortstat": "3 files changed, 121 insertions(+)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "36fcb9c344 Feature #9204 - Named parameters (#9315)"
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "3129",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ALTER VIEW opens a can of worms for (invalid) recursive views [CORE2734]",
+    "comments": 1,
+    "last_comment": "firebird-automations 2009-11-06",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "WITH CHECK OPTION on a view of a procedure crashes the engine",
+  "branch": "fix/view-check-option-procedure",
+  "issues": [
+   "3191"
+  ],
+  "state": "proven - tests 9/9, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-check-option-procedure/PR.md)",
+  "tip": "6dadd4c278",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 12 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "3191",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Views based on procedures shouldn't accept WITH CHECK OPTION [CORE2803]",
+    "comments": 3,
+    "last_comment": "firebird-automations 2011-10-11",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A long numeric string won't convert to DOUBLE",
+  "branch": "fix/long-string-to-double",
+  "issues": [
+   "3242"
+  ],
+  "state": "proven - tests 21/21, 5,000-string comparison, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/long-string-to-double/PR.md)",
+  "tip": "3c2b7ba90a",
+  "base": "9ee1900666",
+  "files": [
+   "src/common/cvt.cpp"
+  ],
+  "shortstat": "1 file changed, 30 insertions(+), 6 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "3242",
+    "state": "OPEN",
+    "reason": "",
+    "title": "convertion of string to double [CORE2857]",
+    "comments": 2,
+    "last_comment": "firebird-automations 2010-02-11",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql HELP SET and SET leave things out",
+  "branch": "fix/isql-help-set",
+  "issues": [
+   "3386"
+  ],
+  "state": "proving - tests 12/12",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-help-set/PR.md)",
+  "tip": "87240167b2",
+  "base": "9ee1900666",
+  "files": [
+   "src/include/firebird/impl/msg/isql.h",
+   "src/isql/isql.epp"
+  ],
+  "shortstat": "2 files changed, 11 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "3386",
+    "state": "OPEN",
+    "reason": "",
+    "title": "isql doesn't provide info for some SET options [CORE3004]",
+    "comments": 1,
+    "last_comment": "firebird-automations 2010-05-16",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A blob compares with a number or date as text",
+  "branch": "fix/blob-compare-priority",
+  "issues": [
+   "3646"
+  ],
+  "state": "proven - tests 20/20, QA and CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/blob-compare-priority/PR.md)",
+  "tip": "f26a8732f6",
+  "base": "9ee1900666",
+  "files": [
+   "src/jrd/cvt2.cpp"
+  ],
+  "shortstat": "1 file changed, 22 insertions(+)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "5a3023e640 Postfix for #9352: Partial index with a string predicate drops rows for a numeric comparison. It should recover the found regressions."
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "3646",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Heterogenous blob vs non-blob comparisons do not work correctly [CORE3278]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "FOR UPDATE OF doesn't take qualified columns",
+  "branch": "fix/for-update-of-qualified",
+  "issues": [
+   "4070"
+  ],
+  "state": "proving - tests 11/11",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/for-update-of-qualified/PR.md)",
+  "tip": "9f76816e36",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/parse.y"
+  ],
+  "shortstat": "1 file changed, 9 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [
+   "36fcb9c344 Feature #9204 - Named parameters (#9315)"
+  ],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4070",
+    "state": "OPEN",
+    "reason": "",
+    "title": "FOR UPDATE OF list does not work with columns qualified with a relation alias. [CORE3723]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "An expression index reading its own table crashes the engine",
+  "branch": "fix/index-expression-self-read",
+  "issues": [
+   "4107"
+  ],
+  "state": "proving - tests 11/11",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/index-expression-self-read/PR.md)",
+  "tip": "73cdc94e0a",
+  "base": "9ee1900666",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 57 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4107",
+    "state": "OPEN",
+    "reason": "",
+    "title": "internal Firebird consistency check when trying to 'wrong' use computed_by index  [CORE3763]",
+    "comments": 2,
+    "last_comment": "firebird-automations 2012-02-20",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isc_decode_timestamp() says \"no daylight saving\"",
+  "branch": "fix/decode-timestamp-isdst",
+  "issues": [
+   "4214"
+  ],
+  "state": "proving - tests 6/6",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/decode-timestamp-isdst/PR.md)",
+  "tip": "63aa7edd92",
+  "base": "9ee1900666",
+  "files": [
+   "src/common/classes/NoThrowTimeStamp.cpp"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4214",
+    "state": "OPEN",
+    "reason": "",
+    "title": "isc_decode_timestamp() unconditionally sets tm_isdst to 0 in the output struct tm [CORE3877]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gbak usage doesn't name switch values",
+  "branch": "fix/gbak-usage-params",
+  "issues": [
+   "4332"
+  ],
+  "state": "proving - tests 28/28",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-usage-params/PR.md)",
+  "tip": "1147cf7f55",
+  "base": "5a3023e640",
+  "files": [
+   "src/include/firebird/impl/msg/gbak.h"
+  ],
+  "shortstat": "1 file changed, 18 insertions(+), 18 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4332",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Usage text of gbak is incomplete [CORE4000]",
+    "comments": 6,
+    "last_comment": "firebird-automations 2012-11-28",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "ROW_COUNT after MERGE counts only the last insert",
+  "branch": "fix/merge-row-count",
+  "issues": [
+   "4722"
+  ],
+  "state": "proving - tests 17/17",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/merge-row-count/PR.md)",
+  "tip": "54d539c4bb",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 14 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4722",
+    "state": "OPEN",
+    "reason": "",
+    "title": "MERGE set ROW_COUNT to 1 when number of handled records more than 1 [CORE4400]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "DB_KEY lookup through a concatenation finds the wrong rows",
+  "branch": "fix/dbkey-concatenation",
+  "issues": [
+   "4852"
+  ],
+  "state": "proving - tests 17/17",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/dbkey-concatenation/PR.md)",
+  "tip": "888b7bcc23",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/evl.cpp",
+   "src/jrd/optimizer/Retrieval.cpp"
+  ],
+  "shortstat": "2 files changed, 30 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4852",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Invalid DB_KEY based retrievals when concatenation is involved [CORE4534]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "SHOW TABLE and isql -x drop a foreign key's own index",
+  "branch": "fix/isql-fk-index",
+  "issues": [
+   "5099"
+  ],
+  "state": "proving - tests 8/8",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-fk-index/PR.md)",
+  "tip": "7bb2c81f12",
+  "base": "36fcb9c344",
+  "files": [
+   "src/common/utils.cpp",
+   "src/common/utils_proto.h",
+   "src/isql/extract.epp",
+   "src/isql/show.epp",
+   "src/jrd/constants.h"
+  ],
+  "shortstat": "5 files changed, 61 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5099",
+    "state": "OPEN",
+    "reason": "",
+    "title": "SHOW TABLE and ISQL -X loose info about explicitly assigned index for FK [CORE4801]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "CREATE TABLE after a failed CREATE TABLE crashes the engine",
+  "branch": "fix/create-table-retry",
+  "issues": [
+   "4067"
+  ],
+  "state": "proving - tests 12/12",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/create-table-retry/PR.md)",
+  "tip": "531065b604",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 20 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4067",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ERROR cannot create index RDB$PRIMARYxx [CORE3719]",
+    "comments": 2,
+    "last_comment": "firebird-automations 2012-01-09",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A view's COALESCE survives an outer join that finds no row",
+  "branch": "fix/view-outer-join-expr",
+  "issues": [
+   "5250"
+  ],
+  "state": "proving - tests 31/31",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-outer-join-expr/PR.md)",
+  "tip": "3734717d2e",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 6 insertions(+), 1 deletion(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5250",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Incorrect result with VIEW and COALESCE [CORE4959]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A NULL in a unique key blocks changes to the parent row",
+  "branch": "fix/fk-null-parent-key",
+  "issues": [
+   "5248"
+  ],
+  "state": "firebird-devel first - semantics; tests 16/16",
+  "upstream_pr_cell": "none",
+  "tip": "f2cfb92b93",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/idx.cpp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5248",
+    "state": "OPEN",
+    "reason": "",
+    "title": "FOREIGN KEY CASCADE ON UPDATE CONTAINING SOME NULL FIELDS AND SOME NON-NULL FIELDS NOT CASCADING [CO",
+    "comments": 10,
+    "last_comment": "firebird-automations 2016-08-24",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "SET or DROP DEFAULT rebuilds the column's indices",
+  "branch": "fix/default-no-index-rebuild",
+  "issues": [
+   "5262"
+  ],
+  "state": "proving - tests 17/17",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/default-no-index-rebuild/PR.md)",
+  "tip": "f0b56cb93a",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5262",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Unneccessary index recreation occur when doing DDL \"Alter table <T> alter <F> set | drop default\" an",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Filters on a derived table's expressions aren't pushed into it",
+  "branch": "fix/derived-expr-pushdown",
+  "issues": [
+   "4314",
+   "5169"
+  ],
+  "state": "proving - tests 30/30, #5169 875 to 143 fetches",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/derived-expr-pushdown/PR.md)",
+  "tip": "1fa0c4de20",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 52 insertions(+), 1 deletion(-)",
+  "commits": 3,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4314",
+    "state": "CLOSED",
+    "reason": "COMPLETED",
+    "title": "Sub-optimal predicate checking while selecting from a view [CORE3981]",
+    "comments": 14,
+    "last_comment": "pavel-zotov 2024-08-19",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "5169",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Regression since 2.5.3: excessive indexed reads when applying WHERE-filter to rows obtainded from DT",
+    "comments": 5,
+    "last_comment": "firebird-automations 2015-07-13",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A condition on a USING column can't use an index",
+  "branch": "fix/using-join-column",
+  "issues": [
+   "5327"
+  ],
+  "state": "proving - tests 24/24, 204,661 to 68,215 fetches",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/using-join-column/PR.md)",
+  "tip": "54900813b3",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/RecordSourceNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 23 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5327",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Sub-optimal plan for nested loops: fullscan occurs if column name is not prefixed by alias when join",
+    "comments": 2,
+    "last_comment": "firebird-automations 2016-04-03",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A UNION view ignores its indices when compared with a subquery",
+  "branch": "fix/union-subquery-pushdown",
+  "issues": [
+   "5267"
+  ],
+  "state": "proving - tests 20/20, 205,894 to 3,480 fetches",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/union-subquery-pushdown/PR.md)",
+  "tip": "d640567419",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/ExprNodes.h"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5267",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Optimizer does not use index when selecting from \"unioned\" view and WHERE-clause has comparison with",
+    "comments": 3,
+    "last_comment": "firebird-automations 2015-10-24",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "BIN_SHL and BIN_SHR wrap a shift of 64 or more",
+  "branch": "fix/bin-shift-width",
+  "issues": [
+   "5509"
+  ],
+  "state": "proving - tests 28/28 (16/28 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/bin-shift-width/PR.md)",
+  "tip": "3321da62d8",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/SysFunction.cpp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+), 5 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5509",
+    "state": "OPEN",
+    "reason": "",
+    "title": "BIN_SHL and BIN_SHR: Incorrect results when shift >= 64 [CORE5230]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A cursor field computed by a subquery can be read only once",
+  "branch": "fix/cursor-subquery-field",
+  "issues": [
+   "5646"
+  ],
+  "state": "proving - tests 20/20 (4/20 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/cursor-subquery-field/PR.md)",
+  "tip": "1f58ef4a62",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/ExprNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 90 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5646",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Error reuse reference cursor if one of the query field is computed using a subquery [CORE5373]",
+    "comments": 13,
+    "last_comment": "firebird-automations 2016-11-09",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A derived table column made of GEN_ID changes at each reference",
+  "branch": "fix/derived-volatile-column",
+  "issues": [
+   "2667",
+   "6061",
+   "8743"
+  ],
+  "state": "proving - tests 19/19 (6/19 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/derived-volatile-column/PR.md)",
+  "tip": "c1bfca6a22",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/pass1.cpp",
+   "src/jrd/RecordSourceNodes.cpp"
+  ],
+  "shortstat": "2 files changed, 42 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "2667",
+    "state": "OPEN",
+    "reason": "",
+    "title": "wrong selection on gen_id ? [CORE2240]",
+    "comments": 12,
+    "last_comment": "firebird-automations 2008-12-15",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "6061",
+    "state": "OPEN",
+    "reason": "",
+    "title": "\"where\" condition applies wrongly [CORE5798]",
+    "comments": 8,
+    "last_comment": "firebird-automations 2018-04-19",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "8743",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Firebird 5.0.2.1613 Windows 32-bit \"MERGE INTO\" gives wrong returning value with the use of sequence",
+    "comments": 2,
+    "last_comment": "TommiPrami 2025-09-22",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A UTF8 column can be changed to fewer bytes of NONE",
+  "branch": "fix/charset-none-capacity",
+  "issues": [
+   "5036"
+  ],
+  "state": "proving - tests 13/13 (7/13 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/charset-none-capacity/PR.md)",
+  "tip": "340cc5f647",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 15 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5036",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ACTUAL capacity of field declared in character set UTF8 can be reduced by changing to character set ",
+    "comments": 1,
+    "last_comment": "firebird-automations 2015-03-31",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` writes routine bodies before the triggers they need",
+  "branch": "fix/isql-extract-bodies-after-triggers",
+  "issues": [
+   "5078"
+  ],
+  "state": "proving - tests 5/5 (2/5 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-extract-bodies-after-triggers/PR.md)",
+  "tip": "a29272a377",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 5 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5078",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Script created by 'ISQL -X' is invalid where Stored Procedure references/updates Not-naturally Updat",
+    "comments": 2,
+    "last_comment": "firebird-automations 2015-04-29",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "CI_AI narrow collation: =, GROUP BY, DISTINCT and keys disagree",
+  "branch": "fix/ci-ai-expansion-compare",
+  "issues": [
+   "4388"
+  ],
+  "state": "proving - tests 19/19 (10/19 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/ci-ai-expansion-compare/PR.md)",
+  "tip": "52a09dfb51",
+  "base": "36fcb9c344",
+  "files": [
+   "src/intl/lc_narrow.cpp"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "4388",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Bug with case insensitive and accent insensitive collation: group by, distinct and \"=\" work differen",
+    "comments": 1,
+    "last_comment": "firebird-automations 2013-03-30",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "CREATE OR ALTER VIEW fails when another view uses its column's domain",
+  "branch": "fix/view-shared-implicit-domain",
+  "issues": [
+   "5140"
+  ],
+  "state": "proving - tests 9/9 (2/9 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-shared-implicit-domain/PR.md)",
+  "tip": "a04b9a033c",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5140",
+    "state": "OPEN",
+    "reason": "",
+    "title": "CREATE OR ALTER VIEW and column type (domain) bug [CORE4844]",
+    "comments": 14,
+    "last_comment": "EPluribusUnum 2022-05-24",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A column GRANT doesn't reach procedures and triggers compiled before it",
+  "branch": "fix/column-security-class-cache",
+  "issues": [
+   "5392"
+  ],
+  "state": "proving - tests 11/11 (8/11 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/column-security-class-cache/PR.md)",
+  "tip": "92f3f9831c",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/Statement.cpp"
+  ],
+  "shortstat": "1 file changed, 26 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5392",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Invalid cache of field privileges in procedure request after their changes [CORE5108]",
+    "comments": 3,
+    "last_comment": "firebird-automations 2017-02-10",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql SHOW CHECK needs a table name",
+  "branch": "fix/isql-show-check",
+  "issues": [
+   "5471"
+  ],
+  "state": "proving - tests 7/7 (4/7 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-show-check/PR.md)",
+  "tip": "23b120497d",
+  "base": "36fcb9c344",
+  "files": [
+   "src/include/firebird/impl/msg/isql.h",
+   "src/isql/show.epp"
+  ],
+  "shortstat": "2 files changed, 62 insertions(+), 10 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5471",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ISQL, SHOW command: option 'CHECK' does not work [CORE5190]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "UPPER fails on a character whose upper case the charset lacks",
+  "branch": "fix/upper-unmappable-char",
+  "issues": [
+   "5483"
+  ],
+  "state": "proving - tests 12/12 (8/12 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/upper-unmappable-char/PR.md)",
+  "tip": "4d3ed4ad26",
+  "base": "36fcb9c344",
+  "files": [
+   "src/common/IntlUtil.cpp"
+  ],
+  "shortstat": "1 file changed, 45 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5483",
+    "state": "OPEN",
+    "reason": "",
+    "title": "\"Cannot transliterate character between character sets\" with UPPER('\u0192') in Win1252 connection or UPP",
+    "comments": 2,
+    "last_comment": "firebird-automations 2016-04-21",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql stops a script at a COMMIT after DROP DATABASE",
+  "branch": "fix/isql-commit-without-db",
+  "issues": [
+   "5550"
+  ],
+  "state": "proving - tests 10/10 (0/10 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-commit-without-db/PR.md)",
+  "tip": "9ffcc998bc",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/isql.epp"
+  ],
+  "shortstat": "1 file changed, 52 insertions(+), 8 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5550",
+    "state": "OPEN",
+    "reason": "",
+    "title": "COMMIT statement that was occasionally inserted after DROP DATABASE prevents ISQL from executing cod",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A GRANT on a table granted to a package stops the engine",
+  "branch": "fix/grant-package-acl",
+  "issues": [
+   "5558"
+  ],
+  "state": "proving - tests 11/11 (process aborts upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/grant-package-acl/PR.md)",
+  "tip": "80d6601d79",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/grant.epp"
+  ],
+  "shortstat": "1 file changed, 13 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5558",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Grant field rights + grant select to package = internal Firebird consistency check (bad ACL (293), f",
+    "comments": 1,
+    "last_comment": "firebird-automations 2016-06-14",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "OVERLAY on a binary blob corrupts the first row",
+  "branch": "fix/overlay-binary-blob",
+  "issues": [
+   "5629"
+  ],
+  "state": "proving - tests 11/11 (5/11 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/overlay-binary-blob/PR.md)",
+  "tip": "66b1f02a3b",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/SysFunction.cpp"
+  ],
+  "shortstat": "1 file changed, 8 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5629",
+    "state": "OPEN",
+    "reason": "",
+    "title": "OVERLAY with binary blob - data corruption [CORE5356]",
+    "comments": 2,
+    "last_comment": "firebird-automations 2016-09-22",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Dropping a column erases every CHECK constraint of its table",
+  "branch": "fix/drop-column-check-cleanup",
+  "issues": [],
+  "state": "proving - tests 7/7 (3/7 upstream); issue to file first",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/drop-column-check-cleanup/PR.md)",
+  "tip": "90196807b2",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/SystemTriggers.epp"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": []
+ },
+ {
+  "fix": "ALTER TABLE DROP CONSTRAINT c, DROP column fails",
+  "branch": "fix/drop-constraint-and-column",
+  "issues": [
+   "5717"
+  ],
+  "state": "proving - tests 8/8 (3/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/drop-constraint-and-column/PR.md)",
+  "tip": "73ca2561fd",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp",
+   "src/dsql/DdlNodes.h"
+  ],
+  "shortstat": "2 files changed, 29 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5717",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Regression (3.0 and 4.0): 'ALTER TABLE DROP CONSTRAINT <C_F01>, DROP <F01>' can not be done when <C_",
+    "comments": 1,
+    "last_comment": "firebird-automations 2017-01-11",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Renaming a column leaves its privileges on the old name",
+  "branch": "fix/rename-column-privileges",
+  "issues": [
+   "5775"
+  ],
+  "state": "proving - tests 10/10 (4/10 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/rename-column-privileges/PR.md)",
+  "tip": "cae3f054ff",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 18 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5775",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Incorrect removal of privileges [CORE5506]",
+    "comments": 8,
+    "last_comment": "firebird-automations 2017-04-07",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gbak through the service manager exits 0 after an error",
+  "branch": "fix/gbak-service-exit-code",
+  "issues": [
+   "5789"
+  ],
+  "state": "proving - tests 6/6 (5/6 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-service-exit-code/PR.md)",
+  "tip": "f1ec614d3f",
+  "base": "36fcb9c344",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "shortstat": "1 file changed, 11 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5789",
+    "state": "OPEN",
+    "reason": "",
+    "title": "gbak isn't returning exit code about errors when using service manager (-se) [CORE5520]",
+    "comments": 10,
+    "last_comment": "firebird-automations 2017-05-09",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "EXCEPTION with a non-ASCII replacing message on NONE",
+  "branch": "fix/exception-message-none",
+  "issues": [
+   "5988"
+  ],
+  "state": "proving - tests 8/8 (6/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/exception-message-none/PR.md)",
+  "tip": "3c6fc66cc8",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "5988",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Malformed string when raising exception with non-ascii characters [CORE5722]",
+    "comments": 3,
+    "last_comment": "firebird-automations 2018-11-16",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "ROW_COUNT keeps counting across positioned UPDATEs",
+  "branch": "fix/positioned-row-count",
+  "issues": [
+   "6065"
+  ],
+  "state": "proving - tests 8/8 (5/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/positioned-row-count/PR.md)",
+  "tip": "b75e1b0c07",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/StmtNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 14 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6065",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ROW_COUNT is incremented  by 1 all subsequent UPDATE statements that are executed within cursor and ",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "UNION result columns made of functions have no name",
+  "branch": "fix/union-column-names",
+  "issues": [
+   "6182",
+   "8543"
+  ],
+  "state": "proving - tests 7/7 (1/7 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/union-column-names/PR.md)",
+  "tip": "648716a337",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/ExprNodes.cpp",
+   "src/dsql/pass1.cpp"
+  ],
+  "shortstat": "2 files changed, 13 insertions(+)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6182",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Automatic name of the field for RDB$GET_CONTEXT is not generated in the union [CORE5924]",
+    "comments": 1,
+    "last_comment": "firebird-automations 2018-09-25",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "8543",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ISQL does not show 'CONSTANT' for some /  all non-aliased columns if UNION presents in the query",
+    "comments": 1,
+    "last_comment": "mrotteveel 2025-04-26",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "ORDER BY a case-insensitive column, then another",
+  "branch": "fix/sort-ci-multi-key",
+  "issues": [
+   "6196"
+  ],
+  "state": "proving - tests 10/10 (4/10 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/sort-ci-multi-key/PR.md)",
+  "tip": "ddf22ebb45",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/recsrc/RecordSource.h",
+   "src/jrd/recsrc/SortedStream.cpp"
+  ],
+  "shortstat": "2 files changed, 22 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6196",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Sort order is wrong when ordering by multiple columns starting with collate UNICODE_CI or UNICODE_CI",
+    "comments": 21,
+    "last_comment": "firebird-automations 2018-10-29",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "ALTER TRIGGER of a missing trigger says \"Column unknown\"",
+  "branch": "fix/alter-missing-trigger",
+  "issues": [
+   "6197",
+   "8984"
+  ],
+  "state": "proving - tests 7/7 (6/7 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/alter-missing-trigger/PR.md)",
+  "tip": "46ac8d5678",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 6 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6197",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Altering non existing trigger with OLD. variable cause \"Column unknown\" instead \"Trigger not found\" ",
+    "comments": 4,
+    "last_comment": "firebird-automations 2018-10-16",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "8984",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ALTER TRIGGER validation should report 'trigger not found' instead of 'column does not belong'",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` drops the collation of computed columns",
+  "branch": "fix/isql-computed-collation",
+  "issues": [
+   "6382"
+  ],
+  "state": "proving - tests 12/12 (8/12 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-computed-collation/PR.md)",
+  "tip": "87136ed838",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 8 insertions(+), 8 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6382",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Metadata script extracted using ISQL is invalid/incorrect when table has COMPUTED BY field with COLL",
+    "comments": 9,
+    "last_comment": "firebird-automations 2020-04-22",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Predicate copied across text fields of different collations",
+  "branch": "fix/distribute-equalities-collation",
+  "issues": [
+   "6343"
+  ],
+  "state": "proving - tests 8/8 (5/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/distribute-equalities-collation/PR.md)",
+  "tip": "0222d42464",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/optimizer/Optimizer.cpp"
+  ],
+  "shortstat": "1 file changed, 13 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6343",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Outer join tables, on text columns with different collates (perhaps charsets too), may propagate wro",
+    "comments": 5,
+    "last_comment": "firebird-automations 2019-07-03",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "nbackup header gives a dead e-mail address",
+  "branch": "fix/nbackup-header-email",
+  "issues": [
+   "6470"
+  ],
+  "state": "proving - tests 5/5 (3/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/nbackup-header-email/PR.md)",
+  "tip": "2c5d244e80",
+  "base": "36fcb9c344",
+  "files": [
+   "src/include/firebird/impl/msg/nbackup.h"
+  ],
+  "shortstat": "1 file changed, 2 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6470",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Nbackup advertises invaldi e-mail address [CORE6226]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "UPDATE through a view WITH CHECK OPTION needs every column granted",
+  "branch": "fix/view-trigger-column-grant",
+  "issues": [
+   "6491"
+  ],
+  "state": "proving - tests 8/8 (5/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/view-trigger-column-grant/PR.md)",
+  "tip": "4e483868eb",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/StmtNodes.cpp",
+   "src/dsql/StmtNodes.h"
+  ],
+  "shortstat": "2 files changed, 15 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6491",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Presense of 'WITH CHECK OPTION' in a view DDL disallows UPDATE statement if user has been granted to",
+    "comments": 1,
+    "last_comment": "firebird-automations 2020-02-17",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "TYPE OF COLUMN on a view keeps a deleted domain",
+  "branch": "fix/type-of-view-column-source",
+  "issues": [
+   "6499",
+   "6500"
+  ],
+  "state": "proving - tests 5/5 (1/5 master, 3 crashes)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/type-of-view-column-source/PR.md)",
+  "tip": "7f9470ad7d",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 50 insertions(+), 30 deletions(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6499",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Changing field type for depended on procedure can result for depended procedure to have missed field",
+    "comments": 1,
+    "last_comment": "firebird-automations 2020-02-27",
+    "others_since_12_01": 0
+   },
+   {
+    "n": "6500",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Cannot alter or drop procedure - \"there are x dependencies.\" on FB30 [CORE6258]",
+    "comments": 9,
+    "last_comment": "EPluribusUnum 2021-05-31",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` loses an external routine's hex body",
+  "branch": "fix/isql-external-body-hex",
+  "issues": [
+   "6535"
+  ],
+  "state": "proving - tests 6/6 (4/6 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-external-body-hex/PR.md)",
+  "tip": "9d698eb7e1",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp",
+   "src/isql/show.epp",
+   "src/isql/show_proto.h"
+  ],
+  "shortstat": "3 files changed, 75 insertions(+), 12 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6535",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ISQL does not process (not extract) hex string of external SP body [CORE6293]",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "A UDR in an expression index crashes the garbage collector",
+  "branch": "fix/udr-system-attachment",
+  "issues": [
+   "6843"
+  ],
+  "state": "proving - tests 4/4 (2/4 upstream, server crash)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/udr-system-attachment/PR.md)",
+  "tip": "2ee5a548cd",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/Attachment.h",
+   "src/jrd/ExtEngineManager.cpp"
+  ],
+  "shortstat": "2 files changed, 20 insertions(+), 5 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6843",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Crash when UDR is used by system attachment, for ex. Garbage Collector",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` declares TYPE OF COLUMN on a view too early",
+  "branch": "fix/isql-type-of-view-column",
+  "issues": [
+   "6862"
+  ],
+  "state": "proving - tests 6/6 (0/6 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-type-of-view-column/PR.md)",
+  "tip": "6e5d31f561",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 33 insertions(+), 8 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6862",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Extracted metadata is invalid if there is procedure with parameter that refers to the column of VIEW",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "DROP TABLE / VIEW leave their default security class",
+  "branch": "fix/drop-relation-default-class",
+  "issues": [
+   "6868",
+   "8002"
+  ],
+  "state": "proving - tests 5/5 (1/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/drop-relation-default-class/PR.md)",
+  "tip": "110de2c617",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DdlNodes.epp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "6868",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Orphan records remain in RDB$SECURITY_CLASSES and RDB$USER_PRIVILEGES after CREATE/DROP TABLE/VIEW",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   },
+   {
+    "n": "8002",
+    "state": "OPEN",
+    "reason": "",
+    "title": "After deleting tables, we observe residues in the RDB$USER_PRIVILEGES and RDB$SECURITY_CLASSES table",
+    "comments": 1,
+    "last_comment": "bujhm1987 2024-02-11",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` writes ALTER CHARACTER SET before its collation",
+  "branch": "fix/isql-collations-before-charsets",
+  "issues": [
+   "7315"
+  ],
+  "state": "proving - tests 3/3 (1/3 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-collations-before-charsets/PR.md)",
+  "tip": "205ef8f02f",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 2 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7315",
+    "state": "OPEN",
+    "reason": "",
+    "title": "FB3 and possibly others - isql.exe - metadata export - ALTER CHARACTER SET stands befor CREATE COLLA",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "RDB$ERROR fails after an error inside EXECUTE STATEMENT",
+  "branch": "fix/es-error-charset",
+  "issues": [
+   "7307"
+  ],
+  "state": "proving - tests 6/6 (5/6 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/es-error-charset/PR.md)",
+  "tip": "bfd04a6f17",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/extds/ExtDS.cpp",
+   "src/jrd/jrd.cpp",
+   "src/jrd/jrd_proto.h"
+  ],
+  "shortstat": "3 files changed, 20 insertions(+), 7 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7307",
+    "state": "OPEN",
+    "reason": "",
+    "title": "RDB$ERROR and \"Cannot transliterate character between character sets\"",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "decNumber project writes libtommath.bsc",
+  "branch": "fix/decnumber-vcxproj-bsc",
+  "issues": [
+   "7595"
+  ],
+  "state": "proving - 3/3 (1/3 upstream); Windows CI",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/decnumber-vcxproj-bsc/PR.md)",
+  "tip": "1967cacd95",
+  "base": "36fcb9c344",
+  "files": [
+   "extern/decNumber/msvc/decNumber_MSVC15.vcxproj"
+  ],
+  "shortstat": "1 file changed, 6 insertions(+), 6 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7595",
+    "state": "OPEN",
+    "reason": "",
+    "title": "A tiny copy&paste error in decNumber_MSVC15.vcxproj",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gbak can't restore with no page buffers",
+  "branch": "fix/gbak-buffers-zero",
+  "issues": [
+   "7588"
+  ],
+  "state": "proving - tests 5/5 (3/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-buffers-zero/PR.md)",
+  "tip": "e6e437deec",
+  "base": "36fcb9c344",
+  "files": [
+   "src/burp/burp.cpp",
+   "src/burp/burp.h",
+   "src/burp/restore.epp"
+  ],
+  "shortstat": "3 files changed, 8 insertions(+), 4 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7588",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Impossible clear page buffers value in database header during restore",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "HASH(... USING CRC32) is byte-swapped",
+  "branch": "fix/crc32-byte-order",
+  "issues": [
+   "7898"
+  ],
+  "state": "proving - tests 5/5 (1/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/crc32-byte-order/PR.md) - correctness first (Andre); release-note line for stored values",
+  "tip": "57a2fd7f8c",
+  "base": "36fcb9c344",
+  "files": [
+   "src/common/classes/TomCryptHash.cpp"
+  ],
+  "shortstat": "1 file changed, 5 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7898",
+    "state": "OPEN",
+    "reason": "",
+    "title": "CRC32 returns inverted value",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Named parameters in EXECUTE STATEMENT ('CALL ...')",
+  "branch": "fix/es-preparse-call",
+  "issues": [
+   "7825"
+  ],
+  "state": "proving - tests 8/8 (3/8 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/es-preparse-call/PR.md)",
+  "tip": "0f92209982",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/extds/ExtDS.cpp"
+  ],
+  "shortstat": "1 file changed, 1 insertion(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7825",
+    "state": "OPEN",
+    "reason": "",
+    "title": "The EXECUTE STATEMENT preparser does not know about the CALL statement",
+    "comments": 6,
+    "last_comment": "asfernandes 2026-10-07",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`isql -x` writes SUSPEND for an external procedure without outputs",
+  "branch": "fix/isql-external-proc-no-outputs",
+  "issues": [
+   "7699"
+  ],
+  "state": "proving - tests 2/2 (0/2 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-external-proc-no-outputs/PR.md)",
+  "tip": "37e2a4e869",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/extract.epp"
+  ],
+  "shortstat": "1 file changed, 2 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7699",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Incorrect isql -x script extraction for external procedures with no output parameters.",
+    "comments": 1,
+    "last_comment": "sim1984 2023-08-04",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "CREATE DATABASE ... SET NAMES takes only a string",
+  "branch": "fix/create-db-set-names-ident",
+  "issues": [
+   "7733"
+  ],
+  "state": "proving - tests 5/5 (2/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/create-db-set-names-ident/PR.md)",
+  "tip": "306b75128c",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/parse.y",
+   "src/yvalve/preparse.cpp"
+  ],
+  "shortstat": "2 files changed, 4 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7733",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Inconsistent handling of character set name in CREATE DATABASE",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "`gbak -se -y` leaves errors out of the log",
+  "branch": "fix/gbak-service-log-errors",
+  "issues": [
+   "7803"
+  ],
+  "state": "proving - tests 4/4 (2/4 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-service-log-errors/PR.md)",
+  "tip": "fe7b5463e4",
+  "base": "36fcb9c344",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "shortstat": "1 file changed, 11 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7803",
+    "state": "OPEN",
+    "reason": "",
+    "title": "gbak -se -y logfile -b does not redirect error into logfile",
+    "comments": 1,
+    "last_comment": "basid-irk 2023-10-14",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql \"Rolling back work.\" for SET TRANSACTION",
+  "branch": "fix/isql-set-transaction-message",
+  "issues": [
+   "8013"
+  ],
+  "state": "proving - tests 5/5 (3/5 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-set-transaction-message/PR.md)",
+  "tip": "8ed61ef382",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/isql.epp"
+  ],
+  "shortstat": "1 file changed, 23 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8013",
+    "state": "OPEN",
+    "reason": "",
+    "title": "[isql] Wrong message \"Rolling back work\" when have \"set transaction\" inside script",
+    "comments": 4,
+    "last_comment": "gladiston 2024-02-20",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "instsvc doc example with -superserver",
+  "branch": "fix/instsvc-doc-example",
+  "issues": [
+   "7994"
+  ],
+  "state": "done - doc only",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/instsvc-doc-example/PR.md)",
+  "tip": "bd674f6332",
+  "base": "36fcb9c344",
+  "files": [
+   "doc/install_windows_manually.txt"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "7994",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Incorrect example in the instructions for instsvc",
+    "comments": 2,
+    "last_comment": "bujhm1987 2024-02-06",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Grants to P1 and \"p1\" overwrite each other in the ACL",
+  "branch": "fix/acl-name-case",
+  "issues": [
+   "8212"
+  ],
+  "state": "proving - tests 6/6 (4/6 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/acl-name-case/PR.md)",
+  "tip": "39a051a916",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/grant.epp"
+  ],
+  "shortstat": "1 file changed, 4 insertions(+), 17 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8212",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Column update permissions works wrong in regard to object names case",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gsec ignores a password starting with '?'",
+  "branch": "fix/gsec-question-mark-password",
+  "issues": [
+   "8313"
+  ],
+  "state": "proving - tests 5/5 (3/5 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gsec-question-mark-password/PR.md)",
+  "tip": "f158e4927b",
+  "base": "36fcb9c344",
+  "files": [
+   "src/utilities/gsec/gsec.cpp"
+  ],
+  "shortstat": "1 file changed, 3 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8313",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Gsec failed to change password if the password starts with question mark",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "EXECUTE STATEMENT ON EXTERNAL prints bogus error codes",
+  "branch": "fix/eds-remote-error-codes",
+  "issues": [
+   "8257"
+  ],
+  "state": "proving - tests 3/3 (2/3 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/eds-remote-error-codes/PR.md)",
+  "tip": "067dfa3ade",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/extds/IscDS.cpp"
+  ],
+  "shortstat": "1 file changed, 14 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8257",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Wrong error code output in EDS",
+    "comments": 11,
+    "last_comment": "hvlad 2024-09-20",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "LIKE without wildcards fails on UTF8 from WIN1251",
+  "branch": "fix/like-prefix-canonical-length",
+  "issues": [
+   "8359"
+  ],
+  "state": "proving - tests 8/8 (5/8 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/like-prefix-canonical-length/PR.md)",
+  "tip": "049c443291",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/optimizer/Optimizer.cpp"
+  ],
+  "shortstat": "1 file changed, 10 insertions(+), 1 deletion(-)",
+  "commits": 2,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [
+   {
+    "n": 8825,
+    "state": "OPEN",
+    "author": "aafemt",
+    "title": "Fix for #8359",
+    "ours": false
+   }
+  ],
+  "issue_state": [
+   {
+    "n": "8359",
+    "state": "OPEN",
+    "reason": "",
+    "title": "String right truncation error when preparing a query with a LIKE predicate without wildcards with UT",
+    "comments": 1,
+    "last_comment": "sim1984 2024-12-23",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql CREATE DATABASE with its own USER fails under -user",
+  "branch": "fix/isql-create-db-own-login",
+  "issues": [
+   "8385"
+  ],
+  "state": "proving - tests 3/3 (2/3 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-create-db-own-login/PR.md)",
+  "tip": "cdbf38e1a0",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/isql.epp"
+  ],
+  "shortstat": "1 file changed, 17 insertions(+), 3 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8385",
+    "state": "OPEN",
+    "reason": "",
+    "title": "ISQL: presence of credentials ('-user SYSDBA -pas masterkey') causes \"Different logins in connect an",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "LIST(DISTINCT) pads a multi-byte CHAR",
+  "branch": "fix/list-distinct-char-padding",
+  "issues": [
+   "8811"
+  ],
+  "state": "proving - tests 8/8 (6/8 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/list-distinct-char-padding/PR.md)",
+  "tip": "19ccc64f96",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/AggNodes.cpp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8811",
+    "state": "OPEN",
+    "reason": "",
+    "title": "LIST() and LISTAGG() produce space-padding of characters wher datatype is Char(N)",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "DOUBLE -> BIGINT at 2^63 flips sign",
+  "branch": "fix/double-to-bigint-range",
+  "issues": [
+   "8959"
+  ],
+  "state": "proving - tests 7/7 (4/7 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/double-to-bigint-range/PR.md)",
+  "tip": "152ba040fc",
+  "base": "36fcb9c344",
+  "files": [
+   "src/common/cvt.cpp"
+  ],
+  "shortstat": "1 file changed, 3 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "8959",
+    "state": "OPEN",
+    "reason": "",
+    "title": "The sign of the number changes when bigint overflows",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "isql per-table stats garble a declared temporary table",
+  "branch": "fix/isql-pertable-unnamed",
+  "issues": [
+   "9103"
+  ],
+  "state": "proving - tests 3/3 (2/3 master)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/isql-pertable-unnamed/PR.md)",
+  "tip": "f5e4793f6e",
+  "base": "36fcb9c344",
+  "files": [
+   "src/isql/isql.epp"
+  ],
+  "shortstat": "1 file changed, 6 insertions(+), 1 deletion(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "9103",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Firebird 6.0. Table statistics are not displayed correctly in isql for DLTT",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gbak recurses endlessly when -se loses its value",
+  "branch": "fix/gbak-se-swallowed",
+  "issues": [
+   "9228"
+  ],
+  "state": "proving - tests 6/6 (2/6 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-se-swallowed/PR.md)",
+  "tip": "23f10e6300",
+  "base": "36fcb9c344",
+  "files": [
+   "src/burp/burp.cpp"
+  ],
+  "shortstat": "1 file changed, 6 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "9228",
+    "state": "OPEN",
+    "reason": "",
+    "title": "gbak: value-taking switch without a value placed before -se causes endless recursion of the embedded",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "gbak -c stdin asks stdin for the next volume",
+  "branch": "fix/gbak-stdin-no-next-volume",
+  "issues": [
+   "9187"
+  ],
+  "state": "proving - tests 4/4 (2/4 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/gbak-stdin-no-next-volume/PR.md)",
+  "tip": "f081272733",
+  "base": "36fcb9c344",
+  "files": [
+   "src/burp/mvol.cpp"
+  ],
+  "shortstat": "1 file changed, 5 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "9187",
+    "state": "OPEN",
+    "reason": "",
+    "title": "gbak -c stdin must not request next backup file",
+    "comments": 3,
+    "last_comment": "basid-irk 2026-10-04",
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Reading a blob after a seek over the network runs past its end",
+  "branch": "fix/remote-blob-seek-segment",
+  "issues": [
+   "9101"
+  ],
+  "state": "proving - tests 8/8 (5/8 upstream)",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/remote-blob-seek-segment/PR.md)",
+  "tip": "b2ff96b0f5",
+  "base": "36fcb9c344",
+  "files": [
+   "src/remote/client/interface.cpp"
+  ],
+  "shortstat": "1 file changed, 7 insertions(+), 2 deletions(-)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [],
+  "issue_state": [
+   {
+    "n": "9101",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Remote protocol: getSegment() after seek() on a stream blob opened without a stream BPB returns wron",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Plain blr_text / blr_varying fail on NONE and OCTETS in 6.0",
+  "branch": "fix/dsql-dynamic-text-as-none",
+  "issues": [
+   "9222"
+  ],
+  "state": "superseded - upstream PR [#9223](https://github.com/FirebirdSQL/firebird/pull/9223) (mariuz, reviewed by aafemt) takes the column's own text type from the old f",
+  "upstream_pr_cell": "drafted in [PR.md](fixes/dsql-dynamic-text-as-none/PR.md)",
+  "tip": "00bd630c5a",
+  "base": "36fcb9c344",
+  "files": [
+   "src/dsql/DsqlRequests.cpp"
+  ],
+  "shortstat": "1 file changed, 11 insertions(+)",
+  "commits": 1,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [
+   {
+    "n": 9223,
+    "state": "OPEN",
+    "author": "mariuz",
+    "title": "Fix #9222: Use oldFormat text type for ttype_dynamic text items in DsqlDmlRequest::metadataToFormat",
+    "ours": false
+   }
+  ],
+  "issue_state": [
+   {
+    "n": "9222",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Regression in FB 6.0: Output message items using plain blr_text/blr_varying fail with string right t",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "Parallel index build ignores the session's time zone and DECFLOAT rounding",
+  "branch": "fix/parallel-index-session-settings",
+  "issues": [
+   "9280"
+  ],
+  "state": "posted 2026-12-07 - first upstream PR, asks whether the work is welcome; no second PR until they answer. Red/green on macOS, Linux arm64, Windows x64; pack in [",
+  "upstream_pr_cell": "[#9413](https://github.com/FirebirdSQL/firebird/pull/9413)",
+  "tip": "95fb81da24",
+  "base": "36fcb9c344",
+  "files": [
+   "src/jrd/idx.cpp"
+  ],
+  "shortstat": "1 file changed, 12 insertions(+), 1 deletion(-)",
+  "commits": 3,
+  "merges_clean": true,
+  "upstream_touched_same_files": [],
+  "upstream_prs": [
+   {
+    "n": 9413,
+    "state": "OPEN",
+    "author": "andrevanzuydam",
+    "title": "Fix #9280 - Parallel index creation with non-default session settings causes wrong SELECT, UPDATE and DELETE r",
+    "ours": true
+   }
+  ],
+  "issue_state": [
+   {
+    "n": "9280",
+    "state": "OPEN",
+    "reason": "",
+    "title": "Parallel index creation with non-default session settings causes wrong SELECT, UPDATE and DELETE res",
+    "comments": 0,
+    "last_comment": null,
+    "others_since_12_01": 0
+   }
+  ]
+ },
+ {
+  "fix": "FirebirdSQL/python3-driver",
+  "branch": "fix/macos-arm64-event-block",
+  "issues": [],
+  "state": "in review",
+  "upstream_pr_cell": "[#83](https://github.com/FirebirdSQL/python3-driver/pull/83), 2026-12-04",
+  "error": "branch not on origin"
+ },
+ {
+  "fix": "FirebirdSQL/firebird-qa",
+  "branch": "fix/pytest-9",
+  "issues": [],
+  "state": "in review",
+  "upstream_pr_cell": "[#46](https://github.com/FirebirdSQL/firebird-qa/pull/46), 2026-12-04",
+  "error": "branch not on origin"
+ }
+]
