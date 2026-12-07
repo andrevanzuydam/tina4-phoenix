@@ -30,3 +30,7 @@ Out of the queue: #9280 (posted, #9413), the profiler hang (posted, #9407), #922
 ## Later - wrong errors, isql/gbak tools, docs
 
 The rest of the 85, isql `-x` extraction fixes first (a broken metadata script breaks a restore), docs and build-file fixes last.
+
+## Later: test audit (Andre, 2026-12-07)
+
+Audit our own tests against the testing method (firebird-phoenix `references/testing-method.md`): every `phoenix/fixes/*/test.py`, every `phoenix/triage/issues/*` script behind a posted comment, and our firebird-qa branches - driver used for parameters, the reporter's path, charset and dialect, preconditions guarded, red/green kept, clean-up. Same shape as the close-out audit: an agent per batch, verdicts in a ledger.
