@@ -17,7 +17,7 @@ I took this back through a stricter review before anyone spent time on it, and i
 
 **Testing**
 
-New unit tests `SendToGoneReceiverTest` and `SendToDeadReceiverFileTest` fail before the change (the first on macOS, the second on Linux) and pass after; all unit tests pass on macOS arm64, the IPC suites on Linux arm64, and the fork's CI runs them on every platform. firebird-qa `gh_8176` passes on SuperServer. It's skipped on POSIX Classic "because it hangs" - with the skip removed, on macOS Classic master hangs and this branch passes 3 of 3 in about 4 seconds. A script that starts and finishes 30 remote profiling sessions on another attachment: 30 of 30 in under a second on the branch, a hang on the first `FINISH_SESSION` on master in Classic. WINDOWS_LINE
+New unit tests `SendToGoneReceiverTest` and `SendToDeadReceiverFileTest` fail before the change (the first on macOS, the second on Linux) and pass after; all unit tests pass on macOS arm64, the IPC suites on Linux arm64, and the fork's CI runs them on every platform. firebird-qa `gh_8176` passes on SuperServer. It's skipped on POSIX Classic "because it hangs" - with the skip removed, on macOS Classic master hangs and this branch passes 3 of 3 in about 4 seconds. A script that starts and finishes 30 remote profiling sessions on another attachment: 30 of 30 in under a second on the branch, a hang on the first `FINISH_SESSION` on master in Classic. On Windows x64, which never had the hang, the same script passes 30 of 30 on master and on this branch, in SuperServer and in Classic.
 
 **Not covered** - older than this PR, happy to take them on separately:
 

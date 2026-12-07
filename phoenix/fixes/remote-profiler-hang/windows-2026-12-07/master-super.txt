@@ -1,0 +1,2 @@
+OK: 30 remote sessions in 2.5 s, 30 recorded
+MODE: server pids 19152 and 19152 -> SuperServer (shared process)

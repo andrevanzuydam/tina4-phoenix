@@ -20,6 +20,8 @@ commit;
 quit;
 ```
 
+If `cmd` says `isql` isn't recognised, use `.\isql`: some machines set `NoDefaultCurrentDirectoryInExePath`, which stops Windows running programs from the current folder.
+
 ## 3. Python
 
 ```

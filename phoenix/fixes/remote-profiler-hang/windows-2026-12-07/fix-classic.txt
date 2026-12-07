@@ -1,0 +1,2 @@
+OK: 30 remote sessions in 2.6 s, 30 recorded
+MODE: server pids 15660 and 20076 -> Classic (one process per attachment)

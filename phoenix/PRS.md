@@ -229,6 +229,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-07 - #9280 full suite, first run: default config master 80 / fix 82 failed (fix-only `core_5995`, `gh_8219` - rerun alone); 4 workers: fix 79 failed, complete, but master hung on `gh_7304` and was cut at 1,570 tests, so no comparison yet. Both reruns are on the list before the pack goes to Andre.
 - 2026-12-07 - #9280 unparked: metrics rerun with the client built from tina4stack #176 (C/C++), Carbonah from `feat/c-cpp-lint-rules`; complete master run with 4 workers 81 failed vs fix 79, nothing only with the fix. Pack with Andre for review.
 - 2026-12-07 - #9280 posted as FirebirdSQL/firebird#9413 on Andre's word, body exactly as `fixes/parallel-index-session-settings/PR.md`. Before posting: red on master and green on the fix on Linux arm64 (Docker) and Windows x64 (Andre's run), fork CI 21 jobs green, upstream moved 3 commits (none in idx.cpp, merges clean), still no other PR for #9280. The PR's `Fixes #9280` links it on the issue, so no separate claim comment.
+- 2026-12-07 - #9407 on Windows x64 (`fix/remote-profiler-hang-review`, `d83bcd4f1a`, fork CI run 47851996464): `remote_profile.py` gives OK, 30 of 30, on master and the fix, SuperServer and Classic, with the mode checked through `MON$SERVER_PID`. Results in `fixes/remote-profiler-hang/windows-2026-12-07/`; the Windows line of `UPDATE-COMMENT.md` is filled in. Nothing posted.
 
 ## Sync with upstream (checked 2026-12-06)
 
