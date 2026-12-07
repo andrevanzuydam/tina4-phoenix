@@ -7,3 +7,5 @@
 - **Proof:** red on master, green on the fix, through firebird-qa; 159 restore tests unchanged apart from core_3165; unit tests pass. Not run: Linux, Windows (fork CI), Classic, debug build.
 - **Found on the way:** restore loses computed fields' `RDB$DEPENDENCIES` rows - [finds/restore-computed-dependencies.md](../../triage/finds/restore-computed-dependencies.md), needs check running.
 - **PR text:** [PR.md](PR.md), no intro note.
+
+**Andre read the pack and PR text on 2026-12-07: "looks fine".** Held, not posted - no new PR until #9407 and #9413 are answered (pace rule, review.md).
