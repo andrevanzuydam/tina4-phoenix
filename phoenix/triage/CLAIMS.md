@@ -264,3 +264,15 @@ Thanks for the fix in #9412. To complete the record:
 Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7489880797)
+
+# Questions to the developers (needs check, 2026-12-07)
+
+Drafts in phoenix/diligence/needs/<n>.md, section 7.
+
+## #1916 (question: which fix for the key-length limit)
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1916#issuecomment-7489980354)
+
+## #4263 (question: literal collation vs INTL_compare MAX)
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4263#issuecomment-7489981287)
