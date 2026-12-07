@@ -276,3 +276,32 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1916
 ## #4263 (question: literal collation vs INTL_compare MAX)
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4263#issuecomment-7489981287)
+
+# Resolution notes after the corrections (drafts, 2026-12-07)
+
+Facts from the needs check (phoenix/diligence/needs/<n>.md). The needs check advised saying nothing more on these three; these drafts are for Andre to decide whether each earns its place. No close suggestions - none of them meets the standard for one.
+
+## #4010 (resolution note)
+
+For anyone who lands here, what I could establish after my correction:
+
+- **Today:** the report's table and a second `(1, 2, NULL)` insert are refused as duplicates on 3.0.14, 5.0.4 and master (6.0.0.2550), and index and natural counts agree - the unique check skips a key only when all of its segments are NULL.
+- **The two known ways duplicates got into unique indices** were both fixed in 2.5.2 and have firebird-qa tests: #3964 (concurrent NO WAIT transactions, `core_3610_test.py`) and #4025 (NULL and '' treated as equal in compound keys on 2.5.1, `core_3675_test.py`).
+- **Not established:** whether the reporter's damaged databases came from either of those - that needed the gfix output asked for in 2011.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #2709 (resolution note)
+
+What I could find after my correction:
+
+- **Today:** the reporter's script, with both COMMITs, no longer bugchecks on 3.0.14, 4.0.7 and 5.0.4 - each COMMIT fails cleanly with "partner index segment no 1 has incompatible data type" and the connection stays usable. On master the first COMMIT currently succeeds because of #9414, so master can't show this path until that's fixed.
+- **Likely fix:** #2710 - the same script, about the RDB$PAGES rows the failed commit left behind - was fixed in 3.0.3 by `caa21df151` "Fixed CORE-5677: RDB$PAGES is dirty after error after phase 3 of create_relation" (Roman Simakov), with the postfix `9afef198c1`. That cleanup removes the state hvlad described here in 2009. I couldn't run a build older than 3.0.8 to show it red, so this is a likely fix, not a proven one.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #1213 (resolution note)
+
+For anyone who lands here: in dialect 1 the engine computes `int + int` as a double on purpose, so integer addition can't overflow - which is why `bin_and(2, 2 + 4)` is refused there, on 3.0.14, 4.0.7, 5.0.4 and master alike. Adriano said in 2010 there's no good fix short of leaving dialect 1. The workaround is a cast: `bin_and(2, cast(2 + 4 as integer))` returns 2, and the same works for BIN_OR, BIN_XOR and BIN_SHL.
+
+Prepared with help from Claude (AI); I reviewed it.
