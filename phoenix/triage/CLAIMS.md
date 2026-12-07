@@ -291,6 +291,8 @@ For anyone who lands here, what I could establish after my correction:
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4010#issuecomment-7490072814)
+
 ## #2709 (resolution note)
 
 What I could find after my correction:
@@ -300,8 +302,12 @@ What I could find after my correction:
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2709#issuecomment-7490073600)
+
 ## #1213 (resolution note)
 
 For anyone who lands here: in dialect 1 the engine computes `int + int` as a double on purpose, so integer addition can't overflow - which is why `bin_and(2, 2 + 4)` is refused there, on 3.0.14, 4.0.7, 5.0.4 and master alike. Adriano said in 2010 there's no good fix short of leaving dialect 1. The workaround is a cast: `bin_and(2, cast(2 + 4 as integer))` returns 2, and the same works for BIN_OR, BIN_XOR and BIN_SHL.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1213#issuecomment-7490074517)
