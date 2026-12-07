@@ -48,3 +48,5 @@ We posted 34 "this can be closed" comments on 2026-12-05. Two maintainers showed
 | [#5011](https://github.com/FirebirdSQL/firebird/issues/5011) | HOLDS | b9c1f9fee1 | CORE-5667 fix, duplicate of #5933; core_5667_test.py already runs this query; follow-up naming commit + duplicate |
 
 Reports per batch: `*-batch.md` in this folder. Drafted corrections: `phoenix/triage/CLAIMS.md`, "Corrections (audit, 2026-12-07)".
+
+**#3352 (corrected earlier):** asfernandes replied "Wrong" at 2026-12-06 23:22 and opened [#9412](https://github.com/FirebirdSQL/firebird/pull/9412) "Fix #3352" at 23:32 - ACOS/ASIN treat a few-ULP overshoot of ±1 as ±1; AlexPeshkoff approved 2026-12-07. No test in the PR; we offer `core_2970_test.py`.

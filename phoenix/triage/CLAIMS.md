@@ -252,3 +252,13 @@ I was wrong to call this fixed. My test missed the condition given when this was
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4263#issuecomment-7489355015)
+
+## #3352 (follow-up: the fix and a test)
+
+Thanks for the fix in #9412. To complete the record:
+
+- **Fixed by:** #9412 (not merged yet) - ACOS and ASIN treat an overshoot of a few units in the last place as -1 or 1.
+- **Measured:** on master (6.0.0.2550) `acos(1e0 + 2.220446049250313e-16)`, `acos(-1e0 - 2.220446049250313e-16)` and `asin(1e0 + 2.220446049250313e-16)` fail with the range error; with #9412 applied they return 0, pi and pi/2, and `acos(1.0001e0)` still fails.
+- **Test:** #9412 has none, so I've written `core_2970_test.py` - [branch on my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-2970-test/tests/bugs/core_2970_test.py). It uses literals exactly one ULP outside the range, so the result doesn't depend on how a platform rounds a longer expression. Red on master, green with #9412, both through firebird-qa. I can open it as a PR when #9412 is merged.
+
+Prepared with help from Claude (AI); I reviewed it and ran the tests.
