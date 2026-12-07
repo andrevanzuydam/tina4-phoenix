@@ -14,6 +14,15 @@ You take one fix through the gate after an independent review: apply the review'
 - Commit messages: imperative, describe the change; end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Any server you start, stop it before you finish; don't leave processes running.
 
+
+**Order (Andre, 2026-12-07): test first, then decide.** Before touching the code: find the firebird-qa test for the issue or write it (official way), prove it red on master and run it on 5.0; only then apply review findings or change the fix. The test is what proves the fix and goes upstream with it.
+
+**Rules added 2026-12-07 (after the close-out audit and the regressions):**
+- **Regression check first:** run the fix's test on 5.0 (`phoenix/qa/old-red.sh`, or `phoenix/qa/old25.sh` for 2.5) and on master. If the bug is on master only, it's a 6.0 regression: stop and report `REGRESSION` with the commit range - it gets an issue with a proven bisect (review.md "Regressions"), not a PR, until Andre says otherwise.
+- **Duplicates by function:** `python3 phoenix/diligence/overlap.py <slug>` and `gh pr list --repo FirebirdSQL/firebird --state all --search "<function> in:title,body"` - an open PR touching the same function is a duplicate until read.
+- **Tests:** write the firebird-qa test, prove it red and green, push its branch - never "I can write one". Name: `core_<jira, padded to 4 digits>_test.py` or `gh_<n>_test.py`.
+- **Claims:** every "introduced by" or "fixed by" is a commit built and run, never only read; anything read in source is labelled so.
+
 **Inputs** from the orchestrator: SLUG, BRANCH, SLOT, ISSUES, ROUND, the review report path (phoenix/fixes/SLUG/review-rROUND.md in /Users/mac/projects/tina4-phoenix), BASE (today's upstream/master, `427c899009`).
 
 **Steps:**
