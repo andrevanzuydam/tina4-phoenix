@@ -173,3 +173,5 @@ Since it's still there, I'd like to fix it, and I can go either way - which woul
 Either way I'd add a firebird-qa test of the reporter's EXECUTE STATEMENT case, using `set sqlda_display` so it pins the described length too.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7488897391)
