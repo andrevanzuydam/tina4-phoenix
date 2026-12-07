@@ -11,9 +11,9 @@ When a table's ACL is built, grant.epp merges the entries for one grantee (`sque
 
 ## Testing
 
-- firebird-qa: new `tests/bugs/gh_8212_test.py` ([on my fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-8212-test/tests/bugs/gh_8212_test.py)): the issue's procedures run by a user without table privileges, and a second pair granted the opposite columns, which must still be refused. It fails on master `427c899009`, and on 5.0.4 and 3.0.14, and passes with this change.
+- firebird-qa: new `tests/bugs/gh_8212_test.py` ([on my fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-8212-test/tests/bugs/gh_8212_test.py)): the issue's procedures run by a user without table privileges, and a second pair granted the opposite columns, which must still be refused. It fails on master `427c899009` through firebird-qa, its script fails the same way on 5.0.4 and 3.0.14 (official Docker images), and it passes with this change.
 - [Test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/acl-name-case), through the server, 6 checks: P1 and "p1", JOE and "joe" each update the column granted to them, and each is still refused the other's column. On master `427c899009` 2 fail; with the change all 6 pass. Unit tests pass.
-- firebird-qa: of the 147 tests with GRANT, REVOKE, permission errors or ACLs, 139 run; they fail the same 6 tests on master `427c899009` and with this change. The fork's CI: CI_RESULT.
+- firebird-qa: of the 147 test files with GRANT, REVOKE, permission errors or ACLs (139 tests run, the rest deselected or skipped), they fail the same 6 tests on master `427c899009` and with this change. The fork's CI: CI_RESULT.
 
 ## Not covered
 
