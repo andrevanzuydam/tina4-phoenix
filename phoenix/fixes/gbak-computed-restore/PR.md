@@ -26,7 +26,7 @@ On master `427c899009`, macOS arm64:
 
 firebird-qa: a new test `tests/bugs/core_3165_test.py` on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-3165-test) fails on master and passes with this change; I can open it as a PR there. The 159 restore-related firebird-qa tests give the same results on master and this branch apart from it; the unit tests pass.
 
-The reporter's own table (three `varchar(25000)` computed fields) restores on master already, because #7332 raised the record size limit to 1 MB; it still fails on 3.0, 4.0 and 5.0.
+The reporter's own table (three `varchar(25000)` computed fields) restores on master already, because #7332 raised the record size limit to 1 MB; on 3.0.14, 4.0.7 and 5.0.4 its restore still fails with "new record size of 75014 bytes is too big".
 
 Not covered: Linux and Windows (the change is platform-neutral; the fork's CI will build it), Classic, and a debug build. Separately, a restore loses computed fields' rows in `RDB$DEPENDENCIES` - that's unchanged by this and I'll report it on its own once I've checked it.
 
