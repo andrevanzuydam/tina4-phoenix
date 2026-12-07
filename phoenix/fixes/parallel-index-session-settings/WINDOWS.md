@@ -1,0 +1,45 @@
+# Testing #9280 on Windows
+
+Nobody builds Firebird on Windows here, so the builds come from GitHub Actions. You'll test two builds, master (the bug should show) and the fix (it shouldn't), with the same script.
+
+## 1. Get the two builds
+
+- **The fix:** the fork's CI has never run this branch. Every run sits in "queued", because a forked repository's workflows wait for a one-time OK. Open https://github.com/andrevanzuydam/tina4-phoenix/actions, click the button to enable workflows, then re-run "CI" on `fix/parallel-index-session-settings` (`95fb81da24`). When the Windows x64 job finishes, download its zip from the run's **Artifacts** list.
+- **Master:** take `Firebird-6.0.0.2550-0-7c2e0f5-windows-x64.zip` (or whatever is newest) from https://github.com/FirebirdSQL/snapshots/releases/tag/snapshot-master. It's newer than our base `36fcb9c344`, but #9280 is still open, so the bug is still in it.
+
+Unzip them into two folders, say `C:\fb-master` and `C:\fb-fix`.
+
+## 2. Turn on parallel workers
+
+In **both** folders, add these two lines to the end of `firebird.conf`:
+
+```
+ParallelWorkers = 4
+MaxParallelWorkers = 8
+```
+
+`MaxParallelWorkers` defaults to 1 and caps `ParallelWorkers`, so without it the workers never start, and both builds pass for the wrong reason.
+
+## 3. Run the script
+
+Copy `gh9280.sql` from this folder into each build folder and make `C:\fbtest`. Make sure no Firebird service is running, so `isql` opens the database embedded with that folder's engine and `firebird.conf`. Then, in a command prompt:
+
+```
+cd C:\fb-master
+isql -q -i gh9280.sql > master.txt 2>&1
+del C:\fbtest\gh9280.fdb
+
+cd C:\fb-fix
+isql -q -i gh9280.sql > fix.txt 2>&1
+del C:\fbtest\gh9280.fdb
+```
+
+Each run inserts 30,000 rows and builds the indices, which takes a minute or two.
+
+## 4. Read the result
+
+- **Fix:** all eight counts read `30000`.
+- **Master:** the `_NATURAL` lines read `30000`, and `TZ_INDEXED`, `ROUND_INDEXED` and `PARTIAL_INDEXED` read less (11,424 on macOS with 4 workers; Windows may give a different number).
+- If either run stops at `ParallelWorkers = 1 must be set to 2 or greater`, the conf lines didn't take. If it stops at "At least 2 PP", the table didn't fill enough pages.
+
+Send me `master.txt` and `fix.txt` and they go in the review pack.
