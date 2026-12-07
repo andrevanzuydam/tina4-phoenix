@@ -190,3 +190,5 @@ To complete the record for this one:
 - **Test:** there was none, so I've written `core_3522_test.py` - [branch on my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-3522-test/tests/bugs/core_3522_test.py). It passes on master through firebird-qa; I can open it as a PR if you'd like it.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3879#issuecomment-7489043301)
