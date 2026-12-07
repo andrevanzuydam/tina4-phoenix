@@ -1,0 +1,19 @@
+##### COLL=UNICODE_CI_AI CH=UTF8
+3c3
+< U_EQ                            2
+---
+> U_EQ                            1
+16,17c16,17
+< IIF_VAL                         Y   
+< EB_PARAM                        0
+---
+> IIF_VAL                         N   
+> EB_PARAM                        1
+##### COLL=UNICODE_CI_AI CH=NONE
+(no difference)
+##### COLL=UNICODE_CI_AI CH=WIN1252
+(no difference)
+##### COLL=UNICODE CH=UTF8
+(no difference)
+##### COLL= CH=UTF8
+(no difference)

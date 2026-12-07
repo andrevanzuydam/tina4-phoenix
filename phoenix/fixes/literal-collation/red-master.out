@@ -1,0 +1,149 @@
+== /Users/mac/projects/phoenix-slots/m/gen/Release/firebird
+
+EQ_COLLATE_UNICODE              2
+
+
+
+EQ_REV                          2
+
+
+
+EQ_BOTH_EXPLICIT                1
+
+
+
+LIKE_COLLATE_UNICODE            1
+
+
+
+EQ_UNICODE_COLUMN               2
+
+
+
+EQ_UNICODE_REV                  2
+
+
+
+NEQ_UNICODE                     0
+
+
+
+GTR_UNICODE                     0
+
+
+
+GEQ_UNICODE                     2
+
+
+
+LSS_UNICODE                     0
+
+
+
+LEQ_UNICODE                     2
+
+
+
+NOT_DISTINCT                    2
+
+
+
+DISTINCT_REV                    0
+
+
+
+BETWEEN_UNICODE                 2
+
+
+
+BETWEEN_REV                     2
+
+
+
+IN_ONE                          2
+
+
+
+IN_TWO                          2
+
+
+
+IN_REV                          2
+
+
+
+UTF8_INTRO                      2
+
+
+
+CAST_LITERAL                    2
+
+
+
+LIT_COLLATE_CI_AI               2
+
+
+
+STARTING_REV                    2
+
+
+
+LIKE_REV                        2
+
+
+
+CONTAINING_REV                  2
+
+
+
+SIMILAR_REV                     2
+
+
+
+SIMPLE_CASE                     2
+
+
+
+DECODE_FN                       2
+
+
+
+NULLIF_FN                       2
+
+
+
+ANY_SUBQUERY                    2
+
+
+
+CONCAT_REF                      2
+
+
+
+LIT_LIT_EQ                      1
+
+
+
+PLAN ("PUBLIC"."TAB" INDEX ("PUBLIC"."TAB_U"))
+
+IDX_EQ                          1
+
+
+
+PLAN ("PUBLIC"."TAB" INDEX ("PUBLIC"."TAB_U"))
+
+IDX_REV                         1
+
+
+
+PLAN ("PUBLIC"."TAB" INDEX ("PUBLIC"."TAB_U"))
+
+IDX_BETWEEN                     1
+
+
+
+PLAN ("PUBLIC"."TAB" INDEX ("PUBLIC"."TAB_U"))
+
+IDX_IN_TWO                      1
+
+

@@ -1,0 +1,36 @@
+== /Users/mac/projects/phoenix-slots/s1/gen/Release/firebird
+CI_AI_EQ                        2
+CI_AI_REV                       2
+U_EQ                            1
+U_EQ_WIN1252                    1
+U_EQ_NONE                       1
+NUM_EQ                          1
+NUM_BETWEEN                     1
+NUM_IN                          1
+DATE_EQ                         1
+NUM_LIKE                        1
+REV_NUM_LIKE                    1
+BLOB_EQ                         1
+LIT_LIT                         1
+COL_COL                         2
+IIF_VAL                         Y   
+IIF_VAL                         N   
+EB_PARAM                        1
+EB_COUNT                        2
+PLAN ("PUBLIC"."TAB" INDEX ("PUBLIC"."TAB_CI"))
+IDX_CI_AI_EQ                    2
+INPUT message field count: 3
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 20 charset: 4 SYSTEM.UTF8
+  :  name:   alias: 
+  : table:   schema:   owner: 
+02: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 20 charset: 4 SYSTEM.UTF8
+  :  name:   alias: 
+  : table:   schema:   owner: 
+03: sqltype: 448 VARYING scale: 0 subtype: 0 len: 8 charset: 4 SYSTEM.UTF8
+  :  name:   alias: 
+  : table:   schema:   owner: 
+PLAN ("PUBLIC"."TAB" NATURAL)
+OUTPUT message field count: 1
+01: sqltype: 32764 BOOLEAN Nullable scale: 0 subtype: 0 len: 1
+  :  name: BOOL  alias: BOOL
+  : table:   schema:   owner: 

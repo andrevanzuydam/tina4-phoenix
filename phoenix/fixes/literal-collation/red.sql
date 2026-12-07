@@ -1,0 +1,47 @@
+-- #4263: run in a database created DEFAULT CHARACTER SET UTF8 COLLATION UNICODE_CI_AI, isql -ch UTF8.
+-- Rows 'c' and 'C'. Every count here should be 1 (case-sensitive UNICODE wins over the literal's default).
+set list on;
+create table tab (ci_ai_field varchar(5) character set utf8 collate unicode_ci_ai, u_field varchar(5) character set utf8 collate unicode);
+insert into tab values ('c','c');
+insert into tab values ('C','C');
+commit;
+select count(*) eq_collate_unicode   from tab where ci_ai_field collate unicode = 'c';
+select count(*) eq_rev               from tab where 'c' = ci_ai_field collate unicode;
+select count(*) eq_both_explicit     from tab where ci_ai_field collate unicode = 'c' collate unicode;
+select count(*) like_collate_unicode from tab where ci_ai_field collate unicode like 'c';
+select count(*) eq_unicode_column    from tab where u_field = 'c';
+select count(*) eq_unicode_rev       from tab where 'c' = u_field;
+select count(*) neq_unicode          from tab where u_field <> 'c';
+select count(*) gtr_unicode          from tab where u_field > 'C';
+select count(*) geq_unicode          from tab where u_field >= 'c';
+select count(*) lss_unicode          from tab where u_field < 'c';
+select count(*) leq_unicode          from tab where u_field <= 'C';
+select count(*) not_distinct         from tab where u_field is not distinct from 'c';
+select count(*) distinct_rev         from tab where 'c' is distinct from u_field;
+select count(*) between_unicode      from tab where u_field between 'c' and 'c';
+select count(*) between_rev          from tab where 'c' between u_field and u_field;
+select count(*) in_one               from tab where u_field in ('c');
+select count(*) in_two               from tab where u_field in ('c', 'x');
+select count(*) in_rev               from tab where 'c' in (u_field, 'x');
+select count(*) utf8_intro           from tab where u_field = _utf8 'c';
+select count(*) cast_literal         from tab where u_field = cast('c' as varchar(5) character set utf8);
+select count(*) lit_collate_ci_ai    from tab where u_field = 'c' collate unicode_ci_ai;
+select count(*) starting_rev         from tab where 'c' starting with u_field;
+select count(*) like_rev             from tab where 'c' like u_field;
+select count(*) containing_rev       from tab where 'c' containing u_field;
+select count(*) similar_rev          from tab where 'c' similar to u_field;
+select count(*) simple_case          from tab where (case u_field when 'c' then 1 end) = 1;
+select count(*) decode_fn            from tab where decode(u_field, 'c', 1) = 1;
+select count(*) nullif_fn            from tab where nullif(u_field, 'c') is null;
+select count(*) any_subquery         from tab where u_field = any (select 'c' from rdb$database);
+select count(*) concat_ref           from tab where u_field || '' = 'c';
+select count(*) lit_lit_eq           from rdb$database where 'c' = 'C';
+-- index on the declared-UNICODE column: same answers as above
+create index tab_u on tab(u_field);
+commit;
+set plan on;
+select count(*) idx_eq               from tab where u_field = 'c';
+select count(*) idx_rev              from tab where 'c' = u_field;
+select count(*) idx_between          from tab where u_field between 'c' and 'c';
+select count(*) idx_in_two           from tab where u_field in ('c', 'x');
+set plan off;
