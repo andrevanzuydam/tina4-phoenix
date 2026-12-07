@@ -1,4 +1,4 @@
-# #9407 update comment - draft, not posted
+# #9407 update comment - posted 2026-12-07: https://github.com/FirebirdSQL/firebird/pull/9407#issuecomment-7487528921
 
 Goes on https://github.com/FirebirdSQL/firebird/pull/9407 together with the push of the new commits (`fix/remote-profiler-hang`, tip `6f03113868` today). Andre reads it first.
 
