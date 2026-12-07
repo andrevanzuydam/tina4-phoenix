@@ -6,14 +6,14 @@
 #   phoenix/qa/old-red.sh <script.sql> 3.0.9 4.0.1 5.0.0
 #   MASTER=/path/to/engine/root phoenix/qa/old-red.sh <script.sql> 3 5 master
 #
-# The script runs against a fresh database (dialect 3, UTF8) created first; it must not
+# The script runs against a fresh database (dialect 3, UTF8 or $OLDRED_CHARSET) created first; it must not
 # create or connect to its own. Tags: https://hub.docker.com/r/firebirdsql/firebird/tags -
 # 5.x runs natively on arm64, 3.x and 4.x under amd64 emulation (slower, same results).
 # "master" runs the same script on the local engine root in $MASTER (embedded).
 set -euo pipefail
 SQL="$(cd "$(dirname "${1:?script.sql}")" && pwd)/$(basename "$1")"; shift
 TAGS=("${@:-3 4 5}"); [[ $# -eq 0 ]] && TAGS=(3 4 5)
-HEAD="create database '/tmp/red.fdb' user SYSDBA default character set UTF8; set list on; set bail off;"
+HEAD="create database '/tmp/red.fdb' user SYSDBA default character set ${OLDRED_CHARSET:-UTF8}; set list on; set bail off;"
 for t in "${TAGS[@]}"; do
   if [[ "$t" == master ]]; then
     R="${MASTER:?set MASTER to an engine root}"
