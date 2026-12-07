@@ -4,7 +4,7 @@ The Windows CI job already runs every unit test, the new IPC ones included, on x
 
 ## 1. Two builds
 
-- **The fix:** `firebird-windows-x64-zip` from the fork's CI run on `fix/remote-profiler-hang-review` (`d83bcd4f1a`): https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47851996464 - Artifacts, once the Windows jobs are done.
+- **The fix:** `firebird-windows-vs-2026-x64-zip` from the fork's CI run on `fix/remote-profiler-hang-review` (`d83bcd4f1a`; later commits only touch comments and tests): https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47851996464/artifacts/16073959066 (sign in to GitHub to download). The script: [remote_profile.py](remote_profile.py).
 - **Master:** `Firebird-6.0.0.2550-0-7c2e0f5-windows-x64.zip` (or newer) from https://github.com/FirebirdSQL/snapshots/releases/tag/snapshot-master.
 
 Unzip into `C:\fb-master` and `C:\fb-fix`, and make `C:\fbtest`.
