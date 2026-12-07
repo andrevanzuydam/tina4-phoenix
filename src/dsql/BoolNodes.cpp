@@ -469,7 +469,7 @@ BoolExprNode* ComparativeBoolNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 
 
 	const auto convertLiteralToOperand =
-		[&](NestConst<ValueExprNode>& literalArg, NestConst<ValueExprNode>& referenceArg)
+		[&](NestConst<ValueExprNode>& literalArg, NestConst<ValueExprNode>& referenceArg, bool keepString)
 		{
 			LiteralNode* const literal = nodeAs<LiteralNode>(literalArg);
 
@@ -482,11 +482,15 @@ BoolExprNode* ComparativeBoolNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 			if (referenceDesc.isUnknown())
 				return;
 
-			if (ValueExprNode* const value = MAKE_constant_from_literal(literal, &referenceDesc))
-				literalArg = value;
+			if (referenceDesc.isText())
+				literal->setOperandCollation(referenceDesc);
+			else if (!keepString)
+			{
+				if (ValueExprNode* const value = MAKE_constant_from_literal(literal, &referenceDesc))
+					literalArg = value;
+			}
 		};
 
-	// Pattern matching operators (LIKE, CONTAINING, etc) compare strings, so their literals are kept as is
 	switch (blrOp)
 	{
 		case blr_eql:
@@ -497,19 +501,23 @@ BoolExprNode* ComparativeBoolNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		case blr_leq:
 		case blr_equiv:
 		case blr_between:
-			convertLiteralToOperand(procArg1, procArg2);
-			convertLiteralToOperand(procArg2, procArg1);
+			convertLiteralToOperand(procArg1, procArg2, false);
+			convertLiteralToOperand(procArg2, procArg1, false);
 
 			if (blrOp == blr_between)
-				convertLiteralToOperand(procArg3, procArg1);
+				convertLiteralToOperand(procArg3, procArg1, false);
 			break;
 
+		// Pattern matching operators (LIKE, CONTAINING, etc) compare strings, so their literals are kept as is,
+		// only taking the other operand's collation
 		case blr_containing:
 		case blr_like:
 		case blr_matching:
 		case blr_matching2:
 		case blr_similar:
 		case blr_starting:
+			convertLiteralToOperand(procArg1, procArg2, true);
+			convertLiteralToOperand(procArg2, procArg1, true);
 			break;
 
 		default:
@@ -1302,6 +1310,16 @@ BoolExprNode* InListBoolNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	const auto node = FB_NEW_POOL(dsqlScratch->getPool())
 		InListBoolNode(dsqlScratch->getPool(), procArg, procList);
 
+	dsc argDesc;
+	DsqlDescMaker::fromNode(dsqlScratch, &argDesc, procArg);
+
+	// String literals take the collation of the tested value, as in ComparativeBoolNode::dsqlPass()
+	for (auto item : procList->items)
+	{
+		if (const auto literal = nodeAs<LiteralNode>(item))
+			literal->setOperandCollation(argDesc);
+	}
+
 	// Try to force arg to be same type as list eg: ? = (FIELD, ...) case
 	for (auto item : procList->items)
 		PASS1_set_parameter_type(dsqlScratch, node->arg, item, false);
@@ -1310,8 +1328,7 @@ BoolExprNode* InListBoolNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	for (auto item : procList->items)
 		PASS1_set_parameter_type(dsqlScratch, item, node->arg, false);
 
-	// Derive a common data type for the list items
-	dsc argDesc;
+	// Derive a common data type for the list items (the arg may be a parameter typed above)
 	DsqlDescMaker::fromNode(dsqlScratch, &argDesc, procArg);
 
 	dsc listDesc;

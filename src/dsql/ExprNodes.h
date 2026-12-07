@@ -1068,6 +1068,8 @@ public:
 	void fixMinSInt64(MemoryPool& pool);
 	void fixMinSInt128(MemoryPool& pool);
 
+	void setOperandCollation(const dsc& operandDesc);
+
 public:
 	NestConst<IntlString> dsqlStr;
 	dsc litDesc;

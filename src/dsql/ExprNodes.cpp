@@ -4892,6 +4892,15 @@ ValueExprNode* DecodeNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		doDsqlPass(dsqlScratch, test), doDsqlPass(dsqlScratch, conditions), doDsqlPass(dsqlScratch, values));
 	node->label = label;
 
+	dsc testDesc;
+	DsqlDescMaker::fromNode(dsqlScratch, &testDesc, node->test);
+
+	for (auto condition : node->conditions->items)
+	{
+		if (const auto literal = nodeAs<LiteralNode>(condition))
+			literal->setOperandCollation(testDesc);
+	}
+
 	node->makeDsqlDesc(dsqlScratch);	// Set descriptor for output node.
 
 	node->setParameterType(dsqlScratch,
@@ -8080,6 +8089,19 @@ ValueExprNode* LiteralNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	}
 
 	return constant;
+}
+
+// A string literal compared with a string of the same character set takes that string's collation,
+// as a parameter does. Otherwise the attachment's default collation could decide the comparison
+// (see INTL_compare) and the result would differ from an index lookup (see #4263).
+// A literal with an explicit COLLATE is a cast by now, so it keeps its collation.
+void LiteralNode::setOperandCollation(const dsc& operandDesc)
+{
+	if (!litDesc.isText() || !operandDesc.isText() || litDesc.getCharSet() != operandDesc.getCharSet())
+		return;
+
+	litDesc.setTextType(operandDesc.getTextType());
+	dsqlDesc.setTextType(operandDesc.getTextType());
 }
 
 void LiteralNode::setParameterName(dsql_par* parameter) const
