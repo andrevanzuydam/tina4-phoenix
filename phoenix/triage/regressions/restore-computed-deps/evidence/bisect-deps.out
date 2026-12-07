@@ -1,0 +1,66 @@
+== 17:48:20 building 5a65d481da
+== 5a65d481da result:
+ISQL Version: LI-T6.0.0.1450 Firebird 6.0 Initial
+backup exit 0
+restore exit 0
+rows before: 33  after: 33
+--- lost (< before only) / gained (> after only):
+--- drop on source:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function "PUBLIC"."F_TWICE"
+-there are 1 dependencies
+After line 1 in file /work/deps/drop.sql
+
+C_FN                            2
+
+
+--- drop on restored:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function "PUBLIC"."F_TWICE"
+-there are 1 dependencies
+After line 1 in file /work/deps/drop.sql
+
+C_FN                            2
+
+
+== 17:50:27 building cbc687dbe7
+== cbc687dbe7 result:
+ISQL Version: LI-T6.0.0.1450 Firebird 6.0 Initial
+backup exit 0
+restore exit 0
+rows before: 33  after: 21
+--- lost (< before only) / gained (> after only):
+14,25d13
+< RDB$18 t3 -> F_TWICE t15 -
+< RDB$18 t3 -> T_MIX t0 ID
+< RDB$19 t3 -> P_CNT t5 -
+< RDB$19 t3 -> P_CNT t5 N
+< RDB$20 t3 -> T_MIX t0 ID
+< RDB$20 t3 -> T_REF t0 -
+< RDB$20 t3 -> T_REF t0 ID
+< RDB$21 t3 -> T_MIX t0 C_FN
+< RDB$22 t3 -> G_SEQ t14 -
+< RDB$23 t3 -> D_CMP t9 -
+< RDB$23 t3 -> T_MIX t0 ID
+< RDB$24 t3 -> T_DOM t0 ID
+--- drop on source:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function "PUBLIC"."F_TWICE"
+-there are 1 dependencies
+After line 1 in file /work/deps/drop.sql
+
+C_FN                            2
+
+
+--- drop on restored:
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 1
+-function "PUBLIC"."F_TWICE" is not defined
+After line 2 in file /work/deps/drop.sql
+== done

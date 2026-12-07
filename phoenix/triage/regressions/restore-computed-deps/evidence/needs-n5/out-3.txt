@@ -1,0 +1,65 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+ISQL Version: LI-V3.0.14.33856 Firebird 3.0
+backup exit 0
+restore exit 0
+rows before: 33  after: 33
+--- lost (< before only) / gained (> after only):
+--- drop on source:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function F_TWICE
+-there are 1 dependencies
+After line 1 in file /s/drop.sql
+
+C_FN                            2
+
+
+--- drop on restored:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function F_TWICE
+-there are 1 dependencies
+After line 1 in file /s/drop.sql
+
+C_FN                            2
+
+
+==D1
+CHECK_1 t2 -> F_CK t15 -
+CHECK_1 t2 -> T_CK t0 ID
+CHECK_2 t2 -> F_CK t15 -
+CHECK_2 t2 -> T_CK t0 ID
+CHECK_3 t2 -> T_CK t0 ID
+CHECK_3 t2 -> T_REF t0 -
+CHECK_3 t2 -> T_REF t0 V
+CHECK_4 t2 -> T_CK t0 ID
+CHECK_4 t2 -> T_REF t0 -
+CHECK_4 t2 -> T_REF t0 V
+P_CNT t5 -> T_REF t0 -
+P_USE t5 -> F_PR t15 -
+P_USE t5 -> T_REF t0 -
+RDB$18 t3 -> F_TWICE t15 -
+RDB$18 t3 -> T_MIX t0 ID
+RDB$19 t3 -> P_CNT t5 -
+RDB$19 t3 -> P_CNT t5 N
+RDB$20 t3 -> T_MIX t0 ID
+RDB$20 t3 -> T_REF t0 -
+RDB$20 t3 -> T_REF t0 ID
+RDB$21 t3 -> T_MIX t0 C_FN
+RDB$22 t3 -> G_SEQ t14 -
+RDB$23 t3 -> D_CMP t9 -
+RDB$23 t3 -> T_MIX t0 ID
+RDB$24 t3 -> T_DOM t0 ID
+RDB$27 t3 -> F_VW t15 -
+RDB$27 t3 -> T_REF t0 V
+TR_REF t2 -> E_BAD t7 -
+TR_REF t2 -> F_TR t15 -
+TR_REF t2 -> G_SEQ t14 -
+TR_REF t2 -> T_REF t0 V
+V_REF t1 -> T_REF t0 -
+V_REF t1 -> T_REF t0 ID

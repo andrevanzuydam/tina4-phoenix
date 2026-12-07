@@ -1,0 +1,3 @@
+set list off; set heading off;
+select trim(rdb$dependent_name)||' t'||rdb$dependent_type||' -> '||trim(rdb$depended_on_name)||' t'||rdb$depended_on_type||' '||coalesce(trim(rdb$field_name),'-') from rdb$dependencies where rdb$dependent_name not starting 'RDB$' or rdb$depended_on_name not starting 'RDB$' order by 1;
+select '#RDB '||trim(rdb$dependent_name)||' t'||rdb$dependent_type||' -> '||trim(rdb$depended_on_name)||' t'||rdb$depended_on_type||' '||coalesce(trim(rdb$field_name),'-') from rdb$dependencies where rdb$dependent_name starting 'RDB$' and rdb$depended_on_name starting 'RDB$' and rdb$dependent_name in (select rdb$field_source from rdb$relation_fields where rdb$relation_name in ('T_MIX','T_DOM','T_CK','T_REF','V_REF')) order by 1;

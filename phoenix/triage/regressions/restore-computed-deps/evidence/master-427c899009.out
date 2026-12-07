@@ -1,0 +1,47 @@
+ISQL Version: UA-T6.0.0.2550 Firebird 6.0 Initial
+--- source:
+
+COMPUTED_FIELD                  C_FN                                                                                                                                                                                                                                                        
+DEPENDS_ON                      F_TWICE                                                                                                                                                                                                                                                     
+ON_TYPE                         15
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_FN                                                                                                                                                                                                                                                        
+DEPENDS_ON                      TEST                                                                                                                                                                                                                                                        
+ON_TYPE                         0
+ON_FIELD                        ID                                                                                                                                                                                                                                                          
+
+COMPUTED_FIELD                  C_PROC                                                                                                                                                                                                                                                      
+DEPENDS_ON                      P_CNT                                                                                                                                                                                                                                                       
+ON_TYPE                         5
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_PROC                                                                                                                                                                                                                                                      
+DEPENDS_ON                      P_CNT                                                                                                                                                                                                                                                       
+ON_TYPE                         5
+ON_FIELD                        N                                                                                                                                                                                                                                                           
+
+COMPUTED_FIELD                  C_SEQ                                                                                                                                                                                                                                                       
+DEPENDS_ON                      G_SEQ                                                                                                                                                                                                                                                       
+ON_TYPE                         14
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB                                                                                                                                                                                                                                                       
+DEPENDS_ON                      T_REF                                                                                                                                                                                                                                                       
+ON_TYPE                         0
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB                                                                                                                                                                                                                                                       
+DEPENDS_ON                      T_REF                                                                                                                                                                                                                                                       
+ON_TYPE                         0
+ON_FIELD                        V                                                                                                                                                                                                                                                           
+
+
+backup exit 0
+restore exit 0
+--- restored:
+--- drop on restored:
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 1
+-function "PUBLIC"."F_TWICE" is not defined
+After line 3 in file /private/tmp/claude-501/s/708443145185/scratchpad/rd/drop.sql

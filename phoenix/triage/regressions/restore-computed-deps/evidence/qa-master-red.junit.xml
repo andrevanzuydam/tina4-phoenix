@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.380" timestamp="2026-12-07T19:55:34.243687+02:00" hostname="Mac"><properties><property name="version" value="6.0.0.2550" /><property name="architecture" value="Firebird/Darwin/ARM64" /><property name="mode" value="SuperServer" /></properties><testcase classname="tests.bugs.gh_NNNN_restore_computed_deps_test" name="test_1" time="0.961"><properties><property name="id" value="issue-NNNN" /><property name="fbtest" value="None" /><property name="issue" value="https://github.com/FirebirdSQL/firebird/issues/NNNN" /><property name="title" value="After backup/restore, computed fields lose their rows in RDB$DEPENDENCIES" /><property name="description" value="A table has computed fields that use a stored function, a procedure's output column, another&#10;table's column and a sequence. The test backs the database up, restores it, and checks that&#10;RDB$DEPENDENCIES has the same rows for the computed fields before and after. It then drops the&#10;function on the restored database: that must be refused, because a computed field uses it, and&#10;the table must still be readable.&#10;gbak stores RDB$COMPUTED_BLR with a later update, after functions and procedures exist; on the&#10;bug that update didn't collect the dependencies again, so the restored database had none, the&#10;function could be dropped and reading the table failed with &quot;function ... is not defined&quot;." /><property name="notes" value="Confirmed bug on 6.0.0.2550-427c899: no dependency rows for the computed fields after restore,&#10;the drop succeeds and the select fails. Came in with the metacache merge (cbc687dbe7).&#10;Checked on 3.0.14.33856, 4.0.7.3271 and 5.0.4.1812: same rows after restore, drop refused." /></properties><failure message="assert   &#10;  - COMPUTED_FIELD C_FN&#10;  - DEPENDS_ON F_TWICE&#10;  - ON_TYPE 15&#10;  - ON_FIELD &lt;null&gt;&#10;  - COMPUTED_FIELD C_FN&#10;  - DEPENDS_ON TEST&#10;  - ON_TYPE 0&#10;  - ON_FIELD ID&#10;  - COMPUTED_FIELD C_PROC&#10;  - DEPENDS_ON P_CNT&#10;  - ON_TYPE 5&#10;  - ON_FIELD &lt;null&gt;&#10;  - COMPUTED_FIELD C_PROC&#10;  - DEPENDS_ON P_CNT&#10;  - ON_TYPE 5&#10;  - ON_FIELD N&#10;  - COMPUTED_FIELD C_SEQ&#10;  - DEPENDS_ON G_SEQ&#10;  - ON_TYPE 14&#10;  - ON_FIELD &lt;null&gt;&#10;  - COMPUTED_FIELD C_SUB&#10;  - DEPENDS_ON T_REF&#10;  - ON_TYPE 0&#10;  - ON_FIELD &lt;null&gt;&#10;[+4 more lines; full report in element text]">act = &lt;firebird.qa.plugin.Action object at 0x109477050&gt;
+fbk_file = PosixPath('/Users/mac/projects/phoenix-qa-runs/rd-m-red/tmp/test_10/gh_NNNN.fbk')
+fdb_file = PosixPath('/Users/mac/projects/phoenix-qa-runs/rd-m-red/tmp/test_10/gh_NNNN.fdb')
+
+    @pytest.mark.version('&gt;=3.0')
+    def test_1(act: Action, fbk_file: Path, fdb_file: Path):
+        # The source database must have the rows, or the comparison below proves nothing.
+        act.expected_stdout = expected_deps
+        act.isql(switches = ['-q'], input = deps_script, combine_output = True)
+        assert act.clean_stdout == act.clean_expected_stdout
+    
+        act.reset()
+        act.gbak(switches = ['-b', act.db.dsn, str(fbk_file)])
+        act.reset()
+        act.expected_stdout = ''
+        act.gbak(switches = ['-rep', str(fbk_file), act.get_dsn(fdb_file)], combine_output = True)
+        assert act.clean_stdout == act.clean_expected_stdout
+    
+        # The restored database must have the same rows (on the bug it had none).
+        act.reset()
+        act.expected_stdout = expected_deps
+        act.isql(switches = ['-q', act.get_dsn(fdb_file)], connect_db = False, input = deps_script, combine_output = True)
+&gt;       assert act.clean_stdout == act.clean_expected_stdout
+E       assert   
+E         - COMPUTED_FIELD C_FN
+E         - DEPENDS_ON F_TWICE
+E         - ON_TYPE 15
+E         - ON_FIELD &lt;null&gt;
+E         - COMPUTED_FIELD C_FN
+E         - DEPENDS_ON TEST
+E         - ON_TYPE 0
+E         - ON_FIELD ID
+E         - COMPUTED_FIELD C_PROC
+E         - DEPENDS_ON P_CNT
+E         - ON_TYPE 5
+E         - ON_FIELD &lt;null&gt;
+E         - COMPUTED_FIELD C_PROC
+E         - DEPENDS_ON P_CNT
+E         - ON_TYPE 5
+E         - ON_FIELD N
+E         - COMPUTED_FIELD C_SEQ
+E         - DEPENDS_ON G_SEQ
+E         - ON_TYPE 14
+E         - ON_FIELD &lt;null&gt;
+E         - COMPUTED_FIELD C_SUB
+E         - DEPENDS_ON T_REF
+E         - ON_TYPE 0
+E         - ON_FIELD &lt;null&gt;
+E         - COMPUTED_FIELD C_SUB
+E         - DEPENDS_ON T_REF
+E         - ON_TYPE 0
+E         - ON_FIELD V
+
+tests/bugs/gh_NNNN_restore_computed_deps_test.py:138: AssertionError</failure></testcase></testsuite></testsuites>

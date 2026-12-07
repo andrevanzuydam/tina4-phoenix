@@ -1,0 +1,91 @@
+ISQL Version: LI-V3.0.14.33856 Firebird 3.0
+--- source:
+
+COMPUTED_FIELD                  C_FN
+DEPENDS_ON                      F_TWICE
+ON_TYPE                         15
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_FN
+DEPENDS_ON                      TEST
+ON_TYPE                         0
+ON_FIELD                        ID
+
+COMPUTED_FIELD                  C_PROC
+DEPENDS_ON                      P_CNT
+ON_TYPE                         5
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_PROC
+DEPENDS_ON                      P_CNT
+ON_TYPE                         5
+ON_FIELD                        N
+
+COMPUTED_FIELD                  C_SEQ
+DEPENDS_ON                      G_SEQ
+ON_TYPE                         14
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB
+DEPENDS_ON                      T_REF
+ON_TYPE                         0
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB
+DEPENDS_ON                      T_REF
+ON_TYPE                         0
+ON_FIELD                        V
+
+
+backup exit 0
+restore exit 0
+--- restored:
+
+COMPUTED_FIELD                  C_FN
+DEPENDS_ON                      F_TWICE
+ON_TYPE                         15
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_FN
+DEPENDS_ON                      TEST
+ON_TYPE                         0
+ON_FIELD                        ID
+
+COMPUTED_FIELD                  C_PROC
+DEPENDS_ON                      P_CNT
+ON_TYPE                         5
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_PROC
+DEPENDS_ON                      P_CNT
+ON_TYPE                         5
+ON_FIELD                        N
+
+COMPUTED_FIELD                  C_SEQ
+DEPENDS_ON                      G_SEQ
+ON_TYPE                         14
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB
+DEPENDS_ON                      T_REF
+ON_TYPE                         0
+ON_FIELD                        <null>
+
+COMPUTED_FIELD                  C_SUB
+DEPENDS_ON                      T_REF
+ON_TYPE                         0
+ON_FIELD                        V
+
+
+--- drop on restored:
+Statement failed, SQLSTATE = 38000
+unsuccessful metadata update
+-cannot delete
+-Function F_TWICE
+-there are 1 dependencies
+After line 0 in file /s/drop.sql
+
+ID                              1
+C_FN                            2
+
+
