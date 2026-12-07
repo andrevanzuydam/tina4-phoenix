@@ -1,0 +1,10 @@
+set list on;
+select * from t_mix order by id;
+select * from v_mix order by id;
+select * from t_dom;
+set plan on;
+select id from t_mix where c_up = 'CD';
+set plan off;
+select r.rdb$field_name, r.rdb$update_flag from rdb$relation_fields r where r.rdb$relation_name = 'T_MIX' order by r.rdb$field_position;
+select rdb$relation_name, max(f.rdb$format) fmt from rdb$formats f join rdb$relations r on r.rdb$relation_id = f.rdb$relation_id where r.rdb$relation_name in ('T_MIX','T_DOM','BIGT') group by 1;
+select rdb$dependent_name, rdb$depended_on_name, rdb$field_name, rdb$dependent_type from rdb$dependencies where rdb$dependent_name starting 'RDB$' order by 1,2,3;
