@@ -124,8 +124,12 @@ There's a fix for this in #9265, already approved: it adds the missing `id_packa
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/5558#issuecomment-7487939687)
+
 ## #6843
 
 #6844 fixes this and has been open since 2021. I'd tried a smaller fix on my fork and dropped it for #6844: mine stopped the crash, but left the garbage collector's external engine context open, which #6844 closes. The open point in its review is the error a UDR should get when it runs without an attachment, rather than a null.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/6843#issuecomment-7487940452)
