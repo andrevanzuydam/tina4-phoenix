@@ -320,11 +320,13 @@ Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/9416#issuecomment-7491439231)
 
-## #9414 (correction to our own issue - draft)
+## #9414 (correction to our own issue)
 
 A correction to what I wrote above about #8714: I said its script passes on 6.0 only because this check is skipped. That overstates it. The script does lean on this bug, but #8714's symptom - the table that can't be dropped after a failed RECREATE - is gone on master for another reason too: with a foreign key that does fail the type check (master table committed first), master still drops and recreates cleanly. So the two are related only through #8714's own script.
 
 Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/9414#issuecomment-7497188897)
 
 ## #5140, #3440, #6384 (fixed - PR #9418)
 
