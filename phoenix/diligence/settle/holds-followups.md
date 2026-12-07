@@ -1,6 +1,6 @@
 # Follow-ups for the close-outs that held (drafts, not posted)
 
-16 issues: the 17 HOLDS / HOLDS-NEEDS-TEST verdicts in `closeout-audit/ledger.tsv`, without #3879 (done). Drafted 2026-12-07 in the shape from testing-method.md "One shape for every claim on an issue", modelled on our last comment on #3879. Nothing here has been posted.
+16 issues: the 17 HOLDS / HOLDS-NEEDS-TEST verdicts in `closeout-audit/ledger.tsv`, without #3879 (done). Drafted 2026-12-07 in the shape from testing-method.md "One shape for every claim on an issue", modelled on our last comment on #3879. Nothing here has been posted. Updated 2026-12-07: the nine new tests are linked to their firebird-qa PRs (#48-#56); #582 redrafted (EXECUTE STATEMENT still fails); no "I can write one" offers left.
 
 **A trap in the release check.** `git tag --contains <hash> | sort -V | head -1` gives the wrong answer for anything before about 2016. The tags from the svn conversion (R1_5_*, R2_0_*, R2_1_*, R2_5_0 to R2_5_5, T2_5_*) have trunk commits as parents, so they "contain" 3.0 work: R2_5_5 contains `f7257bfa1a` "Fixed CORE-4990: Database is not decrypted completely", and R2_0_7 contains `9b8171d5c1`, the 2010 3.0 refactor. Their trees are right (no `src/yvalve`), only their parents are wrong. So for every commit I checked which upstream release branch holds it (`git branch -r --contains`), skipped those tags in the `sort -V` list, and confirmed any 2.x release by grepping the fix's code in the tag's tree (`git cat-file -p <tag>^{commit}:<file> | grep`). That's how the audit's "#4719 in 2.5.5" turned out wrong: 2.5.9 still has both misspellings.
 
@@ -15,7 +15,7 @@ To complete the record for this one:
 - **Fixed by:** `94e9cc985f` "Fixed CORE-4774 - Table aliasing is unnecessary required when doing UPDATE ... RETURNING RDB$ pseudo-columns". It's in DSQL compilation, so it covers PSQL bodies too.
 - **First released in:** 3.0.0.
 - **Measured:** the procedure from the report compiles and returns ID 1, NEW_Z 15 and an 8-byte DB_KEY on master (6.0.0.2550), isql, embedded. I didn't run a build from before the fix.
-- **Test:** `bugs/core_4774_test.py` covers the DSQL form. There's no test for the PSQL `returning ... into` form; I can write one.
+- **Test:** `bugs/core_4774_test.py` covers the DSQL form. There's no test for the PSQL `returning ... into` form yet.
 - **Duplicate of:** #5073 (same reporter, same error, DSQL instead of PSQL).
 
 Prepared with help from Claude (AI); I reviewed it.
@@ -43,7 +43,7 @@ To complete the record for this one:
 - **Fixed by:** `bf77761d84`, the refactor of COALESCE, DECODE and simple CASE onto new BLR verbs. With `blr_decode` the CASE operand is evaluated once instead of being copied into every WHEN branch, which is what blew the request up level by level.
 - **First released in:** 3.0.0.
 - **Measured:** the report's chain (simple CASE, eight levels) creates, inserts and selects with no error on 5.0.4 and on master (6.0.0.2550), isql. One thing my first comment left out: the same chain written as a searched CASE (`case when vc1 = 1 then 1 ...`, six levels) still gives "request size limit exceeded" on master. dimitr called that cost a misuse rather than a bug, so I'm only saying the simple CASE form is fixed.
-- **Test:** there's no test; I can write one.
+- **Test:** `core_2855_test.py`, now in [firebird-qa#48](https://github.com/FirebirdSQL/firebird-qa/pull/48).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -56,7 +56,7 @@ To complete the record for this one:
 - **Fixed by:** `828c4017be` "Refactored searched CASE", which turned searched CASE into a chain of `ValueIfNode`s; `ValueIfNode::setParameterType` (from `9b8171d5c1`) passes the SET target's type down to both THEN and ELSE.
 - **First released in:** 3.0.0.
 - **Measured:** on master (6.0.0.2548) `update t set b = case when id in (1, 2) then ? else ? end` prepares through the Python driver and both parameters are described as BLOB. A correction to my first comment: that run used the embedded engine, not SuperServer. I didn't run a 2.5 build.
-- **Test:** there's no test; I can write one. (`core_2251_test.py` is a different issue, #2677.)
+- **Test:** `core_1821_test.py`, now in [firebird-qa#49](https://github.com/FirebirdSQL/firebird-qa/pull/49).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -110,7 +110,7 @@ To complete the record for this one:
 - **Fixed by:** `07c631f366` "Fixed CORE-3461: DDL operations fail after backup/restore", backported to 2.5 as `843dfc2c49`. After a restore, gbak sets `RDB$FIELD_NAME` and the other system generators from the highest existing `RDB$n` name, so a new implicit domain can't take a dropped one's name.
 - **First released in:** 2.5.1.
 - **Measured:** on master, isql and `gbak -b` / `gbak -c`, then `alter table t drop col1, add col2 integer` on the restored database: no error, the generator is at 4 and COL2 gets `RDB$5`. I don't have a build from before 2.5.1 to show it failing.
-- **Test:** there's no test for this statement (`core_3461_test.py` covers other DDL after a restore); I can write one.
+- **Test:** `core_0429_test.py`, now in [firebird-qa#50](https://github.com/FirebirdSQL/firebird-qa/pull/50).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -123,7 +123,7 @@ To complete the record for this one:
 - **Fixed by:** `cbc687dbe7` "Merge branch 'metacache'". Up to 5.x the DSQL metadata cache kept the old field lengths after ALTER DOMAIN; the merge brought in a per-transaction relation cache (`tra_cache_rels`, from `7bd84343cc`) that's cleared when the metadata version moves. I found this by reading the code, not by bisecting.
 - **First released in:** not in a release yet; it's on master for 6.0. There's no 5.x backport.
 - **Measured:** the script from the report, verbatim in one isql session: fails on 5.0.4 (at the `insert ... 'abc'`, "string right truncation, expected length 2, actual 3") and works on master (6.0.0.2550), all three rows returned. My first comment should have said that 5.0.4 still fails, so it's for you whether to close this or keep it open for 5.x.
-- **Test:** there's no test; I can write one (`>=6.0`).
+- **Test:** `core_0467_test.py`, now in [firebird-qa#51](https://github.com/FirebirdSQL/firebird-qa/pull/51).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -131,15 +131,15 @@ checked: `git show --stat cbc687dbe7` (merge, 252 files); `git merge-base --is-a
 
 ## #582 (follow-up)
 
-> **Orchestrator note (2026-12-07), before posting:** the test work (settle/tests-t2.md) measured that `execute statement ('... where name = ?') ('a_bigger_name')` still fails on master with "expected length 10, actual 13" - #8145 fixed client-sent parameters only. This follow-up must say it's fixed for parameters a client sends at their own length, not for the engine's EXECUTE STATEMENT path, and point to the #1361 question (same root, CORE-251). Redraft before posting.
 
-To complete the record for this one:
+To complete the record - it's fixed for parameters a client sends, not yet for EXECUTE STATEMENT:
 
 - **Fixed by:** `11d5d59243` "Fix for #8082 by making engine to use user buffers directly (#8145)". It removed `mapInOut()`, which copied each parameter into the server's own VARCHAR(10) descriptor and raised the truncation; the message format now comes from the client's metadata.
 - **First released in:** not in a release yet; it's on master for 6.0.
 - **Measured:** firebird-driver, a 13-character parameter sent as a 13-character VARCHAR against a `varchar(10)` column with `=`, `LIKE` and `CONTAINING`: 5.0.4 gives -303 string truncation, master (6.0.0.2550) returns 0 rows. Same driver both times, so it isn't hiding anything. My first comment should have said 5.0.4 still fails. A client that keeps the described VARCHAR(10) still can't send 13 bytes; `CAST(? AS VARCHAR(n))` stays the workaround there.
-- **Test:** there's no test; I can write one (`>=6.0`).
-- **Related:** #8082.
+- **Test:** `core_0251_test.py`, now in [firebird-qa#52](https://github.com/FirebirdSQL/firebird-qa/pull/52).
+- **Not fixed:** the same comparison through PSQL `execute statement ('... where name = ?') ('a_bigger_name')` still fails on master with "expected length 10, actual 13" - the engine's own path still uses the described VARCHAR(10). That's the CORE-251 root, which I've asked about on #1361.
+- **Related:** #8082, #1361.
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -152,7 +152,7 @@ To complete the record for this one:
 - **Fixed by:** `f9b7195280` "Fixed CORE-1083 - engine silently ignored attempt to revoke privilege". It added the "is not grantor" error to revoke, which also handles roles.
 - **First released in:** 2.1.0.
 - **Measured:** isql, embedded, the report's setup: as U1 (role_2 without ADMIN OPTION) `revoke role_2 from u2` fails with "is not grantor" and the role stays granted, on 5.0.4 and on master (6.0.0.2550). The error says "not grantor" rather than "no admin option". I don't have a 2.0 build to show it failing.
-- **Test:** there's no test for role revokes (`core_1083_test.py` covers table privileges); I can write one.
+- **Test:** `core_0882_test.py`, now in [firebird-qa#53](https://github.com/FirebirdSQL/firebird-qa/pull/53).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -192,7 +192,7 @@ To complete the record for this one:
 - **Fixed by:** two commits. `3b8491a0bf` "Reject zero length identifiers in the scanner" stops `drop table ""` in the lexer. `cea9f33e96` "Feature #1113 - Add support for SQL Schemas" quotes the name in "Table ... does not exist", which is the other half of the report.
 - **First released in:** 3.0.0 for the empty name; the quoting isn't in a release yet (master, for 6.0).
 - **Measured:** isql. `drop table ""` gives "Zero length identifiers are not allowed" on 3.0.14 through master. `drop table "oli vier"` still says `Table oli vier does not exist` on 5.0.4; master says `Table "PUBLIC"."oli vier" does not exist`, and `"o""malley"` comes back doubled. A correction to my first comment: the empty-name part isn't new on master, it's been that way since 3.0.0, and the quoting part, which I didn't mention, is 6.0 only.
-- **Test:** there's no test; I can write one.
+- **Test:** `core_1858_test.py`, now in [firebird-qa#54](https://github.com/FirebirdSQL/firebird-qa/pull/54).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -205,7 +205,7 @@ To complete the record for this one:
 - **Fixed by:** `44cf5c717b` "Fixed CORE-5089 - Metadata extration (ISQL -X): ...". It added `listRelationComputed`: `CREATE TABLE` gets `COMPUTED BY (NULL)`, and a later "Computed fields" section sets the real expression with `ALTER TABLE` once every table exists.
 - **First released in:** 3.0.0.
 - **Measured:** on master, `isql -x` of two tables where ORDERS has a computed column reading ORDER_ITEMS (ORDERS extracted first): the script replays into a fresh database and the column evaluates. I haven't run a build from before 3.0.
-- **Test:** there's no test; I can write one.
+- **Test:** `core_2035_test.py`, now in [firebird-qa#55](https://github.com/FirebirdSQL/firebird-qa/pull/55).
 
 Prepared with help from Claude (AI); I reviewed it.
 
@@ -218,7 +218,7 @@ To complete the record for this one:
 - **Fixed by:** `1a9830ebd6` "Do not let SYSDBA modify structure of system tables". The ALTER on a system table is refused before the foreign key code runs, so the assert and the wrong error can't be reached.
 - **First released in:** 3.0.0.
 - **Measured:** isql as SYSDBA, the report's two statements: 3.0.14, 4.0.7 and 5.0.4 give `no permission for ALTER access to TABLE MON$STATEMENTS`, and master (6.0.0.2550) gives `Cannot CREATE/ALTER/DROP TABLE in SYSTEM schema`. A correction to my first comment: I put it down to the SYSTEM schema, but that's only the 6.0 wording; the refusal has been there since 3.0.0. Release builds only, which is enough here because the refusal comes first.
-- **Test:** there's no test; I can write one.
+- **Test:** `core_2574_test.py`, now in [firebird-qa#56](https://github.com/FirebirdSQL/firebird-qa/pull/56).
 
 Prepared with help from Claude (AI); I reviewed it.
 
