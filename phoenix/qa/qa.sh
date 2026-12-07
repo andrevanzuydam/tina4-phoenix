@@ -4,7 +4,11 @@
 #
 #   phoenix/qa/qa.sh setup <engine root> <port>    configure the tree as a QA server
 #   phoenix/qa/qa.sh start <engine root>           start its server
-#   phoenix/qa/qa.sh stop  <engine root>           stop it
+#   phoenix/qa/qa.sh stop  <engine root>           stop it, forcing it after 10 s, and end the
+#                                                  engine's leftover client processes
+#   phoenix/qa/qa.sh sweep [hours]                 end anything run from an engine under
+#                                                  ~/projects/phoenix-engines older than <hours>
+#                                                  (default 3): hung servers and orphaned clients
 #   phoenix/qa/qa.sh run   <engine root> <label> [pytest args...]
 #                                                  full suite (or the tests you name), in the
 #                                                  foreground - run it under nohup and tail the log
@@ -19,6 +23,20 @@ VENV="$RUNS/venv"
 unset FIREBIRD_BOOT_BUILD FIREBIRD_LOCK FIREBIRD_MSG FIREBIRD_TMP
 
 root() { cd "${1:?engine root}" && pwd; }
+ENGINES="${ENGINES:-$HOME/projects/phoenix-engines}"
+# pids of processes started from <dir>/bin/ (optionally only those named <comm>)
+pids_from() { ps -Ao pid=,command= | awk -v d="$1/bin/" 'index($2, d) == 1 { print $1 }'; }
+end_pids() {
+  [[ -z "$*" ]] && return 0
+  kill "$@" 2>/dev/null || true
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    local alive=""
+    for p in "$@"; do kill -0 "$p" 2>/dev/null && alive="$alive $p"; done
+    [[ -z "$alive" ]] && return 0
+    sleep 1
+  done
+  kill -KILL $alive 2>/dev/null || true
+}
 port_of() { sed -n 's/^RemoteServicePort = //p' "$1/firebird.conf"; }
 
 case "${1:-}" in
@@ -77,8 +95,28 @@ EOF
 
   stop)
     R=$(root "${2:-}")
-    [[ -f "$R/firebird.pid" ]] && { kill "$(cat "$R/firebird.pid")" 2>/dev/null || true; rm -f "$R/firebird.pid"; }
+    # The server first (a hung one ignores TERM, so end_pids forces it), then any client
+    # a test left behind - hung fbsvcmgr/isql processes have spun at 100% CPU for a day.
+    PIDS=$(pids_from "$R")
+    [[ -f "$R/firebird.pid" ]] && PIDS="$PIDS $(cat "$R/firebird.pid")"
+    end_pids $(echo $PIDS | tr ' ' '\n' | sort -u)
+    rm -f "$R/firebird.pid"
     echo stopped
+    ;;
+
+  sweep)
+    H="${2:-3}"
+    # etime is [[dd-]hh:]mm:ss
+    OLD=$(ps -Ao pid=,etime=,command= | awk -v d="$ENGINES/" -v h="$H" '
+      index($3, d) == 1 {
+        n = split($2, a, /[-:]/); s = 0
+        if (n == 4) s = a[1]*86400 + a[2]*3600 + a[3]*60 + a[4]
+        else if (n == 3) s = a[1]*3600 + a[2]*60 + a[3]
+        else s = a[1]*60 + a[2]
+        if (s > h*3600) print $1 }')
+    [[ -n "$OLD" ]] && ps -o pid=,etime=,command= -p $(echo $OLD | tr ' ' ',') | cut -c1-120
+    end_pids $OLD
+    echo "swept $(echo $OLD | wc -w | tr -d ' ') process(es) older than ${H}h"
     ;;
 
   run)
@@ -124,7 +162,11 @@ EOF
       `# Hangs on this Mac with master 182205ff3e too (remote profiler session, gh_8176,` \
       `# 2026-12-04) - left out unless QA_WITH_GH_8176=1; fixed on fix/remote-profiler-hang.` \
       ${HANG_IGNORES[@]+"${HANG_IGNORES[@]}"} \
-      "${@:-tests/}"
+      "${@:-tests/}" || RC=$?
+    # Clients a test left behind (not the server, which the caller stops)
+    LEFT=$(pids_from "$R" | while read -r p; do [[ "$(ps -o comm= -p "$p")" == */firebird ]] || echo "$p"; done)
+    [[ -n "$LEFT" ]] && { echo "== ending $(echo $LEFT | wc -w | tr -d ' ') leftover client(s)"; end_pids $LEFT; }
+    exit "${RC:-0}"
     ;;
 
   *) sed -n '2,13p' "$0"; exit 2 ;;
