@@ -175,3 +175,18 @@ Either way I'd add a firebird-qa test of the reporter's EXECUTE STATEMENT case, 
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7488897391)
+
+# Follow-ups in the standard shape
+
+Every claim on an issue: verdict, fixed by, first released in, measured, test, duplicates (firebird-phoenix `references/testing-method.md`, "One shape for every claim on an issue"). These complete earlier comments that said "fixed" without the rest.
+
+## #3879 (follow-up after the close)
+
+To complete the record for this one:
+
+- **Fixed by:** `28e18749ff`, the reimplementation of SIMILAR TO on re2.
+- **First released in:** 4.0.0 (the label says 6.0 Alpha 1).
+- **Measured:** on 3.0.14 `'abc' similar to 'a%?'` still matches while `'a%*'`, `'a%+'` and `'a%{1,2}'` are refused; on 4.0.7, 5.0.4 and master (6.0.0.2550) all four are refused with "Invalid SIMILAR TO pattern". Isql, official Docker images for the releases.
+- **Test:** there was none, so I've written `core_3522_test.py` - [branch on my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-3522-test/tests/bugs/core_3522_test.py). It passes on master through firebird-qa; I can open it as a PR if you'd like it.
+
+Prepared with help from Claude (AI); I reviewed it.
