@@ -109,7 +109,12 @@ First run, 2026-12-07 - **not a pass yet**, to be repeated before Andre's review
 | `ParallelWorkers = 1` (QA default) | 80 failed of 3,232 | 82 failed | `core_5995`, `gh_8219` - to rerun alone on both (`gh_8219` was timing noise on earlier fixes) |
 | `ParallelWorkers = 4` | **incomplete**: hung on `gh_7304` (a parallel-workers test) and was stopped by the stall guard after 1,570 tests | 79 failed, complete; `gh_7304` failed, didn't hang | can't compare until master completes |
 
-Next: rerun master with 4 workers (alone, `gh_7304` first, to see whether master hangs there every time), then rerun the two default-config tests alone on both builds.
+Checked the same day, each test alone on a freshly started server:
+- `core_5995` and `gh_8219` **pass on master and on the fix**. `core_5995` had counted 4 trace sessions instead of its own 2 because earlier tests left traces open on that server; `gh_8219` is a CPU timing ratio (0.346 against a 0.33 limit) taken while two suites shared the machine.
+- `gh_7304` **fails the same way on master and on the fix** with 4 workers: the trace shows the sweep's workers starting transactions but never attaching, which the test expects to see. It isn't the fix.
+- Master's "hang" wasn't the code: that server had been refusing logins ("Authentication error") since 05:36 and ignored a normal stop, so every later test waited on it. It was force-stopped and restarted.
+
+Still to do: a clean full run of master with 4 workers, so the 4-worker comparison is complete.
 
 ## The PR text
 
