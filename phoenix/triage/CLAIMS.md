@@ -159,3 +159,5 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361
 I retested with isql only, so no driver is involved, on 3.0.14, 4.0.7, 5.0.4 and master (6.0.0.2550), with a WIN1252 database as in the report. On every version `set sqlda_display on` describes the pattern parameter of LIKE, SIMILAR TO, STARTING WITH and CONTAINING as `VARCHAR(10)`, the column's length, and the reporter's case fails inside the engine: `execute statement ('select count(*) from t where field1 like ?') ('%abc%xxxxxxxxxxx')` gives "string right truncation, expected length 10, actual 16". So it's still there, as you suspected. Script and output: [phoenix/triage/issues/1361](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/issues/1361).
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7488763323)
