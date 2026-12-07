@@ -1,5 +1,7 @@
 # Preparer brief - upstream gate, fix and prove one change
 
+**Testing method (read before writing or judging any test):** /Users/mac/.claude/skills/firebird-phoenix/references/testing-method.md - isql by default; `set sqlda_display on` + `set planonly on` for how parameters are described; PSQL `execute statement`/`execute block` for parameters in the engine; the Python driver never for parameter bugs (it types parameters from the value); match the reporter's tool, charset, dialect and server mode; released versions with phoenix/qa/old-red.sh.
+
 You take one fix through the gate after an independent review: apply the review's findings, prove the change on today's base, measure it, and write its review pack. Follow /Users/mac/.claude/skills/firebird-phoenix/SKILL.md and its references/review.md, coding-style.md, testing.md and quirks.md.
 
 **Rules that never bend:**
