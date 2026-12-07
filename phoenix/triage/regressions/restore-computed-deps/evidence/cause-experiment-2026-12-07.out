@@ -1,0 +1,19 @@
+== 18:00:58 building exp-base
+== exp-base: 33-row check
+backup exit 0
+restore exit 0
+rows before: 33  after: 21
+--- drop on source:
+-cannot delete
+--- drop on restored:
+-function "PUBLIC"."F_TWICE" is not defined
+== 18:03:18 building exp-patch
+== exp-patch: 33-row check
+backup exit 0
+restore exit 0
+rows before: 33  after: 33
+--- drop on source:
+-cannot delete
+--- drop on restored:
+-cannot delete
+== done

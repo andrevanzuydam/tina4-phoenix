@@ -24,3 +24,14 @@ gbak fills RDB$COMPUTED_BLR with a late UPDATE (`update_global_field()`, src/bur
 **Fix:** not attempted - it's AlexPeshkoff's metacache code (his `880e1abb3d`, 2026-11-18, "Fixed regression when check dependencies of computed fields", is next to it). The theory for the smallest fix is in the needs check, section 4; it's untested.
 
 **Watch:** our own #3540 fix (`core_3165_test`, gbak stores a placeholder computed BLR in the first phase of the restore) touches the same restore path. If that fix lands first, rerun this test on it - the placeholder would be scanned at creation and the real BLR still comes by the late UPDATE.
+
+## Cause - proven by experiment (2026-12-07)
+
+master `427c899009` built twice on Linux (Docker), unchanged and with one line added in `VIO_modify`, `case rel_fields`, right after `rel->removeDependsFrom(fldName);`: `rel->rel_flags |= REL_get_dependencies;` ([evidence/cause-experiment.diff](evidence/cause-experiment.diff)). Same 33-row script:
+
+| build | rows before / after restore | drop the function on the restored db |
+|---|---|---|
+| unchanged | 33 / 21 | succeeds, then "function F_TWICE is not defined" |
+| with the line | 33 / 33 | refused: "cannot delete" |
+
+So the missing rescan request is the cause. The line is an experiment, not a proposed fix - whether the flag belongs on that object, and whether the old rows need removing too (dfw.epp's commented-out `removeDepends()`), is the metadata cache author's call.

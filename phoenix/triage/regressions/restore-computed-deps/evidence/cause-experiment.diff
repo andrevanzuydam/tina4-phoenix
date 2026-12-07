@@ -1,0 +1,10 @@
+--- /Users/mac/projects/phoenix-linux/exp-base/src/jrd/vio.cpp	2026-12-07 15:14:05
++++ /Users/mac/projects/phoenix-linux/exp-patch/src/jrd/vio.cpp	2026-12-07 20:00:58
+@@ -3642,6 +3642,7 @@
+ 						MOV_get_metaname(tdbb, &desc1, fldName.object);
+ 						MOV_get_metaname(tdbb, &schemaDesc, fldName.schema);
+ 						rel->removeDependsFrom(fldName);
++						rel->rel_flags |= REL_get_dependencies;	// EXPERIMENT #9416: rescan dependencies
+ 					}
+ 				}
+ 
