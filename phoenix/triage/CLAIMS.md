@@ -161,3 +161,15 @@ I retested with isql only, so no driver is involved, on 3.0.14, 4.0.7, 5.0.4 and
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7488763323)
+
+## #1361 (question to the developers - how do you want it fixed?)
+
+Since it's still there, I'd like to fix it, and I can go either way - which would you prefer?
+
+1. **EXECUTE STATEMENT sizes the parameter to the value.** `Statement::doSetInParams` (ExtDS.cpp) moves each value into the input message as described, so a longer pattern is truncated. The engine already takes a longer parameter from a client that builds its own message - I checked that through the C API on master - so EXECUTE STATEMENT could size a text parameter to its actual value instead. The description stays as it is and nothing changes for clients. That's the direction Adriano suggested in 2011.
+2. **Describe the pattern parameter longer.** LIKE, SIMILAR TO, STARTING WITH and CONTAINING currently take the column's length (`PASS1_set_parameter_type` in `ComparativeBoolNode::dsqlPass`). Vlad suggested VARCHAR(255), Mark the standard's maximum; Dmitry's concerns about the 64K message and 16-bit lengths would still apply.
+3. **Both** - 1 for the engine's own path, and a fixed, modest length like 255 for clients.
+
+Either way I'd add a firebird-qa test of the reporter's EXECUTE STATEMENT case, using `set sqlda_display` so it pins the described length too.
+
+Prepared with help from Claude (AI); I reviewed it.
