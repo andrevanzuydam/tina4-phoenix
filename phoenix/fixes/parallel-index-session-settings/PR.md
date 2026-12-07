@@ -13,7 +13,7 @@ The extra workers of a parallel index build take attachments from `WorkerAttachm
 
 [Test on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/parallel-index-session-settings), embedded: a session at `+12:00` and DECFLOAT `DOWN` builds `cast(z as timestamp)`, `cast(d as integer)` and a partial `where cast(d as integer) = 2` over 30,000 rows on 3 pointer pages. On master with 4 workers each index finds 11,424 rows against 30,000 natural; with 1 worker all are found. With the change all three find 30,000 with 4 and 8 workers. A second session on default settings then builds another index with the same workers and still matches the natural scan.
 
-firebird-qa: QA_SUBSET. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+firebird-qa: the expression index and parallel subset (202 tests) matches master - 11 fail on both, none only here. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
