@@ -144,8 +144,12 @@ You're right, and thanks for checking it. The report's row happened to come out 
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7488332073)
+
 ## #1361 (reply to aafemt)
 
 Thanks - you're right. My script went through the Python driver, which sends each parameter as its own value's type, so it never sent the longer-than-the-column parameter this report describes. I'll retest with the parameter typed as the column and report what that shows, without suggesting a close unless I can point at the commit that fixed it.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1361#issuecomment-7488332710)
