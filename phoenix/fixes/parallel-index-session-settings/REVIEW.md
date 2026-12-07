@@ -1,22 +1,22 @@
 # #9280 - review pack for Andre (first upstream contribution under the gate)
 
-**Parked 2026-12-07** until the metrics client with C/C++ support is merged and released; the metrics section is then rerun with it. Nothing here is posted. Read the code, the PR text and the proof; nothing goes upstream until you say so.
+**In review with Andre** (unparked 2026-12-07, metrics rerun with the new client build). Nothing here is posted. Read the code, the PR text and the proof; nothing goes upstream until you say so.
 
 ## Why this one
 
 - **Wrong results, silently.** With `ParallelWorkers` above 1, an expression or partial index built by a session with a non-default time zone or DECFLOAT rounding misses rows: 11,424 of 30,000 in our test, on master, with 4 or 8 workers.
 - **Released versions too.** The same parallel index code is in `v5.0-release` (read in source, not run).
-- **Nobody's on it.** No upstream PR, open or closed, and no maintainer comment on the issue (checked 2026-12-07).
-- **Small.** One file, 11 lines added and 1 changed, using the file's own helper.
+- **Nobody's on it.** No upstream PR, open or closed, and no maintainer comment on the issue (checked again 2026-12-07 afternoon; upstream hasn't touched `idx.cpp` since our base).
+- **Small.** One file, 12 lines added and 1 changed, using the file's own helper.
 - Shortlisted and set aside: #9222 (mariuz already has the better fix in review as #9223), #739 (bigger, touches the stack check on every evaluation - a design conversation), #9101 (wrong blob data, but a 6.0-only path).
 
 ## The code
 
-Branch `fix/parallel-index-session-settings`, net diff against master `36fcb9c344`:
+Branch `fix/parallel-index-session-settings`, net diff against master `36fcb9c344` (three commits, upstream squashes them; still merges clean on today's `upstream/master`):
 
 ```diff
 diff --git a/src/jrd/idx.cpp b/src/jrd/idx.cpp
-index d7445a48cd..3ec82651dc 100644
+index d7445a48cd..81dc43a0d2 100644
 --- a/src/jrd/idx.cpp
 +++ b/src/jrd/idx.cpp
 @@ -449,7 +449,9 @@ public:
@@ -30,16 +30,17 @@ index d7445a48cd..3ec82651dc 100644
  	{
  		Attachment* att = tdbb->getAttachment();
  
-@@ -683,6 +685,8 @@ private:
+@@ -683,6 +685,9 @@ private:
  	volatile bool m_stop;
  	ULONG m_countPP;
  	ULONG m_nextPP;
-+	const USHORT m_timeZone;			// creator's session settings, for the workers
++	// The creator's session settings, which the workers build their keys with
++	const USHORT m_timeZone;
 +	const DecimalStatus m_decStatus;
  };
  
  bool IndexCreateTask::handler(WorkItem& _item)
-@@ -704,6 +708,12 @@ bool IndexCreateTask::handler(WorkItem& _item)
+@@ -704,6 +709,12 @@ bool IndexCreateTask::handler(WorkItem& _item)
  
  	Database* dbb = tdbb->getDatabase();
  	Attachment* attachment = tdbb->getAttachment();
@@ -82,20 +83,21 @@ Checked against the core team's style, read from about 630 of their review comme
 
 ## Code metrics and Carbonah, before and after
 
-Both tools learned C and C++ for this today: the metrics engine on [tina4stack PR #174](https://github.com/tina4stack/tina4/pull/174) (Firebird `src` parses with 3.77% of lines damaged, idx.cpp 0.08%), Carbonah on its branch `feat/c-cpp-lint-rules`.
+Measured 2026-12-07 with the metrics client built from tina4stack PR #176 (C/C++ support from #175 plus the engine-review fixes, CI green, not merged yet) and Carbonah built from `feat/c-cpp-lint-rules` (`d3fe503`). Both tools learned C and C++ for this; Firebird `src` parses with 3.77% of lines damaged, idx.cpp 0.08%.
 
 | `src/jrd/idx.cpp` | master `36fcb9c344` | fix `95fb81da24` |
 |---|---|---|
-| Lines of code | 1,645 | 1,651 |
+| Lines of code | 1,649 | 1,655 |
 | Functions | 57 | 57 |
-| Average complexity | 6.7 | 6.7 |
-| `IndexCreateTask::handler` complexity / lines | 61 / 243 | 61 / 245 |
+| Total / average complexity | 382 / 6.7 | 382 / 6.7 |
+| `IndexCreateTask::handler` complexity / lines | 61 / 244 | 61 / 246 |
 | `IndexCreateTask::IndexCreateTask` complexity / lines | 15 / 38 | 15 / 40 |
 | Halstead volume | 55,352.80 | 55,718.23 |
 | Maintainability index | 0.0 | 0.0 |
+| Offenders | 20 (3 error, 17 warn) | the same 20 - only line numbers and the file's line count move |
 | Carbonah lint findings | 0 | 0 |
 
-The fix adds no branches, so complexity doesn't move; only the lines and volume of the two touched functions grow. The maintainability index is the formula's floor for a file this size, before and after. `handler` was already the file's most complex function (61) - we added 6 lines to it and no paths.
+The fix adds no branches: complexity doesn't move anywhere in the file, and no offender is new. The maintainability index is the formula's floor for a file this size, before and after. `handler` was already the file's most complex function; we add two lines to it and no paths.
 
 ## Proof
 
@@ -121,7 +123,7 @@ Still to do: a clean full run of master with 4 workers, so the 4-worker comparis
 # Pull request draft - not posted
 
 **Title:** Fix #9280 - Parallel index creation with non-default session settings causes wrong SELECT, UPDATE and DELETE results
-**From:** `andrevanzuydam/tina4-phoenix:fix/parallel-index-session-settings` (`5a36a91337`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/parallel-index-session-settings` (`95fb81da24`) **into** `FirebirdSQL/firebird:master`
 
 ---
 
@@ -148,11 +150,11 @@ With `ParallelWorkers` above 1, an expression or partial index built by a sessio
 | 8 workers | each index finds 11,424 of 30,000 | 30,000 |
 | Default session building the same indices with 4 workers, after the run above | matches | matches |
 
-The test is 9/15 on master at `36fcb9c344` and 15/15 with the change.
+The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
 
 firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: QA_RESULT
 
-The parallel index code is the same in v5.0-release (read in source), so 5.0 should have the same bug; I haven't run it there.
+The parallel index code is the same in `v5.0-release` and the patch applies there as is (read in source), so 5.0 should have the same bug. I haven't built or run 5.0; I'm happy to send the backport as its own PR.
 
 Not covered: this makes a parallel build give the same keys as a serial one. An index expression that depends on the session is still evaluated in whichever session touches the row later - user DML and garbage collection in their own settings, sweep workers in their pooled defaults (read in source, `vio.cpp`). That's a wider design question, and I've left it alone here.
 
