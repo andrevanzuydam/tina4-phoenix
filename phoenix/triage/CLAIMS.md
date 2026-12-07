@@ -317,3 +317,5 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1213
 I've confirmed the cause by experiment. Master at 427c899009, built twice: unchanged, the restore keeps 21 of the 33 dependency rows in my script and the function can be dropped; with one line added in `VIO_modify`, `case rel_fields`, after `rel->removeDependsFrom(fldName);` - `rel->rel_flags |= REL_get_dependencies;` - it keeps all 33 and the drop is refused. I'm not proposing that line as the fix: whether the flag belongs there, and whether the old rows need removing too (the commented-out `removeDepends()` in `commit_relation`), is your call in the new cache.
 
 Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/9416#issuecomment-7491439231)
