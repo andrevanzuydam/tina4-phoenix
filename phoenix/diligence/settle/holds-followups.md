@@ -131,6 +131,8 @@ checked: `git show --stat cbc687dbe7` (merge, 252 files); `git merge-base --is-a
 
 ## #582 (follow-up)
 
+> **Orchestrator note (2026-12-07), before posting:** the test work (settle/tests-t2.md) measured that `execute statement ('... where name = ?') ('a_bigger_name')` still fails on master with "expected length 10, actual 13" - #8145 fixed client-sent parameters only. This follow-up must say it's fixed for parameters a client sends at their own length, not for the engine's EXECUTE STATEMENT path, and point to the #1361 question (same root, CORE-251). Redraft before posting.
+
 To complete the record for this one:
 
 - **Fixed by:** `11d5d59243` "Fix for #8082 by making engine to use user buffers directly (#8145)". It removed `mapInOut()`, which copied each parameter into the server's own VARCHAR(10) descriptor and raised the truncation; the message format now comes from the client's metadata.
