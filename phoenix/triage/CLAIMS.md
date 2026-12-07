@@ -203,11 +203,15 @@ I said this was fixed, and that was wrong: my test ran in a dialect 3 database, 
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1213#issuecomment-7489350631)
+
 ## #1916 (correction)
 
 I was wrong to say this can be closed. My test created the index before inserting the data. The report creates it after, and on master (6.0.0.2550) a single U+FDFA in a `VARCHAR(6) CHARACTER SET UTF8 COLLATE UNICODE` column still makes `CREATE INDEX` fail. It's now "key size exceeds implementation restriction" rather than the consistency check, while inserting the same value into an already-indexed column works, so the key-length limit Adriano described is still there.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1916#issuecomment-7489351296)
 
 ## #2709 (correction)
 
@@ -215,11 +219,15 @@ Sorry, I got this one wrong. On master the first COMMIT doesn't fail because the
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2709#issuecomment-7489352004)
+
 ## #3440 (correction)
 
 I said this was fixed, and that was wrong: my script stopped after the first pair of ALTER VIEWs, and the error comes from the second. With the full script from the report, master still fails at the commit with "cannot delete DOMAIN RDB$3, there are 1 dependencies". Please disregard my suggestion to close it.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3440#issuecomment-7489352766)
 
 ## #3540 (correction)
 
@@ -227,14 +235,20 @@ I said this was fixed, and that's not accurate. The example restores on master o
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3540#issuecomment-7489353449)
+
 ## #4010 (correction)
 
 I said this was fixed, and I can't back that up. No commit changed it: 2.5's duplicate check already refused a second (1, 2, NULL), and 3.0, 4.0 and 5.0 do the same, so my script only shows what the engine always did. The report is about duplicates already in existing databases (hvlad suspected a damaged index), which a fresh script can't reach, so please disregard my suggestion to close it.
 
 Prepared with help from Claude (AI); I reviewed it.
 
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4010#issuecomment-7489354281)
+
 ## #4263 (correction)
 
 I was wrong to call this fixed. My test missed the condition given when this was reopened: with the database created as `default character set utf8 collation unicode_ci_ai` and isql connected with `-ch utf8`, `ci_ai_field collate unicode = 'c'` still finds both 'c' and 'C' while `like 'c'` finds one. That's on master (6.0.0.2550) and on 3.0.14 and 5.0.4, so this is still open.
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4263#issuecomment-7489355015)
