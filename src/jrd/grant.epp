@@ -1297,8 +1297,7 @@ static bool check_string(const UCHAR* acl, const MetaName& name)
  * Functional description
  *      Check a string against an acl string.  If they don't match,
  *      return true.
- *      Names are compared exactly, as SCL compares them when checking access:
- *      P1 and "p1" are different objects - #8212.
+ *      Names are compared exactly, as SCL does at access-check time (see #8212).
  *
  **************************************/
 	const FB_SIZE_T length = *acl++;
