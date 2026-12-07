@@ -7,7 +7,10 @@ expression (an implicit RDB$n domain) to a plain column, the old domain is dropp
 column still uses it, so CREATE OR ALTER no longer fails with "cannot delete DOMAIN RDB$n, there are 1
 dependencies". Unused domains are still removed, also when the dependent view is altered later. ALTER TABLE
 ... ALTER COLUMN ... TYPE <domain> moves the fields of the views on the column, at any depth and with the
-domain's schema, to the new domain before the old implicit one is removed (#6384). Exit code = failed cases.
+domain's schema, to the new domain before the old implicit one is removed (#6384), and what depends on the
+column (procedures, functions, views over a procedure returning TYPE OF COLUMN of it) still follows it in the
+same attachment. A check starting with SAME runs in the attachment that made the change. Exit code = failed
+cases. The A1 cases run the procedures and the function before the change, so the attachment has them loaded.
 """
 import os
 import re
@@ -92,6 +95,46 @@ CHAIN_CHANGE = """alter table t alter column f type dbig;
 commit;
 insert into t values (9000000000);
 commit;"""
+A1 = """
+create domain d as bigint;
+create table t (f integer);
+create view v1 (f) as select f from t;
+create view v2 (f) as select f from v1;
+commit;
+set term ^;
+create procedure p returns (o bigint) as begin for select f from t into :o do suspend; end^
+create procedure pt returns (o type of column t.f) as begin for select f from t into :o do suspend; end^
+create function fmax returns bigint as declare r bigint; begin select max(f) from t into :r; return r; end^
+set term ;^
+commit;"""
+A1_CHANGE = """select count(*) from p;
+select count(*) from pt;
+select fmax() from rdb$database;
+alter table t alter column f type d;
+commit;
+insert into t values (9000000000);
+commit;"""
+A2 = """
+create domain d1 as integer;
+create domain d2 as bigint;
+create table t (f d1);
+create view v1 (f) as select f from t;
+create view v2 (f) as select f from v1;
+commit;"""
+PROCVIEW = """
+create table t (f integer);
+commit;
+set term ^;
+create procedure p returns (o type of column t.f) as begin o = 3000000000; suspend; end^
+set term ;^
+create view vp (o) as select o from p;
+create view v1 (f) as select f from t;
+commit;
+set term ^;
+create procedure pp (x type of column v1.f) returns (y type of column v1.f) as begin y = x; suspend; end^
+set term ;^
+create domain d as bigint;
+commit;"""
 
 CASES = [
     ("5140-as-reported", LEVELS, ALTER1, "select id r from view_level2;", "7"),
@@ -135,6 +178,19 @@ commit;""", "alter table t alter column f type s2.d;\ncommit;",
      "select trim(rdb$field_source_schema_name) || '.' || trim(rdb$field_source) r from rdb$relation_fields where rdb$relation_name = 'V2';",
      "S2.D"),
     ("6384-backup-restore", I6384, I6384_CHANGE, "GBAK select some$field r from some$view2;", "7"),
+    ("a1-procedure-same-attachment", A1, A1_CHANGE, "SAME select o r from p;", "9000000000"),
+    ("a1-procedure-type-of-column-same-attachment", A1, A1_CHANGE, "SAME select o r from pt;", "9000000000"),
+    ("a1-function-same-attachment", A1, A1_CHANGE, "SAME select fmax() r from rdb$database;", "9000000000"),
+    ("a2-view-on-view-new-type", A2, "alter table t alter column f type d2;\ncommit;\ninsert into t values (9000000000);\ncommit;",
+     "select f r from v2;", "9000000000"),
+    ("a1-view-over-procedure-reads-new-type", PROCVIEW, "alter table t alter column f type d;\ncommit;", "select o r from vp;",
+     "3000000000"),
+    ("a1-view-over-procedure-on-new-domain", PROCVIEW, "alter table t alter column f type d;\ncommit;",
+     "select trim(rdb$field_source) r from rdb$relation_fields where rdb$relation_name = 'VP';", "D"),
+    ("a1-parameters-type-of-view-column-on-new-domain", PROCVIEW, "alter table t alter column f type d;\ncommit;",
+     "select count(*) r from rdb$procedure_parameters where rdb$procedure_name = 'PP' and rdb$field_source = 'D';", "2"),
+    ("a1-view-over-procedure-no-leftover", PROCVIEW, "alter table t alter column f type d;\ncommit;\nset term ^;\n"
+     "alter procedure p returns (o type of column t.f) as begin o = 3000000000; suspend; end^\nset term ;^\ncommit;", ORPHANS, "0"),
 ]
 
 
@@ -158,8 +214,10 @@ def main():
                 print(f"FAIL {name}: setup {' '.join(run.stderr.split())[:100]}")
                 failed += 1
                 continue
-            err = " ".join(isql(change + "\n", db).stderr.split())
-            if err:
+            if check.startswith("SAME "):
+                run = isql(f"{change}\nset list on;\n{check[5:]}\n", db)
+                got = " ".join(run.stderr.split())[:110] or value(run)
+            elif err := " ".join(isql(change + "\n", db).stderr.split()):
                 got = err[:110]
             elif check.startswith("GBAK "):
                 fbk, db2 = Path(work) / "t.fbk", Path(work) / "t2.fdb"
