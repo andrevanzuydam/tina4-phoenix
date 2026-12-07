@@ -262,3 +262,5 @@ Thanks for the fix in #9412. To complete the record:
 - **Test:** #9412 has none, so I've written `core_2970_test.py` - [branch on my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-2970-test/tests/bugs/core_2970_test.py). It uses literals exactly one ULP outside the range, so the result doesn't depend on how a platform rounds a longer expression. Red on master, green with #9412, both through firebird-qa. I can open it as a PR when #9412 is merged.
 
 Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3352#issuecomment-7489880797)
