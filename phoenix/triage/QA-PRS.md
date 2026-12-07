@@ -136,3 +136,43 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
+
+## The view-domain three (with firebird#9418) - posted 2026-12-07 on Andre's "Open them"
+
+Opened while #9418 is still open, so each body says it should wait for the fix. One branch per test, `fix/core-<m>-test`, cut from upstream master.
+
+### core_3060_test.py (#3440) - posted 2026-12-07 as [firebird-qa#57](https://github.com/FirebirdSQL/firebird-qa/pull/57)
+
+**Title:** Add test for #3440 (CORE-3060): ALTER VIEW of two related views in one transaction
+
+> Adds `tests/bugs/core_3060_test.py` for FirebirdSQL/firebird#3440, which has no test yet.
+>
+> - **Checks:** the reporter's sequence (two related views altered to a placeholder and back, one transaction each) commits, and both views end up with their original definitions and dependencies.
+> - **Fixed by:** FirebirdSQL/firebird#9418, not merged yet, so this should wait for it.
+> - **Measured:** fails on master (6.0.0.2550, `427c899009`) with "cannot delete DOMAIN RDB$.., there are 1 dependencies" and passes with #9418 (`26c58918bc`) through firebird-qa. 3.0.14, 4.0.7 and 5.0.4 fail the same way, so the test is marked `>=6.0` until the fix is backported.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_4844_test.py (#5140) - posted 2026-12-07 as [firebird-qa#58](https://github.com/FirebirdSQL/firebird-qa/pull/58)
+
+**Title:** Add test for #5140 (CORE-4844): CREATE OR ALTER VIEW and an implicit domain shared by a view on a view
+
+> Adds `tests/bugs/core_4844_test.py` for FirebirdSQL/firebird#5140, which has no test yet.
+>
+> - **Checks:** CREATE OR ALTER VIEW turns an expression column into a plain one (and a UNION column the same way) while a second view selects from it; the commit succeeds, reads through the second view work, and once the second view is altered too no implicit domain is left unused.
+> - **Fixed by:** FirebirdSQL/firebird#9418, not merged yet, so this should wait for it.
+> - **Measured:** fails on master (6.0.0.2550, `427c899009`) with "cannot delete DOMAIN RDB$.., there are 1 dependencies" and passes with #9418 (`26c58918bc`) through firebird-qa. Marked `>=6.0`.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+### core_6135_test.py (#6384) - posted 2026-12-07 as [firebird-qa#59](https://github.com/FirebirdSQL/firebird-qa/pull/59)
+
+**Title:** Add test for #6384 (CORE-6135): ALTER COLUMN TYPE <domain> with views on views
+
+> Adds `tests/bugs/core_6135_test.py` for FirebirdSQL/firebird#6384, which has no test yet.
+>
+> - **Checks:** the reporter's script with a BIGINT domain: ALTER COLUMN ... TYPE <domain> under two levels of views commits, both views use the new domain, a value wider than INTEGER reads through the top view, no implicit domain is left unused, and a procedure and a function reading the table still run in the same attachment.
+> - **Fixed by:** FirebirdSQL/firebird#9418, not merged yet, so this should wait for it.
+> - **Measured:** fails on master (6.0.0.2550, `427c899009`) with "cannot delete DOMAIN RDB$.., there are 1 dependencies" and passes with #9418 (`26c58918bc`) through firebird-qa. Marked `>=6.0`.
+>
+> Prepared with help from Claude (AI); I reviewed it and ran the tests.
