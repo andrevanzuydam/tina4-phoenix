@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted 2026-12-07 as [FirebirdSQL/firebird#9413](https://github.com/FirebirdSQL/firebird/pull/9413)
 
 **Title:** Fix #9280 - Parallel index creation with non-default session settings causes wrong SELECT, UPDATE and DELETE results
 **From:** `andrevanzuydam/tina4-phoenix:fix/parallel-index-session-settings` (`95fb81da24`) **into** `FirebirdSQL/firebird:master`
