@@ -1,6 +1,6 @@
 # 6.0 regression: foreign key type check skipped for a master table created in the same transaction
 
-**Found:** 2026-12-07, by the close-out audit of #2709. **Not reported upstream yet** (searched issues and PRs by symptom, error text, function and commit).
+**Found:** 2026-12-07, by the close-out audit of #2709. **Reported as [#9414](https://github.com/FirebirdSQL/firebird/issues/9414)** on 2026-12-07; test `gh_9414_test.py` on our firebird-qa fork, branch `fix/fk-type-check-test`.
 
 **Symptom (measured):** with `set autoddl off`, `create table m1 (id varchar(10) primary key); create table d1 (id integer references m1(id)); commit;` - [fkcheck.sql](fkcheck.sql):
 

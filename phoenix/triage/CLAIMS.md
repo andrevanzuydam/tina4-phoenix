@@ -195,7 +195,7 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3879
 
 # Corrections (audit, 2026-12-07)
 
-From the close-out audit (phoenix/diligence/closeout-audit/SUMMARY.md). Each says what we claimed, why it was wrong and what still fails. Andre reads them first. #2709 waits for the regression issue it should link.
+From the close-out audit (phoenix/diligence/closeout-audit/SUMMARY.md). Each says what we claimed, why it was wrong and what still fails. Andre reads them first. #2709 now links the regression, #9414.
 
 ## #1213 (correction)
 
@@ -211,7 +211,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 ## #2709 (correction)
 
-Sorry, I got this one wrong. On master the first COMMIT doesn't fail because the foreign key type check is skipped when both tables are created in the same transaction (an INTEGER column can reference a VARCHAR key that way too), so my script never reached the second-commit path this issue is about. On 3.0.14, 4.0.7 and 5.0.4 the second COMMIT fails cleanly with the same error and no bugcheck, but I haven't found the commit that changed that, so I withdraw the suggestion to close it.
+Sorry, I got this one wrong. On master the first COMMIT doesn't fail because the foreign key type check is skipped when both tables are created in the same transaction - a regression I've reported as #9414, so my script never reached the second-commit path this issue is about. On 3.0.14, 4.0.7 and 5.0.4 the second COMMIT fails cleanly with the same error and no bugcheck, but I haven't found the commit that changed that, so I withdraw the suggestion to close it.
 
 Prepared with help from Claude (AI); I reviewed it.
 

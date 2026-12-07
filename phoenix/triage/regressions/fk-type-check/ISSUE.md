@@ -1,4 +1,4 @@
-# Issue draft - not posted
+# Issue - posted 2026-12-07 as [FirebirdSQL/firebird#9414](https://github.com/FirebirdSQL/firebird/issues/9414)
 
 **Title:** Foreign key type check is skipped when the master table was created in the same transaction (regression in 6.0)
 
