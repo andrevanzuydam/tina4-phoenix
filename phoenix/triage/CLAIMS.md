@@ -113,3 +113,19 @@ Posted: -
 - **#1739 and #1496** - one design question (`fixes/stale-dependents.md`) for firebird-devel. Not fixed, so nothing is said until the list agrees on a direction.
 - **The parser memory fix** - no upstream issue exists. The PR is the first anyone hears of it.
 - **#9407** (remote profiler hang) - already an open PR.
+
+# Pointing to someone else's fix
+
+When an upstream PR already fixes an issue and the issue doesn't link it, the issue gets a short comment that does, so the next person finds the fix instead of writing another. No claim of our own; our test is offered where it helps. Drafted 2026-12-07 after the gate review dropped two of our fixes for exactly this reason. Andre reads them first.
+
+## #5558
+
+There's a fix for this in #9265, already approved: it adds the missing `id_package` case to `squeeze_acl()`. I'd made the same change on my fork, and my test of it against this report passes 11 of 11 - the column grant after `GRANT ... TO PACKAGE` no longer stops the engine with bugcheck 293, the package keeps its rights, and REVOKE still removes them. If it's useful, the test can go into firebird-qa as `core_5280_test.py` once #9265 is merged.
+
+Prepared with help from Claude (AI); I reviewed it.
+
+## #6843
+
+#6844 fixes this and has been open since 2021. I'd tried a smaller fix on my fork and dropped it for #6844: mine stopped the crash, but left the garbage collector's external engine context open, which #6844 closes. The open point in its review is the error a UDR should get when it runs without an attachment, rather than a null.
+
+Prepared with help from Claude (AI); I reviewed it.
