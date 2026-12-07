@@ -14,7 +14,7 @@ One PR per test on FirebirdSQL/firebird-qa (Andre, 2026-12-07), opened only afte
 >
 > Prepared with help from Claude (AI); I reviewed it and ran the tests.
 
-## First one: core_3522_test.py (#3879) - draft, not posted
+## First one: core_3522_test.py (#3879) - posted 2026-12-07 as [firebird-qa#47](https://github.com/FirebirdSQL/firebird-qa/pull/47)
 
 **Title:** Add test for #3879 (CORE-3522): SIMILAR TO % with ?, *, + and {}
 
