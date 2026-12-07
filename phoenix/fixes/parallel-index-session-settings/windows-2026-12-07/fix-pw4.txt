@@ -1,0 +1,32 @@
+
+TZ_NATURAL                      30000
+
+
+
+TZ_INDEXED                      30000
+
+
+
+ROUND_NATURAL                   30000
+
+
+
+ROUND_INDEXED                   30000
+
+
+
+PARTIAL_NATURAL                 30000
+
+
+
+PARTIAL_INDEXED                 30000
+
+
+
+DEFAULT_NATURAL                 30000
+
+
+
+DEFAULT_INDEXED                 30000
+
+

@@ -4,7 +4,7 @@ Nobody builds Firebird on Windows here, so the builds come from GitHub Actions. 
 
 ## 1. Get the two builds
 
-- **The fix:** the fork's CI has never run this branch. Every run sits in "queued", because a forked repository's workflows wait for a one-time OK. Open https://github.com/andrevanzuydam/tina4-phoenix/actions, click the button to enable workflows, then re-run "CI" on `fix/parallel-index-session-settings` (`95fb81da24`). When the Windows x64 job finishes, download its zip from the run's **Artifacts** list.
+- **The fix:** take the `firebird-windows-x64-zip` artifact from the fork's CI run on `fix/parallel-index-session-settings` (`95fb81da24`): https://github.com/andrevanzuydam/tina4-phoenix/actions. That run shows as "queued" only because its two macOS jobs wait on GitHub's macOS runners; the Windows jobs finished and their artifacts are there (run 47741383272).
 - **Master:** take `Firebird-6.0.0.2550-0-7c2e0f5-windows-x64.zip` (or whatever is newest) from https://github.com/FirebirdSQL/snapshots/releases/tag/snapshot-master. It's newer than our base `36fcb9c344`, but #9280 is still open, so the bug is still in it.
 
 Unzip them into two folders, say `C:\fb-master` and `C:\fb-fix`.
@@ -34,12 +34,16 @@ isql -q -i gh9280.sql > fix.txt 2>&1
 del C:\fbtest\gh9280.fdb
 ```
 
-Each run inserts 30,000 rows and builds the indices, which takes a minute or two.
+Each run inserts 30,000 rows and builds the indices; on Windows 11 it took about 2 seconds.
+
+If `cmd` says `'isql' is not recognized`, Windows is set not to run programs from the current folder (`NoDefaultCurrentDirectoryInExePath`). Use `.\isql` instead.
 
 ## 4. Read the result
 
 - **Fix:** all eight counts read `30000`.
-- **Master:** the `_NATURAL` lines read `30000`, and `TZ_INDEXED`, `ROUND_INDEXED` and `PARTIAL_INDEXED` read less (11,424 on macOS with 4 workers; Windows may give a different number).
+- **Master:** the `_NATURAL` lines read `30000`, and `TZ_INDEXED`, `ROUND_INDEXED` and `PARTIAL_INDEXED` read less (11,424 with 4 workers, on macOS and on Windows).
 - If either run stops at `ParallelWorkers = 1 must be set to 2 or greater`, the conf lines didn't take. If it stops at "At least 2 PP", the table didn't fill enough pages.
 
 Send me `master.txt` and `fix.txt` and they go in the review pack.
+
+Measured on Windows on 2026-12-07: master red, fix green. See [windows-2026-12-07/](windows-2026-12-07/).

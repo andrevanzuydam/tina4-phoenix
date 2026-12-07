@@ -28,7 +28,7 @@ With `ParallelWorkers` above 1, an expression or partial index built by a sessio
 | 8 workers | each index finds 11,424 of 30,000 | 30,000 |
 | Default session building the same indices with 4 workers, after the run above | matches | matches |
 
-The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. On Linux arm64 (Ubuntu 24.04, clang) the same SQL gives the same numbers: 11,424 on master with 4 and 8 workers, 30,000 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
+The test is 9/15 on master at `36fcb9c344` and 15/15 with the change. On Linux arm64 (Ubuntu 24.04, clang) the same SQL gives the same numbers: 11,424 on master with 4 and 8 workers, 30,000 with the change. Windows x64 gives the same: 11,424 on the master snapshot with 4 workers, 30,000 with the change. The same check as a firebird-qa test, `tests/bugs/gh_9280_test.py`, is on [my firebird-qa fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-9280-test) - it fails on master and passes with the change; I can open it as a PR there too.
 
 firebird-qa, full suite on macOS arm64, master at the same base and this branch run side by side: with `ParallelWorkers = 4`, master fails 81 of 3,232 tests and this branch 79, and no test fails only with the change. With the default `ParallelWorkers = 1`, master fails 80 and this branch 82; the two extra (`core_5995`, `gh_8219`) pass on both builds when run alone - a trace session left open by an earlier test, and a CPU timing ratio taken while two suites shared the machine.
 

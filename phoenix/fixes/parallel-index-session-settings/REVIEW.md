@@ -116,7 +116,7 @@ The fix adds no branches: complexity doesn't move anywhere in the file, and no o
 - `gh_7304` fails the same way on master and on the fix with 4 workers (the trace never shows the sweep's workers attaching); it's on master's own failing list too.
 - The first master run with 4 workers was cut short by a stuck server (refusing logins from 05:36); it was force-stopped, and the complete rerun is the 81 above.
 - **Linux arm64** (Ubuntu 24.04 in Docker, clang, upstream CI's Ubuntu recipe), master `36fcb9c344` and the fix built side by side, the firebird-qa test's SQL run embedded ([scripts and output](linux-2026-12-07/)): master's indices find **11,424 of 30,000** with 4 and with 8 workers, the fix finds **30,000** in every count. The same numbers as macOS.
-- **Windows** not run yet: the fork's CI has never started (forked workflows wait for a one-time OK in the Actions tab). [WINDOWS.md](WINDOWS.md) has the steps and [gh9280.sql](gh9280.sql) the script.
+- **Windows x64** (Windows 11), master snapshot `6.0.0.2550-7c2e0f5` and the fork CI build of the fix (`95fb81da24`, run 47741383272), [gh9280.sql](gh9280.sql) run embedded with 4 workers ([output](windows-2026-12-07/)): master's indices find **11,424 of 30,000**, the fix finds all 30,000.
 
 ## The PR text
 
