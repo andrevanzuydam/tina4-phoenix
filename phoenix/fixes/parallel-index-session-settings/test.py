@@ -26,7 +26,7 @@ def main():
         exe = w / "parindex"
         subprocess.run(["c++", "-std=c++17", f"-I{ROOT}/include", str(HERE / "parindex.cpp"), f"-L{ROOT}/lib",
                         "-lfbclient", f"-Wl,-rpath,{ROOT}", "-o", str(exe)], check=True)
-        for workers in (1, 4):
+        for workers in (1, 4, 8):
             out = subprocess.run([str(exe), str(w / f"w{workers}.fdb"), str(workers)], env=ENV, capture_output=True,
                                  text=True, timeout=600)
             lines += [(workers, l) for l in (out.stdout + out.stderr).splitlines()]

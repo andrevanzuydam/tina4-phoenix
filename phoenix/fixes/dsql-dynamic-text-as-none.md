@@ -21,3 +21,7 @@ The report's own figures, embedded and remote alike.
 - firebird-qa: NONE / OCTETS charset subset (166 tests), see PRS.md
 
 **Branch.** `fix/dsql-dynamic-text-as-none` (`00bd630c5a`), PR text in [PR.md](dsql-dynamic-text-as-none/PR.md), not posted.
+
+## Superseded - 2026-12-07
+
+Upstream PR [#9223](https://github.com/FirebirdSQL/firebird/pull/9223) (mariuz, opened 2026-10-20, the day of the issue) fixes the same place. After review from Alex Peshkov (aafemt) it resolves `ttype_dynamic` to the text type of the old format - the column's real charset - and falls back to NONE when the old descriptor isn't text. That's better than ours, which always picks NONE. We missed the PR when we fixed the issue. Ours stays on its branch and won't be posted; the next step is running our `test.py` against #9223's branch, so we can back it with evidence.
