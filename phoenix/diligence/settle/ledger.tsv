@@ -3,3 +3,6 @@ issue	verdict	commit	note
 724	WRONG	-	only flat if committing between updates; in one transaction still 2.5-4x slower; no commit; correction drafted, bug-or-design left to dimitr
 2084	HOLDS-COMMIT-READ	984f84acd6 (read in source)	2.5.9 gives line 6 col 29, 3.0.4+ give line 4 col 8; commit chosen by reading - no 3.0.0/3.0.1 build available; prove by building R3_0_0 and R3_0_1
 582-tests	PARTLY	11d5d59243	core_0251_test.py red 5.0.4 green master for client-sent params; EXECUTE STATEMENT path still fails on master (same root as #1361) - follow-up must narrow the claim
+2288-tests	TEST	-	core_1858_test.py red 2.5.9 green master; both fixes pinned
+2472-tests	TEST	-	core_2035_test.py red 2.5.9 green master (python_act extract+replay)
+2984-tests	TEST	-	core_2574_test.py red 2.5.9 green master
