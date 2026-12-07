@@ -226,6 +226,7 @@ An issue needs no fork; a pull request does. Andre's rule: fix it on a fork and 
 - 2026-12-06 - #5169 turned out to be the derived-table pushdown (fixed on that branch). #5327 fixed on `fix/using-join-column`: USING/NATURAL columns use the matching side instead of COALESCE unless FULL or described differently; dyemanov had called it as designed. #5114 fixed on master.
 - 2026-12-07 - #9222: an open upstream PR, [#9223](https://github.com/FirebirdSQL/firebird/pull/9223) (mariuz, 2026-10-20), was missed at fix time. It resolves `ttype_dynamic` to the old format's text type (NONE for non-text), after review by aafemt - better than ours. Ours is superseded and won't be posted. The upstream gate now searches PRs before a fix is picked (claude-skills `firebird-phoenix/references/review.md`).
 - 2026-12-07 - #9280 parked as the first upstream PR candidate. Code `95fb81da24`, review pack `fixes/parallel-index-session-settings/REVIEW.md`. Waiting on: the metrics client with C/C++ (PR #174: sign-off, complexity-regression and yanked-crate checks to fix) and Carbonah's C/C++ rules (`feat/c-cpp-lint-rules`) merged; then rerun both on idx.cpp, finish the full-suite table, and give Andre the pack.
+- 2026-12-07 - #9280 full suite, first run: default config master 80 / fix 82 failed (fix-only `core_5995`, `gh_8219` - rerun alone); 4 workers: fix 79 failed, complete, but master hung on `gh_7304` and was cut at 1,570 tests, so no comparison yet. Both reruns are on the list before the pack goes to Andre.
 
 ## Sync with upstream (checked 2026-12-06)
 

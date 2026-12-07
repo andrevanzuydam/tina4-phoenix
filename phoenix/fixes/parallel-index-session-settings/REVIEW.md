@@ -102,7 +102,14 @@ The fix adds no branches, so complexity doesn't move; only the lines and volume 
 - Test (`test.py`, now 1, 4 and 8 workers): master `36fcb9c344` **9/15**, fix **15/15** - [red](red-2026-12-07.md), [green](green-2026-12-07.md).
 - firebird-qa, full suite, master and fix built from the same base and run side by side:
 
-QA_TABLE
+First run, 2026-12-07 - **not a pass yet**, to be repeated before Andre's review:
+
+| Config | master `36fcb9c344` | fix | Failing only with the fix |
+|---|---|---|---|
+| `ParallelWorkers = 1` (QA default) | 80 failed of 3,232 | 82 failed | `core_5995`, `gh_8219` - to rerun alone on both (`gh_8219` was timing noise on earlier fixes) |
+| `ParallelWorkers = 4` | **incomplete**: hung on `gh_7304` (a parallel-workers test) and was stopped by the stall guard after 1,570 tests | 79 failed, complete; `gh_7304` failed, didn't hang | can't compare until master completes |
+
+Next: rerun master with 4 workers (alone, `gh_7304` first, to see whether master hangs there every time), then rerun the two default-config tests alone on both builds.
 
 ## The PR text
 
