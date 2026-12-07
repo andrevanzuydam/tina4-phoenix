@@ -1,6 +1,6 @@
 # Follow-ups for the close-outs that held (drafts, not posted)
 
-16 issues: the 17 HOLDS / HOLDS-NEEDS-TEST verdicts in `closeout-audit/ledger.tsv`, without #3879 (done). Drafted 2026-12-07 in the shape from testing-method.md "One shape for every claim on an issue", modelled on our last comment on #3879. Nothing here has been posted. Updated 2026-12-07: the nine new tests are linked to their firebird-qa PRs (#48-#56); #582 redrafted (EXECUTE STATEMENT still fails); no "I can write one" offers left.
+16 issues: the 17 HOLDS / HOLDS-NEEDS-TEST verdicts in `closeout-audit/ledger.tsv`, without #3879 (done). Drafted 2026-12-07 in the shape from testing-method.md "One shape for every claim on an issue", modelled on our last comment on #3879. All 16 posted 2026-12-07 on Andre's "post all 16". Updated 2026-12-07: the nine new tests are linked to their firebird-qa PRs (#48-#56); #582 redrafted (EXECUTE STATEMENT still fails); no "I can write one" offers left.
 
 **A trap in the release check.** `git tag --contains <hash> | sort -V | head -1` gives the wrong answer for anything before about 2016. The tags from the svn conversion (R1_5_*, R2_0_*, R2_1_*, R2_5_0 to R2_5_5, T2_5_*) have trunk commits as parents, so they "contain" 3.0 work: R2_5_5 contains `f7257bfa1a` "Fixed CORE-4990: Database is not decrypted completely", and R2_0_7 contains `9b8171d5c1`, the 2010 3.0 refactor. Their trees are right (no `src/yvalve`), only their parents are wrong. So for every commit I checked which upstream release branch holds it (`git branch -r --contains`), skipped those tags in the `sort -V` list, and confirmed any 2.x release by grepping the fix's code in the tag's tree (`git cat-file -p <tag>^{commit}:<file> | grep`). That's how the audit's "#4719 in 2.5.5" turned out wrong: 2.5.9 still has both misspellings.
 
@@ -8,7 +8,7 @@ Master in the audit = `427c899009` (6.0.0.2550). Released builds = the official 
 
 ---
 
-## #4858 (follow-up)
+## #4858 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4858#issuecomment-7491863081)
 
 To complete the record for this one:
 
@@ -22,7 +22,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 94e9cc985f`; `git branch -r --contains 94e9cc985f` (B3_0_Release, master, not B2_5_Release); `git tag --contains 94e9cc985f | sort -V` (R3_0_0 first after dropping the svn-era tags); `git log upstream/B2_5_Release --grep=CORE-4774` (nothing, no 2.5 backport); `ls firebird-qa/tests/bugs/core_4774_test.py` + header `ISSUE: 5073`; `gh issue view 5073` (CLOSED COMPLETED, CORE4774); measured result from 4858-batch.md.
 
-## #5011 (follow-up)
+## #5011 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/5011#issuecomment-7491863923)
 
 To complete the record for this one:
 
@@ -36,7 +36,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat b9c1f9fee1` and `9e079afb6c` (same subject, parse.y); `git log upstream/B3_0_Release --grep=CORE-5667`; `git tag --contains 9e079afb6c | sort -V` (R3_0_3 first), `git tag --contains b9c1f9fee1 | sort -V` (T4_0_0_Beta1, v4.0.0); `ls core_5667_test.py` + header `ISSUE: 5933`; `gh issue view 5933` (CLOSED COMPLETED, CORE5667); measured result from 4858-batch.md.
 
-## #3240 (follow-up)
+## #3240 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/3240#issuecomment-7491864754)
 
 To complete the record for this one:
 
@@ -49,7 +49,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat bf77761d84` (subject includes "Refactored COALESCE, DECODE and (simple) CASE, using new BLR verbs"; diff adds `blr_decode`); `git branch -r --contains` (B3_0_Release, master); `git tag --contains | sort -V` (R3_0_0 first after dropping svn-era tags); `ls core_2855*` / `gh_3240_*` (none); measured results from 3240-batch.md.
 
-## #2251 (follow-up)
+## #2251 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2251#issuecomment-7491865462)
 
 To complete the record for this one:
 
@@ -62,7 +62,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 828c4017be`; `git show 9b8171d5c1 | grep 'ValueIfNode::setParameterType'`; `git branch -r --contains 828c4017be` (B3_0_Release, master); `git tag --contains | sort -V` (R3_0_0 first after dropping svn-era tags); `ls core_1821*` / `gh_2251_*` (none); embedded-not-SuperServer from 2251-batch.md.
 
-## #1625 (follow-up)
+## #1625 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1625#issuecomment-7491866157)
 
 To complete the record for this one:
 
@@ -76,7 +76,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show e54682efa0` (gen.cpp/node.h/pass1.cpp, adds `e_simple_case_case_operand2`); `git branch -r --contains` (B2_5_Release and later, not B2_1_Release); tree grep for `e_simple_case_case_operand2` in src/dsql/node.h: 0 in R2_1_0..R2_1_3 and T2_5_0_Alpha1, 1 in R2_5_0; `ls core_1343_test.py` + header `ISSUE: 1762`; `gh issue view 1762` (CLOSED COMPLETED, CORE1343); rerun from 2251-batch.md (#1625 section).
 
-## #2243 (follow-up)
+## #2243 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2243#issuecomment-7491867091)
 
 To complete the record for this one:
 
@@ -90,7 +90,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat c27550a6bc`; `git log upstream/master --grep=CORE-3547` (`eb546d94ba` front port); `git branch -r --contains c27550a6bc` (B2_5_Release only); tree grep `temp.temp_double == 0` in src/jrd/btr.cpp: R2_5_0 0, R2_5_1 1, R3_0_0 1; `ls core_3547_test.py` + header `ISSUE: 3903`; `gh issue view 3903` (CLOSED COMPLETED, CORE3547); measured result is our 2026-12-05 run as the 2251-batch.md report describes it.
 
-## #2149 (follow-up)
+## #2149 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2149#issuecomment-7491867767)
 
 To complete the record for this one:
 
@@ -103,7 +103,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat fea7c61d97` and `a74130019a` (same subject; restore.epp, opt.cpp, par.cpp); `git tag --contains a74130019a | sort -V` (R3_0_5 first), `git tag --contains fea7c61d97 | sort -V` (T4_0_0_Beta1, v4.0.0); `ls core_1725_test.py` + header `ISSUE: 2149`, lines 36-38 list both hashes; measured result from 2251-batch.md (#2149 section).
 
-## #774 (follow-up)
+## #774 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/774#issuecomment-7491868579)
 
 To complete the record for this one:
 
@@ -116,7 +116,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 07c631f366` (restore.epp, +81); `git log upstream/B2_5_Release --grep=CORE-3461` (`843dfc2c49` backport); tree grep `fix_system_generators` in src/burp/restore.epp: R2_5_0 0, R2_5_1 3, R3_0_0 3; `ls core_429*` (none; core_4292.. are other issues) / `gh_774_*` (none); measured result from 735-batch.md.
 
-## #813 (follow-up)
+## #813 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/813#issuecomment-7491869297)
 
 To complete the record for this one:
 
@@ -129,7 +129,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat cbc687dbe7` (merge, 252 files); `git merge-base --is-ancestor 7bd84343cc cbc687dbe7`; `git show 7bd84343cc | grep -c tra_cache_rels` (5); `git branch -r --contains cbc687dbe7` (master only); `git tag --contains cbc687dbe7` (empty); `ls core_467*` / `gh_813_*` (none); red/green from 735-batch.md.
 
-## #582 (follow-up)
+## #582 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/582#issuecomment-7491870084)
 
 
 To complete the record - it's fixed for parameters a client sends, not yet for EXECUTE STATEMENT:
@@ -145,7 +145,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 11d5d59243`; `git show 11d5d59243 | grep -c '^-.*mapInOut'` (8 removed, 0 added); `git branch -r --contains` (master only); `git tag --contains` (empty); `gh issue view 8082` (CLOSED COMPLETED); `ls core_251_test.py` / `gh_582_*` (none); measured table from 735-batch.md.
 
-## #1275 (follow-up)
+## #1275 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/1275#issuecomment-7491870840)
 
 To complete the record for this one:
 
@@ -158,7 +158,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat f9b7195280` (dyn.epp, messages2.sql); `git branch -r --contains` (B2_1_Release and later, not B2_0_Release); tree grep `bad_grantor` in src/jrd/dyn.epp: R2_0_7 0, R2_1_0 4; "is not grantor of" in src/msgs/messages2.sql: R2_1_0 1; `ls core_882*` / `gh_1275_*` (none); measured result from 735-batch.md.
 
-## #4538 (follow-up)
+## #4538 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4538#issuecomment-7491871536)
 
 To complete the record for this one:
 
@@ -172,7 +172,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 11dec10f9f`; `git show 11dec10f9f | grep 'modifying && field->charSet.isEmpty() && field->collate.isEmpty()'`; `git branch -r --contains` (master only); `git tag --contains` (empty); `ls gh_7924_1_test.py gh_7924_2_test.py` + header issue 7924; `gh issue view 7924` and `6086` (both CLOSED COMPLETED); red/green from 4010-batch.md.
 
-## #4719 (follow-up)
+## #4719 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/4719#issuecomment-7491872188)
 
 To complete the record for this one:
 
@@ -185,7 +185,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat b24b380cfd` (gpreswi.h, msgs.h, messages2.sql, translations); `git branch -r --contains` (B3_0_Release, master, not B2_5_Release); tree grep: R2_5_4/R2_5_5/R2_5_6/R2_5_9 gpreswi.h `supress` 1, R2_5_9 msgs.h and messages2.sql `priviledge` 1 each, R3_0_0 `supress` 0 and `suppress QLI` 1. The audit's "in 2.5.5" came from the svn-era R2_5_5 tag and is wrong. msg.gbak note from 4010-batch.md.
 
-## #2288 (follow-up)
+## #2288 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2288#issuecomment-7491872892)
 
 To complete the record for this one:
 
@@ -198,7 +198,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show 3b8491a0bf` (parse.y, `yyabandon(-104, isc_dyn_zero_len_id)`); `git branch -r --contains 3b8491a0bf` (B3_0_Release, master, not B2_5_Release); `git grep isc_dyn_zero_len_id R2_5_9 / R3_0_0 -- src/dsql` (R2_5_9 none, R3_0_0 Parser.cpp); `git show cea9f33e96 -- src/dsql/DdlNodes.epp` (toQuotedString next to `isc_dsql_table_not_found`, 2 hits); `git tag --contains cea9f33e96` (empty); `ls core_1858*` / `gh_2288_*` (none); measured results from 2227-batch.md.
 
-## #2472 (follow-up)
+## #2472 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2472#issuecomment-7491873598)
 
 To complete the record for this one:
 
@@ -211,7 +211,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 checked: `git show --stat 44cf5c717b` (isql/extract, +191); `git show 44cf5c717b | grep listRelationComputed`, `/* Computed fields */`; `git branch -r --contains` (B3_0_Release, master); `git tag --contains | sort -V` (R3_0_0 first after dropping svn-era tags); `ls core_2035*` / `gh_2472_*` (none); measured result from 2227-batch.md.
 
-## #2984 (follow-up)
+## #2984 (follow-up) - posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/issues/2984#issuecomment-7491874269)
 
 To complete the record for this one:
 
