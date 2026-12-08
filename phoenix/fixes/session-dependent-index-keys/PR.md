@@ -1,33 +1,40 @@
 # Pull request draft - not posted
 
-**Title:** Fix #9420 - refuse index expressions and conditions that depend on the session
+**Title:** Fix #9420 - Refuse index expressions and conditions that depend on the session
 **From:** `andrevanzuydam/tina4-phoenix:fix/session-dependent-index-keys` **into** `FirebirdSQL/firebird:master`
 
 ---
 
-Fixes #9420, fixes #9355, fixes #9280.
+Fixes #9420, fixes #9355, fixes #9356. Related to #9280.
 
-An index key is computed in the session that stores the row and looked up in the session that reads it. When the expression or condition depends on the session - its time zone, its DECFLOAT rounding, the current date, the user - two sessions put different keys in for the same value, and a query through the index misses rows a natural scan returns. With this change `CREATE INDEX` refuses such an expression or condition with "Expression or condition of index @1 depends on @2, which can differ between sessions".
+An index key is computed in the session that stores the row and looked up in the session that reads it. When the expression or the partial condition depends on the session - its time zone, its DECFLOAT rounding, the current date, the user - two sessions store different keys for the same value, and a query through the index misses rows a natural scan returns (4.0.7, 5.0.4 and master: index 1 row, natural 2). With this change `CREATE INDEX` refuses such a definition: "Expression or condition of index @1 depends on the session (@2)", where @2 names the setting or keyword (`SET TIME ZONE`, `SET DECFLOAT ROUND`, `CURRENT_DATE`, `AT LOCAL`, `RDB$GET_CONTEXT` ...).
+
+**Why refuse rather than fix the keys:** computing keys in fixed settings (UTC, default rounding) would only move the mismatch to the read side - the query still evaluates `cast(ts as timestamp) = X` in its own session, so a session at +02:00 would look up a key nobody stored. Refusing the definition is the only way that never returns wrong rows, and it also covers `CURRENT_DATE` / `CURRENT_TIMESTAMP` in partial indexes (#9355, #9356), which go stale with time even in one session.
 
 ## Fix
 
-- `checkIndexSessionIndependent` (DdlNodes.epp) walks the expression and the condition after the DSQL pass and refuses:
-  - `CURRENT_DATE`, `CURRENT_TIME`, `CURRENT_TIMESTAMP`, `LOCALTIME`, `LOCALTIMESTAMP`, `CURRENT_USER`, `CURRENT_ROLE`, `CURRENT_SCHEMA`, `CURRENT_CONNECTION` and the other internal values, and sequences;
-  - a system function that isn't both deterministic and constant by its own flags (`RDB$GET_CONTEXT`, `RAND`, `GEN_UUID`, `RDB$ROLE_IN_USE` ...), and `ROUND` on a DECFLOAT;
-  - a cast between a type with a time zone and a date/time type without one, or from text to a type with a time zone;
-  - a cast that rounds a DECFLOAT or rounds into one;
-  - a node that mixes a type with a time zone and a date/time type without one (or text, in a comparison), since the engine converts between them in the session time zone.
-- It runs only from `CREATE INDEX`: `COMPUTED BY` columns, `ALTER INDEX ... ACTIVE` and gbak restore are unchanged, so existing databases keep opening and restoring.
-- New message `isc_dyn_index_session_dependent` (DYN 337).
+- New `ExprNode::sessionDependency(tdbb, csb)`, next to `deterministic()`. The default walks the children and catches the implicit conversions the engine makes in the session's settings: a type with a time zone meeting a date/time type without one (or text, where they're compared or the result has a zone), and DECFLOAT meeting a type it rounds from or into. Overrides: the `CURRENT_*` and `LOCALTIME*` nodes, `CURRENT_USER/ROLE/SCHEMA`, `CURRENT_CONNECTION` and the other internal values, sequences, `AT LOCAL` and `AT TIME ZONE` on a value without a zone, `CAST` between those types, DECFLOAT arithmetic, `DECODE` / simple `CASE` comparisons, and system functions that aren't both deterministic and constant by their own flags (`RDB$GET_CONTEXT`, `RAND`, `GEN_UUID` ...), plus `ROUND`, `QUANTIZE`, `MAXVALUE`/`MINVALUE` comparisons and the DECFLOAT math functions. Pattern matches and concatenation keep the zone in the text, so they don't count. The compiled `RseNode`, aggregate and union nodes walk their parts, so a subquery is checked inside rather than refused.
+- `StoreIndexNode` runs it on the compiled expression and condition, so a `COMPUTED BY` column is seen through. Only `CREATE INDEX` asks for it: gbak restore, `ALTER INDEX ... ACTIVE` and existing databases are unchanged. The error is raised after the compiler scratch is deleted and the compiled statements are released.
+- New message `isc_dyn_index_session_dependent` (DYN 337). `doc/sql.extensions/README.expression_indices` and `README.partial_indices` say what's refused and what to use instead (`EXTRACT`, `DATEDIFF`, `TRUNC`).
 
 ## Testing
 
-<to fill: cases.sql red on master, green with the fix; gh_9420_test.py; full suite>
+<to fill from the final runs: cases.sql, gh_9420_test.py, full suite on master and the fix, debug build, fork CI>
+
+firebird-qa:
+- New `gh_9420_test.py` ([fix/session-index-test](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test)): fails on master, passes with the fix.
+- Six existing tests create an index this now refuses; they're changed on [fix/session-index-test-updates](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test-updates), one commit each: `core_4937`, `core_5606`, `gh_8793`, `test_79b12a6f` and `test_all_cases_basic` use a session-independent expression instead (they test something else), and `core_2833` (#3219, the `CURRENT_DATE` index itself) expects the refusal on 6.0.
+
+## Compatibility
+
+- DDL scripts from 3.0-5.0 that create such indexes fail on 6.0; restoring a backup that holds one still works, and so does `ALTER INDEX ... ACTIVE` on it.
+- DDL replicated from an older primary to a 6.0 replica fails the same way.
 
 ## Not covered
 
-- Indexes already in a database keep working as before, wrong keys included; rebuilding them is the user's call.
-- Stored functions and UDRs are not checked (even when not DETERMINISTIC), nor DECFLOAT arithmetic whose rounding or traps follow the session, nor casts from text holding 'NOW' or 'TODAY' to a date/time type.
+- Indexes already in a database keep their mixed keys until the user drops or rewrites them.
+- #9280: a parallel `ALTER INDEX ... ACTIVE` of such an existing index in a session with non-default settings still mixes the owner's and the workers' settings; #9413 fixes that part.
+- Stored functions and UDRs aren't checked, even when not `DETERMINISTIC`; nor text holding `'NOW'` or `'TODAY'` cast to a date/time type, nor `MAKE_DBKEY` with a name resolved through the search path. A subquery whose key depends on other rows is allowed, as before - it doesn't depend on the session, but it isn't safe either.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

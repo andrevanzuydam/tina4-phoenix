@@ -1,8 +1,9 @@
 -- #9420: which index expressions and conditions CREATE INDEX refuses, and which it keeps.
 create sequence s;
+create table u (k integer, dd date, lts timestamp);
 create table t (id integer, name varchar(20), txt varchar(30), ts timestamp with time zone,
   lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint,
-  c_loc computed by (cast(ts as timestamp)));
+  b blob sub_type text, c_loc computed by (cast(ts as timestamp)));
 commit;
 set echo on;
 
@@ -30,6 +31,17 @@ create index r19 on t (ts) where ts in ('2026-01-01 12:00:00', '2026-01-02 12:00
 create index r20 on t computed by (lts at time zone 'UTC');
 create index r21 on t computed by (i64 + v);
 create index r22 on t (v) where v = i64;
+-- found in review r2
+create index r23 on t computed by (v + 1);
+create index r24 on t computed by (v / 3);
+create index r25 on t computed by (sqrt(v));
+create index r26 on t (id) where exists (select 1 from u where u.dd = current_date);
+create index r27 on t (id) where d > (select max(cast(ts as date)) from u);
+create index r28 on t computed by (decode(ts, '2026-01-01 12:00:00', 1, 0));
+create index r29 on t computed by (case ts when '2026-01-01 12:00:00' then 1 else 0 end);
+create index r30 on t computed by (maxvalue(ts, '2026-01-01 13:00:00'));
+create index r31 on t computed by (cast(b as timestamp with time zone));
+create index r32 on t (id) where ts in (select u.lts from u);
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -44,9 +56,14 @@ create index k09 on t computed by (cast(d as timestamp));
 create index k10 on t (name) where name starting with 'A';
 create index k11 on t (ts) where ts like '2026%';
 create index k12 on t computed by (extract(hour from ts at time zone 'UTC'));
-create index k13 on t computed by (v + 1);
+create index k13 on t computed by (abs(v));
 -- COALESCE of a zoned value and text returns VARCHAR, the same in every zone (measured)
 create index k14 on t computed by (coalesce(ts, '2026-01-01 00:00:00'));
+create index k15 on t computed by (ts || lts);
+create index k16 on t computed by (trunc(w, 2));
+create index k17 on t computed by (i64 + 1);
+-- a subquery is allowed when nothing inside it depends on the session (as firebird-qa's test_all_cases_basic does)
+create index k18 on t computed by (i64 * 2) where d = (select max(dd) from u);
 commit;
 set echo off;
 set list on;
