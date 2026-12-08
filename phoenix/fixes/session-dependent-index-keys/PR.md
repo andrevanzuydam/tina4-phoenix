@@ -20,13 +20,13 @@ An index key is computed in the session that stores the row and looked up in the
 
 ## Testing
 
-- [`cases.sql`](cases.sql) ([`run-cases.sh`](run-cases.sh)), 110 definitions and four `ALTER`s: with the fix 71 are refused, 39 created, the three `ALTER`s that would give an index a session-dependent meaning are refused and the fourth goes through. Master creates all 110 and runs all four `ALTER`s. A refused `ALTER` leaves the index as it was: still active and used by the plan, inserts after it are indexed, and `gfix -v -full` finds 0 errors (measured). Queries through two kept indexes (k02, k18) return the same rows as a natural scan.
-- Debug build (`--enable-developer`, Linux) at this tip: the same 71 / 39 and three refused `ALTER`s, no assertion.
-- Full firebird-qa run, master 844f240552 against the fix, same machine: master 86 failed, 2965 passed, 181 skipped; the fix 86 failed + 3 errors, 2962 passed, 181 skipped. The fix fails exactly the eight tests below (with their current upstream files) and nothing else; five tests that failed on master passed on the fix.
-- Fork CI: <queued for 47a65e7a55 - fill in>
+- [`cases.sql`](cases.sql) ([`run-cases.sh`](run-cases.sh)), 110 definitions and four `ALTER`s: with the fix 71 are refused, 39 created, the three `ALTER`s that would give an index a session-dependent meaning are refused and the fourth goes through. Master creates all 110 and runs all four `ALTER`s. A refused `ALTER` leaves the index as it was: still active and used by the plan, inserts after it are indexed, and `gfix -v -full` finds 0 errors (measured).
+- Debug build (`--enable-developer`, Linux) at ea92b1636ed: the same 71 / 39 and three refused `ALTER`s, no assertion.
+- Full firebird-qa run, master 844f240552 against the fix at ea92b1636ed, same macOS arm64 machine: master 86 failed, 2965 passed, 181 skipped; the fix 86 failed + 3 errors, 2962 passed, 181 skipped. The fix fails exactly the eight tests below (with their current upstream files) and nothing else; five tests that failed on master passed on the fix.
+- Fork CI at ea92b1636ed: 22 of 24 builds pass, one Windows Docker build still running <fill in>; macOS arm64 got no runner on the fork (cancelled before its first step, as on 27 of the fork's last 30 runs), and the release build above is a macOS arm64 build.
 
 firebird-qa:
-- New `gh_9420_test.py` ([fix/session-index-test](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test)): fails on master, passes with the fix.
+- New `gh_9420_test.py` ([fix/session-index-test](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test)): five refused shapes, two allowed, and a refused `ALTER COLUMN TYPE`; fails on master, passes with the fix (measured).
 - Eight existing tests create an index this now refuses; they're changed on [fix/session-index-test-updates](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test-updates), one commit each, and all eight pass on the fix: `core_4937`, `core_5606`, `gh_7257`, `gh_8793`, `test_79b12a6f` and `test_all_cases_basic` use a session-independent expression instead (they test something else), while `core_2833` (#3219, the `CURRENT_DATE` index itself) and `test_decfloat_ddl_indices` expect the refusal on 6.0.
 
 ## Compatibility
