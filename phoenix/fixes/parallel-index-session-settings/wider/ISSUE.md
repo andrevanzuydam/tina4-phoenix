@@ -40,7 +40,7 @@ select count(*) from d where cast(v as integer) = 3 plan (d natural);           
 
 Both the time zone and the DECFLOAT case give those counts on every build. The automatic plan picks the index, so ordinary queries return the wrong answer. It's the same family as #9355 and #9356 (partial indexes on `CURRENT_DATE` and `CURRENT_TIMESTAMP`), but here the expression is the same for everybody and only the session settings differ.
 
-A firebird-qa test is written: [gh_session_index_test.py on my fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/session-index-test/tests/bugs/gh_session_index_test.py). It fails on master through firebird-qa (the same script fails on 4.0.7 and 5.0.4) and expects both plans to return 2. I'll rename it after this issue.
+A firebird-qa test is written: [gh_9420_test.py on my fork](https://github.com/andrevanzuydam/firebird-qa/blob/fix/session-index-test/tests/bugs/gh_9420_test.py). It fails on master through firebird-qa (the same script fails on 4.0.7 and 5.0.4) and expects both plans to return 2.
 
 I'll send a PR to fix it. On #9280 I asked which direction you'd prefer: refusing session-dependent expressions in expression and partial indexes, or computing index keys in fixed settings rather than the session's. The test's expected output follows whichever you choose.
 
