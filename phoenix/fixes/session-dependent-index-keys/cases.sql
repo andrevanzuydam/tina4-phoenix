@@ -1,6 +1,9 @@
 -- #9420: which index expressions and conditions CREATE INDEX refuses, and which it keeps.
 create sequence s;
-create table u (k integer, dd date, lts timestamp);
+create table u (k integer, dd date, lts timestamp, uv decfloat(34));
+set term ^;
+create procedure p (x date) returns (y date) as begin y = x; suspend; end ^
+set term ;^
 create table t (id integer, name varchar(20), txt varchar(30), ts timestamp with time zone,
   lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint,
   b blob sub_type text, c_loc computed by (cast(ts as timestamp)));
@@ -42,6 +45,17 @@ create index r29 on t computed by (case ts when '2026-01-01 12:00:00' then 1 els
 create index r30 on t computed by (maxvalue(ts, '2026-01-01 13:00:00'));
 create index r31 on t computed by (cast(b as timestamp with time zone));
 create index r32 on t (id) where ts in (select u.lts from u);
+create index r33 on t computed by (upper(name)) where d <= current_date;
+-- found in review r3
+create index r34 on t (id) where id in (select row_number() over () from u where dd = current_date);
+create index r35 on t (id) where d in (select y from p(current_date));
+create index r36 on t (id) where name in (select x from unlist(current_user) as l(x));
+create index r37 on t (id) where w = (select avg(uv) from u);
+create index r38 on t computed by (greatest(ts, '2026-01-01 13:00:00'));
+create index r39 on t computed by (decode(v, i64, 1, 0));
+create index r40 on t computed by (mod(v, w));
+create index r41 on t computed by (d + v);
+create index r42 on t computed by (normalize_decfloat(i64));
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -64,6 +78,9 @@ create index k16 on t computed by (trunc(w, 2));
 create index k17 on t computed by (i64 + 1);
 -- a subquery is allowed when nothing inside it depends on the session (as firebird-qa's test_all_cases_basic does)
 create index k18 on t computed by (i64 * 2) where d = (select max(dd) from u);
+create index k19 on t computed by (greatest(v, 1));
+create index k20 on t (id) where id in (select row_number() over () from u where dd = date '2026-01-01');
+create index k21 on t (id) where d in (select y from p(date '2026-01-01'));
 commit;
 set echo off;
 set list on;
