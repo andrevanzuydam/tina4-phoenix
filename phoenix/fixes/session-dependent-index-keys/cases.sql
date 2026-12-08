@@ -4,6 +4,7 @@ create table u (k integer, dd date, lts timestamp, uv decfloat(34));
 set term ^;
 create procedure p (x date) returns (y date) as begin y = x; suspend; end ^
 create function fd (x date) returns int deterministic as begin return extract(day from x); end ^
+create function fz (a timestamp with time zone, b timestamp) returns int deterministic as begin return 1; end ^
 set term ;^
 create table t (id integer, name varchar(20), txt varchar(30), ts timestamp with time zone,
   lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint, dbl double precision,
@@ -81,6 +82,15 @@ create index r55 on t (lts) where lts > '2026-01-01 00:00:00 UTC';
 -- arguments converted to a routine's parameter type
 create index r57 on t (id) where d in (select y from p(t.ts));
 create index r58 on t computed by (fd(ts));
+-- found in review r5
+create index r59 on t (id) where id in (select lag(x.id, 1, x.v) over (order by x.id) from t x where x.v is null);
+create index r60 on t (id) where id in (select lag(k, uv) over (order by k) from u);
+create index r61 on t (id) where id in (select nth_value(k, uv) over (order by k) from u);
+create index r62 on t (id) where id in (select count(*) over (order by uv range between 1 preceding and current row) from u);
+-- a TIME compared with a TIMESTAMP becomes today's timestamp (measured)
+create index r63 on t (id) where tm < lts;
+create index r64 on t computed by (decode(tm, lts, 1, 0));
+create index r65 on t (id) where id in (select lag(x.ts, 1, x.lts) over (order by x.id) from t x);
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -117,6 +127,11 @@ create index k28 on t (id) where w = (select max(uv) from u);
 create index k29 on t (id) where d in (select y from p(t.d));
 create index k30 on t (d) where d >= '1.1';
 create index k31 on t computed by (fd(d));
+-- found in review r5
+create index k32 on t computed by (fz(ts, lts));
+create index k33 on t computed by (cast(v as blob sub_type text));
+create index k34 on t (id) where id in (select lag(k, 1, 0) over (order by k) from u);
+create index k35 on t (id) where id in (select count(*) over (order by k range between 1 preceding and current row) from u);
 commit;
 set echo off;
 set list on;
