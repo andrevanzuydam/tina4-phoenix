@@ -341,3 +341,7 @@ The three firebird-qa tests are up as their own pull requests: FirebirdSQL/fireb
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/pull/9418#issuecomment-7497147652)
+
+## Lean footprint proposal (for comment)
+
+Posted 2026-12-08: [issue](https://github.com/FirebirdSQL/firebird/issues/9419), body as `proposals/lean-footprint/ISSUE.md`. No build work until the developers answer.

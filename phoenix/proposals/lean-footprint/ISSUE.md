@@ -1,4 +1,4 @@
-# Issue draft - for comment, not posted
+# Issue - for comment, posted 2026-12-08 as [9419](https://github.com/FirebirdSQL/firebird/issues/9419)
 
 **Title:** For comment: a smaller Linux install - shared C++ runtime and a pinned ICU
 
