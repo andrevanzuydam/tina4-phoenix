@@ -67,7 +67,7 @@ def check(row):
         time.sleep(2.2)
         if isinstance(res, list):
             for p in res:
-                if re.search(rf"(#|issues/){n}\b", p["title"] + " " + (p.get("body") or "")):
+                if re.search(rf"(#|issues/|GH-|CORE-){n}\b", p["title"] + " " + (p.get("body") or ""), re.I):
                     prs[p["number"]] = {"n": p["number"], "state": p["state"], "author": p["author"]["login"],
                                         "title": p["title"][:110], "ours": p["author"]["login"] == OURS}
         else:

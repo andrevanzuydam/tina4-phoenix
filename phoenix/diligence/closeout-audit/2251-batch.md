@@ -9,7 +9,7 @@ Engine: master `427c899009` (6.0.0.2550), slot m, embedded isql, plus one Python
 | #1625 (CORE-1200) | HOLDS | e54682efa0 (CORE-1343, #1762) |
 | #1916 (CORE-1502) | WRONG | - (ac0f122511 only turned the bugcheck into an error) |
 | #2243 (CORE-1813) | HOLDS | c27550a6bc (CORE-3547, #3903) |
-| #2084 (CORE-1659) | WEAK | - (candidate 1d7038499a) |
+| #2084 (CORE-1659) | WEAK | - (candidates 8e81bd6fc3, 1d7038499a) |
 | #2149 (CORE-1725) | HOLDS | fea7c61d97 (3.0: a74130019a) |
 
 ---
@@ -63,11 +63,12 @@ The same value, with the index created first, goes in (T1_ROWS 1). The whole 63,
 
 **Fixing commit:** not found. Searched: `--grep` for CORE-1659 on all branches; "position"/"derived" in dsql commit messages 2007-2009 on B2_1, B2_5 and master; `-S lines_bk` and `-S setNodeLineColumn` on the parser files. In 2.1 and 2.5, nodes took their line/column from the lexer's last-token backup (`lex.lines_bk`, `last_token_bk`) when the node was made. A derived table inside a JOIN is parsed with btyacc backtracking, so the actions replay after the lexer has moved on, which would explain line 6 col 29. Two candidates changed this:
 - `029d0e89a8` (asfernandes, 2011-03-07): "Replace parser hacks by correct btyacc's token position handling", but `make_node` still used `lex.lines_bk` after it;
-- `1d7038499a` (asfernandes, 2020-08-09, CORE-6385, backported to 3.0 as `dfcb0ba1a4` in 2021-01): nodes take the position of the first token of their own rule (`YYPOSNARG(1)`) instead of the current lookahead. This is the more likely fix.
+- `8e81bd6fc3` (dyemanov, 2016-04-06): "This should fix CORE-5183: line/column numbering may be twisted if alias.name syntax is used". The report's query uses `alias.name` throughout (`rf.rdb$relation_name`, `r1.rdb$relation_name`), so this is a real candidate too. Found late by `-G` on Parser.h;
+- `1d7038499a` (asfernandes, 2020-08-09, CORE-6385, backported to 3.0 as `dfcb0ba1a4` in 2021-01): nodes take the position of the first token of their own rule (`YYPOSNARG(1)`) instead of the current lookahead.
 
 **Path:** isql, the reporter's own query. Our output gives line 4, column 8, as the reporter asked.
 **Question:** answered on master, but no commit is tied to it.
-**What would settle it:** run the report's query in isql on 3.0.6 or 4.0.0 Beta 2 (before Aug 2020) and on 3.0.7 or 4.0.0 (after). Red then green brackets `1d7038499a`. If 3.0.0 is already green, the fix is in the 2011 parser work. firebirdsql/firebird Docker images cover these versions.
+**What would settle it:** run the report's query in isql on 3.0.6 or 4.0.0 Beta 2 (before Aug 2020) and on 3.0.7 or 4.0.0 (after). Red then green across that pair brackets `1d7038499a`. If 3.0.0 is red and 3.0.1 is green, `8e81bd6fc3` (CORE-5183) is the fix. If 3.0.0 is already green, the fix is in the 2011 parser work. firebirdsql/firebird Docker images cover these versions.
 **firebird-qa test:** none exists. isql_act running the report's statement on an empty db and expecting `-At line 4, column 8`, plus the select-list and EXISTS variants from our script.
 
 ## #2149 - Restore with -i when PSQL has an explicit PLAN - HOLDS

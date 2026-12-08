@@ -88,18 +88,19 @@
   "fix": "Remote profiler hang on macOS",
   "branch": "fix/remote-profiler-hang",
   "issues": [],
-  "state": "in review",
+  "state": "in review - taken back through the gate 2026-12-07: 5 more commits after five fresh reviews, red/green on macOS and Linux, Windows 4/4 OK, [update comment](http",
   "upstream_pr_cell": "[#9407](https://github.com/FirebirdSQL/firebird/pull/9407), 2026-12-04",
-  "tip": "e7a185deb3",
+  "tip": "6f03113868",
   "base": "182205ff3e",
   "files": [
    "src/common/ipc/IpcMessage.h",
    "src/common/ipc/IpcSharedSignal.h",
    "src/common/ipc/tests/IpcChatTest.cpp",
-   "src/common/ipc/tests/IpcMessageTest.cpp"
+   "src/common/ipc/tests/IpcMessageTest.cpp",
+   "src/jrd/ProfilerManager.cpp"
   ],
-  "shortstat": "4 files changed, 123 insertions(+), 2 deletions(-)",
-  "commits": 2,
+  "shortstat": "5 files changed, 303 insertions(+), 20 deletions(-)",
+  "commits": 7,
   "merges_clean": true,
   "upstream_touched_same_files": [],
   "upstream_prs": [],
@@ -1666,7 +1667,15 @@
   "commits": 1,
   "merges_clean": true,
   "upstream_touched_same_files": [],
-  "upstream_prs": [],
+  "upstream_prs": [
+   {
+    "n": 315,
+    "state": "CLOSED",
+    "author": "vasiliy-yashkov",
+    "title": "Compile an external trigger before executing if it was deleted",
+    "ours": false
+   }
+  ],
   "issue_state": [
    {
     "n": "6382",
@@ -1860,7 +1869,15 @@
   "commits": 1,
   "merges_clean": true,
   "upstream_touched_same_files": [],
-  "upstream_prs": [],
+  "upstream_prs": [
+   {
+    "n": 6844,
+    "state": "OPEN",
+    "author": "hvlad",
+    "title": "Fixed bug GH-6843 : Crash when UDR is used by system attachment, for ex. Garbage Collector",
+    "ours": false
+   }
+  ],
   "issue_state": [
    {
     "n": "6843",
@@ -2686,9 +2703,9 @@
     "state": "OPEN",
     "reason": "",
     "title": "Parallel index creation with non-default session settings causes wrong SELECT, UPDATE and DELETE res",
-    "comments": 0,
-    "last_comment": null,
-    "others_since_12_01": 0
+    "comments": 2,
+    "last_comment": "tomaszdubiel18 2026-12-07",
+    "others_since_12_01": 2
    }
   ]
  },
