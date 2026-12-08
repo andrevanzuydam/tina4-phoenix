@@ -19,11 +19,14 @@ An index key is computed in the session that stores the row and looked up in the
 
 ## Testing
 
-<to fill from the final runs: cases.sql, gh_9420_test.py, full suite on master and the fix, debug build, fork CI>
+- [`cases.sql`](cases.sql), 66 definitions: with the fix 43 are refused and 23 created; master creates all 66. Queries through the kept indexes return the same rows as a natural scan.
+- Debug build (`--enable-developer`, Linux) at this tip: the same 43 / 23, no assertion.
+- Full firebird-qa run, master 844f240552 against the fix, same machine: master 86 failed, 2965 passed, 181 skipped; the fix 86 failed + 3 errors, 2962 passed, 181 skipped. The fix fails exactly the eight tests below (with their current upstream files) and nothing else; five tests that failed on master passed on the fix.
+- Fork CI: <queued for 47a65e7a55 - fill in>
 
 firebird-qa:
 - New `gh_9420_test.py` ([fix/session-index-test](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test)): fails on master, passes with the fix.
-- Six existing tests create an index this now refuses; they're changed on [fix/session-index-test-updates](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test-updates), one commit each: `core_4937`, `core_5606`, `gh_8793`, `test_79b12a6f` and `test_all_cases_basic` use a session-independent expression instead (they test something else), and `core_2833` (#3219, the `CURRENT_DATE` index itself) expects the refusal on 6.0.
+- Eight existing tests create an index this now refuses; they're changed on [fix/session-index-test-updates](https://github.com/andrevanzuydam/firebird-qa/tree/fix/session-index-test-updates), one commit each, and all eight pass on the fix: `core_4937`, `core_5606`, `gh_7257`, `gh_8793`, `test_79b12a6f` and `test_all_cases_basic` use a session-independent expression instead (they test something else), while `core_2833` (#3219, the `CURRENT_DATE` index itself) and `test_decfloat_ddl_indices` expect the refusal on 6.0.
 
 ## Compatibility
 
