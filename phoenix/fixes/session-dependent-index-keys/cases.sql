@@ -91,6 +91,9 @@ create index r62 on t (id) where id in (select count(*) over (order by uv range 
 create index r63 on t (id) where tm < lts;
 create index r64 on t computed by (decode(tm, lts, 1, 0));
 create index r65 on t (id) where id in (select lag(x.ts, 1, x.lts) over (order by x.id) from t x);
+-- found in review r6: a DECFLOAT frame offset is rounded into a count or a number of days
+create index r66 on t (id) where id in (select count(*) over (order by dd range between cast(1.5 as decfloat(16)) preceding and current row) from u);
+create index r67 on t (id) where id in (select count(*) over (order by k rows between cast(1.5 as decfloat(16)) preceding and current row) from u);
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -132,6 +135,8 @@ create index k32 on t computed by (fz(ts, lts));
 create index k33 on t computed by (cast(v as blob sub_type text));
 create index k34 on t (id) where id in (select lag(k, 1, 0) over (order by k) from u);
 create index k35 on t (id) where id in (select count(*) over (order by k range between 1 preceding and current row) from u);
+-- found in review r6: with text in the list the result is text, no date is taken
+create index k36 on t computed by (coalesce(tm, lts, ''));
 commit;
 set echo off;
 set list on;
