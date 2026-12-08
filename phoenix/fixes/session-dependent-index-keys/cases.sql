@@ -1,7 +1,8 @@
 -- #9420: which index expressions and conditions CREATE INDEX refuses, and which it keeps.
 create sequence s;
 create table t (id integer, name varchar(20), txt varchar(30), ts timestamp with time zone,
-  lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint);
+  lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint,
+  c_loc computed by (cast(ts as timestamp)));
 commit;
 set echo on;
 
@@ -21,6 +22,14 @@ create index r12 on t (ts) where ts > timestamp '2026-01-01 00:00:00';
 create index r13 on t (ts) where ts > '2026-01-01 00:00:00';
 create index r14 on t computed by (cast(w as decfloat(16)));
 create index r15 on t computed by (cast(i64 as decfloat(16)));
+-- found in review r1
+create index r16 on t computed by (c_loc);
+create index r17 on t computed by (extract(hour from ts at local));
+create index r18 on t computed by (quantize(v, 1));
+create index r19 on t (ts) where ts in ('2026-01-01 12:00:00', '2026-01-02 12:00:00');
+create index r20 on t computed by (lts at time zone 'UTC');
+create index r21 on t computed by (i64 + v);
+create index r22 on t (v) where v = i64;
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -33,6 +42,11 @@ create index k07 on t (ts) where ts > timestamp '2026-01-01 00:00:00 UTC';
 create index k08 on t computed by (cast(v as decfloat(34)));
 create index k09 on t computed by (cast(d as timestamp));
 create index k10 on t (name) where name starting with 'A';
+create index k11 on t (ts) where ts like '2026%';
+create index k12 on t computed by (extract(hour from ts at time zone 'UTC'));
+create index k13 on t computed by (v + 1);
+-- COALESCE of a zoned value and text returns VARCHAR, the same in every zone (measured)
+create index k14 on t computed by (coalesce(ts, '2026-01-01 00:00:00'));
 commit;
 set echo off;
 set list on;

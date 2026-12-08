@@ -2,8 +2,8 @@
 
 Issues: #9420 (closes), #9280 (closes - the parallel build is the same bug), #9355 (closes only with solution 1; its shape measured red on master), #9356 (same family, not measured)
 Build tested: 6.0.0.2550 (master `427c899009`, embedded, macOS arm64), 4.0.7.3271 and 5.0.4.1812 (official Docker images)
-Status: fix green (solution 1, Andre's call 2026-12-08: "lets submit a fix with option 1") - full firebird-qa and review r1 running; Vlad asked on [#9280](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7511912794)
-Branches: `fix/session-dependent-index-keys` (`49388a888f`, on upstream master `844f240552`), `phoenix/fixes/parallel-index-session-settings/wider/` (scripts), firebird-qa `fix/session-index-test` (`gh_9420_test.py`)
+Status: fix green, round 2 (review r1 rework: check moved to the compiled expression) - review r2, full firebird-qa and the six firebird-qa test updates running; Vlad asked on [#9280](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7511912794)
+Branches: `fix/session-dependent-index-keys` (`09bab9a94a`, on upstream master `844f240552`), `phoenix/fixes/parallel-index-session-settings/wider/` (scripts), firebird-qa `fix/session-index-test` (`gh_9420_test.py`)
 Source lines are upstream master `54936f761c`.
 
 ## The issue
