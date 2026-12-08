@@ -352,6 +352,6 @@ Text in `fixes/parallel-index-session-settings/wider/REPLY.md` (below its `---`)
 
 Posted 2026-12-08: [comment](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7511912794)
 
-## Session-dependent expression index keys (new issue - draft)
+## Session-dependent expression index keys (#9420)
 
-Text in `fixes/parallel-index-session-settings/wider/ISSUE.md`. Test on firebird-qa `fix/session-index-test` (`6c12abc4`), red on master through firebird-qa (index 1, natural 2, both cases). Not posted.
+Text in `fixes/parallel-index-session-settings/wider/ISSUE.md`. Test on firebird-qa `fix/session-index-test` (`6c12abc4`), red on master through firebird-qa (index 1, natural 2, both cases). Posted 2026-12-08 as [#9420](https://github.com/FirebirdSQL/firebird/issues/9420) on Andre's word; test renamed `gh_9420_test.py`.

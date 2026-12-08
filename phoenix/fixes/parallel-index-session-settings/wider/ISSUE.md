@@ -1,4 +1,4 @@
-# Issue draft - not posted
+# Issue - posted 2026-12-08 as [#9420](https://github.com/FirebirdSQL/firebird/issues/9420)
 
 **Title:** Expression index keys depend on the session's time zone and DECFLOAT rounding
 
