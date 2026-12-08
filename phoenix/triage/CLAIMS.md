@@ -346,6 +346,8 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/pull/9418#i
 
 Posted 2026-12-08: [issue](https://github.com/FirebirdSQL/firebird/issues/9419), body as `proposals/lean-footprint/ISSUE.md`. No build work until the developers answer.
 
-## #9280 (reply to Vlad - draft)
+## #9280 (reply to Vlad)
 
-Text in `fixes/parallel-index-session-settings/wider/REPLY.md` (below its `---`). Not posted.
+Text in `fixes/parallel-index-session-settings/wider/REPLY.md` (below its `---`), closing with our intent: a separate issue with a firebird-qa test, then a fixing PR; asks Vlad which direction.
+
+Posted 2026-12-08: [comment](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7511912794)

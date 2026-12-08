@@ -1,4 +1,4 @@
-# Reply to Vlad on #9280 - draft, not posted
+# Reply to Vlad on #9280 - posted 2026-12-08: [comment](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7511912794)
 
 Answers [hvlad on #9280](https://github.com/FirebirdSQL/firebird/issues/9280#issuecomment-7487007149) ("any user attachment with different settings and changes data will broke such index. Am I wrong?"), which he linked from [#9413](https://github.com/FirebirdSQL/firebird/pull/9413#issuecomment-7487050367).
 
@@ -29,6 +29,8 @@ select count(*) from t where cast(ts as timestamp) = timestamp '2026-01-01 12:00
 -- PLAN (T NATURAL): 2
 ```
 
-Same result on 4.0.7, 5.0.4 and master `427c899009`. So the real bug is that the index key depends on the session, and the parallel build is one more way to hit it, inside a single statement. If you'd rather fix it at the root - refusing session-dependent expressions in expression and partial indexes, or evaluating keys in fixed settings - #9413 isn't needed and I'll close it. If such indexes stay allowed, #9413 still keeps one `CREATE INDEX` consistent with itself. Your call, and I'm happy to open a separate issue for the wider bug.
+Same result on 4.0.7, 5.0.4 and master `427c899009`. So the real bug is that the index key depends on the session, and the parallel build is one more way to hit it, inside a single statement.
+
+I'll open a separate issue for the wider bug with this test as a firebird-qa test, and follow it with a PR that fixes it. Before I write the fix, which direction would you prefer: refusing session-dependent expressions in expression and partial indexes, or evaluating index keys in fixed settings rather than the session's? Either way the new fix will cover the parallel build too, so #9413 can stay as the narrow fix until then or be closed in favour of the new one, whichever you'd rather.
 
 Prepared with help from Claude (AI); I reviewed it and ran the tests.
