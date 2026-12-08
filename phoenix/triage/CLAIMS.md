@@ -345,3 +345,7 @@ Posted 2026-12-07: [comment](https://github.com/FirebirdSQL/firebird/pull/9418#i
 ## Lean footprint proposal (for comment)
 
 Posted 2026-12-08: [issue](https://github.com/FirebirdSQL/firebird/issues/9419), body as `proposals/lean-footprint/ISSUE.md`. No build work until the developers answer.
+
+## #9280 (reply to Vlad - draft)
+
+Text in `fixes/parallel-index-session-settings/wider/REPLY.md` (below its `---`). Not posted.

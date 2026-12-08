@@ -7,7 +7,7 @@
 #   MASTER=/path/to/engine/root phoenix/qa/old-red.sh <script.sql> 3 5 master
 #
 # The script runs against a fresh database (dialect 3, UTF8 or $OLDRED_CHARSET) created first; it must not
-# create or connect to its own. Tags: https://hub.docker.com/r/firebirdsql/firebird/tags -
+# create its own; a CONNECT to '/tmp/red.fdb' (a second attachment) works on every tag, master included. Tags: https://hub.docker.com/r/firebirdsql/firebird/tags -
 # 5.x runs natively on arm64, 3.x and 4.x under amd64 emulation (slower, same results).
 # "master" runs the same script on the local engine root in $MASTER (embedded).
 set -euo pipefail
@@ -19,7 +19,7 @@ for t in "${TAGS[@]}"; do
     R="${MASTER:?set MASTER to an engine root}"
     D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
     echo "== master ($("$R/bin/isql" -z -q </dev/null 2>&1 | head -1 | sed 's/ISQL Version: //'))"
-    { echo "${HEAD//\/tmp\/red.fdb/$D/red.fdb}"; cat "$SQL"; } | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1 || true
+    { echo "${HEAD//\/tmp\/red.fdb/$D/red.fdb}"; sed "s|/tmp/red.fdb|$D/red.fdb|g" "$SQL"; } | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1 || true
     continue
   fi
   case "$t" in 5*|latest) PLAT=() ;; *) PLAT=(--platform linux/amd64) ;; esac
