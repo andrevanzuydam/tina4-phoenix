@@ -20,8 +20,8 @@ An index key is computed in the session that stores the row and looked up in the
 
 ## Testing
 
-- [`cases.sql`](cases.sql) ([`run-cases.sh`](run-cases.sh)), 108 definitions and four `ALTER`s: with the fix 70 are refused, 38 created, the three `ALTER`s that would give an index a session-dependent meaning are refused and the fourth goes through. Master creates all 108 and runs all four `ALTER`s. A refused `ALTER` leaves the index as it was: still active and used by the plan, inserts after it are indexed, and `gfix -v -full` finds 0 errors (measured). Queries through two kept indexes (k02, k18) return the same rows as a natural scan.
-- Debug build (`--enable-developer`, Linux) at this tip: the same 70 / 38 and three refused `ALTER`s, no assertion.
+- [`cases.sql`](cases.sql) ([`run-cases.sh`](run-cases.sh)), 110 definitions and four `ALTER`s: with the fix 71 are refused, 39 created, the three `ALTER`s that would give an index a session-dependent meaning are refused and the fourth goes through. Master creates all 110 and runs all four `ALTER`s. A refused `ALTER` leaves the index as it was: still active and used by the plan, inserts after it are indexed, and `gfix -v -full` finds 0 errors (measured). Queries through two kept indexes (k02, k18) return the same rows as a natural scan.
+- Debug build (`--enable-developer`, Linux) at this tip: the same 71 / 39 and three refused `ALTER`s, no assertion.
 - Full firebird-qa run, master 844f240552 against the fix, same machine: master 86 failed, 2965 passed, 181 skipped; the fix 86 failed + 3 errors, 2962 passed, 181 skipped. The fix fails exactly the eight tests below (with their current upstream files) and nothing else; five tests that failed on master passed on the fix.
 - Fork CI: <queued for 47a65e7a55 - fill in>
 

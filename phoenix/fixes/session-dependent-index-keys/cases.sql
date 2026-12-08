@@ -99,6 +99,8 @@ create index r68 on t (id) where id in (select first (cast(1.5 as decfloat(16)))
 create index r69 on t (id) where id in (select skip (cast(1.5 as decfloat(16))) k from u order by k);
 create index r70 on t (ts) where ts in (select x from unlist('2026-01-01 10:00', ',' returning timestamp with time zone) as l(x));
 create index r71 on t (v) where v in (select x from unlist('1.23456789012345678', ',' returning decfloat(16)) as l(x));
+-- found in review r8: UNLIST reads any input as text
+create index r72 on t (ts) where ts in (select x from unlist(cast('2026-01-01 10:00' as blob sub_type binary), ',' returning timestamp with time zone) as l(x));
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -145,6 +147,7 @@ create index k36 on t computed by (coalesce(tm, lts, ''));
 -- found in review r7
 create index k37 on t (id) where id in (select first 2 k from u order by k);
 create index k38 on t (lts) where lts in (select x from unlist('2026-01-01 10:00', ',' returning timestamp) as l(x));
+create index k39 on t (id) where id in (select x from unlist(cast(v as varchar(40)), ',' returning integer) as l(x));
 commit;
 set echo off;
 set list on;
