@@ -5,7 +5,7 @@ set term ^;
 create procedure p (x date) returns (y date) as begin y = x; suspend; end ^
 set term ;^
 create table t (id integer, name varchar(20), txt varchar(30), ts timestamp with time zone,
-  lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint,
+  lts timestamp, d date, v decfloat(16), w decfloat(34), i64 bigint, dbl double precision,
   b blob sub_type text, c_loc computed by (cast(ts as timestamp)));
 commit;
 set echo on;
@@ -56,6 +56,8 @@ create index r39 on t computed by (decode(v, i64, 1, 0));
 create index r40 on t computed by (mod(v, w));
 create index r41 on t computed by (d + v);
 create index r42 on t computed by (normalize_decfloat(i64));
+-- a double has 17 digits: rounded into DECFLOAT(16), exact in DECFLOAT(34)
+create index r43 on t (dbl) where dbl = v;
 
 -- kept: none of these depends on the session
 create index k01 on t computed by (upper(name));
@@ -81,6 +83,8 @@ create index k18 on t computed by (i64 * 2) where d = (select max(dd) from u);
 create index k19 on t computed by (greatest(v, 1));
 create index k20 on t (id) where id in (select row_number() over () from u where dd = date '2026-01-01');
 create index k21 on t (id) where d in (select y from p(date '2026-01-01'));
+create index k22 on t (dbl) where dbl = w;
+create index k23 on t (i64) where i64 = w;
 commit;
 set echo off;
 set list on;
