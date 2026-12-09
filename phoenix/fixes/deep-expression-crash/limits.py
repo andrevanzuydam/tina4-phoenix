@@ -66,7 +66,7 @@ SHAPES = {
         f"with recursive r (n) as (select 1 from rdb$database union all select n + 1 from r where n < {n}) "
         "select max(n) from r"]),
     # nesting of queries
-    "subquery": ((1, 2_000), lambda n: ["select " + "(select " * n + "1 from rdb$database)" * n + " from rdb$database"]),
+    "subquery": ((1, 2_000), lambda n: ["select " + "(select " * n + "1" + " from rdb$database)" * n + " from rdb$database"]),
     "derived": ((1, 2_000), lambda n: ["select count(*) from " + "(select 1 x from " * n + "rdb$database" + ") d" * n]),
     "exists": ((1, 2_000), lambda n: ["select count(*) from rdb$database where " +
                                       "exists (select 1 from rdb$database where " * n + "1 = 1" + ")" * n]),

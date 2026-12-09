@@ -1,0 +1,88 @@
+diff --git a/src/common/ThreadStart.cpp b/src/common/ThreadStart.cpp
+index 0a633c5cc6..2aa19a0599 100644
+--- a/src/common/ThreadStart.cpp
++++ b/src/common/ThreadStart.cpp
+@@ -87,6 +87,7 @@ THREAD_ENTRY_DECLARE threadStart(THREAD_ENTRY_PARAM arg)
+ {
+ 	fb_assert(arg);
+ 	Firebird::ThreadSync* thread = FB_NEW Firebird::ThreadSync("threadStart");
++	thread->initStackBounds();
+ 
+ 	MemoryPool::setContextPool(getDefaultMemoryPool());
+ 	ThreadArgs localArgs(*static_cast<ThreadArgs*>(arg));
+diff --git a/src/common/classes/Synchronize.cpp b/src/common/classes/Synchronize.cpp
+index ab9a530832..9b11572295 100644
+--- a/src/common/classes/Synchronize.cpp
++++ b/src/common/classes/Synchronize.cpp
+@@ -229,14 +229,13 @@ ThreadSync::ThreadSync(const char* desc)
+ 	  lockType(SYNC_NONE), lockGranted(false), lockPending(NULL), locks(NULL),
+ 	  description(desc)
+ {
+-	initStackBounds();
+ 	setThread(this);
+ }
+ 
+ // Deep recursion - compiling or running a very deep expression - overflows the stack and
+-// kills the process on POSIX (#739); on Windows an SEH frame catches it instead (#8255).
+-// Note where this thread's stack ends, and how low recursion may go, keeping
+-// STACK_RESERVE for raising the error. Unknown bounds stay 0 and nothing is checked.
++// kills the process on POSIX; on Windows an SEH frame catches it instead. Note where this
++// thread's stack ends, and how low recursion may go, keeping STACK_RESERVE for raising
++// the error. Unknown bounds stay 0 and nothing is checked.
+ void ThreadSync::initStackBounds()
+ {
+ #if defined(DARWIN)
+diff --git a/src/common/classes/Synchronize.h b/src/common/classes/Synchronize.h
+index 351f766fa6..dbefc87772 100644
+--- a/src/common/classes/Synchronize.h
++++ b/src/common/classes/Synchronize.h
+@@ -89,11 +89,15 @@ public:
+ 	const char* getWhere() const;
+ 
+ 	// Stack kept free under the limit for raising the error that stops deep recursion.
+-	// Threads the engine starts get this much more stack (#739).
++	// Thread::start() gives its threads this much more stack.
+ 	static constexpr size_t STACK_RESERVE = 256 * 1024;
+ 
++	// Only for threads started by Thread::start(): they have STACK_RESERVE to spare.
++	// Any other thread keeps its whole stack and no limit, as before.
++	void initStackBounds();
++
+ 	// The lowest address of this thread's stack, and the lowest one deep recursion may
+-	// reach before it stops with an error; both 0 when they aren't known (#739)
++	// reach before it stops with an error; both 0 when they aren't known
+ 	uintptr_t getStackLow() const noexcept
+ 	{
+ 		return stackLow;
+@@ -106,7 +110,6 @@ public:
+ 
+ private:
+ 	void grantLock(SyncObject* lock);
+-	void initStackBounds();
+ 
+ 	static void setThread(ThreadSync* thread);
+ 
+diff --git a/src/jrd/tdbb.h b/src/jrd/tdbb.h
+index 3823f52efb..c5af447051 100644
+--- a/src/jrd/tdbb.h
++++ b/src/jrd/tdbb.h
+@@ -261,15 +261,14 @@ public:
+ 		return defaultPool;
+ 	}
+ 
+-	// Stop deep recursion with an error before it overflows the stack (#739)
++	// Stop deep recursion with an error before it overflows the stack
+ 	void checkStack() const
+ 	{
+-#ifdef __GNUC__
+-		const auto frame = reinterpret_cast<uintptr_t>(__builtin_frame_address(0));
++		const char probe = 0;
++		const auto here = reinterpret_cast<uintptr_t>(&probe);
+ 
+-		if (frame < tdbb_stack_limit && frame >= tdbb_stack_low)
++		if (here < tdbb_stack_limit && here >= tdbb_stack_low)
+ 			stackOverflow();
+-#endif
+ 	}
+ 
+ 	// Out of line, so the recursive callers of checkStack() don't grow their frames

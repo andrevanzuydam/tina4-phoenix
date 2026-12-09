@@ -1,0 +1,3 @@
+master cfe5b4e429: embedded sum works up to 32637; next: crash
+option-1 attempt (marker in threadStart, &probe): embedded sum works up to 30717; next: crash
+reserve 32 KB on 3b21f02333: embedded sum works up to 32511; next: error: Stack overflow
