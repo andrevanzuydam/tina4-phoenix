@@ -17,7 +17,7 @@ ALTER CONSTANT in a package goes through the same check, so a UTF8 constant can'
 
 24 cases through isql ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/charset-none-capacity)): the issue's domain, direct ALTER TYPE to NONE and OCTETS, CHAR, CHAR <-> VARCHAR mixes, ALTER DOMAIN and local temporary tables are refused and the data stays readable; NONE/OCTETS with room, NONE <-> OCTETS, wider UTF8, NONE to NONE and WIN1252 to NONE are allowed; shorter NONE and UTF8 still refused. On master 10 fail; with the change all 24 pass.
 
-firebird-qa: a new test, `tests/bugs/gh_5036_test.py` (domain to NONE and direct change to OCTETS refused, a change with room allowed), is drafted on [my fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-5036-test); it fails on master and passes with this change. The 60 tests with ALTER ... TYPE or ALTER DOMAIN fail the same 2 tests (core_4731, core_6414) on master and with this change. Full suite: QA_RESULT. The fork's CI at `8bb4939d49`: 23 builds pass.
+firebird-qa: a new test, `tests/bugs/gh_5036_test.py` (domain to NONE and direct change to OCTETS refused, a change with room allowed), is drafted on [my fork](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gh-5036-test); it fails on master and passes with this change. The 60 tests with ALTER ... TYPE or ALTER DOMAIN fail the same 2 tests (core_4731, core_6414) on master and with this change. Full suite (3,258 tests, same firebird-qa checkout): master fails 83 and 1 error, the change fails 82 and the same error; the only difference is the new gh_5036, which fails on master. The fork's CI at `8bb4939d49`: 23 builds pass.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
