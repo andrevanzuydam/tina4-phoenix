@@ -1915,10 +1915,13 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 		// A double key can be a rounded value: on an INTEGER column
 		// "v < 1.0000000000000000001" looks up 1.0. Scaled (INT64, INT128) keys check
 		// the value against its key in compress(), but a double key can't be checked
-		// there: compress() doesn't know the column's type and scale, and comparing with
-		// the double compares in double. So include the bound by the value's type. That
-		// reads the keys equal to the bound even for a value that converts exactly
-		// (v < '1'); the boolean, checked on every row found, drops them again.
+		// there: where the value lies against the double says nothing about where it
+		// lies against the column value with that key (NUMERIC(9,2) 0.10 is keyed as
+		// 0.1000000000000000055, and 0.1000000000000000001 is between them), and
+		// compress() doesn't know the column's scale. So include the bound by the
+		// value's type. That reads the keys equal to the bound even for a value that
+		// converts exactly (v < '1'); the boolean, checked on every row found, drops
+		// them again.
 		if (excludeBound)
 		{
 			switch (matchDesc.dsc_dtype)
@@ -1926,15 +1929,15 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 				case dtype_short:
 				case dtype_long:
 				{
-					// Two different values of at most 10 digits (SMALLINT, INTEGER) never
-					// share a double, a double value is compared as a double, and a BIGINT
-					// or INT128 value no finer than the column is only rounded far beyond
-					// the column's values
+					// Values of up to 15 digits never share a double. A column value has at
+					// most 10, so a SMALLINT or INTEGER value, or a BIGINT or INT128 one at
+					// most 5 places finer than the column, can't be rounded onto another
+					// column value's key - a wider one can. A double is compared as a double.
 					const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
 						valueDesc.dsc_dtype == dtype_int128);
 
 					if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
-						(wide && valueDesc.dsc_scale < matchDesc.dsc_scale))
+						(wide && valueDesc.dsc_scale < matchDesc.dsc_scale - 5))
 					{
 						excludeBound = false;
 					}

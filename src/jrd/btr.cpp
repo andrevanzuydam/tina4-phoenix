@@ -261,7 +261,7 @@ namespace
 static ULONG add_node(thread_db*, WIN*, index_insertion*, temporary_key*, RecordNumber*,
 					  ULONG*, ULONG*);
 static void compress(thread_db*, const dsc*, const SSHORT scale, temporary_key*,
-					 USHORT, SSHORT, bool, USHORT, bool*, SSHORT = 0);
+					 USHORT, SSHORT, bool, USHORT, bool*, int = 0);
 static USHORT compress_root(thread_db*, index_root_page*);
 static void copy_key(const temporary_mini_key*, temporary_mini_key*);
 static contents delete_node(thread_db*, WIN*, UCHAR*);
@@ -286,7 +286,7 @@ static void generate_jump_nodes(thread_db*, btree_page*, JumpNodeList*, USHORT,
 
 static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 						 RecordNumber*, ULONG*, ULONG*);
-static bool keyRounded(thread_db*, const dsc*, const dsc*, SSHORT);
+static bool keyRounded(thread_db*, const dsc*, const dsc*, int);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -999,9 +999,10 @@ void IndexScanListIterator::makeKeys(thread_db* tdbb, temporary_key* lower, temp
 		(m_retrieval->irb_desc.idx_flags & idx_unique) ? INTL_KEY_UNIQUE :
 		INTL_KEY_SORT;
 
-	// Make the lower bound key. The bounds' forced inclusion from BTR_make_bounds() holds
-	// for every list value: only the last segment of a bound is checked for rounding,
-	// and that's the range segment after the list, whose value doesn't change
+	// Make the lower bound key. Whether BTR_make_bounds() found a bound's key rounded
+	// holds for every list value: only a bound's last segment is checked, and a bound
+	// that excludes its key ends in the range segment after the list, whose value
+	// doesn't change (a list itself clears the exclusion)
 
 	idx_e errorCode = BTR_make_key(tdbb, m_retrieval->irb_lower_count, getLowerValues(),
 		getScale(), &m_retrieval->irb_desc, lower, keyType, nullptr);
@@ -2635,10 +2636,10 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 		// to include it. For "v < x" (the upper key, or the lower one of a descending index)
 		// that's x above its key (sign 1), for "v > x" x below it (sign -1).
 		const bool descendingIndex = (retrieval->irb_generic & irb_descending);
-		const SSHORT upperSign = !(retrieval->irb_generic & irb_exclude_upper) ? 0 :
-			descendingIndex ? -1 : 1;
-		const SSHORT lowerSign = !(retrieval->irb_generic & irb_exclude_lower) ? 0 :
-			descendingIndex ? 1 : -1;
+		const int upperSign = (retrieval->irb_generic & irb_exclude_upper) ?
+			(descendingIndex ? -1 : 1) : 0;
+		const int lowerSign = (retrieval->irb_generic & irb_exclude_lower) ?
+			(descendingIndex ? 1 : -1) : 0;
 
 		if (const auto count = retrieval->irb_upper_count)
 		{
@@ -2697,7 +2698,7 @@ idx_e BTR_make_key(thread_db* tdbb,
 				   temporary_key* key,
 				   USHORT keyType,
 				   bool* forceInclude,
-				   SSHORT roundSign)
+				   int roundSign)
 {
 /**************************************
  *
@@ -4261,7 +4262,7 @@ static void compress(thread_db* tdbb,
 					 SSHORT ilength,
 					 bool descending, USHORT key_type,
 					 bool* forceInclude,
-					 SSHORT roundSign)
+					 int roundSign)
 {
 /**************************************
  *
@@ -7925,7 +7926,7 @@ static ULONG insert_node(thread_db* tdbb,
 }
 
 
-static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, SSHORT roundSign)
+static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, int roundSign)
 {
 /**************************************
  *
