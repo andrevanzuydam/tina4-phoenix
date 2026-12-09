@@ -159,6 +159,21 @@ void Thread::start(ThreadEntryPoint* routine, void* arg, int priority_arg, Threa
 	}
 #endif // _AIX
 
+#if defined(DARWIN) || defined(LINUX)
+	// Deep recursion stops ThreadSync::STACK_RESERVE above the end of the stack, keeping
+	// that for raising the error. Add it, so threads recurse as deep as before (#739).
+	{
+		size_t stack_size;
+		state = pthread_attr_getstacksize(&pattr, &stack_size);
+		if (state)
+			Firebird::system_call_failed::raise("pthread_attr_getstacksize");
+
+		state = pthread_attr_setstacksize(&pattr, stack_size + Firebird::ThreadSync::STACK_RESERVE);
+		if (state)
+			Firebird::system_call_failed::raise("pthread_attr_setstacksize", state);
+	}
+#endif
+
 	state = pthread_attr_setscope(&pattr, PTHREAD_SCOPE_SYSTEM);
 	if (state)
 		Firebird::system_call_failed::raise("pthread_attr_setscope", state);

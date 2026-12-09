@@ -221,7 +221,9 @@ public:
 		  tdbb_temp_traid(0),
 		  tdbb_temp_frame_id(0),
 		  tdbb_bdbs(*getDefaultMemoryPool()),
-		  tdbb_thread(Firebird::ThreadSync::getThread("thread_db"))
+		  tdbb_thread(Firebird::ThreadSync::getThread("thread_db")),
+		  tdbb_stack_low(tdbb_thread->getStackLow()),
+		  tdbb_stack_limit(tdbb_thread->getStackLimit())
 	{
 		reqStat = traStat = attStat = dbbStat = RuntimeStatistics::getDummy();
 		fb_utils::init_status(tdbb_status_vector);
@@ -249,6 +251,8 @@ public:
 	// BDB's held by thread
 	Firebird::HalfStaticArray<BufferDesc*, 16> tdbb_bdbs;
 	Firebird::ThreadSync* tdbb_thread;
+	const uintptr_t tdbb_stack_low;		// tdbb_thread's stack bounds, for checkStack()
+	const uintptr_t tdbb_stack_limit;
 
 	IndexCreation* tdbb_indexCreation = nullptr;	// current thread creates index
 
@@ -257,14 +261,19 @@ public:
 		return defaultPool;
 	}
 
-	// Stop deep recursion with isc_err_stack_limit before it overflows the stack (#739)
+	// Stop deep recursion with an error before it overflows the stack (#739)
 	void checkStack() const
 	{
-		const char probe = 0;
+#ifdef __GNUC__
+		const auto frame = reinterpret_cast<uintptr_t>(__builtin_frame_address(0));
 
-		if (reinterpret_cast<uintptr_t>(&probe) < tdbb_thread->getStackLimit())
-			ERR_post(Firebird::Arg::Gds(isc_err_stack_limit));
+		if (frame < tdbb_stack_limit && frame >= tdbb_stack_low)
+			stackOverflow();
+#endif
 	}
+
+	// Out of line, so the recursive callers of checkStack() don't grow their frames
+	[[noreturn]] static void stackOverflow();
 
 	Database* getDatabase() noexcept
 	{

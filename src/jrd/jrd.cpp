@@ -9419,6 +9419,11 @@ void thread_db::checkCancelState()
 	}
 }
 
+void thread_db::stackOverflow()
+{
+	ERR_post(Arg::Gds(isc_exception_stack_overflow));
+}
+
 void thread_db::reschedule()
 {
 	// Somebody has kindly offered to relinquish

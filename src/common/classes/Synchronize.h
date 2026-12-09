@@ -34,6 +34,7 @@
 
 #include "../common/classes/SyncObject.h"
 #include "../common/ThreadStart.h"
+#include <cstdint>
 
 
 namespace Firebird {
@@ -87,8 +88,17 @@ public:
 
 	const char* getWhere() const;
 
-	// Lowest stack address this thread may reach before deep recursion must stop with
-	// isc_err_stack_limit, or 0 when it isn't known (#739)
+	// Stack kept free under the limit for raising the error that stops deep recursion.
+	// Threads the engine starts get this much more stack (#739).
+	static constexpr size_t STACK_RESERVE = 256 * 1024;
+
+	// The lowest address of this thread's stack, and the lowest one deep recursion may
+	// reach before it stops with an error; both 0 when they aren't known (#739)
+	uintptr_t getStackLow() const noexcept
+	{
+		return stackLow;
+	}
+
 	uintptr_t getStackLimit() const noexcept
 	{
 		return stackLimit;
@@ -96,7 +106,7 @@ public:
 
 private:
 	void grantLock(SyncObject* lock);
-	static uintptr_t computeStackLimit();
+	void initStackBounds();
 
 	static void setThread(ThreadSync* thread);
 
@@ -108,7 +118,8 @@ private:
 	Sync* lockPending;
 	Sync* locks;
 	const char* description;
-	const uintptr_t stackLimit;
+	uintptr_t stackLow = 0;
+	uintptr_t stackLimit = 0;
 };
 
 

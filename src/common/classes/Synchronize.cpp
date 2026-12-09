@@ -227,19 +227,18 @@ TLS_DECLARE(ThreadSync*, threadIndex);
 ThreadSync::ThreadSync(const char* desc)
 	: threadId(getThreadId()), nextWaiting(NULL), prevWaiting(NULL),
 	  lockType(SYNC_NONE), lockGranted(false), lockPending(NULL), locks(NULL),
-	  description(desc), stackLimit(computeStackLimit())
+	  description(desc)
 {
+	initStackBounds();
 	setThread(this);
 }
 
-// Deep recursion - compiling a very long expression - overflows the stack and kills the
-// process on POSIX (#739); on Windows an SEH frame catches it instead (#8255). Work out once
-// per thread how low the stack may go, keeping STACK_RESERVE for raising and handling the
-// error. 0 means no limit is known and nothing is checked.
-uintptr_t ThreadSync::computeStackLimit()
+// Deep recursion - compiling or running a very deep expression - overflows the stack and
+// kills the process on POSIX (#739); on Windows an SEH frame catches it instead (#8255).
+// Note where this thread's stack ends, and how low recursion may go, keeping
+// STACK_RESERVE for raising the error. Unknown bounds stay 0 and nothing is checked.
+void ThreadSync::initStackBounds()
 {
-	constexpr size_t STACK_RESERVE = 256 * 1024;
-
 #if defined(DARWIN)
 	const pthread_t self = pthread_self();
 	const size_t size = pthread_get_stacksize_np(self);
@@ -248,7 +247,7 @@ uintptr_t ThreadSync::computeStackLimit()
 	pthread_attr_t attr;
 
 	if (pthread_getattr_np(pthread_self(), &attr) != 0)
-		return 0;
+		return;
 
 	void* addr = nullptr;
 	size_t size = 0;
@@ -256,16 +255,19 @@ uintptr_t ThreadSync::computeStackLimit()
 	pthread_attr_destroy(&attr);
 
 	if (rc != 0)
-		return 0;
+		return;
 
 	const uintptr_t low = reinterpret_cast<uintptr_t>(addr);
 #else
-	return 0;
+	const uintptr_t low = 0;
+	const size_t size = 0;
 #endif
 
-#if defined(DARWIN) || defined(LINUX)
-	return size > 2 * STACK_RESERVE ? low + STACK_RESERVE : 0;
-#endif
+	if (size > 2 * STACK_RESERVE)
+	{
+		stackLow = low;
+		stackLimit = low + STACK_RESERVE;
+	}
 }
 
 ThreadSync::~ThreadSync()

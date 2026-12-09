@@ -899,6 +899,7 @@ bool PASS1_node_match(DsqlCompilerScratch* dsqlScratch, const ExprNode* node1, c
 	DEV_BLKCHK(node2, dsql_type_nod);
 
 	JRD_reschedule(tdbb);
+	tdbb->checkStack();
 
 	if (!node1 && !node2)
 		return true;

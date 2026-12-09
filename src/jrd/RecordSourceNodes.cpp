@@ -145,6 +145,8 @@ namespace
 							   BoolExprNode** parentBoolean,
 							   BoolExprNodeStack& booleanStack)
 	{
+		JRD_get_thread_data()->checkStack();
+
 		const auto boolean = *parentBoolean;
 
 		const auto binaryNode = nodeAs<BinaryBoolNode>(boolean);
@@ -195,6 +197,8 @@ namespace
 						   BoolExprNode** parentBoolean,
 						   SpecialJoinList& result)
 	{
+		JRD_get_thread_data()->checkStack();
+
 		auto boolNode = *parentBoolean;
 
 		const auto binaryNode = nodeAs<BinaryBoolNode>(boolNode);
