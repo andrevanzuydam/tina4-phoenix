@@ -1,0 +1,4 @@
+statements: 2970, found in master output 2970, in fix output 2970
+same 2970, master overflow now answered 0, other changes 0; failing statements: master 0, fix 0; plans or described types changed 0
+
+sweep3 raw outputs (set explain on, 2,970 statements): master and split byte-identical (cmp), 2026-12-09

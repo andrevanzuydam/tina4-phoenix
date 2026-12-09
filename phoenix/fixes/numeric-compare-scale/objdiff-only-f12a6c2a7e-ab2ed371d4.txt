@@ -1,0 +1,14 @@
+cvt2.o, macOS arm64 release (phoenix-slots/ncs), objdump -d --section=__text:
+- f12a6c2a7e (the engine the firebird-qa runs used) vs e9366cb595 (two review commits, comments and wrapping only):
+  only two __LINE__ constants passed to error calls differ, below.
+- 4669693579, e9366cb595 and ab2ed371d4 (tip; the last restores an upstream comment): identical.
+So the firebird-qa runs on f12a6c2a7e stand for ab2ed371d4.
+
+1037c1037
+<     1010: 528023c2     	mov	w2, #0x11e              ; =286
+---
+>     1010: 52802402     	mov	w2, #0x120              ; =288
+1089c1089
+<     10e0: 528062c2     	mov	w2, #0x316              ; =790
+---
+>     10e0: 52806322     	mov	w2, #0x319              ; =793

@@ -1,0 +1,26 @@
+statements: 11078, found in master output 11078, in fix output 11078
+CHANGED  select * from t567;
+--- master
+INPUT message field count: 0
+
+PLAN ("PUBLIC"."T567" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 580 INT64 Nullable scale: -5 subtype: 1 len: 8
+  :  name: C  alias: C
+  : table: T567  schema: PUBLIC  owner: SYSDBA
+--- fix
+INPUT message field count: 0
+
+PLAN ("PUBLIC"."T567" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 580 INT64 Nullable scale: -5 subtype: 1 len: 8
+  :  name: C  alias: C
+  : table: T567  schema: PUBLIC  owner: SYSDBA
+
+                    C 
+===================== 
+              1.00000
+
+same 9370, master overflow now answered 1707, other changes 1; failing statements: master 2755, fix 1073; plans or described types changed 0

@@ -8,5 +8,9 @@
 | `a0eb7230a7` (+ key widening on any scale difference) | 9,406 | 1,671 | 1 | 0 (`set plan`) |
 | `52caa5cb93` (64-bit sign rule, range-checked widening) | 9,406 | 1,671 | 1 | 0 among statements master runs |
 | `518ddd30da` (+ INT128 branch; master `cfe5b4e429`) | 8,909 | 2,168 | 1 | 0 among statements master runs |
+| `f12a6c2a7e` (split: compare only, INT64 and INT128; master `cfe5b4e429`) | 9,370 | 1,707 | 1 | 0 ([cmp](cmp-only-f12a6c2a7e.txt)) |
 
 The one other change is `select * from t567`: the row is there because the issue's insert now works. Master fails 2,755 statements; the fix at `518ddd30da` fails 612 (INT128 hash keys, type derivation). The two-table shapes can't show what review r6 found: a three-way equi-join changes plan when the hash key is widened (see `../GATE-2026-12-09.md`).
+
+
+Three-way joins: `gen3.py` (review r6b's 990 chains x 3 shapes = 2,970 statements over 11 types, `set explain on`), run with `run3.sh`. On the split `f12a6c2a7e` the output is byte-identical to master's ([cmp3](cmp3-only-f12a6c2a7e.txt)); the widened-key branch changed 88 of 330 inner chains.

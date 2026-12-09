@@ -1,5 +1,7 @@
 # Pull request draft - not posted
 
+> **Superseded** by [PR-only.md](PR-only.md), the compare-only split (2026-12-09).
+>
 > **Do not post.** Round 6 of the gate review found the hash-join half changes plans of working three-way joins (see GATE-2026-12-09.md). The text below describes that version.
 
 **Title:** Fix #567 - Precision and scale are not checked in domain definition

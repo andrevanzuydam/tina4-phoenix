@@ -53,6 +53,14 @@ create table j1 (v numeric(9,2));
 create table j2 (v numeric(9,2));
 create table h (h numeric(38,0));
 create table hs (h numeric(18,2));
+create table cb (n numeric(18,5), x computed by (iif(n < 99999999999999.99, 1, 0)));
+create table uoi (id integer, m numeric(18,2));
+create table c1 (v numeric(18,1));
+create index c1_v on c1 (v);
+create table bx (v bigint);
+create index bx_v on bx (v);
+create table nx (v numeric(18,2));
+create index nx_v on nx (v);
 commit;
 insert into t values (1, 99999999999999.99);
 insert into a values (1);
@@ -94,6 +102,16 @@ insert into vc values ('99999999999999.99');
 insert into h2 values (1);
 insert into h values (10000000000000000000000000000000000000);
 insert into hs values (1.5);
+insert into cb (n) values (1);
+insert into uoi values (1, 99999999999999.99);
+insert into c1 values (0);
+insert into c1 values (1);
+insert into bx values (-922337203685477581);
+insert into bx values (5);
+insert into bx values (-9223372036854775808);
+insert into nx values (-1000000000000.00);
+insert into nx values (0);
+insert into nx values (1000000000000.00);
 commit;
 """
 
@@ -117,20 +135,10 @@ CASES = [
     ("indexed", "select n from t where n < 99999999999999.99", "1.00000"),
     ("nested-loop-join", "select count(*) from a join b on a.n < b.m", "3"),
     ("in-list", "select count(*) from a where a.n in (1, 99999999999999.99)", "1"),
-    # review r1, should-fix 1: equi-joins become hash joins, whose keys are cast to a common type
-    ("hash-join", "select count(*) from a join b on a.n = b.m", "2"),
-    ("hash-join-distinct", "select count(*) from a join b on a.n is not distinct from b.m", "2"),
-    ("in-subquery", "select count(*) from a where a.n in (select m from b)", "2"),
-    ("exists", "select count(*) from a where exists (select * from b where b.m = a.n)", "2"),
-    ("any", "select count(*) from a where a.n = any (select m from b)", "2"),
+    # review r1: subqueries and outer joins that don't run through a hash table
     ("not-exists", "select count(*) from a where not exists (select * from b where b.m = a.n)", "0"),
     ("left-join", "select count(*) from b left join a on a.n = b.m", "3"),
-    ("hash-join-smallint", "select count(*) from si join sn on si.s = sn.s", "1"),
-    ("hash-join-integer", "select count(*) from li join ln on li.i = ln.i", "1"),
-    # review r2: the same paths, more shapes
-    ("hash-join-plan", "select count(*) from a join b on a.n = b.m plan hash (a natural, b natural)", "2"),
-    ("hash-null-keys", "select count(*) from nk join mk on nk.n = mk.m", "1"),
-    ("hash-null-distinct", "select count(*) from nk join mk on nk.n is not distinct from mk.m", "2"),
+    # review r2: more shapes
     ("full-join-null", "select count(*) from nk full join mk on nk.n = mk.m", "4"),
     ("numeric-vs-string", "select 1 from rdb$database where cast(1 as numeric(18,5)) < '99999999999999.99'", "1"),
     ("bigint-max-vs-18-18", "select count(*) from bmin where b > cast(0.5 as numeric(18,18))", "1"),
@@ -145,9 +153,6 @@ CASES = [
     ("edge-greater", "select count(*) from edge where b > n", "2"),
     ("edge-less", "select count(*) from edge where b < n", "1"),
     ("edge-flipped", "select count(*) from edge where n > b", "1"),
-    ("edge-hash", "select count(*) from edge e1 join edge e2 on e1.b = e2.n", "1"),
-    ("integer-vs-9-9-hash", "select count(*) from li join i9 on li.i = i9.v", "0"),
-    ("18-0-vs-18-18-hash", "select count(*) from b0 join b18 on b0.v = b18.v", "1"),
     # review r3: INT128 has the same root cause in its own branch of the comparison
     ("int128-domain", "insert into t38 values (1) returning v", "1.00000"),
     ("int128-compare", "select count(*) from h where h < 0.15", "0"),
@@ -170,22 +175,64 @@ CASES = [
      "declare top numeric(18,2) = 3; begin for i = cast(1 as numeric(18,5)) to top do n = n + 1; r = n; suspend; end",
      "3"),
     ("text-on-left", "select 1 from rdb$database where '99999999999999.99' > cast(1 as numeric(18,5))", "1"),
-    ("key-integer-vs-9-2", "set explain on^\nselect count(*) from li join ln on li.i = ln.i",
-     "contains: total key length: 8)"),
-    # review r6 (blocker): a three-way equi-join keeps master's single hash join
+    # The hash-join keys are left as they are (review r6: widening them changed the plan of
+    # three-way joins that work on master), so plans and key lengths are master's
+    # (a plan check only: the statement itself overflows on both, LI holds 2147483647)
     ("three-way-plan", "set plan on^\nselect count(*) from li join j1 on li.i = j1.v join j2 on j1.v = j2.v",
      'contains: PLAN HASH ("PUBLIC"."LI" NATURAL, "PUBLIC"."J2" NATURAL, "PUBLIC"."J1" NATURAL)'),
-    # review r2: a key that can't overflow keeps its size, so working joins explain the same
+    ("key-integer-vs-9-2", "set explain on^\nselect count(*) from li join ln on li.i = ln.i",
+     "contains: total key length: 4)"),
     ("key-integer-vs-18-4", "set explain on^\nselect count(*) from i0 join b4 on i0.v = b4.v",
      "contains: total key length: 8)"),
     ("key-smallint-vs-9-2", "set explain on^\nselect count(*) from si join ln on si.s = ln.i",
      "contains: total key length: 4)"),
-    # ...and one that can overflow is widened: SMALLINT 32767 doesn't fit NUMERIC(4,1)
     ("key-smallint-vs-4-1", "set explain on^\nselect count(*) from si join s1 on si.s = s1.v",
-     "contains: total key length: 4)"),
+     "contains: total key length: 2)"),
     ("key-18-5-vs-18-2", "set explain on^\nselect count(*) from a join b on a.n = b.m",
-     "contains: total key length: 16)"),
+     "contains: total key length: 8)"),
+    # review r1 of the split: more statements that compare, each red on master
+    ("simple-case", "select case cast(1 as numeric(18,5)) when 99999999999999.99 then 'a' else 'b' end "
+     "from rdb$database", "b"),
+    ("decode", "select decode(cast(1 as numeric(18,5)), 99999999999999.99, 'big', 1, 'one') from rdb$database", "one"),
+    ("nullif", "select nullif(cast(1 as numeric(18,5)), 99999999999999.99) from rdb$database", "1.00000"),
+    ("is-distinct", "select count(*) from rdb$database where cast(1 as numeric(18,5)) is distinct from "
+     "99999999999999.99", "1"),
+    ("is-not-distinct", "select count(*) from rdb$database where cast(1 as numeric(18,5)) is not distinct from "
+     "99999999999999.99", "0"),
+    ("computed-by", "select x from cb", "1"),
+    ("update-or-insert", "update or insert into uoi (id, m) values (7, cast(1 as numeric(18,5))) matching (m) "
+     "returning id", "7"),
+    ("int128-scale-54", "select 1 from rdb$database where cast(0.00000000000000001 as numeric(18,18)) "
+     "* cast(0.00000000000000001 as numeric(18,18)) * cast(0.00000000000000001 as numeric(18,18)) < 1", "1"),
+    # the comparison now has an answer, so a handler that caught its overflow doesn't run
+    ("psql-when", "execute block returns (r varchar(20)) as declare x numeric(18,5) = 1; "
+     "declare y numeric(18,2) = 99999999999999.99; begin r = 'not less'; if (x < y) then r = 'less'; suspend; "
+     "when sqlcode -802 do begin r = 'caught -802'; suspend; end end", "less"),
+    # review r2 of the split: the ends of both ranges against fractions, and a string
+    # with more places than INT64 can hold, which goes through the 128-bit branch
+    ("int128-min-vs-fraction", "select 1 from rdb$database where cast(-170141183460469231731687303715884105728 "
+     "as numeric(38,0)) < cast(-0.5 as numeric(18,1))", "1"),
+    ("bigint-vs-40-places", "select 1 from rdb$database where cast(1 as bigint) > "
+     "'0.0000000000000000000000000000000000000001'", "1"),
+    ("bigint-min-equal", "select count(*) from bmin where b = cast(-922337203685477580.8 as numeric(18,1))", "0"),
+    # review r2: index lookups round the search value to the column's scale, an older bug
+    # (see NOT_COVERED); counted with today's wrong answers so a fix there shows up here.
+    # Natural plans give 1 and 2.
+    ("index-key-rounding", "select count(*) from c1 where v < 0.01 plan (c1 index (c1_v))", "0"),
+    ("index-key-rounding-edge", "select count(*) from bx where v < cast(-922337203685477580.8 as numeric(18,1)) "
+     "plan (bx index (bx_v))", "1"),
+    # review r3: no plan hint and ordinary values - the optimizer's own index plan; natural gives 2
+    ("index-key-rounding-default-plan", "select count(*) from nx where v < 0.0000001", "1"),
+    ("index-key-rounding-plan", "set planonly^\nselect count(*) from nx where v < 0.0000001",
+     'contains: PLAN ("PUBLIC"."NX" INDEX ("PUBLIC"."NX_V"))'),
+    ("index-key-rounding-default-plan-gt", "select count(*) from nx where v > -0.0000001", "1"),
+    ("index-key-rounding-default-plan-le", "select count(*) from nx where v <= 0.0000001", "2"),
     # controls - must not change
+    # INTEGER against NUMERIC(9,x) never overflowed, and now goes through the rescale too
+    ("integer-vs-9-2", "select count(*) from li where i > cast(1.5 as numeric(9,2))", "2"),
+    ("integer-vs-9-9", "select count(*) from li where i > cast(0.000000002 as numeric(9,9))", "2"),
+    ("smallint-branch", "select count(*) from rdb$database where cast(32767 as smallint) > "
+     "cast(327.67 as numeric(4,2))", "1"),
     ("same-scale", "select 1 from rdb$database where cast(1 as numeric(18,2)) < 99999999999999.99", "1"),
     ("subtract-overflows", "select cast(99999999999999.99 as numeric(18,2)) - cast(1 as numeric(18,5)) from rdb$database",
      OVERFLOW),
@@ -194,14 +241,38 @@ CASES = [
      "contains: total key length: 4)"),
 ]
 
-# Not covered by this fix, printed for the record and not counted: an INT128 hash-join key
-# can't be widened, a string hash key is cast to the number's type, and an IN list's items
-# are cast to one common type at prepare time
+# Not covered by this fix, printed for the record and not counted. A hash join casts both
+# keys to one common type before it compares anything, so an equality join without an index
+# (and IN / EXISTS / ANY subqueries the optimizer turns into a hash join) still overflows as
+# on master: INT64, INT128 and string keys alike. That's a separate change. An IN list's
+# items are cast to one common type at prepare time, also unchanged.
+# The full branch fix/numeric-compare-scale (d88e95a53c) widened the keys and passed the
+# first thirteen; it changed three-way join plans, so it was split off.
 NOT_COVERED = [
+    ("hash-join", "select count(*) from a join b on a.n = b.m"),
+    ("hash-join-distinct", "select count(*) from a join b on a.n is not distinct from b.m"),
+    ("in-subquery", "select count(*) from a where a.n in (select m from b)"),
+    ("exists", "select count(*) from a where exists (select * from b where b.m = a.n)"),
+    ("any", "select count(*) from a where a.n = any (select m from b)"),
+    ("hash-join-smallint", "select count(*) from si join sn on si.s = sn.s"),
+    ("hash-join-integer", "select count(*) from li join ln on li.i = ln.i"),
+    ("hash-join-plan", "select count(*) from a join b on a.n = b.m plan hash (a natural, b natural)"),
+    ("hash-null-keys", "select count(*) from nk join mk on nk.n = mk.m"),
+    ("hash-null-distinct", "select count(*) from nk join mk on nk.n is not distinct from mk.m"),
+    ("edge-hash", "select count(*) from edge e1 join edge e2 on e1.b = e2.n"),
+    ("integer-vs-9-9-hash", "select count(*) from li join i9 on li.i = i9.v"),
+    ("18-0-vs-18-18-hash", "select count(*) from b0 join b18 on b0.v = b18.v"),
     ("int128-join", "select count(*) from h join hs on h.h = hs.h"),
     ("int128-join-38-vs-38", "select count(*) from h join h2 on h.h = h2.v"),
     ("string-hash-key", "select count(*) from a join vc on a.n = vc.v"),
     ("in-list-common-type", "select count(*) from li where i in (2, 99999999999999, 0.00001)"),
+    # review r1 of the split: an index lookup rounds the search value to the column's scale
+    # before it compares (a separate, older bug). Through the index master gives 0 and
+    # overflows, the split gives 0 and 1 (counted above); without it, 1 and 2.
+    ("index-key-rounding-natural-c1", "select count(*) from c1 where v < 0.01 plan (c1 natural)"),
+    ("index-key-rounding-natural-nx", "select count(*) from nx where v < 0.0000001 plan (nx natural)"),
+    ("index-key-rounding-natural", "select count(*) from bx where v < cast(-922337203685477580.8 as numeric(18,1)) "
+     "plan (bx natural)"),
 ]
 
 

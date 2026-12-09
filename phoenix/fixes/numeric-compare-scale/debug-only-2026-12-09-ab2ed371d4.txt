@@ -1,0 +1,22 @@
+Issue 567 compare-only split: debug builds (--enable-developer, gcc, Linux arm64, docker fb9280), embedded isql, 2026-12-09.
+split: phoenix-linux/ncs-dbg at ab2ed371d4; master: phoenix-linux/ncs-mdbg at cfe5b4e429.
+Scripts: phoenix-linux/ncs-only-dbg-run.sh over phoenix-linux/ncs-only-dbg-sql/:
+  sweep-noassert.sql - the 11,078-statement two-table sweep minus the one statement that asserts on master;
+  assert-one.sql     - that statement (indexed NUMERIC(18,18) IN list of DECFLOAT values) on its own;
+  sweep3.sql         - review r6b's 2,970 three-way joins; test-cases.sql - test.py's 72 cases and 20 INFO statements.
+Asserts are counted in firebird.log, truncated before each script.
+
+ncs-dbg assert-one: exit 134 statements failed 0 asserts in firebird.log 1
+ncs-dbg sweep-noassert: exit 1 statements failed 1072 asserts in firebird.log 0
+ncs-dbg sweep3: exit 0 statements failed 0 asserts in firebird.log 0
+ncs-dbg test-cases: exit 1 statements failed 23 asserts in firebird.log 0
+      1 	Assertion (tdbb_bdbs[n] == NULL) failure: /work/ncs-dbg/src/jrd/../jrd/../dsql/../jrd/../jrd/tdbb.h 237
+ncs-dbg done
+ncs-mdbg assert-one: exit 134 statements failed 0 asserts in firebird.log 1
+ncs-mdbg sweep-noassert: exit 1 statements failed 2754 asserts in firebird.log 0
+ncs-mdbg sweep3: exit 0 statements failed 0 asserts in firebird.log 0
+ncs-mdbg test-cases: exit 1 statements failed 79 asserts in firebird.log 0
+      1 	Assertion (tdbb_bdbs[n] == NULL) failure: /work/ncs-mdbg/src/jrd/../jrd/../dsql/../jrd/../jrd/tdbb.h 237
+ncs-mdbg done
+
+Result: the only assert is master's own tdbb.h 237 on assert-one.sql, on both builds. No new assert.

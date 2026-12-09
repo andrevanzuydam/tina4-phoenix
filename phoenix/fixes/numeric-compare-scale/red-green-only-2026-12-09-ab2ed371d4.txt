@@ -1,0 +1,275 @@
+Issue 567, compare-only split. test.py (isql, embedded), 2026-12-09.
+master: cfe5b4e429 (phoenix-slots/ncs-m, macOS arm64 release)
+split:  ab2ed371d4 fix/numeric-compare-scale-only (phoenix-slots/ncs, macOS arm64 release)
+Hash-join-key cases are in NOT_COVERED (INFO, not counted, identical on both); key-length and three-way-plan cases expect master's values;
+index-key-rounding cases are pinned at today's (wrong) index counts - an older bug, see ../index-key-scale-rounding.md.
+First split run (f12a6c2a7e, 51 cases): master 12 pass / 39 fail, split 51 / 0. Review rounds r1-r3 added cases test first, each red on master.
+
+=== master cfe5b4e429
+FAIL  567-insert               error: numeric value is out of range   (expected 1.00000)
+FAIL  between                  error: numeric value is out of range   (expected 1)
+FAIL  lt                       error: numeric value is out of range   (expected 1)
+FAIL  gt-flipped               error: numeric value is out of range   (expected 1)
+FAIL  negative                 error: numeric value is out of range   (expected 1)
+FAIL  not-lt                   error: numeric value is out of range   (expected 0)
+FAIL  columns                  error: numeric value is out of range   (expected 1)
+FAIL  columns-flipped          error: numeric value is out of range   (expected 1)
+FAIL  integer-vs-scaled        error: numeric value is out of range   (expected 1)
+PASS  equal-across-scales      1
+FAIL  table                    error: numeric value is out of range   (expected 99999999999999.99)
+FAIL  indexed                  error: numeric value is out of range   (expected 1.00000)
+FAIL  nested-loop-join         error: numeric value is out of range   (expected 3)
+FAIL  in-list                  error: numeric value is out of range   (expected 1)
+FAIL  not-exists               error: numeric value is out of range   (expected 0)
+FAIL  left-join                error: numeric value is out of range   (expected 3)
+FAIL  full-join-null           error: numeric value is out of range   (expected 4)
+FAIL  numeric-vs-string        error: numeric value is out of range   (expected 1)
+FAIL  bigint-max-vs-18-18      error: numeric value is out of range   (expected 1)
+FAIL  bigint-min-vs-18-18      error: numeric value is out of range   (expected 1)
+FAIL  bigint-vs-18-1           error: numeric value is out of range   (expected 1)
+FAIL  psql-if                  error: numeric value is out of range   (expected 1)
+FAIL  table-check              error: numeric value is out of range   (expected 1.00000)
+FAIL  partial-index            error: numeric value is out of range   (expected 2.00000)
+FAIL  edge-equal               error: numeric value is out of range   (expected 1)
+FAIL  edge-greater             error: numeric value is out of range   (expected 2)
+FAIL  edge-less                error: numeric value is out of range   (expected 1)
+FAIL  edge-flipped             error: numeric value is out of range   (expected 1)
+FAIL  int128-domain            error: numeric value is out of range   (expected 1.00000)
+FAIL  int128-compare           error: numeric value is out of range   (expected 0)
+FAIL  int128-vs-int64          error: numeric value is out of range   (expected 1)
+FAIL  int64-vs-int128-product  error: numeric value is out of range   (expected 1)
+FAIL  int128-negative          error: numeric value is out of range   (expected 1)
+FAIL  int128-edge-equal        error: numeric value is out of range   (expected 2)
+FAIL  int128-edge-greater      error: numeric value is out of range   (expected 1)
+FAIL  int128-edge-less         error: numeric value is out of range   (expected 1)
+FAIL  merge                    error: numeric value is out of range   (expected 20)
+FAIL  minvalue                 error: numeric value is out of range   (expected 1.00000)
+FAIL  all-subquery             error: numeric value is out of range   (expected 2)
+PASS  psql-for-range           3
+FAIL  text-on-left             error: numeric value is out of range   (expected 1)
+PASS  three-way-plan           error: numeric value is out of range
+PASS  key-integer-vs-9-2       -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-integer-vs-18-4      -> Hash Join (inner) (keys: 1, total key length: 8)
+PASS  key-smallint-vs-9-2      -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-smallint-vs-4-1      -> Hash Join (inner) (keys: 1, total key length: 2)
+PASS  key-18-5-vs-18-2         -> Hash Join (inner) (keys: 1, total key length: 8)
+FAIL  simple-case              error: numeric value is out of range   (expected b)
+FAIL  decode                   error: numeric value is out of range   (expected one)
+FAIL  nullif                   error: numeric value is out of range   (expected 1.00000)
+FAIL  is-distinct              error: numeric value is out of range   (expected 1)
+FAIL  is-not-distinct          error: numeric value is out of range   (expected 0)
+FAIL  computed-by              error: numeric value is out of range   (expected 1)
+FAIL  update-or-insert         error: numeric value is out of range   (expected 7)
+FAIL  int128-scale-54          error: numeric value is out of range   (expected 1)
+FAIL  psql-when                -802   (expected less)
+FAIL  int128-min-vs-fraction   error: numeric value is out of range   (expected 1)
+FAIL  bigint-vs-40-places      error: numeric value is out of range   (expected 1)
+FAIL  bigint-min-equal         error: numeric value is out of range   (expected 0)
+PASS  index-key-rounding       0
+FAIL  index-key-rounding-edge  error: numeric value is out of range   (expected 1)
+FAIL  index-key-rounding-default-plan error: numeric value is out of range   (expected 1)
+PASS  index-key-rounding-plan  ("PUBLIC"."NX_V"))
+FAIL  index-key-rounding-default-plan-gt error: numeric value is out of range   (expected 1)
+FAIL  index-key-rounding-default-plan-le error: numeric value is out of range   (expected 2)
+PASS  integer-vs-9-2           2
+PASS  integer-vs-9-9           2
+PASS  smallint-branch          1
+PASS  same-scale               1
+PASS  subtract-overflows       error: numeric value is out of range
+PASS  store-too-big            error: numeric value is out of range
+PASS  same-scale-key           -> Hash Join (inner) (keys: 1, total key length: 4)
+INFO  hash-join                error: numeric value is out of range
+INFO  hash-join-distinct       error: numeric value is out of range
+INFO  in-subquery              error: numeric value is out of range
+INFO  exists                   error: numeric value is out of range
+INFO  any                      error: numeric value is out of range
+INFO  hash-join-smallint       error: numeric value is out of range
+INFO  hash-join-integer        error: numeric value is out of range
+INFO  hash-join-plan           error: numeric value is out of range
+INFO  hash-null-keys           error: numeric value is out of range
+INFO  hash-null-distinct       error: numeric value is out of range
+INFO  edge-hash                error: numeric value is out of range
+INFO  integer-vs-9-9-hash      error: numeric value is out of range
+INFO  18-0-vs-18-18-hash       error: numeric value is out of range
+INFO  int128-join              error: numeric value is out of range
+INFO  int128-join-38-vs-38     error: numeric value is out of range
+INFO  string-hash-key          error: numeric value is out of range
+INFO  in-list-common-type      error: numeric value is out of range
+INFO  index-key-rounding-natural-c1 1
+INFO  index-key-rounding-natural-nx error: numeric value is out of range
+INFO  index-key-rounding-natural error: numeric value is out of range
+17 passed, 55 failed
+
+=== split ab2ed371d4
+PASS  567-insert               1.00000
+PASS  between                  1
+PASS  lt                       1
+PASS  gt-flipped               1
+PASS  negative                 1
+PASS  not-lt                   0
+PASS  columns                  1
+PASS  columns-flipped          1
+PASS  integer-vs-scaled        1
+PASS  equal-across-scales      1
+PASS  table                    99999999999999.99
+PASS  indexed                  1.00000
+PASS  nested-loop-join         3
+PASS  in-list                  1
+PASS  not-exists               0
+PASS  left-join                3
+PASS  full-join-null           4
+PASS  numeric-vs-string        1
+PASS  bigint-max-vs-18-18      1
+PASS  bigint-min-vs-18-18      1
+PASS  bigint-vs-18-1           1
+PASS  psql-if                  1
+PASS  table-check              1.00000
+PASS  partial-index            2.00000
+PASS  edge-equal               1
+PASS  edge-greater             2
+PASS  edge-less                1
+PASS  edge-flipped             1
+PASS  int128-domain            1.00000
+PASS  int128-compare           0
+PASS  int128-vs-int64          1
+PASS  int64-vs-int128-product  1
+PASS  int128-negative          1
+PASS  int128-edge-equal        2
+PASS  int128-edge-greater      1
+PASS  int128-edge-less         1
+PASS  merge                    20
+PASS  minvalue                 1.00000
+PASS  all-subquery             2
+PASS  psql-for-range           3
+PASS  text-on-left             1
+PASS  three-way-plan           error: numeric value is out of range
+PASS  key-integer-vs-9-2       -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-integer-vs-18-4      -> Hash Join (inner) (keys: 1, total key length: 8)
+PASS  key-smallint-vs-9-2      -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-smallint-vs-4-1      -> Hash Join (inner) (keys: 1, total key length: 2)
+PASS  key-18-5-vs-18-2         -> Hash Join (inner) (keys: 1, total key length: 8)
+PASS  simple-case              b
+PASS  decode                   one
+PASS  nullif                   1.00000
+PASS  is-distinct              1
+PASS  is-not-distinct          0
+PASS  computed-by              1
+PASS  update-or-insert         7
+PASS  int128-scale-54          1
+PASS  psql-when                less
+PASS  int128-min-vs-fraction   1
+PASS  bigint-vs-40-places      1
+PASS  bigint-min-equal         0
+PASS  index-key-rounding       0
+PASS  index-key-rounding-edge  1
+PASS  index-key-rounding-default-plan 1
+PASS  index-key-rounding-plan  ("PUBLIC"."NX_V"))
+PASS  index-key-rounding-default-plan-gt 1
+PASS  index-key-rounding-default-plan-le 2
+PASS  integer-vs-9-2           2
+PASS  integer-vs-9-9           2
+PASS  smallint-branch          1
+PASS  same-scale               1
+PASS  subtract-overflows       error: numeric value is out of range
+PASS  store-too-big            error: numeric value is out of range
+PASS  same-scale-key           -> Hash Join (inner) (keys: 1, total key length: 4)
+INFO  hash-join                error: numeric value is out of range
+INFO  hash-join-distinct       error: numeric value is out of range
+INFO  in-subquery              error: numeric value is out of range
+INFO  exists                   error: numeric value is out of range
+INFO  any                      error: numeric value is out of range
+INFO  hash-join-smallint       error: numeric value is out of range
+INFO  hash-join-integer        error: numeric value is out of range
+INFO  hash-join-plan           error: numeric value is out of range
+INFO  hash-null-keys           error: numeric value is out of range
+INFO  hash-null-distinct       error: numeric value is out of range
+INFO  edge-hash                error: numeric value is out of range
+INFO  integer-vs-9-9-hash      error: numeric value is out of range
+INFO  18-0-vs-18-18-hash       error: numeric value is out of range
+INFO  int128-join              error: numeric value is out of range
+INFO  int128-join-38-vs-38     error: numeric value is out of range
+INFO  string-hash-key          error: numeric value is out of range
+INFO  in-list-common-type      error: numeric value is out of range
+INFO  index-key-rounding-natural-c1 1
+INFO  index-key-rounding-natural-nx 2
+INFO  index-key-rounding-natural 2
+72 passed, 0 failed
+
+=== INFO lines, master vs split (diff)
+19,20c19,20
+< INFO  index-key-rounding-natural-nx error: numeric value is out of range
+< INFO  index-key-rounding-natural error: numeric value is out of range
+---
+> INFO  index-key-rounding-natural-nx 2
+> INFO  index-key-rounding-natural 2
+
+=== firebird-qa core_0236 script through isql, master
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 7 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+-At trigger "PUBLIC"."CHECK_1"
+After line 16 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 28 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 30 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 31 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 32 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 33 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 34 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 41 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 42 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 44 in file qa-ncs-m.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 47 in file qa-ncs-m.run.sql
+
+=== firebird-qa core_0236 script through isql, split
+INSERTED                        1.00000
+INSERTED_CHK                    2.00000
+CNT_LESS                        3
+EDGE_EQUAL                      1
+EDGE_GREATER                    2
+EDGE_LESS                       1
+CMP_STRING                      1
+CMP_NEGATIVE                    1
+INSERTED_38                                                           1.00000
+CMP_PRODUCT                     1
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 44 in file qa-ncs.run.sql
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 47 in file qa-ncs.run.sql
