@@ -5,9 +5,11 @@
 Uses the tree's own isql, embedded, a fresh database per case. NONE and OCTETS keep the old bytes one
 character per byte, so a change that leaves fewer bytes than before must be refused ("must be at least N
 characters"), and the data must stay readable. Changes with room, or between other character sets, work as
-before. Exit code = failed cases.
+before. The rule counts data bytes, so CHAR <-> VARCHAR mixes and local temporary tables (LTT, whose ALTER
+builds its lengths from descriptors) must not count the VARCHAR length word. Exit code = failed cases.
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -52,12 +54,68 @@ CASES = [
     ("none-shorter-refused", "create table test (id int, s01 varchar(10) character set none);\ncommit;",
      "alter table test alter column s01 type varchar(9) character set none;", "at least 10 characters", None),
     ("utf8-shorter-refused", column("varchar(8) character set utf8"), "alter table test alter column s01 type varchar(7) character set utf8;", "at least 8 characters", "3:38"),
+    # NONE <-> OCTETS, same length: one byte per character both ways, allowed
+    ("none-to-octets-same", "create table test (id int, s01 varchar(10) character set none);\ncommit;\ninsert into test values (1, 'abc');\ncommit;",
+     "alter table test alter column s01 type varchar(10) character set octets;", None, "1:3"),
+    ("octets-to-none-same", "create table test (id int, s01 varchar(10) character set octets);\ncommit;\ninsert into test values (1, 'abc');\ncommit;",
+     "alter table test alter column s01 type varchar(10) character set none;", None, "1:3"),
+    # CHAR <-> VARCHAR mixes: the byte rule counts data bytes, not the VARCHAR length word
+    ("char-to-varchar-none-31", column("char(8) character set utf8"), "alter table test alter column s01 type varchar(31) character set none;", "at least 32 characters", "3:39"),
+    ("char-to-varchar-none-32", column("char(8) character set utf8"), "alter table test alter column s01 type varchar(32) character set none;", None, "3:96"),
+    ("varchar-to-char-none-32", column("varchar(8) character set utf8"), "alter table test alter column s01 type char(32) character set none;", None, "3:96"),
+    ("varchar-to-char-none-31", column("varchar(8) character set utf8"), "alter table test alter column s01 type char(31) character set none;", "at least 32 characters", "3:38"),
+]
+
+# Local temporary tables live in one attachment, so these run setup, change and read in one isql
+# session (-m merges errors into the output, MARK lines split it). The LTT path builds its own
+# lengths from descriptors, so the VARCHAR length word must not count as data.
+LTT = "create local temporary table test (id int, s01 {}) on commit preserve rows;\ncommit;\n" + DATA
+LTT_CASES = [
+    ("ltt-char-to-varchar-none-31", LTT.format("char(8) character set utf8"),
+     "alter table test alter column s01 type varchar(31) character set none;", "at least 32 characters", "3:39"),
+    ("ltt-varchar-to-char-none-32", LTT.format("varchar(8) character set utf8"),
+     "alter table test alter column s01 type char(32) character set none;", None, "3:96"),
+    ("ltt-varchar-none-15", LTT.format("varchar(8) character set utf8"),
+     "alter table test alter column s01 type varchar(15) character set none;", "at least 32 characters", "3:38"),
+    ("ltt-varchar-none-32", LTT.format("varchar(8) character set utf8"),
+     "alter table test alter column s01 type varchar(32) character set none;", None, "3:38"),
+    ("ltt-char-to-varchar-none-32", LTT.format("char(8) character set utf8"),
+     "alter table test alter column s01 type varchar(32) character set none;", None, "3:96"),
 ]
 
 
-def isql(script, db=None):
-    args = [ISQL, "-q", "-user", "SYSDBA"] + ([str(db)] if db else [])
+def isql(script, db=None, merge=False):
+    args = [ISQL, "-q", "-user", "SYSDBA"] + (["-m"] if merge else []) + ([str(db)] if db else [])
     return subprocess.run(args, input=script, capture_output=True, text=True, env=ENV)
+
+
+def check(err, refused):
+    err = err[err.find("-New size"):] if "-New size" in err else err
+    problems = []
+    if refused and refused not in err:
+        problems.append(f"want refusal '{refused}', got '{err[:90] or 'accepted'}'")
+    if not refused and err:
+        problems.append(f"want accepted, got '{err[:90]}'")
+    return problems
+
+
+def run_ltt(name, setup, change, refused, read):
+    with tempfile.TemporaryDirectory() as work:
+        db = Path(work) / "t.fdb"
+        mark = "select '{}' as mark from rdb$database;\n"
+        script = (f"create database '{db}' default character set utf8;\n{setup}\nset list on;\n" + mark.format("CHANGE")
+                  + f"{change}\ncommit;\n" + mark.format("READ") + f"{READ}\n")
+        out = isql(script, merge=True).stdout
+        before, during, after = (re.split(r"^MARK +(?:CHANGE|READ)$", out, flags=re.M) + ["", ""])[:3]
+        problems = []
+        if "Statement failed" in before or not after:
+            problems.append(f"setup {' '.join(before.split())[-100:]}")
+        else:
+            problems = check(" ".join(during.split()), refused)
+            got = next((l.split()[-1] for l in after.splitlines() if l.startswith("R ")), " ".join(after.split())[:90])
+            if read and got != read:
+                problems.append(f"read {got}, want {read}")
+        return problems
 
 
 def main():
@@ -71,11 +129,7 @@ def main():
                 failed += 1
                 continue
             err = " ".join(isql(f"{change}\ncommit;\n", db).stderr.split())
-            problems = []
-            if refused and refused not in err:
-                problems.append(f"want refusal '{refused}', got '{err[:90] or 'accepted'}'")
-            if not refused and err:
-                problems.append(f"want accepted, got '{err[:90]}'")
+            problems = check(err, refused)
             if read:
                 out = isql(f"set list on;\n{READ}\n", db)
                 got = next((l.split()[-1] for l in out.stdout.splitlines() if l.startswith("R ")), " ".join(out.stderr.split())[:90])
@@ -83,7 +137,12 @@ def main():
                     problems.append(f"read {got}, want {read}")
             failed += bool(problems)
             print(f"{'ok  ' if not problems else 'FAIL'} {name}" + (": " + "; ".join(problems) if problems else ""))
-    print(f"{len(CASES) - failed}/{len(CASES)} passed")
+    for name, setup, change, refused, read in LTT_CASES:
+        problems = run_ltt(name, setup, change, refused, read)
+        failed += bool(problems)
+        print(f"{'ok  ' if not problems else 'FAIL'} {name}" + (": " + "; ".join(problems) if problems else ""))
+    total = len(CASES) + len(LTT_CASES)
+    print(f"{total - failed}/{total} passed")
     return failed
 
 
