@@ -1,0 +1,20 @@
+[
+ {
+  "branch": "fix/acl-name-case",
+  "issues": [
+   "8212"
+  ],
+  "overlaps": [
+   {
+    "n": 8759,
+    "title": "Implementation of external data management #1158",
+    "author": "paradox1307",
+    "created": "2025-09-30",
+    "files": [
+     "src/jrd/grant.epp"
+    ],
+    "same_functions": []
+   }
+  ]
+ }
+]

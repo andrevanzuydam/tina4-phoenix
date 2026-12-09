@@ -1,0 +1,9 @@
+# Follow-ups for the close-outs that held
+
+17 of our close-outs held in the audit (verdicts HOLDS / HOLDS-NEEDS-TEST in /Users/mac/projects/tina4-phoenix/phoenix/diligence/closeout-audit/ledger.tsv, details in the *-batch.md reports beside it). Our original comments said "fixed" without naming the commit or the release. Draft one short follow-up per issue in the standard shape - read "One shape for every claim on an issue" in /Users/mac/.claude/skills/firebird-phoenix/references/testing-method.md and the posted example on #3879 (`gh issue view 3879 --repo FirebirdSQL/firebird --comments`, our last comment).
+
+**Rules:** read-only on GitHub; write only your output file. Every fact must be checked by you, not copied: the commit exists and does what you say (`git -C /Users/mac/projects/tina4-phoenix show --stat <hash>`); its first release from `git tag --contains <hash> | sort -V` (say the first release tag, e.g. R3_0_3 -> 3.0.3, v4.0.0); the existing firebird-qa test exists (`ls /Users/mac/projects/firebird-qa/tests/bugs/<name>`); duplicates are real issue numbers. If a fact can't be confirmed, leave it out rather than soften it. Skip #3879 (done).
+
+**Each draft:** 3-6 lines - "To complete the record:" then Fixed by (`hash` subject), First released in, Measured (what the audit ran: versions and result - only what its report shows), Test (existing test name, or "there's no test; I can write one"), Duplicate of (if any). End with `Prepared with help from Claude (AI); I reviewed it.` Note anything in our original comment that was wrong in detail (e.g. "fixed in master" for a 3.0 fix) and correct it plainly in the draft.
+
+**Output:** /Users/mac/projects/tina4-phoenix/phoenix/diligence/settle/holds-followups.md - a section `## #<n> (follow-up)` per issue with the draft, then a short "checked:" line listing the commands that confirmed each fact. **Final message:** one line per issue `#<n> <commit> <first release> <test or none>`.
