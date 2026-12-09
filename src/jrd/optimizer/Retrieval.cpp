@@ -2125,7 +2125,7 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 
 			case dtype_real:
 			case dtype_double:
-				segment->scale = IRB_SCALE_APPROX;
+				segment->scale = irb_scale_approx;
 				break;
 			}
 		}

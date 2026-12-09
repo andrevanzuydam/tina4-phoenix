@@ -4329,6 +4329,7 @@ static void compress(thread_db* tdbb,
 
 				if (itype == idx_bcd)
 				{
+					fb_assert(matchScale != irb_scale_approx);
 					Int128 i;
 					try
 					{
@@ -4545,7 +4546,7 @@ static void compress(thread_db* tdbb,
 		// and an exact value no finer than an exact column can't land on a column value's key.
 		if (roundSign && forceInclude && !*forceInclude && !desc->isApprox())
 		{
-			if (matchScale == IRB_SCALE_APPROX)
+			if (matchScale == irb_scale_approx)
 			{
 				// DOUBLE or FLOAT column: the key is the column value. Only a DECFLOAT
 				// value is compared with it as something other than a double.
@@ -4567,6 +4568,7 @@ static void compress(thread_db* tdbb,
 	else if (itype == idx_numeric2)
 	{
 		int64_key_op = true;
+		fb_assert(matchScale != irb_scale_approx);
 		SINT64 v = 0;
 		try
 		{
@@ -8006,9 +8008,18 @@ static bool doubleKeyRounded(thread_db* tdbb, const dsc* desc, double key, SSHOR
  *	INTEGER, NUMERIC up to 9 digits) at the given scale: on an INTEGER column
  *	"v < 1.0000000000000000001" looks up 1.0. The key itself can't tell, so
  *	compare the value with the column value whose key it is, if there's one.
- *	A column value has up to 10 digits, so only that one can share the key.
+ *	Such values have at most 10 digits, so each converts to its own double, and
+ *	the only one that can have this key is the key rounded to the column's scale.
  *
  **************************************/
+	// Beyond 10 digits at the column's scale no column value has this key
+	double units = key;
+	for (SSHORT i = scale; i < 0; i++)
+		units *= 10;
+
+	if (!(fabs(units) < 1e10))
+		return false;
+
 	SINT64 column;
 	dsc keyDesc;
 	keyDesc.makeDouble(&key);
