@@ -287,6 +287,7 @@ static void generate_jump_nodes(thread_db*, btree_page*, JumpNodeList*, USHORT,
 static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 						 RecordNumber*, ULONG*, ULONG*);
 static bool keyRounded(thread_db*, const dsc*, const dsc*, int);
+static bool doubleKeyRounded(thread_db*, const dsc*, double, SSHORT, int);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -4540,6 +4541,14 @@ static void compress(thread_db* tdbb,
 		temp.temp_double = MOV_get_double(tdbb, desc);
 		temp_is_negative = (temp.temp_double < 0);
 
+		// A double key can be a rounded value too; an exact value no finer than the
+		// column, or a double, can't be rounded onto a column value's key
+		if (roundSign && forceInclude && !*forceInclude &&
+			!((desc->isExact() && desc->dsc_scale >= matchScale) || desc->isApprox()))
+		{
+			*forceInclude = doubleKeyRounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
+		}
+
 #ifdef DEBUG_INDEXKEY
 		fprintf(stderr, "NUMERIC %lg ", temp.temp_double);
 #endif
@@ -7970,6 +7979,52 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, int
 		tdbb->tdbb_status_vector->init();
 		return false;
 	}
+}
+
+
+static bool doubleKeyRounded(thread_db* tdbb, const dsc* desc, double key, SSHORT scale, int roundSign)
+{
+/**************************************
+ *
+ *	d o u b l e K e y R o u n d e d
+ *
+ **************************************
+ *
+ * Functional description
+ *	The same as keyRounded() for a double key of an exact column (SMALLINT,
+ *	INTEGER, NUMERIC up to 9 digits) at the given scale: on an INTEGER column
+ *	"v < 1.0000000000000000001" looks up 1.0. The key itself can't tell, so
+ *	compare the value with the column value whose key it is, if there's one.
+ *	A column value has up to 10 digits, so only that one can share the key.
+ *
+ **************************************/
+	SINT64 column;
+	dsc keyDesc;
+	keyDesc.makeDouble(&key);
+
+	try
+	{
+		column = MOV_get_int64(tdbb, &keyDesc, scale);
+	}
+	catch (const Exception& ex)
+	{
+		// Out of the column's range: no column value has this key
+		ex.stuffException(tdbb->tdbb_status_vector);
+		const ISC_STATUS* st = tdbb->tdbb_status_vector->getErrors();
+		if (!fb_utils::containsErrorCode(st, isc_arith_except))
+			throw;
+
+		tdbb->tdbb_status_vector->init();
+		return false;
+	}
+
+	dsc columnDesc;
+	columnDesc.makeInt64(static_cast<SCHAR>(scale), &column);
+
+	if (MOV_get_double(tdbb, &columnDesc) != key)
+		return false;
+
+	return keyRounded(tdbb, desc, &columnDesc, roundSign);
 }
 
 

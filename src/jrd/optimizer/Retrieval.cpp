@@ -1912,42 +1912,12 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			excludeBound = false;
 		}
 
-		// A double key can be a rounded value: on an INTEGER column "v < 1.0000000000000000001"
-		// looks up 1.0. Unlike scaled keys, checked in compress(), it can't be told from the
-		// key: NUMERIC(9,2) 0.10 is keyed as 0.1000000000000000055, and 0.1000000000000000001
-		// lies between them. So include the bound by the value's type; the boolean drops the
-		// key's rows again when the value converted exactly (v < '1').
-		if (excludeBound)
+		if ((matchDesc.dsc_dtype == dtype_real || matchDesc.dsc_dtype == dtype_double) &&
+			valueDesc.isDecFloat())
 		{
-			switch (matchDesc.dsc_dtype)
-			{
-			case dtype_short:
-			case dtype_long:
-			{
-				// A column value has up to 10 digits, so a value can only be rounded onto
-				// the double of a different column value with more than 15: text, DECFLOAT,
-				// or a BIGINT or INT128 value over 5 places finer than the column
-				const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
-					valueDesc.dsc_dtype == dtype_int128);
-
-				if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
-					(wide && valueDesc.dsc_scale < matchDesc.dsc_scale - 5))
-				{
-					excludeBound = false;
-				}
-				break;
-			}
-
-			case dtype_real:
-			case dtype_double:
-				// A DECFLOAT value is compared as DECFLOAT, keyed as a double
-				if (valueDesc.isDecFloat())
-					excludeBound = false;
-				break;
-
-			default:
-				break;
-			}
+			// A DECFLOAT value is compared as DECFLOAT but keyed as a double, which can be
+			// rounded onto a column value; compress() checks exact columns' keys itself
+			excludeBound = false;
 		}
 	}
 
@@ -2155,6 +2125,8 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			{
 			case dtype_int64:
 			case dtype_int128:
+			case dtype_short:		// keyed as doubles, the scale tells compress() the column's values
+			case dtype_long:
 				segment->scale = matchDesc.dsc_scale;
 				break;
 			}
