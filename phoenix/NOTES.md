@@ -181,3 +181,10 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - [ ] Candidate brief: macOS build on a newer Xcode
 - [ ] Finish the writer-scaling benchmark (gaps 1 and 2)
 - [ ] Experiments: read-only tablespace, per-schema default tablespace, trimmed ICU
+
+## 2026-12-09 - found during the issue 547 release gate
+
+- **Measured:** master `fbf44296b7` names an output column as a parameter: `select coalesce(?, ?) from t` says `Cannot determine the data type of parameter "COALESCE"` (also "CASE", "MAX"). Read in source: the message and the `par_name` fallback in `gen.cpp` came with named parameters, `36fcb9c344`. A regression candidate - needs the parent build before any issue.
+- **Measured:** a master debug build (Linux arm64, `--enable-developer`) asserts on `select id from t where id + ? = true` and `... = bo` (boolean column): `couldBeDate(desc1) || couldBeDate(desc2)` in `ArithmeticNode::getDescDialect3`; also on `b = id + ?` and `update t set b = ? + 1` (blob). Release builds answer "data type not supported for arithmetic".
+- **Found:** typing a parameter during DSQL pass 1 leaks into everything typed after it (the arithmetic's own descriptor, other parameters, a named parameter's later uses). A type guessed from context has to be applied after pass 1, to parameters still unknown, or it changes statements that work today.
+- **Ours:** debug builds in `fb9280` need gcc (the default); clang fails to link `libEngine14.so` on `__atomic_is_lock_free`.

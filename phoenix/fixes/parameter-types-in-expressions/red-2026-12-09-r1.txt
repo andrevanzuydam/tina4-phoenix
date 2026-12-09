@@ -1,0 +1,68 @@
+-- UA-T6.0.0.2561 Firebird 6.0 Initial  (/Users/mac/projects/phoenix-slots/ptf/gen/Release/firebird)
+== Fails today, passes after the fix (dialect 3) ==
+PASS  547-add              LONG
+PASS  547-add-left         LONG
+PASS  547-sub              LONG
+PASS  547-sub-left         LONG
+PASS  547-mul              LONG
+PASS  547-div              LONG
+PASS  547-numeric          INT64 scale -2
+PASS  547-double           DOUBLE
+PASS  547-bigint           INT64
+PASS  547-int128           INT128
+PASS  547-decfloat         DEC34
+PASS  547-coalesce         LONG
+PASS  547-nested           LONG
+PASS  547-keeps-inner      LONG
+PASS  547-in-cast          LONG
+PASS  547-div-literal      LONG
+PASS  547-named-a          INT64 scale -1
+FAIL  547-named-b          LONG   (expected INT64 scale -1)
+PASS  547-msg-add          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  547-msg-mul          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "MULTIPLY"
+PASS  547-msg-div          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "DIVIDE"
+PASS  547-msg-date         error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  5748-case            VARYING(1020), VARYING(1020)
+PASS  5748-iif             LONG, LONG
+== Must not change (dialect 3) ==
+PASS  c-set-add            LONG
+PASS  c-where-add          LONG
+PASS  c-outside-wins       LONG
+PASS  c-cast-then-add      LONG
+PASS  c-set-nested         LONG, LONG, LONG
+PASS  c-2251               BLOB, BLOB
+PASS  c-6432               VARYING(96)
+PASS  c-cast-varchar-2     VARYING(1020), VARYING(1020)
+PASS  c-case-no-cast       VARYING(400), VARYING(400)
+PASS  c-coalesce-set       INT64
+PASS  c-coalesce-where     INT64
+PASS  c-core-6108          LONG
+PASS  c-psql-function      INT64 scale -4, LONG
+PASS  c-execute-block      INT64 scale -4, LONG
+PASS  c-select-param       error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  c-string-add         error: Dynamic SQL Error | -expression evaluation not supported | -Strings cannot be added or subtracted in dialect 3
+PASS  c-date-eq-add        DATE
+PASS  c-add-eq-date        DATE
+FAIL  c-lpad-named         LONG -> 'error: arithmetic exception, numeric overflow, or string truncation | -string right truncation | -expected length 3, actual 10'   (expected LONG -> (30, '         x'))
+PASS  c-cast-named         DATE
+FAIL  c-cast-format        DATE, DATE   (expected error: Data type unknown)
+FAIL  c-coalesce-date      error: SQL error code = -104 | -Datatypes are not comparable in expression   (expected DATE)
+FAIL  c-coalesce-ts        error: SQL error code = -104 | -Datatypes are not comparable in expression   (expected TIMESTAMP_TZ)
+FAIL  c-coalesce-num       INT64 scale -2   (expected LONG)
+FAIL  c-coalesce-dbl       DOUBLE   (expected LONG)
+FAIL  c-coalesce-text      VARYING(400)   (expected TEXT(0))
+FAIL  c-coalesce-6432      VARYING(96)   (expected TEXT(0))
+FAIL  c-coalesce-2         LONG, LONG   (expected error: Data type unknown)
+FAIL  c-cast-coalesce      LONG, LONG   (expected error: Data type unknown)
+PASS  c-cast-case-literal  TEXT(12)
+PASS  c-update-or-insert   LONG, INT64 scale -2
+PASS  c-merge              LONG, INT64 scale -2
+== Must not change (dialect 1) ==
+PASS  d1-add               error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-mul               error: Dynamic SQL Error | -expression evaluation not supported | -Invalid data type for multiplication in dialect 1
+PASS  d1-msg-add           error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-cast-case         LONG, LONG
+FAIL  d1-coalesce          VARYING(96)   (expected TEXT(0))
+PASS  d1-cast-add          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-6432              VARYING(96)
+51 passed, 12 failed

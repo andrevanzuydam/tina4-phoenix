@@ -21,3 +21,7 @@ Some controls compare against `recorded.txt`, saved from the unpatched build wit
 
 - [red-2026-12-04.md](red-2026-12-04.md) - the unpatched build: **all 23 "fails today" cases fail, all 16 controls pass.** `6432-coalesce` prepares as `CHAR(0)` and then fails on the value: "expected length 0, actual 3".
 - [green-2026-12-04.md](green-2026-12-04.md) - `fix/parameter-types-in-expressions` (`c5cb00f3d9`): **42 of 42 pass, unit tests green.** The first patched run failed 3 controls: dialect 1 picked up the `CAST` and `COALESCE` fixes (kept, see above), and `WHERE n * ? > 5` changed its parameter from `INTEGER` to `NUMERIC(10,2)` - fixed, see the brief.
+
+## 2026-12-09 - release gate
+
+The cases grew to 76 through three review rounds (r1 and r2 answered test-first; all "recorded" controls re-recorded from master `fbf44296b7`, never from a patched build). Master 45 pass / 31 fail, `bc1b393b69` 76/76. Review r3 still found wrong results for statements outside these cases, so the gate is blocked: [GATE-2026-12-09.md](GATE-2026-12-09.md).

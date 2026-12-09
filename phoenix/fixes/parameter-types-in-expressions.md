@@ -1,8 +1,8 @@
 # Why a parameter loses its type inside an expression
 
-Issues: #547 (closes), #5748 (closes), #6432 (closes), #2251 (already fixed - closes with a note)
+Issues: #547 (closes), #5748 (closes), #6432 (taken out 2026-12-09 - maintainers disagree), #2251 (already fixed - closes with a note)
 Build tested: 6.0.0.2535 (snapshot `d361290`, SuperServer, macOS arm64), prepared through the OO API with firebird-driver
-Status: **fix green** - four commits on `fix/parameter-types-in-expressions` (`c5cb00f3d9`), pushed: 42 of 42 tests pass, unit tests green ([red](parameter-types-in-expressions/red-2026-12-04.md), [green](parameter-types-in-expressions/green-2026-12-04.md)). Fork CI: [run](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/47305212933). Fix first, the pull request is the proposal (Andre, 2026-12-04).
+Status: **release gate blocked (2026-12-09) - needs a redesign, do not post.** Gate run on `bc1b393b69` (master `fbf44296b7` merged in): three independent review rounds ([r1](parameter-types-in-expressions/review-r1.md), [r2](parameter-types-in-expressions/review-r2.md), [r3](parameter-types-in-expressions/review-r3.md)). r3 measured statements that work on master and return **different values** with the change - the sibling's type is written during pass 1, so it leaks into other parameters (`coalesce(n + ?, ?)`, `? = n + ?`) and into later uses of a named parameter (`:p + n, round(:p, 3)`). The version called proven on 2026-12-05 (`e18c594953`) has the same leak. Issue 6432 is out (maintainers disagree on the issue). The CAST part (5748) changed nothing that prepares on master. Proposed redesign, for Andre's read: record the sibling's type on the parameter and apply it only to parameters still unknown at the end of pass 1. Gate record: [GATE-2026-12-09.md](parameter-types-in-expressions/GATE-2026-12-09.md).
 Branches: `fix/parameter-types-in-expressions` (code, from `master`), `phoenix/fixes/parameter-types-in-expressions/` (test scripts)
 
 ## The issue

@@ -1,4 +1,6 @@
-# Pull request draft - not posted
+# Pull request draft - NOT READY, do not post
+
+> **Gate blocked, 2026-12-09.** Review r3 measured statements that work on master and return different values with this change (`coalesce(n + ?, ?)`, `? = n + ?`, `:p + n, round(:p, 3)`). The text below is the 2026-12-05 draft and no longer matches the branch: issue 6432 is out, `*` and `/` no longer take a type, constants give none. Rewrite after the redesign - see [GATE-2026-12-09.md](GATE-2026-12-09.md).
 
 **Title:** Type parameters from their context in arithmetic, CAST and COALESCE (#547, #5748, #6432)
 **From:** `andrevanzuydam/tina4-phoenix:fix/parameter-types-in-expressions` (`e18c594953`) **into** `FirebirdSQL/firebird:master`

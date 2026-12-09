@@ -1,0 +1,78 @@
+-- UA-T6.0.0.2561 Firebird 6.0 Initial  (/Users/mac/projects/phoenix-slots/ptf/gen/Release/firebird)
+== Fails today, passes after the fix (dialect 3) ==
+PASS  547-add              LONG
+PASS  547-add-left         LONG
+PASS  547-sub              LONG
+PASS  547-sub-left         LONG
+PASS  547-numeric          INT64 scale -2
+PASS  547-double           DOUBLE
+PASS  547-bigint           INT64
+PASS  547-int128           INT128
+PASS  547-decfloat         DEC34
+PASS  547-coalesce         LONG
+PASS  547-keeps-inner      LONG
+PASS  547-named-a          INT64 scale -2
+PASS  547-named-b          INT64 scale -2
+PASS  547-eq-right         LONG, INT64
+PASS  547-between          LONG, INT64, INT64
+PASS  547-v-eq-add         LONG
+PASS  547-msg-add          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  547-msg-mul          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "MULTIPLY"
+PASS  547-msg-div          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "DIVIDE"
+PASS  547-msg-mul-col      error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "MULTIPLY"
+PASS  547-msg-div-col      error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "DIVIDE"
+PASS  547-msg-mul-num      error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "MULTIPLY"
+PASS  547-msg-literal      error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "DIVIDE"
+PASS  547-msg-nested       error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  547-msg-date         error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  547-msg-cast-str     error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  547-msg-v-eq         error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  5748-case            VARYING(1020), VARYING(1020)
+PASS  5748-iif             LONG, LONG
+PASS  5748-add             LONG, LONG
+== Must not change (dialect 3) ==
+PASS  c-set-add            LONG
+PASS  c-where-add          LONG
+PASS  c-outside-wins       LONG
+PASS  c-cast-then-add      LONG
+PASS  c-set-nested         LONG, LONG, LONG
+PASS  c-2251               BLOB, BLOB
+PASS  c-6432               VARYING(96)
+PASS  c-cast-varchar-2     VARYING(1020), VARYING(1020)
+PASS  c-case-no-cast       VARYING(400), VARYING(400)
+PASS  c-coalesce-set       INT64
+PASS  c-coalesce-where     INT64
+PASS  c-core-6108          LONG
+PASS  c-psql-function      INT64 scale -4, LONG
+PASS  c-execute-block      INT64 scale -4, LONG
+PASS  c-select-param       error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  c-string-add         error: Dynamic SQL Error | -expression evaluation not supported | -Strings cannot be added or subtracted in dialect 3
+PASS  c-string-param       error: Dynamic SQL Error | -expression evaluation not supported | -Strings cannot be added or subtracted in dialect 3
+PASS  c-blob-param         error: Dynamic SQL Error | -SQL error code = -607 | -Array/BLOB/DATE data types not allowed in arithmetic
+PASS  c-literal-concat     error: Dynamic SQL Error | -expression evaluation not supported | -Strings cannot be added or subtracted in dialect 3
+PASS  c-literal            error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown | -Cannot determine the data type of parameter "ADD"
+PASS  c-date-eq-add        DATE
+PASS  c-add-eq-date        DATE
+PASS  c-lpad-named         LONG
+PASS  c-cast-named         DATE
+PASS  c-cast-format        error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  c-coalesce-date      DATE
+PASS  c-coalesce-ts        TIMESTAMP_TZ
+PASS  c-coalesce-num       LONG
+PASS  c-coalesce-dbl       LONG
+PASS  c-coalesce-text      TEXT(0)
+PASS  c-coalesce-6432      TEXT(0)
+PASS  c-coalesce-2         error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  c-cast-coalesce      error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  c-cast-case-literal  TEXT(12)
+PASS  c-update-or-insert   LONG, INT64 scale -2
+PASS  c-merge              LONG, INT64 scale -2
+== Must not change (dialect 1) ==
+PASS  d1-add               error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-mul               error: Dynamic SQL Error | -expression evaluation not supported | -Invalid data type for multiplication in dialect 1
+PASS  d1-msg-add           error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-cast-case         LONG, LONG
+PASS  d1-coalesce          TEXT(0)
+PASS  d1-cast-add          error: Dynamic SQL Error | -SQL error code = -804 | -Data type unknown
+PASS  d1-6432              VARYING(96)
+73 passed, 0 failed
