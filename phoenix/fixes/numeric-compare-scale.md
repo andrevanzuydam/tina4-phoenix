@@ -2,7 +2,7 @@
 
 Issues: #567 (closes)
 Build tested: upstream master `5d98ffcee2` / `9ee1900666`, macOS arm64
-Status: **fix green** - `d0138b91cb` on `fix/numeric-compare-scale` (base `9ee1900666`): 15/15 ([red](numeric-compare-scale/red-2026-12-05.md), [green](numeric-compare-scale/green-2026-12-05.md)); unit tests pass, firebird-qa matches master ([comparison](numeric-compare-scale/qa-2026-12-05.md)), PR drafted; fork CI 22/23 with macOS x64 running. Fix first, the PR is the proposal; held with the others until Andre can focus.
+Status: **stopped at the release gate, 2026-12-09** - the comparison half is proven; the hash-join half changes plans of working three-way joins (review r6, both reviewers). Choices in [GATE-2026-12-09.md](numeric-compare-scale/GATE-2026-12-09.md). Branches `fix/numeric-compare-scale` (`d88e95a53c`) and `fix/numeric-compare-scale-pr` (`ed7b61dd59`, one commit). Earlier: `d0138b91cb` 15/15 on 12-05.
 Triage: `triage/567`
 
 ## The issue

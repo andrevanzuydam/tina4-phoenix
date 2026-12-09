@@ -1,0 +1,57 @@
+PASS  567-insert               1.00000
+PASS  between                  1
+PASS  lt                       1
+PASS  gt-flipped               1
+PASS  negative                 1
+PASS  not-lt                   0
+PASS  columns                  1
+PASS  columns-flipped          1
+PASS  integer-vs-scaled        1
+PASS  equal-across-scales      1
+PASS  table                    99999999999999.99
+PASS  indexed                  1.00000
+PASS  nested-loop-join         3
+PASS  in-list                  1
+PASS  hash-join                2
+PASS  hash-join-distinct       2
+PASS  in-subquery              2
+PASS  exists                   2
+PASS  any                      2
+PASS  not-exists               0
+PASS  left-join                3
+PASS  hash-join-smallint       1
+PASS  hash-join-integer        1
+PASS  hash-join-plan           2
+PASS  hash-null-keys           1
+PASS  hash-null-distinct       2
+PASS  full-join-null           4
+PASS  numeric-vs-string        1
+PASS  bigint-max-vs-18-18      1
+PASS  bigint-min-vs-18-18      1
+PASS  bigint-vs-18-1           1
+PASS  psql-if                  1
+PASS  table-check              1.00000
+PASS  partial-index            2.00000
+PASS  edge-equal               1
+PASS  edge-greater             2
+PASS  edge-less                1
+PASS  edge-flipped             1
+PASS  edge-hash                1
+PASS  integer-vs-9-9-hash      0
+PASS  18-0-vs-18-18-hash       1
+FAIL  int128-domain            error: numeric value is out of range   (expected 1.00000)
+FAIL  int128-compare           error: numeric value is out of range   (expected 0)
+FAIL  int128-vs-int64          error: numeric value is out of range   (expected 1)
+FAIL  int64-vs-int128-product  error: numeric value is out of range   (expected 1)
+FAIL  int128-negative          error: numeric value is out of range   (expected 1)
+PASS  key-integer-vs-18-4      -> Hash Join (inner) (keys: 1, total key length: 8)
+PASS  key-smallint-vs-9-2      -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-smallint-vs-4-1      -> Hash Join (inner) (keys: 1, total key length: 4)
+PASS  key-18-5-vs-18-2         -> Hash Join (inner) (keys: 1, total key length: 16)
+PASS  same-scale               1
+PASS  subtract-overflows       error: numeric value is out of range
+PASS  store-too-big            error: numeric value is out of range
+PASS  same-scale-key           -> Hash Join (inner) (keys: 1, total key length: 4)
+INFO  int128-join              error: numeric value is out of range
+INFO  in-list-common-type      error: numeric value is out of range
+49 passed, 5 failed

@@ -1,0 +1,29 @@
+PASS  567-insert               1.00000
+PASS  between                  1
+PASS  lt                       1
+PASS  gt-flipped               1
+PASS  negative                 1
+PASS  not-lt                   0
+PASS  columns                  1
+PASS  columns-flipped          1
+PASS  integer-vs-scaled        1
+PASS  equal-across-scales      1
+PASS  table                    99999999999999.99
+PASS  indexed                  1.00000
+PASS  nested-loop-join         3
+PASS  in-list                  1
+FAIL  hash-join                error: numeric value is out of range   (expected 2)
+FAIL  hash-join-distinct       error: numeric value is out of range   (expected 2)
+FAIL  in-subquery              error: numeric value is out of range   (expected 2)
+FAIL  exists                   error: numeric value is out of range   (expected 2)
+FAIL  any                      error: numeric value is out of range   (expected 2)
+PASS  not-exists               0
+PASS  left-join                3
+FAIL  hash-join-smallint       error: numeric value is out of range   (expected 1)
+FAIL  hash-join-integer        error: numeric value is out of range   (expected 1)
+PASS  same-scale               1
+PASS  subtract-overflows       error: numeric value is out of range
+PASS  store-too-big            error: numeric value is out of range
+PASS  int128-not-covered       error: numeric value is out of range
+PASS  int128-join-not-covered  error: numeric value is out of range
+21 passed, 7 failed
