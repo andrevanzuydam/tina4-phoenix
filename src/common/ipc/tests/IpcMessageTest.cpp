@@ -333,7 +333,8 @@ BOOST_AUTO_TEST_CASE(SendToGoneReceiverTest)
 }
 
 
-#ifndef WIN_NT
+// Not on Android: fork() fails there in the ARM test runs.
+#if !defined(WIN_NT) && !defined(ANDROID)
 BOOST_AUTO_TEST_CASE(SendToDeadReceiverFileTest)
 {
 	// A receiver whose process died leaves its file behind with alive still set. The next
