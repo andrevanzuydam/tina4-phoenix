@@ -11,3 +11,5 @@ group-by        works up to   13120; next: error: Stack overflow.  The resource 
 order-by        works up to   16405; next: error: Stack overflow.  The resource requirements of the runtime stack have e
 view-col        works up to    8191; next: error: invalid request BLR at offset 1
 computed        works up to   13106; next: error: -invalid request BLR at offset 0
+check           works up to   16399; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+# stopped here (2026-12-09) - the gate waits on a design call; r2 measured the remaining shapes on macOS

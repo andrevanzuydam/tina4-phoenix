@@ -1,2 +1,8 @@
 sum             works up to   32718; next: error: Stack overflow.  The resource requirements of the runtime stack have e
 concat          works up to    7377; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+case            works up to   16357; next: crash
+coalesce        works up to       0; next: crash
+abs             works up to       0; next: crash
+where-and       works up to       0; next: crash
+where-or        works up to       0; next: crash
+group-by        works up to       0; next: crash
