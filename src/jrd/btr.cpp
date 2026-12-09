@@ -286,6 +286,7 @@ static void generate_jump_nodes(thread_db*, btree_page*, JumpNodeList*, USHORT,
 
 static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 						 RecordNumber*, ULONG*, ULONG*);
+static bool keyRounded(thread_db*, const dsc*, const dsc*);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -2632,8 +2633,10 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 			const auto values = iterator ? iterator->getUpperValues() :
 				retrieval->irb_value + retrieval->irb_desc.idx_count;
 
+			// Only a bound that excludes its key needs to know the key isn't the value
 			errorCode = BTR_make_key(tdbb, count, values, retrieval->irb_scale,
-				idx, upper, keyType, &forceIncludeUpper);
+				idx, upper, keyType,
+				(retrieval->irb_generic & irb_exclude_upper) ? &forceIncludeUpper : nullptr);
 		}
 
 		if (errorCode == idx_e_ok)
@@ -2644,7 +2647,8 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 					retrieval->irb_value;
 
 				errorCode = BTR_make_key(tdbb, count, values, retrieval->irb_scale,
-					idx, lower, keyType, &forceIncludeLower);
+					idx, lower, keyType,
+					(retrieval->irb_generic & irb_exclude_lower) ? &forceIncludeLower : nullptr);
 			}
 		}
 
@@ -4330,6 +4334,13 @@ static void compress(thread_db* tdbb,
 							*forceInclude = true;
 					}
 
+					if (forceInclude && !*forceInclude)
+					{
+						dsc keyDesc;
+						keyDesc.makeInt128(scale, &i);
+						*forceInclude = keyRounded(tdbb, desc, &keyDesc);
+					}
+
 					length = i.makeIndexKey(&buffer, scale);
 					ptr = reinterpret_cast<UCHAR*>(buffer.vary_string);
 				}
@@ -4540,6 +4551,14 @@ static void compress(thread_db* tdbb,
 			if (forceInclude)
 				*forceInclude = true;
 		}
+
+		if (forceInclude && !*forceInclude)
+		{
+			dsc keyDesc;
+			keyDesc.makeInt64(scale, &v);
+			*forceInclude = keyRounded(tdbb, desc, &keyDesc);
+		}
+
 		temp.temp_int64_key = make_int64_key(v, scale);
 		temp_copy_length = sizeof(temp.temp_int64_key.d_part);
 		temp_is_negative = (temp.temp_int64_key.d_part < 0);
@@ -7891,6 +7910,34 @@ static ULONG insert_node(thread_db* tdbb,
 	}
 
 	return split_page;
+}
+
+
+static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc)
+{
+/**************************************
+ *
+ *	k e y R o u n d e d
+ *
+ **************************************
+ *
+ * Functional description
+ *	Whether a search value differs from its key, which compress() rounded
+ *	to the column's scale: on a NUMERIC(18,1) column "v < 0.01" looks up 0.0,
+ *	and a bound that excluded that key would lose v = 0.0. The comparison is
+ *	the boolean's own, which is still checked on every row found; if it fails,
+ *	include the key and let the boolean raise the error on the rows.
+ *
+ **************************************/
+	try
+	{
+		return MOV_compare(tdbb, desc, keyDesc) != 0;
+	}
+	catch (const Exception&)
+	{
+		tdbb->tdbb_status_vector->init();
+		return true;
+	}
 }
 
 

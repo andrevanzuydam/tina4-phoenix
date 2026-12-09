@@ -1912,37 +1912,33 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			excludeBound = false;
 		}
 
-		// The value's key can be rounded: on a NUMERIC(18,1) column "v < 0.01" looks up
-		// the key 0.0. Then the bound must include that key - the boolean is still checked
-		// on every row found, so that costs reads, never rows
+		// A double key can be a rounded value: on an INTEGER column
+		// "v < 1.0000000000000000001" looks up 1.0. Once converted that can't be told,
+		// so include the bound by the value's type - the boolean is still checked on
+		// every row found. Scaled (INT64, INT128) keys check the value in compress()
 		if (excludeBound)
 		{
 			switch (matchDesc.dsc_dtype)
 			{
-				case dtype_int64:
-				case dtype_int128:
-					// Scaled keys: at the column's scale, at the value's own if the column's is 0
-					if (!valueDesc.isExact() ||
-						(matchDesc.dsc_scale && valueDesc.dsc_scale < matchDesc.dsc_scale))
-					{
-						excludeBound = false;
-					}
-					break;
-
 				case dtype_short:
 				case dtype_long:
-					// Double keys: SMALLINT, INTEGER and double values convert exactly
+				{
+					// SMALLINT, INTEGER and double values convert exactly, and a BIGINT or
+					// INT128 one no finer than the column can't be rounded onto a column
+					// value: its double is only inexact far beyond the column's range
+					const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
+						valueDesc.dsc_dtype == dtype_int128);
+
 					if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
-						((valueDesc.dsc_dtype == dtype_int64 || valueDesc.dsc_dtype == dtype_int128) &&
-							valueDesc.dsc_scale < matchDesc.dsc_scale))
+						(wide && valueDesc.dsc_scale < matchDesc.dsc_scale))
 					{
 						excludeBound = false;
 					}
 					break;
+				}
 
 				case dtype_real:
 				case dtype_double:
-					// A DECFLOAT value is rounded to a double
 					if (valueDesc.isDecFloat())
 						excludeBound = false;
 					break;
