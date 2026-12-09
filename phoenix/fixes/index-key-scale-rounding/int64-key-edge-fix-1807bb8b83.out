@@ -1,0 +1,101 @@
+select count(*), sum(id) from bx where v < -922337203685477580.8 plan (bx index (bx_v));
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v < -922337203685477580.8 plan (bx natural);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v <= -922337203685477581.0 plan (bx index (bx_v));
+COUNT                           1
+SUM                             3
+select count(*), sum(id) from bx where v <= -922337203685477581.0 plan (bx natural);
+COUNT                           2
+SUM                             4
+select count(*), sum(id) from bx where v = -922337203685477581.0 plan (bx index (bx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from bx where v = -922337203685477581.0 plan (bx natural);
+COUNT                           1
+SUM                             1
+select count(*), sum(id) from bx where v = 922337203685477581.0 plan (bx index (bx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from bx where v = 922337203685477581.0 plan (bx natural);
+COUNT                           1
+SUM                             4
+select count(*), sum(id) from bx where v >= 922337203685477580.5 plan (bx index (bx_v));
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v >= 922337203685477580.5 plan (bx natural);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v > 922337203685477580.7 plan (bx index (bx_v));
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v > 922337203685477580.7 plan (bx natural);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from bx where v between 922337203685477580.0 and 922337203685477581.0 plan (bx index (bx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from bx where v between 922337203685477580.0 and 922337203685477581.0 plan (bx natural);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+select count(*), sum(id) from nx where v = 922337203685477581.0 plan (nx index (nx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from nx where v = 922337203685477581.0 plan (nx natural);
+COUNT                           1
+SUM                             4
+-- controls: the same rows searched with scale 0 values, and a scale 1 value small enough
+-- to fit an INT64 at scale 1
+select count(*), sum(id) from bx where v = -922337203685477581 plan (bx index (bx_v));
+COUNT                           1
+SUM                             1
+select count(*), sum(id) from bx where v <= -922337203685477581 plan (bx index (bx_v));
+COUNT                           2
+SUM                             4
+select count(*), sum(id) from bx where v = 922337203685477581 plan (bx index (bx_v));
+COUNT                           1
+SUM                             4
+select count(*), sum(id) from bx where v = 5.0 plan (bx index (bx_v));
+COUNT                           1
+SUM                             2
+-- the same value written with one or two decimal places: 92233720368547758.0 fits an INT64 at
+-- scale 1, 92233720368547758.00 doesn't fit at scale 2
+insert into bx values (7, 92233720368547758);
+select count(*), sum(id) from bx where v = 92233720368547758.0 plan (bx index (bx_v));
+COUNT                           1
+SUM                             7
+select count(*), sum(id) from bx where v = 92233720368547758.00 plan (bx index (bx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from bx where v = 92233720368547758.00 plan (bx natural);
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+rollback;
+-- small values hit it too: 1.0000000000000000000001 is an INT128 at scale 22, which overflows an
+-- INT64 at that scale and is keyed as MAX_SINT64 at scale 22 = 0.00092..., so <= stops short of 1
+create table sx (id integer, v bigint); create index sx_v on sx (v);
+commit;
+insert into sx values (1, 0); insert into sx values (2, 1); insert into sx values (3, 2);
+commit;
+select count(*), sum(id) from sx where v <= 1.0000000000000000000001 plan (sx index (sx_v));
+COUNT                           1
+SUM                             1
+select count(*), sum(id) from sx where v <= 1.0000000000000000000001 plan (sx natural);
+COUNT                           2
+SUM                             3
+select count(*), sum(id) from sx where v = 1.0000000000000000000000 plan (sx index (sx_v));
+COUNT                           0
+SUM                             <null>
+select count(*), sum(id) from sx where v = 1.0000000000000000000000 plan (sx natural);
+COUNT                           1
+SUM                             2

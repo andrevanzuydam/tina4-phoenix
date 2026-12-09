@@ -1,0 +1,8 @@
+# Released 5.0.4 (~/.local/firebird/server), embedded isql, 2026-12-09 - the same bug
+create table c1 (v numeric(18,1)); create index c1_v on c1 (v);
+create table it (v integer); create index it_v on it (v);
+rows: c1 0 and 1; it 0 and 1
+select count(*) from c1 where v < 0.01;                   PLAN (C1 INDEX (C1_V))   COUNT 0
+select count(*) from c1 where v > 0.96;                   PLAN (C1 INDEX (C1_V))   COUNT 0
+select count(*) from c1 where v + 0 < 0.01;               PLAN (C1 NATURAL)        COUNT 1
+select count(*) from it where v < 1.00000000000000000001; PLAN (IT INDEX (IT_V))   COUNT 1
