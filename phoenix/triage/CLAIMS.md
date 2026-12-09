@@ -4,6 +4,8 @@ One short comment on every upstream issue we have a fix for, so nobody else star
 
 For #791, #739 and #567 the findings comment is already drafted on `triage/<n>`. This text goes at the end of it, so each issue gets one comment, not two. A comment goes up only once its fix is proven (tests, firebird-qa, CI) - #1497 and #1560 are still waiting on firebird-qa and CI.
 
+The 2026-12-09 batch (76 drafts, 5 held back) is in [CLAIMS-2026-12-09.md](CLAIMS-2026-12-09.md); its #1497 and #1560 drafts replace the ones below.
+
 ## #791
 
 This is fixed on my fork, [fix/gpre-quoted-keywords](https://github.com/andrevanzuydam/tina4-phoenix/tree/fix/gpre-quoted-keywords) (`6c2136c3f3`): gpre no longer treats a quoted token as a keyword in dialect 3. Tested on macOS and through the fork's CI. The pull request is on its way. If you need it before then:
