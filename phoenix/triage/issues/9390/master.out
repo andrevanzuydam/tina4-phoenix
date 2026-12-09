@@ -1,0 +1,24 @@
+== master (UA-T6.0.0.2550 Firebird 6.0 Initial)
+
+Q                  N 
+======= ============ 
+natural            1 
+natural           10 
+natural           12 
+
+
+Q                 D 
+======= =========== 
+natural 2025-01-15  
+
+
+PLAN SORT ("PUBLIC"."T_NUM" INDEX ("PUBLIC"."IDX_NUM"))
+
+Q                  N 
+======= ============ 
+indexed            1 
+
+
+PLAN ("PUBLIC"."T_DATE" INDEX ("PUBLIC"."IDX_DATE"))
+Statement failed, SQLSTATE = 22018
+conversion error from string "2025"

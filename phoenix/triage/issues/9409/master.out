@@ -1,0 +1,30 @@
+== master (UA-T6.0.0.2550 Firebird 6.0 Initial)
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Invalid input packet.
+-Decrypting using cipher RSA
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Buffer overflow.
+-Encrypting using cipher RSA
+
+S4                              512
+
+
+
+C2                              190
+
+
+
+C3                              256
+
+
+
+C4                              256
+
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 256, actual 512

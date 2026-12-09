@@ -1,0 +1,18 @@
+61 /private/tmp/claude-501/s/708443145185/scratchpad/limbo/a.fdb
+61 /private/tmp/claude-501/s/708443145185/scratchpad/limbo/b.fdb
+-- fbsvcmgr rpr_list_limbo_trans (server on 3291):
+Could not reattach to database for transaction 3.
+   rc=1
+   server still running
+-- gfix -list (client side):
+Transaction 3 is in limbo.
+  Multidatabase transaction:
+    Host Site: Mac
+    Transaction 3
+has been prepared.
+        Database Path: /private/tmp/claude-501/s/708443145185/scratchpad/limbo/a.fdb
+    Host Site: Mac
+    Transaction 3
+has been prepared.
+        Database Path: /private/tmp/claude-501/s/708443145185/scratchpad/limbo/b.fdb
+   rc=0

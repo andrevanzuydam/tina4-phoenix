@@ -1,0 +1,75 @@
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+Q                  N 
+======= ============ 
+natural            1 
+natural           10 
+natural           12 
+
+
+Q                 D 
+======= =========== 
+natural 2025-01-15  
+
+
+PLAN SORT (T_NUM INDEX (IDX_NUM))
+
+Q                  N 
+======= ============ 
+indexed            1 
+
+
+PLAN (T_DATE INDEX (IDX_DATE))
+Statement failed, SQLSTATE = 22018
+conversion error from string "2025"
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+Q                  N 
+======= ============ 
+natural            1 
+natural           10 
+natural           12 
+
+
+Q                 D 
+======= =========== 
+natural 2025-01-15  
+
+
+PLAN SORT (T_NUM INDEX (IDX_NUM))
+
+Q                  N 
+======= ============ 
+indexed            1 
+
+
+PLAN (T_DATE INDEX (IDX_DATE))
+Statement failed, SQLSTATE = 22018
+conversion error from string "2025"
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+Q                  N 
+======= ============ 
+natural            1 
+natural           10 
+natural           12 
+
+
+Q                 D 
+======= =========== 
+natural 2025-01-15  
+
+
+PLAN SORT (T_NUM INDEX (IDX_NUM))
+
+Q                  N 
+======= ============ 
+indexed            1 
+
+
+PLAN (T_DATE INDEX (IDX_DATE))
+Statement failed, SQLSTATE = 22018
+conversion error from string "2025"

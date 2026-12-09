@@ -1,0 +1,120 @@
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Invalid input packet.
+-Decrypting using cipher RSA
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Buffer overflow.
+-Encrypting using cipher RSA
+
+S4                              512
+
+
+
+C2                              190
+
+
+
+C3                              256
+
+
+
+C4                              256
+
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 256, actual 512
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Invalid input packet.
+-Decrypting using cipher RSA
+
+Statement failed, SQLSTATE = 22023
+TomCrypt library error: Buffer overflow.
+-Encrypting using cipher RSA
+
+S4                              512
+
+
+
+C2                              190
+
+
+
+C3                              256
+
+
+
+C4                              256
+
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 256, actual 512
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 60
+-(
+Statement failed, SQLSTATE = 39000
+Dynamic SQL Error
+-SQL error code = -804
+-Function unknown
+-RSA_PRIVATE
+Statement failed, SQLSTATE = 39000
+Dynamic SQL Error
+-SQL error code = -804
+-Function unknown
+-RSA_PRIVATE
+Statement failed, SQLSTATE = 42S02
+Dynamic SQL Error
+-SQL error code = -204
+-Table unknown
+-RSA_KEYS
+-At line 1, column 8
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 65
+-key
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 46
+-key
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 54
+-using
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 65
+-key
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 46
+-key
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 54
+-using
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 41
+-using

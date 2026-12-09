@@ -1,0 +1,11 @@
+== master (UA-T6.0.0.2550 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42000
+OVERRIDING SYSTEM VALUE can be used only for identity column defined as 'GENERATED ALWAYS' in INSERT for table/view "PUBLIC"."T_MIX"
+Statement failed, SQLSTATE = 42000
+OVERRIDING clause should be used when an identity column defined as 'GENERATED ALWAYS' is present in the INSERT's field list for table table/view "PUBLIC"."T_MIX"
+
+      ID_DEF       ID_ALW            V 
+============ ============ ============ 
+          10           20            1 
+          12           22            4 
+

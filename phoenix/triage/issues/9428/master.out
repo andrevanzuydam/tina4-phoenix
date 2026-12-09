@@ -1,0 +1,3 @@
+== master (UA-T6.0.0.2550 Firebird 6.0 Initial)
+phoenix/qa/old-red.sh: line 17:  1353 Done                    { echo "${HEAD//\/tmp\/red.fdb/$D/red.fdb}"; sed "s|/tmp/red.fdb|$D/red.fdb|g" "$SQL"; }
+      1355 Abort trap: 6           | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1

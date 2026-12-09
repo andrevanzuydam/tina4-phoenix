@@ -1,0 +1,9 @@
+populated 1 cols: (70, 972800)
+  backup rc=0
+  restore rc=0 
+populated 4 cols: (70, 972800)
+  backup rc=0
+  restore rc=1 [gbak: ERROR:Internal buffer overflow - batch too big gbak:Exiting before completion due to errors ]
+populated 1001 cols: (1, 1024)
+  backup rc=0
+  restore rc=0 

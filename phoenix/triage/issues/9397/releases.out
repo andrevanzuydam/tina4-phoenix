@@ -1,0 +1,36 @@
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+    EQ1     EQ0     NE1 
+======= ======= ======= 
+<true>  <true>  <false> 
+
+
+ EQ1_34 
+======= 
+Statement failed, SQLSTATE = 22000
+Decimal float invalid operation.  An indeterminant error occurred during an operation.
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+    EQ1     EQ0     NE1 
+======= ======= ======= 
+<true>  <true>  <false> 
+
+
+ EQ1_34 
+======= 
+Statement failed, SQLSTATE = 22000
+Decimal float invalid operation.  An indeterminant error occurred during an operation.
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 30
+-(
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 30
+-(

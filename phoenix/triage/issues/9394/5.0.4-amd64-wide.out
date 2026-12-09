@@ -1,0 +1,8 @@
+ISQL Version: LI-V5.0.4.1812 Firebird 5.0
+backup rc=0
+Floating point exception (core dumped)
+restore rc=136
+
+a6f6c67f8b8b	Wed Dec  9 10:25:47 2026
+	setsockopt: error setting IPV6_V6ONLY to 0
+

@@ -1,0 +1,20 @@
+
+ENGINE                          5.0.4
+SOURCE_ROWS                     20000
+
+
+backup rc=0
+truncated 3395584 -> 2037350
+restore from truncated: rc=0 output=[]
+
+SHUTDOWN_MODE                   2
+RESTORED_ROWS                   9302
+
+
+control restore from full: rc=0 output=[]
+
+SHUTDOWN_MODE                   0
+RESTORED_ROWS                   20000
+
+
+second effect, verbose restore from full: rc=1 lines=2 cant_format=0 first=[expected backup description record -Exiting before completion due to errors ]

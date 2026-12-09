@@ -1,0 +1,11 @@
+version: 5.0.4.1812
+1 A shutdown single forced 0: OK
+2 S1 mode: 2
+3 A online while S1 connected (expected error): ERROR -902 gds=(335544528,) database /var/lib/firebird/data/svc_retry.fdb shutdown
+4 S1 closed
+5 A online again: ERROR -902 gds=(335544528,) database /var/lib/firebird/data/svc_retry.fdb shutdown
+6 mode: OK 2
+5b A server_version on the same handle: OK 5.0.4.1812
+7 B online: OK
+8 mode: OK 0
+9 A close: ERROR -902 gds=(335544727,) Error writing data to the connection.

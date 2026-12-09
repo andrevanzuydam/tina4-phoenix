@@ -1,0 +1,11 @@
+== master (UA-T6.0.0.2550 Firebird 6.0 Initial)
+
+    EQ1     EQ0     NE1 
+======= ======= ======= 
+<true>  <true>  <false> 
+
+
+ EQ1_34 
+======= 
+Statement failed, SQLSTATE = 22000
+Decimal float invalid operation.  An indeterminant error occurred during an operation.

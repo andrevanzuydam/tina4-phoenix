@@ -1,0 +1,19 @@
+ISQL Version: LI-V5.0.4.1812 Firebird 5.0
+== control: 1 blob column
+SRC_ROWS                        70
+B1_LEN                          972800
+  1 blob cols x 70 rows x 950 KiB: backup rc=0 size=68632064
+  restore rc=0 
+DST_ROWS                        70
+== 4 blob columns
+SRC_ROWS                        70
+B1_LEN                          972800
+  4 blob cols x 70 rows x 950 KiB: backup rc=0 size=274522624
+  restore rc=0 
+DST_ROWS                        70
+== 1001 blob columns, 1 row, 1 KiB
+SRC_ROWS                        1
+B1_LEN                          1024
+  1001 blob cols x 1 rows x 1 KiB: backup rc=0 size=1175552
+  restore rc=0 
+DST_ROWS                        1

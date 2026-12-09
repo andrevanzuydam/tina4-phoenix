@@ -1,0 +1,21 @@
+
+ENGINE                          6.0.0
+SOURCE_ROWS                     20000
+
+
+backup rc=0
+truncated  3397632 ->  2038579
+restore from truncated: rc=0 output=[]
+
+SHUTDOWN_MODE                   2
+RESTORED_ROWS                   9855
+
+
+control restore from full: rc=0 output=[]
+
+SHUTDOWN_MODE                   0
+RESTORED_ROWS                   20000
+
+
+second effect, verbose restore from full: rc=1 lines=2 cant_format=0 first=[expected backup description record -Exiting before completion due to errors ]
+control, fresh server, verbose restore from full: rc=0 lines=      65 cant_format=0 first=[gbak:opened file /private/tmp/claude-501/s/708443145185/scratchpad/s9401/full.fbk  gbak:use up to 1 parallel workers  ]

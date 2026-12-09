@@ -1,0 +1,42 @@
+######## path length 127
+127 /private/tmp/claude-501/s/708443145185/scratchpad/limbo127/axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+127 /private/tmp/claude-501/s/708443145185/scratchpad/limbo127/bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+-- fbsvcmgr rpr_list_limbo_trans (server on 3291):
+Could not reattach to database for transaction 3.
+   rc=1
+   server still running
+-- gfix -list (client side):
+Transaction 3 is in limbo.
+  Multidatabase transaction:
+    Host Site: Mac
+    Transaction 3
+has been prepared.
+        Database Path: /private/tmp/claude-501/s/708443145185/scratchpad/limbo127/axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+    Host Site: Mac
+    Transaction 3
+has been prepared.
+        Database Path: /private/tmp/claude-501/s/708443145185/scratchpad/limbo127/bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+   rc=0
+######## path length 128
+128 /private/tmp/claude-501/s/708443145185/scratchpad/limbo128/axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+128 /private/tmp/claude-501/s/708443145185/scratchpad/limbo128/bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+-- fbsvcmgr rpr_list_limbo_trans (server on 3291):
+Error reading data from the connection.
+   rc=1
+   SERVER GONE
+-- gfix -list (client side):
+Transaction 3 is in limbo.
+phoenix/triage/issues/9388/repro.sh: line 16: 84459 Bus error: 10           ISC_USER=SYSDBA ISC_PASSWORD=masterkey "$R/bin/gfix" -list "$A" 2>&1
+   rc=138
+######## path length 200
+firebird pid 84471 on 3291 (/Users/mac/projects/phoenix-engines/scr1209)
+200 /private/tmp/claude-501/s/708443145185/scratchpad/limbo200/axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+200 /private/tmp/claude-501/s/708443145185/scratchpad/limbo200/bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.fdb
+-- fbsvcmgr rpr_list_limbo_trans (server on 3291):
+Error reading data from the connection.
+   rc=1
+   SERVER GONE
+-- gfix -list (client side):
+Transaction 3 is in limbo.
+phoenix/triage/issues/9388/repro.sh: line 16: 84491 Bus error: 10           ISC_USER=SYSDBA ISC_PASSWORD=masterkey "$R/bin/gfix" -list "$A" 2>&1
+   rc=138

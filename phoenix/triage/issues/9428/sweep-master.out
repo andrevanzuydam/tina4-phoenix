@@ -1,0 +1,9 @@
+places=20 isql rc=0 01: sqltype: 580 INT64 scale: -20 subtype: 0 len: 8 X .00000000000000000000 
+places=28 isql rc=0 01: sqltype: 580 INT64 scale: -28 subtype: 0 len: 8 X 000000000000000000000 
+phoenix/triage/issues/9428/sweep.sh: line 5: 86360 Abort trap: 6           "$R/bin/isql" -q -user SYSDBA -i "$W/in.sql" > "$W/out.txt" 2>&1
+places=29 isql rc=134 
+phoenix/triage/issues/9428/sweep.sh: line 5: 86367 Abort trap: 6           "$R/bin/isql" -q -user SYSDBA -i "$W/in.sql" > "$W/out.txt" 2>&1
+places=30 isql rc=134 
+phoenix/triage/issues/9428/sweep.sh: line 5: 86374 Abort trap: 6           "$R/bin/isql" -q -user SYSDBA -i "$W/in.sql" > "$W/out.txt" 2>&1
+places=41 isql rc=134 
+no minus, 41 places:  X 000000000000000000000 
