@@ -2,7 +2,7 @@
 
 Issues: #739 (closes; CORE-6223 was its duplicate), follows #8255
 Build tested: snapshot `d361290` (6.0.0.2535), SuperServer, macOS arm64
-Status: **fix green** - `236902e3ee` on `fix/deep-expression-crash` (base upstream master `5d98ffcee2`): 9/9 tests, sweep to 20,000 with no crash ([red](deep-expression-crash/red-2026-12-04.md), [green](deep-expression-crash/green-2026-12-04.md)). firebird-qa and fork CI running. Fix first, the PR is the proposal.
+Status: **parked 2026-12-09, brief written** - [BRIEF.md](deep-expression-crash/BRIEF.md); branch tip `86ac1d2b48` on master `cfe5b4e429`; the release gate stopped at review r3 ([gate](deep-expression-crash/GATE-2026-12-09.md)).
 Triage: `triage/739`
 
 ## The issue
