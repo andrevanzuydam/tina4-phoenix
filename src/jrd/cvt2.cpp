@@ -182,8 +182,9 @@ static bool rescale_fits(UCHAR dtype, int shift, UCHAR target)
 // Compare two exact numerics of different scales: rescale the one with fewer decimal
 // places to the other's scale. If it leaves the range of V on the way, it's out of the
 // other value's range too, and its sign decides. Return (-1, 0, 1) if a<b, a=b, or a>b.
+// limit is the type's maximum / 10; Int128 has no operator<, hence -limit > value1.
 template <typename V>
-static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const V& limit)
+static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const V limit)
 {
 	if (scale1 < scale2)
 		return -cmp_rescaled(value2, scale2, value1, scale1, limit);
@@ -271,8 +272,9 @@ bool CVT2_get_binary_comparable_desc(dsc* result, const dsc* arg1, const dsc* ar
 			result->dsc_scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
 
 			// Rescaled to the smaller scale, the value with fewer decimal places may not fit
-			// the common type, so take the next wider one. One step is enough: SQL scales stay
-			// within the type's digits (4, 9, 18), and the next type holds twice as many.
+			// the common type, so take the next wider one. One step is enough: SMALLINT, INTEGER
+			// and BIGINT scales stay within 4, 9 and 18 digits, so the value fits INTEGER, BIGINT
+			// and INT128. If it ever didn't, the key's cast would raise as it did before.
 			const dsc* const rescaled = (arg1->dsc_scale > arg2->dsc_scale) ? arg1 : arg2;
 			const int shift = rescaled->dsc_scale - result->dsc_scale;
 
@@ -785,8 +787,8 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			// The same as for int64 above
 			if (arg1->dsc_scale != arg2->dsc_scale)
 			{
-				return cmp_rescaled<Int128>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale,
-					MAX_Int128 / 10);
+				static const CInt128 limit(MAX_Int128 / 10);
+				return cmp_rescaled<Int128>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale, limit);
 			}
 
 			return temp1.compare(temp2);
