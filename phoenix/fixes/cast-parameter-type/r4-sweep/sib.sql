@@ -1,0 +1,14 @@
+create table t (id integer, v varchar(20));
+commit;
+set planonly;
+set sqlda_display on;
+select id from t where v = case when 1 = 1 then null else ? end;
+select id from t where v = case when id = 1 then ? end;
+select id from t where v = coalesce(?, ?);
+select id from t where v = nullif(?, ?);
+select id from t where id = -?;
+select id from t where v = trim(?);
+select id from t where v = cast(coalesce(?, ?) as varchar(5));
+select id from t where v = cast(case when 1 = 1 then :a else :b end as varchar(5));
+select cast(case when 1 = 1 then ? else ? end as date format 'YYYY-MM-DD') from t;
+select id from t where v = cast(? as varchar(5) format 'YYYY');

@@ -1,0 +1,14 @@
+create table t (id integer, v varchar(20), n numeric(10,2));
+insert into t values (1, 'abc', 2.5);
+commit;
+set planonly;
+set sqlda_display on;
+select id from t where cast(case when 1 = 1 then :a else :a end as varchar(10)) = 'x' and id = :a;
+select id from t where cast(iif(1 = 1, :a, :a) as varchar(10)) = 'x' or n = :a;
+select id from t where cast(case when 1 = 1 then :a else :a end as integer) = 1 and v = :a;
+select cast(case when 1 = 1 then :a else :a end as integer) from t where v = :a;
+select id, cast(case when 1 = 1 then :a else :a end as varchar(5)) from t where id = :a;
+select id from t where id = cast(case when 1 = 1 then :a else :a end as integer) and v = :a;
+select id from t where v = :a and id = cast(case when 1 = 1 then :a else :a end as integer);
+select id from t where id = cast(:a as integer) and v = :a;
+select cast(case when 1 = 1 then :a else :a end as date), :a from t;

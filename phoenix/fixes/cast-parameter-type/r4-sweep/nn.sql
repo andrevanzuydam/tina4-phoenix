@@ -1,0 +1,12 @@
+create domain dnn integer not null;
+create domain dvnn varchar(5) not null;
+create table t (id integer);
+commit;
+set planonly;
+set sqlda_display on;
+select cast(? as dnn) from t;
+select cast(case when 1 = 1 then ? else ? end as dnn) from t;
+select cast(iif(1 = 1, ?, ?) as dnn) from t;
+select cast(decode(id, 1, ?, ?) as dnn) from t;
+select cast(upper(?) as dvnn) from t;
+select cast(case when 1 = 1 then ? else ? end as type of dnn) from t;

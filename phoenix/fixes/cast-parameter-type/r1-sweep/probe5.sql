@@ -1,0 +1,11 @@
+create table t (id integer, v varchar(20));
+commit;
+set planonly;
+set sqlda_display on;
+select id from t where v = coalesce(?, ?);
+select id from t where v = nullif(?, ?);
+select id from t where v = ? || ?;
+select id from t where id = ? + 1;
+select id from t where v = case when 1 = 1 then coalesce(?, ?) else ? end;
+select id from t where v = cast(coalesce(?, ?) as varchar(10));
+select id from t where v = cast(? || ? as varchar(10));

@@ -1,0 +1,14 @@
+# Answer to review r1 - in `7ae1365375`
+
+Each finding test-first: the case went into `sweep.sql` (or the firebird-qa test), red on `26466e646d`, then the fix. Proof on `7ae1365375`, macOS arm64 release builds, master `991799369b` as `cpt-m`.
+
+| # | Finding | What was done | Evidence |
+|---|---|---|---|
+| 1 | blocker: named parameters used again after the CAST change type or stop preparing | `sweep.sql` section 8: the reviewer's six statements, the order-swapped one and the EXECUTE STATEMENT run. Red on `26466e646d`: 7 statements that work on master changed ([red-r1-26466e646d-sweep-compare.txt](red-r1-26466e646d-sweep-compare.txt)). Fix: no hand-down when the statement has named parameters (`DsqlCompilerScratch::FLAG_NAMED_PARAMS`, which named-parameter statements already set - they can't mix with positional ones). Positional `?` are each used once, so the merge can't happen to them. | Section 8 all `same` on `7ae1365375`. The reviewer's whole sweep rerun ([r1-sweep/rerun.sh](r1-sweep/rerun.sh)): 0 changed of 816 that prepare and 949 that run, in dialect 3 with charset NONE and UTF8 and in dialect 1. |
+| 2 | should-fix: the commit message's example `CAST(? + 1 AS VARCHAR(10))` doesn't prepare on either build | The comment now says the parameter belongs to the addition, without suggesting the statement works; the second commit's message says so too. The first commit can't be reworded without a force-push, so the PR text carries the accurate wording. | read |
+| 3 | should-fix: the hand-down goes through UPPER and other functions | Kept, because a comparison on master does exactly the same: `dt = case when 1 = 1 then upper(?) else ? end` types both parameters DATE on master, `id = upper(?)` types it LONG, `id = substring(? from ? for ?)` types all three LONG. The CAST now hands its type down the same way, and the comment says "as a comparison does". | measured on `cpt-m` |
+| 4 | nit: NOT NULL domain loses NOT NULL through CASE | Same as a comparison on master: `nn = case when 1 = 1 then ? else ? end` (column of a NOT NULL domain) describes both parameters as Nullable on master, while `nn = ?` doesn't. Left as it is. | measured on `cpt-m` |
+| 5 | nit: lambda name, capture, comment | `makeTargetDesc`, `[this]`, comment rewritten. Left in `setParameterType`: that's where master's direct-parameter case already lives. | read |
+| 6 | nit: QA test NOTES and a known-typed case | NOTES names `fix/cast-parameter-type`; added `cast(case when 1 = 1 then ? else v end as integer)` (stays VARCHAR) and a named-parameter case that keeps master's type. | qa test, step 3 |
+| 7 | debug asserts | Debug build run is step 5 of the gate. | - |
+| Siblings | COALESCE/NULLIF inside CAST, `? \|\| ?` and `? + 1` inside CAST | Out of scope: they fail on master and here, and COALESCE with only parameters is the subject of issue 6432, where the maintainers haven't agreed the behaviour. Named in the PR under "Not covered". | measured |

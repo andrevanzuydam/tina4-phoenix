@@ -1,0 +1,26 @@
+== sweep.sql: 0 changed, 43 same, 38 newly working, 34 fail on both
+== repro.sql: 0 changed, 2 same, 5 newly working, 0 fail on both
+== sweep-r1 charset NONE dialect 3: {'same-ok': 816, 'fail-both-same': 330, 'fixed': 20}
+== sweep-r1 charset UTF8 dialect 3: {'same-ok': 816, 'fail-both-same': 332, 'fixed': 18}
+== sweep-r1-d1 charset NONE dialect 1: {'same-ok': 816, 'fail-both-same': 331, 'fixed': 19}
+== run-r1 charset NONE dialect 3: {'same-ok': 949, 'fail-both-same': 696, 'fixed': 26, 'fail-both-other': 8}
+== run-r1 charset UTF8 dialect 3: {'same-ok': 949, 'fail-both-same': 700, 'fixed': 22, 'fail-both-other': 8}
+== run-r1-d1 charset NONE dialect 1: {'same-ok': 949, 'fail-both-same': 698, 'fixed': 26, 'fail-both-other': 6}
+== r2 sweep-r2 db NONE attachment NONE dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db NONE attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db UTF8 attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2-d1 db NONE attachment NONE dialect 1: 0 changed, 757 same, 249 newly working, 307 fail on both
+== r2 extra db NONE attachment NONE dialect 3: 0 changed, 8 same, 22 newly working, 12 fail on both
+== r3 s1 db NONE attachment NONE dialect 3: 0 changed, 74 same, 24 newly working, 43 fail on both
+== r3 s2 db NONE attachment NONE dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s2 db NONE attachment UTF8 dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s2 db NONE attachment WIN1252 dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s3 db NONE attachment NONE dialect 1: 0 changed, 6 same, 8 newly working, 5 fail on both
+== r3 s4 db NONE attachment NONE dialect 3: 0 changed, 6 same, 0 newly working, 5 fail on both
+== r3 s5 db NONE attachment NONE dialect 3: 0 changed, 1 same, 4 newly working, 0 fail on both
+== r4 mysweep db NONE attachment NONE dialect 3: 0 changed, 26 same, 47 newly working, 15 fail on both
+== r4 mysweep db UTF8 attachment UTF8 dialect 3: 0 changed, 26 same, 48 newly working, 14 fail on both
+== r4 d1 db NONE attachment NONE dialect 1: 0 changed, 5 same, 6 newly working, 1 fail on both
+== r4 sib db NONE attachment NONE dialect 3: 0 changed, 5 same, 0 newly working, 5 fail on both
+== r4 vals db NONE attachment NONE dialect 3: 0 changed, 3 same, 3 newly working, 2 fail on both
+== r4 nn db NONE attachment NONE dialect 3: 0 changed, 1 same, 5 newly working, 0 fail on both

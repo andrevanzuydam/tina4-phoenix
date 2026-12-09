@@ -1,0 +1,13 @@
+== sweep.sql: 0 changed, 36 same, 37 newly working, 32 fail on both
+== repro.sql: 0 changed, 2 same, 5 newly working, 0 fail on both
+== sweep-r1 charset NONE dialect 3: {'same-ok': 816, 'fail-both-same': 330, 'fixed': 20}
+== sweep-r1 charset UTF8 dialect 3: {'same-ok': 816, 'fail-both-same': 332, 'fixed': 18}
+== sweep-r1-d1 charset NONE dialect 1: {'same-ok': 816, 'fail-both-same': 331, 'fixed': 19}
+== run-r1 charset NONE dialect 3: {'same-ok': 949, 'fail-both-same': 696, 'fixed': 26, 'fail-both-other': 8}
+== run-r1 charset UTF8 dialect 3: {'same-ok': 949, 'fail-both-same': 700, 'fixed': 22, 'fail-both-other': 8}
+== run-r1-d1 charset NONE dialect 1: {'same-ok': 949, 'fail-both-same': 698, 'fixed': 26, 'fail-both-other': 6}
+== r2 sweep-r2 db NONE attachment NONE dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db NONE attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db UTF8 attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2-d1 db NONE attachment NONE dialect 1: 0 changed, 757 same, 249 newly working, 307 fail on both
+== r2 extra db NONE attachment NONE dialect 3: 0 changed, 8 same, 22 newly working, 12 fail on both
