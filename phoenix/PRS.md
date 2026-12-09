@@ -248,3 +248,4 @@ Upstream master `7c2e0f50f7`. Every `fix/*` branch merges cleanly into it on its
 - `fix/view-cycle` and `fix/view-check-option`: both take message 1028 (`isc_view_cycle` / `isc_check_option`) - the second one moves to 1029 and regenerates the message headers.
 
 Files changed by more than one branch: DdlNodes.epp (7), ExprNodes.cpp (4), cvt2.cpp (3), extract.epp, StmtNodes.cpp, ExprNodes.h, cvt.cpp, msg/jrd.h, Firebird.pas (2 each). Before posting a PR: rerun this check, merge upstream master into the branch if it conflicts (no force-push).
+- 2026-12-09 - **#9415 merged** by [dyemanov](https://github.com/FirebirdSQL/firebird/pull/9415) on 2026-12-08 14:33 UTC, after the brace fix (`07cae14392`). First fork fix merged upstream. #5036: fork CI at `8bb4939d49` - 23 builds pass.
