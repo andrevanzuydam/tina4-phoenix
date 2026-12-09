@@ -1,10 +1,10 @@
-# The nine weak close-outs - drafts to read (not posted)
+# The nine weak close-outs - posted 2026-12-09 on Andre's "Post all nine"
 
 Each was settled with old builds on 2026-12-07; verdict first, then the comment as it would go up.
 
 ## #724 - WRONG - only flat if committing between updates; in one transaction still 2.5-4x slower; no commit; correction drafted, bug-or-design left to dimitr
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/724) · [settle notes](724.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/724) · [posted](https://github.com/FirebirdSQL/firebird/issues/724#issuecomment-7546659989) · [settle notes](724.md)
 
 
 > A correction to my comment above. I said the update takes the same time each time and that this can be closed, but my script committed after every update. Run the way you'd most likely run it, three times in one transaction, it still slows down:
@@ -20,7 +20,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #2276 - WRONG - reporter's example green since 3.0 as a side effect of 4cb57947fd (CORE-3362); two UPDATE ... WHERE CURRENT OF in one FOR SELECT still give BLOB not found on 3.0.14, 5.0.4 and master
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/2276) · [settle notes](2276.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/2276) · [posted](https://github.com/FirebirdSQL/firebird/issues/2276#issuecomment-7546661540) · [settle notes](2276.md)
 
 
 > I said this was fixed, and that was too wide. The script from the report does pass on 3.0 and later, and fails on 2.5.9 with "BLOB not found". But that changed as a side effect of 4cb57947fd (CORE-3362, first in 3.0.0): a searched UPDATE in PSQL now gets its own savepoint, so the second update no longer lands in the same savepoint as the first.
@@ -46,7 +46,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #735 - HOLDS - Latin-1 names fail on 2.5.9 ("Malformed string"), stored right on 5.0.4 and master; first in 3.0.0; Windows untested; gsec -display in a Latin-1 locale prints UTF-8 bytes
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/735) · [settle notes](735.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/735) · [posted](https://github.com/FirebirdSQL/firebird/issues/735#issuecomment-7546663102) · [settle notes](735.md)
 
 
 > A correction and the rest of the record for this one. My first test used a UTF-8 terminal, so the names were already UTF-8 and it never tried what the report is about, a client in a single-byte charset. I've run that now.
@@ -61,7 +61,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #4249 - HOLDS - CORE-5677, first in 3.0.3; red 2.5.9/3.0.1/3.0.2 with a reconnect ("cannot create index RDB$2"), green 3.0.3+; our one-session test couldn't show it - correction + standard shape
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/4249) · [settle notes](4249.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/4249) · [posted](https://github.com/FirebirdSQL/firebird/issues/4249#issuecomment-7546664533) · [settle notes](4249.md)
 
 
 > A correction to how I tested this, and the rest of the record:
@@ -78,7 +78,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #2084 - HOLDS-COMMIT-READ - 2.5.9 gives line 6 col 29, 3.0.4+ give line 4 col 8; commit chosen by reading - no 3.0.0/3.0.1 build available; prove by building R3_0_0 and R3_0_1
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/2084) · [settle notes](2084.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/2084) · [posted](https://github.com/FirebirdSQL/firebird/issues/2084#issuecomment-7546666094) · [settle notes](2084.md)
 
 
 > To complete the record for this one:
@@ -94,7 +94,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #2227 - HOLDS-6.0 - our varchar(9000) test hit the DDL pre-check, not the reporter's runtime key-size error; with his sizes red on 2.5.9-5.0.4, green on master; red not shown on a pre-merge 6.0 build; #8714's symptom is gone on master too - our #9414 text overstates the link
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/2227) · [settle notes](2227.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/2227) · [posted](https://github.com/FirebirdSQL/firebird/issues/2227#issuecomment-7546667468) · [settle notes](2227.md)
 
 
 > A correction to my earlier comment, and better evidence. My test used varchar(9000), which fails in the DDL check before the index is built, so it never reached the error in this report. With a key that passes that check but is too big for the page (varchar(2000) on a 4 KB page as in the report, or varchar(4000) on 8 KB, charset NONE), the second RECREATE still gives "object INDEX "CU" is in use", and the table can't be dropped until reconnect.
@@ -112,7 +112,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #3647 - HOLDS-6.0 - two isql sessions with working controls: red 2.5.9 (SC), 3.0.14 (SS+CS), 5.0.4; green master; trigger not the cause
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/3647) · [settle notes](3647.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/3647) · [posted](https://github.com/FirebirdSQL/firebird/issues/3647#issuecomment-7546669055) · [settle notes](3647.md)
 
 
 > A correction to my earlier comment: I tested this with the insert and the drop in one session, which can't show a lock held by another connection. Here it is again with two isql processes, the way it was reported.
@@ -130,7 +130,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #3908 - HOLDS-UNPROVEN - nothing ever fixed: the posted script never reaches the update (unbalanced quote); with it fixed NULL + 2 gives NULL everywhere; wording must be "doesn't reproduce" (as Alex found in 2011); real dialect-1 database not tried
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/3908) · [settle notes](3908.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/3908) · [posted](https://github.com/FirebirdSQL/firebird/issues/3908#issuecomment-7546670567) · [settle notes](3908.md)
 
 
 > To be accurate about this one: I said it was fixed, but nothing was changed for it. It doesn't reproduce, and it didn't for Alex on 2.0.5 in 2011 either.
@@ -142,7 +142,7 @@ Each was settled with old builds on 2026-12-07; verdict first, then the comment 
 
 ## #4177 - HOLDS-UNPROVEN - red on 2.5.9 (bugcheck 175, deadlock then hang on SS), green from 3.0.1 (Super and Classic); broader than GTTs (drop + recreate with self-referencing FK in one txn); no commit - 3.0.1 the oldest runnable
 
-[issue](https://github.com/FirebirdSQL/firebird/issues/4177) · [settle notes](4177.md)
+[issue](https://github.com/FirebirdSQL/firebird/issues/4177) · [posted](https://github.com/FirebirdSQL/firebird/issues/4177#issuecomment-7546672023) · [settle notes](4177.md)
 
 
 > More on this one, because "fixed" needs more than a green run on master:
