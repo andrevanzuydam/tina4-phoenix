@@ -1,6 +1,6 @@
 # Issue comments - drafts, not posted
 
-On 2026-12-05 we told 547, 5748 and 6432 they were fixed on the fork (`e18c594953`). The release gate found that version changes results for statements that already work, so each needs a correction. **Andre reads these first; nothing goes up until he says so.**
+On 2026-12-05 we told 547, 5748 and 6432 they were fixed on the fork (`e18c594953`). The release gate found that version changes results for statements that already work, so each needs a correction. **Posted 2026-12-09 after Andre's yes.**
 
 ## 547
 
@@ -10,7 +10,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 ## 5748
 
-A correction to my comment above: the `CAST` part of the fork's branch holds up, but the branch also carries the #547 work, which a review found changes results for statements that already work. I'm reworking that first, or splitting the `CAST` part out on its own. The PR will come here once it's proven.
+A correction to my comment above: the `CAST` part of the fork's branch holds up, but the branch also carries the #547 work, which a review found changes results for statements that already work. So I've split the `CAST` part out onto its own branch, cut from current master, and it's going through our checks now. The PR will come here once it's proven.
 
 Prepared with help from Claude (AI); I reviewed it.
 
