@@ -137,7 +137,8 @@ static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 
 // Compare two exact numerics of different scales: rescale the one with fewer decimal
 // places to the other's scale. If it leaves the range of V on the way, it's out of the
-// other value's range too, and its sign decides. Return (-1, 0, 1) if a<b, a=b, or a>b.
+// other value's range too, and its sign decides. Return (-1, 0, 1) if value1 < value2,
+// value1 = value2, or value1 > value2.
 // limit is the type's maximum / 10: a value past it can't be multiplied by 10.
 template <typename V>
 static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const V limit)
@@ -151,6 +152,7 @@ static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const 
 	{
 		if (value1 > limit)
 			return 1;
+		// Written with > as Int128 has no operator <
 		if (lowLimit > value1)
 			return -1;
 
@@ -712,7 +714,8 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			if (arg1->dsc_scale != arg2->dsc_scale)
 			{
 				static const CInt128 limit(MAX_Int128 / 10);
-				return cmp_rescaled<Int128>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale, limit);
+				return cmp_rescaled<Int128>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale,
+					limit);
 			}
 
 			return temp1.compare(temp2);
