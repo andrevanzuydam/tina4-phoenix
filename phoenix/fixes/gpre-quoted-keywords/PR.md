@@ -33,7 +33,7 @@ The change:
 - `gpre.cpp`, `get_token()` - for a quoted token, keep the symbol the lookup found and set `tok_keyword` to `KW_none`.
 - `sqe.cpp`, `SQE_context()` - a quoted name can be an alias; this was the one check that refused it for being a keyword.
 
-Dialect 1 is untouched. The 28 `.epp` files in the tree come out byte-for-byte the same through `gpre` and `gpre_boot`, and an `--enable-developer` build preprocesses them with no assert. Tested on macOS arm64 and Linux arm64; the fork's CI for Linux, Windows, macOS and Android is here: CI_LINK. COBOL and the other host languages aren't built on these platforms, so they aren't tested.
+Dialect 1 is untouched. The 28 `.epp` files in the tree come out byte-for-byte the same through `gpre` and `gpre_boot`, and an `--enable-developer` build preprocesses them with no assert. Tested on macOS arm64 and Linux arm64; the fork's CI for Linux, Windows, macOS and Android is here: [https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/48385533097](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/48385533097). The two Android arm final jobs fail on `IpcMessageTest` in the common unit tests, as they do on master's own CI. COBOL and the other host languages aren't built on these platforms, so they aren't tested.
 
 Not changed here, the same on master: a quoted keyword used as an UPDATE or DELETE alias, a PREPARE statement name or a GDML context; a quoted word that names an open FOR context (`printf("X")` inside `FOR X`); and dialect 2, where a C string that names a table still loops on "Ambiguous use of double quotes". Each is a different check from the keyword one.
 

@@ -29,5 +29,5 @@ Fresh independent reviewer, 2026-12-09, given only the diff at `006d9341c6`, the
 - N1: kept, as in r4 H3 and r5 I6 - it matches master's handling of `'x'`, and is the measured form.
 - N2: named in the PR.
 - N3: fixed - `cchar-comma-in-for` moved to "Must not change"; heading now "quoted names gpre already knows, and an older HAVING bug".
-- N4: done after the full suite finished on that qa checkout (see GATE-2026-12-09.md).
+- N4: done after the full suite had finished on that qa checkout: `7339097f` runs gpre with `-sql_dialect 3` and again with no switch; red on master in both, green on the fix.
 - N5, N6: nothing to do.

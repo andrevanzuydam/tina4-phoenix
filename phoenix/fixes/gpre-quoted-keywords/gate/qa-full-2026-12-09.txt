@@ -1,0 +1,16 @@
+--- 22:03:31 pair: qa 1f4fad92 Added tests/bugs/core_0445_test.py: gpre must not r
+firebird pid 64782 on 3791 (/Users/mac/projects/phoenix-engines/g791-m)
+== 22:59:45 g791-m-full: = 85 failed, 2994 passed, 181 skipped, 129 deselected, 7 warnings, 1 error in 3358.45s (0:55:58) =
+stopped
+firebird pid 40417 on 3792 (/Users/mac/projects/phoenix-engines/g791-fix)
+== 23:50:18 g791-fix-full: = 85 failed, 2994 passed, 181 skipped, 129 deselected, 7 warnings, 1 error in 3017.30s (0:50:17) =
+stopped
+failing on the fix, not on master:
+tests/functional/blob/test_blob_over_4gb.py::test_1
+failing on master, not on the fix:
+tests/bugs/core_0445_test.py::test_1
+== 23:50:28 full done
+
+# rerun alone after freeing disk (the full run hit 'I/O error during write' on test.fdb.delta with the disk at 100%):
+================== 1 passed, 2 warnings in 103.13s (0:01:43) ===================
+# hung first attempt: core_2668 on g791-m at 0% CPU for 16 min, pair stopped and restarted at 22:03 (hangs.txt)
