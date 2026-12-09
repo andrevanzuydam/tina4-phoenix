@@ -90,7 +90,7 @@ public:
 
 	// Stack kept free under the limit for raising the error that stops deep recursion.
 	// Threads the engine starts get this much more stack (#739).
-	static constexpr size_t STACK_RESERVE = 256 * 1024;
+	static constexpr size_t STACK_RESERVE = 32 * 1024;
 
 	// The lowest address of this thread's stack, and the lowest one deep recursion may
 	// reach before it stops with an error; both 0 when they aren't known (#739)
