@@ -999,7 +999,9 @@ void IndexScanListIterator::makeKeys(thread_db* tdbb, temporary_key* lower, temp
 		(m_retrieval->irb_desc.idx_flags & idx_unique) ? INTL_KEY_UNIQUE :
 		INTL_KEY_SORT;
 
-	// Make the lower bound key
+	// Make the lower bound key. The bounds' forced inclusion from BTR_make_bounds() holds
+	// for every list value: only the last segment of a bound is checked for rounding,
+	// and that's the range segment after the list, whose value doesn't change
 
 	idx_e errorCode = BTR_make_key(tdbb, m_retrieval->irb_lower_count, getLowerValues(),
 		getScale(), &m_retrieval->irb_desc, lower, keyType, nullptr);
@@ -7950,6 +7952,8 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, SSH
 	{
 		ex.stuffException(tdbb->tdbb_status_vector);
 		const ISC_STATUS* st = tdbb->tdbb_status_vector->getErrors();
+
+		// The errors a comparison of two numbers, or of a number and text, can raise
 		if (!(fb_utils::containsErrorCode(st, isc_arith_except) ||
 			fb_utils::containsErrorCode(st, isc_decfloat_invalid_operation) ||
 			fb_utils::containsErrorCode(st, isc_decfloat_inexact_result) ||

@@ -1913,9 +1913,12 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 		}
 
 		// A double key can be a rounded value: on an INTEGER column
-		// "v < 1.0000000000000000001" looks up 1.0, and the double doesn't show it.
-		// So include the bound by the value's type - the boolean is still checked on
-		// every row found. Scaled (INT64, INT128) keys check the value in compress().
+		// "v < 1.0000000000000000001" looks up 1.0. Scaled (INT64, INT128) keys check
+		// the value against its key in compress(), but a double key can't be checked
+		// there: compress() doesn't know the column's type and scale, and comparing with
+		// the double compares in double. So include the bound by the value's type. That
+		// reads the keys equal to the bound even for a value that converts exactly
+		// (v < '1'); the boolean, checked on every row found, drops them again.
 		if (excludeBound)
 		{
 			switch (matchDesc.dsc_dtype)
@@ -1923,10 +1926,10 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 				case dtype_short:
 				case dtype_long:
 				{
-					// A SMALLINT or INTEGER value of any scale has at most 10 digits, so its
-					// double can't be one of another column value, a double value is compared
-					// as a double, and a BIGINT or INT128 value no finer than the column can't
-					// land on a column value's double either: it's only rounded far beyond them
+					// Two different values of at most 10 digits (SMALLINT, INTEGER) never
+					// share a double, a double value is compared as a double, and a BIGINT
+					// or INT128 value no finer than the column is only rounded far beyond
+					// the column's values
 					const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
 						valueDesc.dsc_dtype == dtype_int128);
 
