@@ -196,7 +196,30 @@ bool CVT2_get_binary_comparable_desc(dsc* result, const dsc* arg1, const dsc* ar
 		*result = (CVT2_compare_priority[arg1->dsc_dtype] > CVT2_compare_priority[arg2->dsc_dtype]) ? *arg1 : *arg2;
 
 		if (arg1->isExact() && arg2->isExact())
-			result->dsc_scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
+		{
+			const SCHAR scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
+			result->dsc_scale = scale;
+
+			// Rescaled to the smaller scale, the value with fewer decimal places may not fit
+			// the key's type: widen it the same way CVT2_compare() widens the comparison
+			if (arg1->dsc_scale != arg2->dsc_scale)
+			{
+				switch (result->dsc_dtype)
+				{
+				case dtype_short:
+					result->makeLong(scale);
+					break;
+
+				case dtype_long:
+					result->makeInt64(scale);
+					break;
+
+				case dtype_int64:
+					result->makeInt128(scale);
+					break;
+				}
+			}
+		}
 	}
 
 	return true;
@@ -601,8 +624,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			if (arg1->dsc_scale != arg2->dsc_scale)
 			{
 				// Rescaled to the smaller scale, the value with fewer decimal places may not fit
-				// in 64 bits - 99999999999999.99 at scale -5 doesn't - and a comparison has no
-				// result that could overflow (#567). Any int64 rescaled fits in 128 bits.
+				// in 64 bits, though a comparison can't overflow. Compare in 128 bits instead.
 				const Int128 temp1 = CVT_get_int128(arg1, scale, decSt, ERR_post);
 				const Int128 temp2 = CVT_get_int128(arg2, scale, decSt, ERR_post);
 				return temp1.compare(temp2);
