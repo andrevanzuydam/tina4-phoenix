@@ -1,0 +1,2 @@
+subquery        works up to     255; next: error: -Too many Contexts of Relation/Procedure/Views. Maximum allowed is 256
+nested-views    works up to     480 (step 10); next: error: create: Error writing data to the connection.

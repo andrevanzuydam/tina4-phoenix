@@ -1,3 +1,4 @@
 master cfe5b4e429: embedded sum works up to 32637; next: crash
 option-1 attempt (marker in threadStart, &probe): embedded sum works up to 30717; next: crash
 reserve 32 KB on 3b21f02333: embedded sum works up to 32511; next: error: Stack overflow
+86ac1d2b48 (32 KB, committed): embedded sum works up to 32510; next: error: Stack overflow.  The resource requirements of the runtime st

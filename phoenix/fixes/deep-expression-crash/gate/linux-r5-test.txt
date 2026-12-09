@@ -1,0 +1,12 @@
+PASS  sum-1k      value: 1000
+PASS  concat-1k   value: 1000
+PASS  sum-20k     value: 20000
+PASS  sum-200k    error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  mul-20k     value: 1
+PASS  concat-20k  error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  case-20k    error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  psql-20k    value: None
+PASS  computed-40k error: unsuccessful metadata update | -RECREATE TABLE "PUBLIC"."T_DEEP" failed | -invalid request BLR at offset 3393
+PASS  index-40k   error: unsuccessful metadata update | -CREATE INDEX "PUBLIC"."T_IX_DEEP" failed | -Dynamic SQL Error | -SQL error cod
+PASS  agg-sum-20k value: 20001
+0 failed
