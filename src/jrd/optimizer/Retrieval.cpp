@@ -1912,46 +1912,41 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			excludeBound = false;
 		}
 
-		// A double key can be a rounded value: on an INTEGER column
-		// "v < 1.0000000000000000001" looks up 1.0. Scaled (INT64, INT128) keys check
-		// the value against its key in compress(), but a double key can't be checked
-		// there: where the value lies against the double says nothing about where it
-		// lies against the column value with that key (NUMERIC(9,2) 0.10 is keyed as
-		// 0.1000000000000000055, and 0.1000000000000000001 is between them), and
-		// compress() doesn't know the column's scale. So include the bound by the
-		// value's type. That reads the keys equal to the bound even for a value that
-		// converts exactly (v < '1'); the boolean, checked on every row found, drops
-		// them again.
+		// A double key can be a rounded value: on an INTEGER column "v < 1.0000000000000000001"
+		// looks up 1.0. Unlike scaled keys, checked in compress(), it can't be told from the
+		// key: NUMERIC(9,2) 0.10 is keyed as 0.1000000000000000055, and 0.1000000000000000001
+		// lies between them. So include the bound by the value's type; the boolean drops the
+		// key's rows again when the value converted exactly (v < '1').
 		if (excludeBound)
 		{
 			switch (matchDesc.dsc_dtype)
 			{
-				case dtype_short:
-				case dtype_long:
+			case dtype_short:
+			case dtype_long:
+			{
+				// A column value has up to 10 digits, so a value can only be rounded onto
+				// another one's double with more than 15: text, DECFLOAT, or a BIGINT or
+				// INT128 value over 5 places finer than the column
+				const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
+					valueDesc.dsc_dtype == dtype_int128);
+
+				if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
+					(wide && valueDesc.dsc_scale < matchDesc.dsc_scale - 5))
 				{
-					// Values of up to 15 digits never share a double. A column value has at
-					// most 10, so a SMALLINT or INTEGER value, or a BIGINT or INT128 one at
-					// most 5 places finer than the column, can't be rounded onto another
-					// column value's key - a wider one can. A double is compared as a double.
-					const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
-						valueDesc.dsc_dtype == dtype_int128);
-
-					if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
-						(wide && valueDesc.dsc_scale < matchDesc.dsc_scale - 5))
-					{
-						excludeBound = false;
-					}
-					break;
+					excludeBound = false;
 				}
+				break;
+			}
 
-				case dtype_real:
-				case dtype_double:
-					if (valueDesc.isDecFloat())
-						excludeBound = false;
-					break;
+			case dtype_real:
+			case dtype_double:
+				// A DECFLOAT value is compared as DECFLOAT, keyed as a double
+				if (valueDesc.isDecFloat())
+					excludeBound = false;
+				break;
 
-				default:
-					break;
+			default:
+				break;
 			}
 		}
 	}

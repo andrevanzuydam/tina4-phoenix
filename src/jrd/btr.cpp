@@ -999,10 +999,8 @@ void IndexScanListIterator::makeKeys(thread_db* tdbb, temporary_key* lower, temp
 		(m_retrieval->irb_desc.idx_flags & idx_unique) ? INTL_KEY_UNIQUE :
 		INTL_KEY_SORT;
 
-	// Make the lower bound key. Whether BTR_make_bounds() found a bound's key rounded
-	// holds for every list value: only a bound's last segment is checked, and a bound
-	// that excludes its key ends in the range segment after the list, whose value
-	// doesn't change (a list itself clears the exclusion)
+	// Make the lower bound key. BTR_make_bounds() checked the bounds for rounding once:
+	// that holds for every list value, as it's the range segment after the list
 
 	idx_e errorCode = BTR_make_key(tdbb, m_retrieval->irb_lower_count, getLowerValues(),
 		getScale(), &m_retrieval->irb_desc, lower, keyType, nullptr);
@@ -4347,7 +4345,8 @@ static void compress(thread_db* tdbb,
 							*forceInclude = true;
 					}
 
-					if (roundSign && forceInclude && !*forceInclude)
+					if (roundSign && forceInclude && !*forceInclude &&
+						!(desc->dsc_dtype == dtype_int128 && desc->dsc_scale == scale))
 					{
 						dsc keyDesc;
 						keyDesc.makeInt128(static_cast<SCHAR>(scale), &i);
@@ -4565,7 +4564,8 @@ static void compress(thread_db* tdbb,
 				*forceInclude = true;
 		}
 
-		if (roundSign && forceInclude && !*forceInclude)
+		if (roundSign && forceInclude && !*forceInclude &&
+			!(desc->dsc_dtype == dtype_int64 && desc->dsc_scale == scale))
 		{
 			dsc keyDesc;
 			keyDesc.makeInt64(static_cast<SCHAR>(scale), &v);
