@@ -1911,6 +1911,14 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			// for "DATE <op> TIMESTAMP" we need <op> to include the boundary value
 			excludeBound = false;
 		}
+
+		if (matchDesc.isExact() &&
+			(!valueDesc.isExact() || valueDesc.dsc_scale < matchDesc.dsc_scale))
+		{
+			// The index keys the value at the column's scale, or as a double, and that can round it:
+			// on a NUMERIC(18,1) column "v < 0.01" looks up the key 0.0, so it must not be excluded
+			excludeBound = false;
+		}
 	}
 
 	// match the field to an index, if possible, and save the value to be matched

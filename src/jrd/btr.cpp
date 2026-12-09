@@ -260,7 +260,6 @@ namespace
 
 static ULONG add_node(thread_db*, WIN*, index_insertion*, temporary_key*, RecordNumber*,
 					  ULONG*, ULONG*);
-static bool keyRounded(thread_db*, const dsc*, SSHORT, const Int128&);
 static void compress(thread_db*, const dsc*, const SSHORT scale, temporary_key*,
 					 USHORT, SSHORT, bool, USHORT, bool*);
 static USHORT compress_root(thread_db*, index_root_page*);
@@ -4239,49 +4238,6 @@ static ULONG add_node(thread_db* tdbb,
 }
 
 
-static bool keyRounded(thread_db* tdbb, const dsc* desc, SSHORT scale, const Int128& value)
-{
-/**************************************
- *
- *	k e y R o u n d e d
- *
- **************************************
- *
- * Functional description
- *	Check whether value, the key of desc at the given scale, was rounded:
- *	then desc lies between two keys and a strict bound must not skip the key.
- *
- **************************************/
-	if (desc->isExact())
-	{
-		if (desc->dsc_scale >= scale)
-			return false;
-
-		// Rounded if any of the digits dropped from desc isn't zero
-		Int128 digits = MOV_get_int128(tdbb, desc, desc->dsc_scale);
-
-		for (int shift = scale - desc->dsc_scale; shift > 0 && digits.sign(); shift--)
-		{
-			Int128 rest = digits / 10u;
-			rest *= 10u;
-
-			if (rest != digits)
-				return true;
-
-			digits = digits / 10u;
-		}
-
-		return false;
-	}
-
-	// Text, approximate numbers and DECFLOAT
-	const auto decSt = tdbb->getAttachment()->att_dec_status;
-	Decimal128 key;
-	key.set(value, decSt, scale);
-	return MOV_get_dec128(tdbb, desc).compare(decSt, key) != 0;
-}
-
-
 static void compress(thread_db* tdbb,
 					 const dsc* desc,
 					 const SSHORT matchScale,
@@ -4373,11 +4329,6 @@ static void compress(thread_db* tdbb,
 						if (forceInclude)
 							*forceInclude = true;
 					}
-
-					// Don't skip the key a value was rounded to: on a NUMERIC(38,1) column
-					// v < 0.01 is looked up as v < 0.0, and 0.0 < 0.01
-					if (forceInclude && !*forceInclude && keyRounded(tdbb, desc, scale, i))
-						*forceInclude = true;
 
 					length = i.makeIndexKey(&buffer, scale);
 					ptr = reinterpret_cast<UCHAR*>(buffer.vary_string);
@@ -4589,11 +4540,6 @@ static void compress(thread_db* tdbb,
 			if (forceInclude)
 				*forceInclude = true;
 		}
-
-		// The same as for INT128 above
-		if (forceInclude && !*forceInclude && keyRounded(tdbb, desc, scale, Int128().set(v, 0)))
-			*forceInclude = true;
-
 		temp.temp_int64_key = make_int64_key(v, scale);
 		temp_copy_length = sizeof(temp.temp_int64_key.d_part);
 		temp_is_negative = (temp.temp_int64_key.d_part < 0);
