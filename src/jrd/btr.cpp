@@ -1001,8 +1001,8 @@ void IndexScanListIterator::makeKeys(thread_db* tdbb, temporary_key* lower, temp
 		INTL_KEY_SORT;
 
 	// Make the lower bound key. BTR_make_bounds() checked the bounds for rounding once:
-	// a bound that can be excluded ends in the segment after the list, which every
-	// list value shares
+	// the excluded bound is on the last segment, after the list one, and is the same
+	// for every list value
 
 	idx_e errorCode = BTR_make_key(tdbb, m_retrieval->irb_lower_count, getLowerValues(),
 		getScale(), &m_retrieval->irb_desc, lower, keyType, nullptr);
@@ -4541,14 +4541,14 @@ static void compress(thread_db* tdbb,
 		temp.temp_double = MOV_get_double(tdbb, desc);
 		temp_is_negative = (temp.temp_double < 0);
 
-		// A double key can be a rounded value too. A double can't be rounded, and an
-		// exact value no finer than an exact column can't land on a column value's key.
+		// A double key can be a rounded value too. A DOUBLE or FLOAT value is its own key,
+		// and an exact value no finer than an exact column can't land on a column value's key.
 		if (roundSign && forceInclude && !*forceInclude && !desc->isApprox())
 		{
 			if (matchScale == IRB_SCALE_APPROX)
 			{
 				// DOUBLE or FLOAT column: the key is the column value. Only a DECFLOAT
-				// value is compared with it as something else than a double.
+				// value is compared with it as something other than a double.
 				if (desc->isDecFloat())
 				{
 					dsc keyDesc;

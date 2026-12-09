@@ -273,6 +273,9 @@ public:
 	SSHORT* irb_scale;				// Scale of a numeric key's column (IRB_SCALE_APPROX: DOUBLE, FLOAT)
 };
 
+// irb_scale of a DOUBLE or FLOAT column's segment: a column scale is never positive
+inline constexpr SSHORT IRB_SCALE_APPROX = 1;
+
 // Flag values for irb_generic
 inline constexpr int irb_partial	= 1;				// Partial match: not all segments or starting of key only
 inline constexpr int irb_starting	= 2;				// Only compute "starting with" key for index segment
@@ -280,9 +283,6 @@ inline constexpr int irb_equality	= 4;				// Probing index for equality match
 inline constexpr int irb_ignore_null_value_key  = 8;	// if lower bound is specified and upper bound unspecified,
 														// ignore looking at null value keys
 inline constexpr int irb_descending	= 16;				// Base index uses descending order
-// A column scale is never positive: this one marks a DOUBLE or FLOAT column in irb_scale
-inline constexpr SSHORT IRB_SCALE_APPROX = 1;
-
 inline constexpr int irb_exclude_lower	= 32;			// exclude lower bound keys while scanning index
 inline constexpr int irb_exclude_upper	= 64;			// exclude upper bound keys while scanning index
 inline constexpr int irb_multi_starting	= 128;			// Use INTL_KEY_MULTI_STARTING

@@ -1911,7 +1911,6 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			// for "DATE <op> TIMESTAMP" we need <op> to include the boundary value
 			excludeBound = false;
 		}
-
 	}
 
 	// match the field to an index, if possible, and save the value to be matched
@@ -2111,7 +2110,8 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			return false;
 		}
 
-		// Scale of numeric columns: compress() keys at it and checks rounded keys against it
+		// Scale of numeric columns: INT64/INT128 keys are made at it, and compress() checks
+		// rounded keys against it
 		if (!missingNode)
 		{
 			switch (matchDesc.dsc_dtype)
