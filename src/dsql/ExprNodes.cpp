@@ -677,6 +677,17 @@ void ArithmeticNode::setParameterName(dsql_par* parameter) const
 bool ArithmeticNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 	std::function<void (dsc*)> makeDesc, bool forceVarChar)
 {
+	if (!dialect1 && makeDesc)
+	{
+		// Strings and blobs can't be added or multiplied in dialect 3, so don't make an
+		// operand one, eg: VARCHAR_FIELD = INT_FIELD + ? case.
+		dsc desc;
+		makeDesc(&desc);
+
+		if (desc.isText() || desc.isBlob())
+			return false;
+	}
+
 	const bool arg1Type = PASS1_set_parameter_type(dsqlScratch, arg1, makeDesc, forceVarChar);
 	const bool arg2Type = PASS1_set_parameter_type(dsqlScratch, arg2, makeDesc, forceVarChar);
 	return arg1Type || arg2Type;
@@ -806,17 +817,23 @@ void ArithmeticNode::make(DsqlCompilerScratch* dsqlScratch, dsc* desc)
 		desc2.setNull();
 	}
 
+	const dsc& knownDesc = desc1.isUnknown() ? desc2 : desc1;
+
 	if (nodeIs<NullNode>(arg1) && nodeIs<NullNode>(arg2))
 	{
 		// NULL + NULL = NULL of INT
 		desc->makeLong(0);
 		desc->setNullable(true);
 	}
-	else if (!dialect1 && (desc1.isUnknown() || desc2.isUnknown()))
+	else if (!dialect1 && (desc1.isUnknown() || desc2.isUnknown()) &&
+		(knownDesc.isUnknown() || knownDesc.isDateTime() ||
+			(knownDesc.isNumeric() && (blrOp == blr_multiply || blrOp == blr_divide))))
 	{
-		// An operand without a type yet (a parameter nothing has typed) leaves the result
-		// without one too, so the statement fails with "Data type unknown" instead of an
-		// error about the operator. A type handed down later still resolves it.
+		// An operand without a type yet (a parameter nothing has typed), where the operator
+		// can't pick a type from the other one, leaves the result without one too. So the
+		// statement fails with "Data type unknown" instead of an error about the operator,
+		// and a type handed down later still resolves it. A number added to or subtracted
+		// from an unknown, and a string or blob, keep what they did before.
 		desc->clear();
 	}
 	else if (dialect1)
@@ -3194,12 +3211,13 @@ ValueExprNode* ArithmeticNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	ArithmeticNode* node = FB_NEW_POOL(dsqlScratch->getPool()) ArithmeticNode(dsqlScratch->getPool(),
 		blrOp, dialect1, doDsqlPass(dsqlScratch, arg1), doDsqlPass(dsqlScratch, arg2));
 
-	if (!dialect1)
+	// Only for + and -: no one scale fits every value of a multiplier or a divisor.
+	if (!dialect1 && (blrOp == blr_add || blrOp == blr_subtract))
 	{
 		// Try to force arg1 to be same type as arg2 eg: ? + FIELD case
 		setParameterTypeFromSibling(dsqlScratch, node->arg1, node->arg2);
 
-		// Try to force arg2 to be same type as arg1 eg: FIELD * ? case
+		// Try to force arg2 to be same type as arg1 eg: FIELD - ? case
 		setParameterTypeFromSibling(dsqlScratch, node->arg2, node->arg1);
 	}
 
@@ -3608,6 +3626,13 @@ bool CastNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 {
 	// ASF: Attention: CastNode::dsqlPass calls us with NULL node.
 
+	const auto makeDesc = [&] (dsc* desc)
+	{
+		DsqlDescMaker::fromField(desc, dsqlField);
+		if (!dsqlField->fullDomain)
+			desc->setNullable(true);
+	};
+
 	ParameterNode* paramNode = nodeAs<ParameterNode>(source);
 
 	if (paramNode)
@@ -3617,9 +3642,7 @@ bool CastNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 		if (parameter)
 		{
 			parameter->par_node = source;
-			DsqlDescMaker::fromField(&parameter->par_desc, dsqlField);
-			if (!dsqlField->fullDomain)
-				parameter->par_desc.setNullable(true);
+			makeDesc(&parameter->par_desc);
 			return true;
 		}
 	}
@@ -3635,16 +3658,7 @@ bool CastNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 		DsqlDescMaker::fromNode(dsqlScratch, &sourceDesc, source);
 
 		if (sourceDesc.isUnknown() && format.isEmpty())
-		{
-			const auto makeDesc = [&] (dsc* desc)
-				{
-					DsqlDescMaker::fromField(desc, dsqlField);
-					if (!dsqlField->fullDomain)
-						desc->setNullable(true);
-				};
-
 			return PASS1_set_parameter_type(dsqlScratch, source, makeDesc, false);
-		}
 	}
 
 	return false;
@@ -9830,6 +9844,13 @@ bool ParameterNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 	{
 		makeDesc(&dsqlParameter->par_desc);
 
+		if (dsqlParameter->par_desc.isUnknown() && !dsqlParameter->par_node && !oldDesc.isUnknown())
+		{
+			// Nothing to hand down: keep the type taken from a sibling, eg: FIELD + ? = ? case.
+			dsqlParameter->par_desc = oldDesc;
+			return false;
+		}
+
 		if (tdbb->getCharSet() != CS_NONE && tdbb->getCharSet() != CS_BINARY)
 		{
 			const auto fromCharSet = dsqlParameter->par_desc.getCharSet();
@@ -14695,14 +14716,14 @@ static bool isDateAndTime(const dsc& d1, const dsc& d2)
 
 // Give a parameter that nothing has typed yet the type of the numeric value it's combined
 // with. Only a bare parameter is typed here, so a parameter already typed inside a nested
-// expression keeps its type.
+// expression keeps its type. A constant is sized to its own value, so it gives no type.
 static void setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch, ValueExprNode* param,
 	ValueExprNode* sibling)
 {
 	const auto paramNode = nodeAs<ParameterNode>(param);
 	dsql_par* const parameter = paramNode ? paramNode->dsqlParameter : nullptr;
 
-	if (!parameter || parameter->par_node)
+	if (!parameter || parameter->par_node || sibling->constant())
 		return;
 
 	dsc siblingDesc;
@@ -14711,8 +14732,6 @@ static void setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch, ValueE
 	if (!siblingDesc.isNumeric() || siblingDesc.isNull())
 		return;
 
-	// The type only - a literal's descriptor also points at its value.
-	siblingDesc.dsc_address = nullptr;
 	siblingDesc.setNullable(true);
 
 	// The type is only provisional: par_node stays unset, so a type handed down from
