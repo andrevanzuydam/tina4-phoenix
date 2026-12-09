@@ -135,11 +135,11 @@ static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 }
 
 
-// Compare two exact numerics of different scales: rescale the one with fewer decimal
-// places to the other's scale. If it leaves the range of V on the way, it's out of the
-// other value's range too, and its sign decides. Return (-1, 0, 1) if value1 < value2,
-// value1 = value2, or value1 > value2.
+// Compare two exact numerics of different scales: rescale the one with fewer
+// decimal places to the other's scale. If it leaves the range of V on the way,
+// it's out of the other value's range too, and its sign decides.
 // limit is the type's maximum / 10: a value past it can't be multiplied by 10.
+// Return (-1, 0, 1) if value1 < value2, value1 = value2, or value1 > value2.
 template <typename V>
 static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const V limit)
 {
@@ -622,7 +622,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 		}
 
 	case dtype_long:
-		// Since longs may overflow when scaled, use int64 instead
+		// Compare longs as int64 too
 	case dtype_int64:
 		{
 			if (arg2->isText())
@@ -631,8 +631,8 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			const SINT64 temp1 = CVT_get_int64(arg1, arg1->dsc_scale, decSt, ERR_post);
 			const SINT64 temp2 = CVT_get_int64(arg2, arg2->dsc_scale, decSt, ERR_post);
 
-			// Rescaled to the smaller scale, the value with fewer decimal places may not fit
-			// in 64 bits, but the comparison still has an answer
+			// Rescaled to the smaller scale, the value with fewer decimal places may
+			// not fit in 64 bits, but the comparison still has an answer
 			if (arg1->dsc_scale != arg2->dsc_scale)
 			{
 				return cmp_rescaled<SINT64>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale,
@@ -710,7 +710,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			const Int128 temp1 = CVT_get_int128(arg1, arg1->dsc_scale, decSt, ERR_post);
 			const Int128 temp2 = CVT_get_int128(arg2, arg2->dsc_scale, decSt, ERR_post);
 
-			// The same as for int64 above
+			// As above: the rescaled value may not fit in 128 bits
 			if (arg1->dsc_scale != arg2->dsc_scale)
 			{
 				static const CInt128 limit(MAX_Int128 / 10);
