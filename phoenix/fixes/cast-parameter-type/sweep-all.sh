@@ -46,3 +46,9 @@ for mode in "s7 NONE NONE 3" "s7 WIN1252 UTF8 3" "s7 UTF8 WIN1252 3" "s7 NONE NO
   "$H/r7-sweep/run2.sh" "$F" "$H/r7-sweep/$1.sql" $2 $3 $4 > "$O/r7-$1-$2-$3-$4-f.txt" || true
   echo "== r7 $1 db $2 connection $3 dialect $4: $(summ "$O/r7-$1-$2-$3-$4-m.txt" "$O/r7-$1-$2-$3-$4-f.txt" "$O/r7-$1-$2-$3-$4-cmp.txt")"
 done
+for mode in "s1 NONE NONE 3" "s1 UTF8 UTF8 3" "s1 WIN1252 UTF8 3" "s1 NONE WIN1252 3" "s2 NONE NONE 3" "s3 NONE NONE 3" "s4 NONE NONE 3" "s5 NONE NONE 3" "s6 NONE NONE 3"; do
+  set -- $mode
+  "$H/r9-sweep/runch.sh" "$M" "$H/r9-sweep/$1.sql" $2 $3 $4 > "$O/r9-$1-$2-$3-$4-m.txt" || true
+  "$H/r9-sweep/runch.sh" "$F" "$H/r9-sweep/$1.sql" $2 $3 $4 > "$O/r9-$1-$2-$3-$4-f.txt" || true
+  echo "== r9 $1 db $2 connection $3 dialect $4: $(summ "$O/r9-$1-$2-$3-$4-m.txt" "$O/r9-$1-$2-$3-$4-f.txt" "$O/r9-$1-$2-$3-$4-cmp.txt")"
+done

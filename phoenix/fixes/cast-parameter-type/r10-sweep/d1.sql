@@ -1,0 +1,14 @@
+create table t (id integer, n numeric(15,2), v varchar(20), dt date);
+insert into t values (1, 2.5, 'abc', '2026-12-09');
+commit;
+set planonly;
+set sqlda_display on;
+select cast(iif(1 = 1, ?, ?) as numeric(15,2)) from t;
+select cast(iif(1 = 1, ?, ?) as date) from t;
+select id from t where dt = cast(case when 1 = 1 then ? else ? end as date);
+select cast(id + 1 as varchar(10)) from t where n = ?;
+select cast(dt as varchar(30)) from t where id = ?;
+select cast(case when 1 = 1 then ? else n end as varchar(10)) from t;
+select cast(? as numeric(15,2)) from t;
+select cast(iif(1 = 1, ?, null) as integer) from t;
+select id / cast(iif(1 = 1, ?, ?) as integer) from t;

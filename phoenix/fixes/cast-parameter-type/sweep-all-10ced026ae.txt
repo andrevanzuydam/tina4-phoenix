@@ -1,0 +1,61 @@
+== sweep.sql: 0 changed, 49 same, 41 newly working, 34 fail on both
+== repro.sql: 0 changed, 2 same, 5 newly working, 0 fail on both
+== sweep-r1 charset NONE dialect 3: {'same-ok': 816, 'fail-both-same': 330, 'fixed': 20}
+== sweep-r1 charset UTF8 dialect 3: {'same-ok': 816, 'fail-both-same': 332, 'fixed': 18}
+== sweep-r1-d1 charset NONE dialect 1: {'same-ok': 816, 'fail-both-same': 331, 'fixed': 19}
+== run-r1 charset NONE dialect 3: {'same-ok': 949, 'fail-both-same': 696, 'fixed': 26, 'fail-both-other': 8}
+== run-r1 charset UTF8 dialect 3: {'same-ok': 949, 'fail-both-same': 700, 'fixed': 22, 'fail-both-other': 8}
+== run-r1-d1 charset NONE dialect 1: {'same-ok': 949, 'fail-both-same': 698, 'fixed': 26, 'fail-both-other': 6}
+== r2 sweep-r2 db NONE attachment NONE dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db NONE attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2 db UTF8 attachment UTF8 dialect 3: 0 changed, 781 same, 249 newly working, 315 fail on both
+== r2 sweep-r2-d1 db NONE attachment NONE dialect 1: 0 changed, 757 same, 249 newly working, 307 fail on both
+== r2 extra db NONE attachment NONE dialect 3: 0 changed, 8 same, 22 newly working, 12 fail on both
+== r3 s1 db NONE attachment NONE dialect 3: 0 changed, 77 same, 24 newly working, 43 fail on both
+== r3 s2 db NONE attachment NONE dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s2 db NONE attachment UTF8 dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s2 db NONE attachment WIN1252 dialect 3: 0 changed, 18 same, 19 newly working, 2 fail on both
+== r3 s3 db NONE attachment NONE dialect 1: 0 changed, 6 same, 8 newly working, 5 fail on both
+== r3 s4 db NONE attachment NONE dialect 3: 0 changed, 6 same, 0 newly working, 5 fail on both
+== r3 s5 db NONE attachment NONE dialect 3: 0 changed, 1 same, 4 newly working, 0 fail on both
+== r4 mysweep db NONE attachment NONE dialect 3: 0 changed, 26 same, 49 newly working, 15 fail on both
+== r4 mysweep db UTF8 attachment UTF8 dialect 3: 0 changed, 26 same, 50 newly working, 14 fail on both
+== r4 d1 db NONE attachment NONE dialect 1: 0 changed, 4 same, 7 newly working, 2 fail on both
+== r4 sib db NONE attachment NONE dialect 3: 0 changed, 5 same, 0 newly working, 5 fail on both
+== r4 vals db NONE attachment NONE dialect 3: 0 changed, 2 same, 7 newly working, 4 fail on both
+== r4 nn db NONE attachment NONE dialect 3: 0 changed, 1 same, 5 newly working, 0 fail on both
+== r5 sweep5 db NONE connection NONE dialect 3: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 55 {'same': 55, 'fixed': 29, 'both-same': 17, 'both-diff': 2, 'CHANGED': 0} 
+== r5 sweep5 db UTF8 connection NONE dialect 3: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 55 {'same': 55, 'fixed': 29, 'both-same': 17, 'both-diff': 2, 'CHANGED': 0} 
+== r5 sweep5 db WIN1252 connection NONE dialect 3: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 55 {'same': 55, 'fixed': 29, 'both-same': 17, 'both-diff': 2, 'CHANGED': 0} 
+== r5 sweep5 db NONE connection UTF8 dialect 3: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 55 {'same': 55, 'fixed': 29, 'both-same': 17, 'both-diff': 2, 'CHANGED': 0} 
+== r5 sweep5 db NONE connection WIN1252 dialect 3: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 55 {'same': 55, 'fixed': 29, 'both-same': 17, 'both-diff': 2, 'CHANGED': 0} 
+== r5 sweep5-d1 db NONE connection NONE dialect 1: both-diff execute block returns (r varchar(40)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcdef', 'x') into r; suspend; end^ 103 statements; prepare/run on master: 53 {'same': 53, 'fixed': 27, 'both-same': 21, 'both-diff': 2, 'CHANGED': 0} 
+== r5 extra5 db NONE connection NONE dialect 3: both-diff select cast(x as integer) from (select ? x from rdb$database); 31 statements; prepare/run on master: 7 {'same': 7, 'fixed': 8, 'both-same': 15, 'both-diff': 1, 'CHANGED': 0} 
+== r5 types5 db NONE connection NONE dialect 3: both-diff execute block returns (a varchar(60), b varchar(60)) as begin execute statement ('select cast(case when 1 = 1 then ? else ? end as smallint), cast(? as smallint) from rdb$database') (70000, 1, 70000) into a, b; suspend; end^ 13 statements; prepare/run on master: 0 {'same': 0, 'fixed': 12, 'both-same': 0, 'both-diff': 1, 'CHANGED': 0} 
+== r6 s1 db NONE connection NONE dialect 3: 0 changed, 23 same, 57 newly working, 7 fail on both
+== r6 s1 db UTF8 connection UTF8 dialect 3: 0 changed, 23 same, 57 newly working, 7 fail on both
+== r6 s1 db WIN1252 connection UTF8 dialect 3: 0 changed, 23 same, 57 newly working, 7 fail on both
+== r6 s2 db NONE connection UTF8 dialect 3: 0 changed, 4 same, 16 newly working, 4 fail on both
+== r6 s3 db NONE connection NONE dialect 3: 0 changed, 7 same, 4 newly working, 21 fail on both
+== r6 s4 db NONE connection NONE dialect 3: 0 changed, 3 same, 1 newly working, 0 fail on both
+== r6 s5 db NONE connection NONE dialect 1: 0 changed, 4 same, 7 newly working, 3 fail on both
+== r6 s6 db NONE connection NONE dialect 3: 0 changed, 3 same, 0 newly working, 4 fail on both
+== r7 s7 db NONE connection NONE dialect 3: 0 changed, 79 same, 2 newly working, 14 fail on both
+== r7 s7 db WIN1252 connection UTF8 dialect 3: 0 changed, 79 same, 2 newly working, 14 fail on both
+== r7 s7 db UTF8 connection WIN1252 dialect 3: 0 changed, 80 same, 2 newly working, 13 fail on both
+== r7 s7 db NONE connection NONE dialect 1: 0 changed, 78 same, 2 newly working, 15 fail on both
+== r7 ex db NONE connection NONE dialect 3: 0 changed, 10 same, 4 newly working, 7 fail on both
+== r7 cs db NONE connection NONE dialect 3: 0 changed, 9 same, 8 newly working, 0 fail on both
+== r7 cs db NONE connection UTF8 dialect 3: 0 changed, 9 same, 8 newly working, 0 fail on both
+== r7 nest db NONE connection NONE dialect 3: 0 changed, 1 same, 11 newly working, 0 fail on both
+== r7 walk db NONE connection NONE dialect 3: 0 changed, 3 same, 5 newly working, 3 fail on both
+== r7 big db NONE connection NONE dialect 3: 0 changed, 1 same, 2 newly working, 0 fail on both
+== r9 s1 db NONE connection NONE dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db UTF8 connection UTF8 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db WIN1252 connection UTF8 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db NONE connection WIN1252 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s2 db NONE connection NONE dialect 3: 0 changed, 1 same, 8 newly working, 4 fail on both
+== r9 s3 db NONE connection NONE dialect 3: 0 changed, 6 same, 10 newly working, 5 fail on both
+== r9 s4 db NONE connection NONE dialect 3: 0 changed, 2 same, 1 newly working, 0 fail on both
+== r9 s5 db NONE connection NONE dialect 3: 0 changed, 2 same, 0 newly working, 2 fail on both
+== r9 s6 db NONE connection NONE dialect 3: 0 changed, 0 same, 16 newly working, 2 fail on both

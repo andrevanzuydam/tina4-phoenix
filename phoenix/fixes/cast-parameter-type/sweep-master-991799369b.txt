@@ -9,10 +9,46 @@ create table t (id integer, bi bigint, n numeric(10,2), d double precision, v va
   dt date, ts timestamp, b blob sub_type text, bo boolean, u varchar(10) character set utf8);
 insert into t values (1, 10, 2.50, 1.5, 'abc', date '2026-12-09', timestamp '2026-12-09 10:00:00',
   'blob', true, 'Ü');
+set term ^;
+create procedure q (a integer, b integer = 0) returns (r integer) as begin r = a + b; suspend; end^
+set term ;^
 commit;
 
 set planonly;
 set sqlda_display on;
+-- 0. procedure calls (review r9)
+execute procedure q(cast(iif(1 = 1, ?, ?) as integer));
+Statement failed, SQLSTATE = HY004
+Dynamic SQL Error
+-SQL error code = -804
+-Data type unknown
+After line 18 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+execute procedure q(cast(? as integer), ?);
+
+INPUT message field count: 2
+01: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name:   alias: 
+  : table:   schema:   owner: 
+02: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+OUTPUT message field count: 1
+01: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name: R  alias: R
+  : table: Q  schema: PUBLIC  owner: SYSDBA
+call q(cast(iif(1 = 1, ?, ?) as integer), ?);
+Statement failed, SQLSTATE = HY004
+Dynamic SQL Error
+-SQL error code = -804
+-Data type unknown
+After line 21 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+select r from q(cast(case when 1 = 1 then ? else ? end as integer));
+Statement failed, SQLSTATE = HY004
+Dynamic SQL Error
+-SQL error code = -804
+-Data type unknown
+After line 22 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 -- 1. the parameter is the CAST's own source (master already types it)
 select cast(? as integer) from t;
 
@@ -101,7 +137,7 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 22 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 30 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when id = 1 then ? end as integer) from t;
 
 INPUT message field count: 1
@@ -120,111 +156,111 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 25 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 33 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(iif(id = 1, ?, ?) as bigint) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 26 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 34 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(decode(id, 1, ?, ?) as date) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 27 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 35 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as dnn) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 28 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 36 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as dv) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 29 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 37 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as type of column t.u) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 30 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 38 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as varchar(10) character set utf8 collate unicode_ci) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 31 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 39 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as blob sub_type text) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 32 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 40 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as boolean) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 33 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 41 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as timestamp with time zone) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 34 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 42 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as decfloat(16)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 35 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 43 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as int128) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 36 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 44 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as char(3)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 37 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 45 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as double precision) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 38 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 46 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then case when 1 = 1 then ? else ? end else ? end as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 39 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 47 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(cast(case when 1 = 1 then ? else ? end as integer) as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 40 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 48 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then :a else :b end as integer), :a from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -Cannot determine the data type of parameter "A"
-After line 41 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 49 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then :a else :a end as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -Cannot determine the data type of parameter "A"
-After line 42 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 50 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else null end as integer) from t;
 
 INPUT message field count: 1
@@ -257,61 +293,61 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 45 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 53 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(nullif(?, ?) as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 47 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 55 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(-? as integer) from t;
 Statement failed, SQLSTATE = 42000
 Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for negation (minus operator)
-After line 48 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 56 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(? + ? as integer) from t;
 Statement failed, SQLSTATE = 42000
 Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for addition or subtraction in dialect 3
-After line 49 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 57 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(? || ? as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 50 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 58 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(substring(? from 1 for 2) as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 51 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 59 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(upper(?) as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 52 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 60 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(trim(?) as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 53 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 61 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast((select ? from rdb$database) as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 54 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 62 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(maxvalue(?, ?) as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 55 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 63 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(abs(?) as integer) from t;
 
 INPUT message field count: 1
@@ -325,25 +361,92 @@ OUTPUT message field count: 1
 01: sqltype: 496 LONG scale: 0 subtype: 0 len: 4
   :  name: CAST  alias: CAST
   : table:   schema:   owner: 
--- 4. sources that already have a type (must not change)
+-- 4. sources with a type of their own: nothing is handed down. Several of these fail on master
+--    and here alike, because the arithmetic or function fails on its own parameter first;
+--    the ones that prepare must not change
+select cast(id + 1 as varchar(10)) from t where id = ?;
+
+INPUT message field count: 1
+01: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+PLAN ("PUBLIC"."T" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 10 charset: 0 SYSTEM.NONE
+  :  name: CAST  alias: CAST
+  : table:   schema:   owner: 
+select cast(n * 2 as integer) from t where n > ?;
+
+INPUT message field count: 1
+01: sqltype: 580 INT64 Nullable scale: -2 subtype: 1 len: 8
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+PLAN ("PUBLIC"."T" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name: CAST  alias: CAST
+  : table:   schema:   owner: 
+select cast(v || 'x' as varchar(30)) from t where v = ?;
+
+INPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 20 charset: 0 SYSTEM.NONE
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+PLAN ("PUBLIC"."T" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 30 charset: 0 SYSTEM.NONE
+  :  name: CAST  alias: CAST
+  : table:   schema:   owner: 
+select cast(dt - 1 as varchar(20)) from t where dt = ?;
+
+INPUT message field count: 1
+01: sqltype: 570 SQL DATE Nullable scale: 0 subtype: 0 len: 4
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+PLAN ("PUBLIC"."T" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 20 charset: 0 SYSTEM.NONE
+  :  name: CAST  alias: CAST
+  : table:   schema:   owner: 
+select cast(coalesce(v, 'x') as varchar(5)) from t where id = ?;
+
+INPUT message field count: 1
+01: sqltype: 496 LONG Nullable scale: 0 subtype: 0 len: 4
+  :  name:   alias: 
+  : table:   schema:   owner: 
+
+PLAN ("PUBLIC"."T" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 5 charset: 0 SYSTEM.NONE
+  :  name: CAST  alias: CAST
+  : table:   schema:   owner: 
 select cast(? + 1 as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 57 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 73 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(id + ? as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 59 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 74 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(n * ? as integer) from t;
 Statement failed, SQLSTATE = 42000
 Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for multiplication in dialect 3
-After line 60 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 75 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(coalesce(?, 1) as varchar(5)) from t;
 
 INPUT message field count: 1
@@ -469,19 +572,19 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 70 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 85 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(lpad(?, 5) as varchar(10)) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 71 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 86 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(dt - ? as integer) from t;
 Statement failed, SQLSTATE = 42000
 Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for subtraction involving DATE, TIME or TIMESTAMP types
-After line 72 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 87 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(dateadd(? day to dt) as varchar(30)) from t;
 
 INPUT message field count: 1
@@ -514,13 +617,13 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 76 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 91 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as varchar(20) format 'YYYY') from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 77 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 92 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(dt as varchar(20) format 'YYYY-MM-DD') from t where v = ?;
 
 INPUT message field count: 1
@@ -540,104 +643,104 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 79 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 94 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t where cast(case when 1 = 1 then ? else ? end as integer) = ?;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 81 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 96 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t where ? = cast(case when 1 = 1 then ? else ? end as integer);
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 82 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 97 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t where id in (cast(case when 1 = 1 then ? else ? end as integer), ?);
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 83 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 98 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t where id between cast(iif(1 = 1, ?, ?) as integer) and ?;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 84 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 99 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select coalesce(cast(case when 1 = 1 then ? else ? end as integer), ?) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 85 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 100 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as varchar(10)) || ? from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 86 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 101 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then ? else ? end as integer) + ? from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 87 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 102 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select case when 1 = 1 then cast(case when 1 = 1 then ? else ? end as integer) else ? end from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 88 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 103 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 insert into t (id) values (cast(case when 1 = 1 then ? else ? end as integer));
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 89 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 104 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 insert into t (v) values (cast(case when 1 = 1 then ? else ? end as varchar(5)));
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 90 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 105 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 update t set n = cast(iif(id = 1, ?, ?) as numeric(5,1)) where id = ?;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 91 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 106 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 update t set v = cast(? + 1 as varchar(10));
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 92 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 107 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t group by id having count(*) = cast(case when 1 = 1 then ? else ? end as integer);
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 93 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 108 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select first cast(case when 1 = 1 then ? else ? end as integer) id from t;
 Statement failed, SQLSTATE = 42000
 Dynamic SQL Error
 -SQL error code = -104
 -Token unknown - line 1, column 14
 -cast
-At line 95 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+At line 110 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select id from t order by cast(case when 1 = 1 then ? else ? end as integer);
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 95 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 110 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(? as integer) + cast(case when 1 = 1 then ? else ? end as integer) from t;
 Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 96 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 111 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 -- 8. named parameters used again after the CAST (review r1, finding 1): master types them
 --    from the later use alone, so the CAST must not type them first
 select id from t where cast(case when 1 = 1 then :a else :a end as varchar(10)) = 'x' and id = :a;
@@ -743,7 +846,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -Cannot determine the data type of parameter "B"
-After line 106 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 121 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 -- 9. a NULL branch (reviews r2 and r3): master describes the parameter as NULL (SQL_NULL),
 --    so any value is lost or fails to convert; the CAST's type should reach it
 select cast(case when id = 1 then ? end as integer) from t;
@@ -803,7 +906,7 @@ Statement failed, SQLSTATE = HY004
 Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
-After line 113 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 128 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 select cast(case when 1 = 1 then null else null end as integer) from t;
 
 INPUT message field count: 0
@@ -843,7 +946,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 122 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 137 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(iif(id = 1, ?, ?) as bigint) from t') ('12345678901', 2) into r; suspend;
@@ -854,7 +957,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 126 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 141 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case id when 1 then ? else ? end as numeric(10,2)) from t') ('2.345', 1) into r; suspend;
@@ -865,7 +968,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 130 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 145 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(? + 1 as varchar(10)) from t') (2) into r; suspend;
@@ -876,7 +979,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 134 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 149 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(id + ? as varchar(10)) from t') (2) into r; suspend;
@@ -887,7 +990,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 138 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 153 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(n * ? as integer) from t') ('1.5') into r; suspend;
@@ -898,7 +1001,7 @@ Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for multiplication in dialect 3
 -At block line: 3, col: 5
-After line 142 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 157 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(coalesce(?, 1) as varchar(5)) from t') (7) into r; suspend;
@@ -941,7 +1044,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 162 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 177 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(dt - ? as integer) from t') (1) into r; suspend;
@@ -952,7 +1055,7 @@ Dynamic SQL Error
 -expression evaluation not supported
 -Invalid data type for subtraction involving DATE, TIME or TIMESTAMP types
 -At block line: 3, col: 5
-After line 166 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 181 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(? as date format ''YYYY-MM-DD'') from t') ('2026-01-02') into r; suspend;
@@ -971,7 +1074,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 174 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 189 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select coalesce(cast(case when 1 = 1 then ? else ? end as integer), ?) from t') (null, null, 5) into r; suspend;
@@ -982,7 +1085,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 178 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 193 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(10)) || ? from t') ('a', 'b', 'c') into r; suspend;
@@ -993,7 +1096,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 182 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 197 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when 1 = 1 then ? else ? end as integer) + ? from t') ('2', 3, '1.5') into r; suspend;
@@ -1004,7 +1107,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 186 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 201 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when 1 = 1 then ? else ? end as char(3)) from t') ('ab', 'c') into r; suspend;
@@ -1015,7 +1118,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 190 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 205 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcd', 'c') into r; suspend;
@@ -1026,7 +1129,7 @@ Dynamic SQL Error
 -SQL error code = -804
 -Data type unknown
 -At block line: 3, col: 5
-After line 194 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 209 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     for execute statement ('select id from t where cast(case when 1 = 1 then :a else :b end as integer) = 1 and v = :a and dt = :b') (a := '1', b := date '2026-12-09') into r do suspend;
@@ -1043,7 +1146,7 @@ end^
 Statement failed, SQLSTATE = 22018
 conversion error from string " "
 -At block line: 3, col: 5
-After line 206 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 221 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when id = 1 then ? end as integer) from t') (5) into r; suspend;
@@ -1052,7 +1155,7 @@ end^
 Statement failed, SQLSTATE = 22018
 conversion error from string " "
 -At block line: 3, col: 5
-After line 210 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
+After line 225 in file /Users/mac/projects/tina4-phoenix/phoenix/fixes/cast-parameter-type/sweep.sql
 execute block returns (r varchar(40)) as
 begin
     execute statement ('select cast(case when id = 1 then ? end as integer) from t') (null) into r; suspend;

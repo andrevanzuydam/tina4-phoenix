@@ -1,0 +1,13 @@
+create table t (id integer, v varchar(20));
+insert into t values (1, 'abc');
+commit;
+set planonly;
+set sqlda_display on;
+select id from t where v = (case when 1 = 1 then ? else ? end collate none);
+select id from t where v = (iif(1 = 1, ?, ?) collate none);
+select id from t where v = (? collate none);
+select id from t where (iif(1 = 1, ?, ?) collate none) = v;
+select iif(1 = 1, ?, ?) collate none from t;
+select id from t where v like (iif(1 = 1, ?, ?) collate none);
+select id from t where v in ((iif(1 = 1, ?, ?) collate none), 'x');
+select coalesce(iif(1 = 1, ?, ?) collate none, v) from t;

@@ -9,10 +9,18 @@ create table t (id integer, bi bigint, n numeric(10,2), d double precision, v va
   dt date, ts timestamp, b blob sub_type text, bo boolean, u varchar(10) character set utf8);
 insert into t values (1, 10, 2.50, 1.5, 'abc', date '2026-12-09', timestamp '2026-12-09 10:00:00',
   'blob', true, 'Ü');
+set term ^;
+create procedure q (a integer, b integer = 0) returns (r integer) as begin r = a + b; suspend; end^
+set term ;^
 commit;
 
 set planonly;
 set sqlda_display on;
+-- 0. procedure calls (review r9)
+execute procedure q(cast(iif(1 = 1, ?, ?) as integer));
+execute procedure q(cast(? as integer), ?);
+call q(cast(iif(1 = 1, ?, ?) as integer), ?);
+select r from q(cast(case when 1 = 1 then ? else ? end as integer));
 -- 1. the parameter is the CAST's own source (master already types it)
 select cast(? as integer) from t;
 select cast(? as varchar(10)) from t;
@@ -55,7 +63,14 @@ select cast(trim(?) as varchar(10)) from t;
 select cast((select ? from rdb$database) as integer) from t;
 select cast(maxvalue(?, ?) as integer) from t;
 select cast(abs(?) as integer) from t;
--- 4. sources that already have a type (must not change)
+-- 4. sources with a type of their own: nothing is handed down. Several of these fail on master
+--    and here alike, because the arithmetic or function fails on its own parameter first;
+--    the ones that prepare must not change
+select cast(id + 1 as varchar(10)) from t where id = ?;
+select cast(n * 2 as integer) from t where n > ?;
+select cast(v || 'x' as varchar(30)) from t where v = ?;
+select cast(dt - 1 as varchar(20)) from t where dt = ?;
+select cast(coalesce(v, 'x') as varchar(5)) from t where id = ?;
 select cast(? + 1 as varchar(10)) from t;
 select cast(id + ? as varchar(10)) from t;
 select cast(n * ? as integer) from t;

@@ -1,0 +1,95 @@
+create domain dnn integer not null;
+create domain dchk integer check (value > 0);
+create domain dvu varchar(5) character set utf8 collate unicode_ci;
+create table t (id integer, n numeric(10,2), v varchar(20), u varchar(10) character set utf8,
+  w varchar(10) character set win1252, dt date, b blob sub_type text, bo boolean, nn integer not null,
+  o varchar(8) character set octets, tz timestamp with time zone, df decfloat(34), i8 int128);
+insert into t values (1, 2.50, 'abc', 'Üb', 'x', date '2026-12-09', 'blob', true, 3, 'oo', timestamp '2026-12-09 10:00 UTC', 1.5, 7);
+commit;
+set planonly;
+set sqlda_display on;
+-- COLLATE around CAST/CASE
+select id from t where u = cast(case when 1 = 1 then ? else ? end as varchar(10) character set utf8) collate unicode_ci;
+select id from t where u = (case when 1 = 1 then ? else ? end) collate unicode_ci;
+select id from t where u = ? collate unicode_ci;
+select id from t where u = cast(? as varchar(10) character set utf8) collate unicode_ci;
+select cast(case when 1 = 1 then ? else ? end as varchar(10) character set utf8) collate unicode_ci from t;
+select id from t where (case when 1 = 1 then ? else ? end collate unicode_ci) = u;
+select cast(iif(1 = 1, ?, ?) as dvu) from t;
+select id from t where u = cast(iif(1 = 1, ?, ?) as dvu);
+-- comparisons
+select id from t where id = any (select cast(iif(1 = 1, ?, ?) as integer) from rdb$database);
+select id from t where id in (select cast(iif(1 = 1, ?, ?) as integer) from rdb$database);
+select id from t where exists (select 1 from rdb$database where cast(iif(1 = 1, ?, ?) as integer) = t.id);
+select id from t where cast(iif(1 = 1, ?, ?) as integer) is distinct from id;
+select id from t where v like cast(iif(1 = 1, ?, ?) as varchar(5));
+select id from t where v similar to cast(iif(1 = 1, ?, ?) as varchar(5));
+select id from t where v starting with cast(iif(1 = 1, ?, ?) as varchar(5));
+select id from t where cast(iif(1 = 1, ?, ?) as varchar(5)) like ?;
+select id from t where cast(iif(1 = 1, ?, ?) as boolean);
+select id from t where bo = cast(iif(1 = 1, ?, ?) as boolean);
+select id from t where cast(id as varchar(5)) = ?;
+select id from t where cast(? as integer) between id and ?;
+select id from t where id between ? and cast(iif(1 = 1, ?, ?) as integer);
+select id from t where cast(v as integer) in (?, ?);
+-- derived tables, CTEs, unions
+select c from (select cast(iif(1 = 1, ?, ?) as integer) c from t) where c = 1;
+with x as (select cast(iif(1 = 1, ?, ?) as integer) c from t) select a.c, b.c from x a, x b;
+with x as (select cast(case when id = ? then 1 else 2 end as varchar(5)) c from t) select a.c, b.c from x a, x b;
+select cast(iif(1 = 1, ?, ?) as integer) from t union all select id from t;
+select id from t union select cast(iif(1 = 1, ?, ?) as integer) from t;
+select ? from t union all select cast(id as varchar(5)) from t;
+select cast(iif(1 = 1, ?, ?) as varchar(5)) from t union all select n from t;
+select c from (select cast(v as varchar(5)) c from t) where c = ?;
+select id from t a where id = (select cast(iif(1 = 1, ?, ?) as integer) from rdb$database);
+-- aggregates, windows
+select sum(cast(iif(1 = 1, ?, ?) as integer)) from t;
+select list(cast(iif(1 = 1, ?, ?) as varchar(5)), ',') from t;
+select count(*) over (partition by cast(iif(1 = 1, ?, ?) as integer)) from t;
+select max(cast(n as integer)) from t having max(cast(n as integer)) > ?;
+select cast(id as varchar(5)) from t group by cast(id as varchar(5)) having cast(id as varchar(5)) = ?;
+select cast(iif(1 = 1, ?, ?) as integer) from t group by 1;
+-- typed sources of other kinds
+select cast(cast(? as integer) as varchar(5)) from t;
+select cast(? as dchk) from t;
+select cast(iif(1 = 1, ?, ?) as dchk) from t;
+select cast(iif(1 = 1, ?, ?) as type of column t.nn) from t;
+select cast(iif(1 = 1, ?, ?) as dnn) from t;
+select cast(iif(1 = 1, ?, ?) as varchar(5) character set octets) from t;
+select cast(iif(1 = 1, ?, ?) as blob sub_type binary) from t;
+select cast(iif(1 = 1, ?, ?) as blob sub_type text character set utf8) from t;
+select cast(iif(1 = 1, ?, ?) as time with time zone) from t;
+select cast(iif(1 = 1, ?, ?) as decfloat(34)) from t;
+select cast(iif(1 = 1, ?, ?) as int128) from t;
+select cast(iif(1 = 1, ?, ?) as numeric(38,4)) from t;
+select cast(iif(1 = 1, ?, ?) as smallint) from t;
+select cast(iif(1 = 1, ?, ?) as varchar(32765)) from t;
+select cast(iif(1 = 1, ?, ?) as char(32767)) from t;
+select cast(iif(1 = 1, ?, ?) as nchar(5)) from t;
+select cast(iif(1 = 1, ?, ?) as float) from t;
+select cast(iif(1 = 1, ?, ?) as time) from t;
+select cast(iif(1 = 1, ?, null) as integer) from t;
+select cast(iif(1 = 1, null, null) as integer) from t where id = ?;
+select cast(nullif(id, ?) as varchar(5)) from t;
+select cast(coalesce(?, id) as varchar(5)) from t;
+select cast(iif(1 = 1, id, ?) as varchar(5)) from t;
+select cast(case id when ? then 1 else 2 end as varchar(5)) from t;
+select cast(iif(1 = 1, ?, ?) at time zone 'UTC' as varchar(40)) from t;
+select cast(iif(1 = 1, ?, ?) as timestamp) at time zone 'UTC' from t;
+select cast(extract(year from ?) as varchar(5)) from t;
+select cast(char_length(?) as varchar(5)) from t;
+select cast(gen_id(g, ?) as varchar(5)) from t;
+select cast(rdb$get_context('SYSTEM', ?) as varchar(5)) from t;
+select cast(hash(?) as varchar(30)) from t;
+select cast(iif(1 = 1, ?, ?) as varchar(5)) = cast(iif(1 = 1, ?, ?) as integer) from t;
+-- DML
+insert into t (id, nn) values (?, cast(iif(1 = 1, ?, ?) as integer)) returning cast(iif(1 = 1, ?, ?) as varchar(5));
+update or insert into t (id, nn, v) values (?, ?, cast(iif(1 = 1, ?, ?) as varchar(5))) matching (id);
+update or insert into t (id, nn) values (?, ?) matching (id) returning cast(iif(1 = 1, ?, ?) as varchar(5));
+merge into t using rdb$database on t.id = ? when matched then update set v = cast(iif(1 = 1, ?, ?) as varchar(5)) when not matched then insert (id, nn) values (?, cast(iif(1 = 1, ?, ?) as integer));
+update t set v = cast(id as varchar(5)) where cast(id as varchar(5)) = ?;
+delete from t where id = cast(iif(1 = 1, ?, ?) as integer) returning id;
+update t set (id, nn) = (cast(iif(1 = 1, ?, ?) as integer), ?) where id = ?;
+execute block (p integer = ?) returns (r integer) as begin r = cast(iif(1 = 1, p, p) as integer); suspend; end;
+select id from t rows cast(iif(1 = 1, ?, ?) as integer);
+select id from t offset cast(iif(1 = 1, ?, ?) as integer) rows;

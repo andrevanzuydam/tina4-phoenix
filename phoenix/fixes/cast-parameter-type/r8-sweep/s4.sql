@@ -1,0 +1,11 @@
+create domain dnn integer not null;
+create table t (id integer, c dnn);
+commit;
+set planonly;
+set sqlda_display on;
+select id from t where c = case when 1 = 1 then ? else ? end;
+select cast(case id when 1 then ? end as integer) from t;
+select cast(iif(1 = 1, ?, ?) as dnn) from t;
+select cast(? as dnn) from t;
+set sqlda_display off;
+set planonly;

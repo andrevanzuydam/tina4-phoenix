@@ -1,4 +1,4 @@
-== sweep.sql: 0 changed, 43 same, 38 newly working, 34 fail on both
+== sweep.sql: 0 changed, 49 same, 41 newly working, 34 fail on both
 == repro.sql: 0 changed, 2 same, 5 newly working, 0 fail on both
 == sweep-r1 charset NONE dialect 3: {'same-ok': 816, 'fail-both-same': 330, 'fixed': 20}
 == sweep-r1 charset UTF8 dialect 3: {'same-ok': 816, 'fail-both-same': 332, 'fixed': 18}
@@ -50,3 +50,12 @@
 == r7 nest db NONE connection NONE dialect 3: 0 changed, 1 same, 11 newly working, 0 fail on both
 == r7 walk db NONE connection NONE dialect 3: 0 changed, 3 same, 5 newly working, 3 fail on both
 == r7 big db NONE connection NONE dialect 3: 0 changed, 1 same, 2 newly working, 0 fail on both
+== r9 s1 db NONE connection NONE dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db UTF8 connection UTF8 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db WIN1252 connection UTF8 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s1 db NONE connection WIN1252 dialect 3: 0 changed, 12 same, 57 newly working, 17 fail on both
+== r9 s2 db NONE connection NONE dialect 3: 0 changed, 1 same, 8 newly working, 4 fail on both
+== r9 s3 db NONE connection NONE dialect 3: 0 changed, 6 same, 10 newly working, 5 fail on both
+== r9 s4 db NONE connection NONE dialect 3: 0 changed, 2 same, 1 newly working, 0 fail on both
+== r9 s5 db NONE connection NONE dialect 3: 0 changed, 2 same, 0 newly working, 2 fail on both
+== r9 s6 db NONE connection NONE dialect 3: 0 changed, 0 same, 16 newly working, 2 fail on both

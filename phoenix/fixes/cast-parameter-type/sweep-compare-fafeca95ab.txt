@@ -1,0 +1,126 @@
+same                           insert into t values (1, 10, 2.50, 1.5, 'abc', date '2026-12-09', timestamp '2026-12-09 10:00:00',
+fixed (fails on master)        execute procedure q(cast(iif(1 = 1, ?, ?) as integer));
+same                           execute procedure q(cast(? as integer), ?);
+fixed (fails on master)        call q(cast(iif(1 = 1, ?, ?) as integer), ?);
+fixed (fails on master)        select r from q(cast(case when 1 = 1 then ? else ? end as integer));
+same                           select cast(? as integer) from t;
+same                           select cast(? as varchar(10)) from t;
+same                           select cast(? as dnn) from t;
+same                           select cast(? as dv) from t;
+same                           select cast(? as type of column t.n) from t;
+same                           select cast(:p as integer), :p from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as varchar(255)) from t;
+same                           select cast(case when id = 1 then ? end as integer) from t;
+fixed (fails on master)        select cast(case id when 1 then ? when 2 then ? else ? end as numeric(10,2)) from t;
+fixed (fails on master)        select cast(iif(id = 1, ?, ?) as bigint) from t;
+fixed (fails on master)        select cast(decode(id, 1, ?, ?) as date) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as dnn) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as dv) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as type of column t.u) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as varchar(10) character set utf8 collate unicode_ci) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as blob sub_type text) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as boolean) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as timestamp with time zone) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as decfloat(16)) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as int128) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as char(3)) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then ? else ? end as double precision) from t;
+fixed (fails on master)        select cast(case when 1 = 1 then case when 1 = 1 then ? else ? end else ? end as integer) from t;
+fixed (fails on master)        select cast(cast(case when 1 = 1 then ? else ? end as integer) as varchar(10)) from t;
+fails on both, same error      select cast(case when 1 = 1 then :a else :b end as integer), :a from t;
+fails on both, same error      select cast(case when 1 = 1 then :a else :a end as integer) from t;
+same                           select cast(case when 1 = 1 then ? else null end as integer) from t;
+same                           select cast(case when 1 = 1 then null else ? end as integer) from t;
+fails on both, same error      select cast(coalesce(?, ?) as integer) from t;
+fails on both, same error      select cast(nullif(?, ?) as integer) from t;
+fails on both, same error      select cast(-? as integer) from t;
+fails on both, same error      select cast(? + ? as integer) from t;
+fails on both, same error      select cast(? || ? as varchar(10)) from t;
+fails on both, same error      select cast(substring(? from 1 for 2) as varchar(10)) from t;
+fixed (fails on master)        select cast(upper(?) as varchar(10)) from t;
+fails on both, same error      select cast(trim(?) as varchar(10)) from t;
+fails on both, same error      select cast((select ? from rdb$database) as integer) from t;
+fails on both, same error      select cast(maxvalue(?, ?) as integer) from t;
+same                           select cast(abs(?) as integer) from t;
+same                           select cast(id + 1 as varchar(10)) from t where id = ?;
+same                           select cast(n * 2 as integer) from t where n > ?;
+same                           select cast(v || 'x' as varchar(30)) from t where v = ?;
+same                           select cast(dt - 1 as varchar(20)) from t where dt = ?;
+same                           select cast(coalesce(v, 'x') as varchar(5)) from t where id = ?;
+fails on both, same error      select cast(? + 1 as varchar(10)) from t;
+fails on both, same error      select cast(id + ? as varchar(10)) from t;
+fails on both, same error      select cast(n * ? as integer) from t;
+same                           select cast(coalesce(?, 1) as varchar(5)) from t;
+same                           select cast(coalesce(?, v) as integer) from t;
+same                           select cast(case when ? = 1 then 'a' else 'b' end as varchar(5)) from t;
+same                           select cast(case ? when 1 then 2 end as varchar(5)) from t;
+same                           select cast(case when 1 = 1 then ? else 1 end as varchar(5)) from t;
+same                           select cast(case when 1 = 1 then ? else v end as integer) from t;
+same                           select cast(case when 1 = 1 then cast(? as integer) else ? end as varchar(10)) from t;
+same                           select cast(iif(? = 1, 1, 2) as varchar(5)) from t;
+same                           select cast(iif(id = 1, ?, n) as integer) from t;
+fails on both, same error      select cast(? || 'x' as varchar(10)) from t;
+fails on both, same error      select cast(lpad(?, 5) as varchar(10)) from t;
+fails on both, same error      select cast(dt - ? as integer) from t;
+same                           select cast(dateadd(? day to dt) as varchar(30)) from t;
+same                           select cast(? as date format 'YYYY-MM-DD') from t;
+fails on both, same error      select cast(case when 1 = 1 then ? else ? end as date format 'YYYY-MM-DD') from t;
+fails on both, same error      select cast(case when 1 = 1 then ? else ? end as varchar(20) format 'YYYY') from t;
+same                           select cast(dt as varchar(20) format 'YYYY-MM-DD') from t where v = ?;
+fixed (fails on master)        select id from t where v = cast(case when 1 = 1 then ? else ? end as varchar(255));
+fixed (fails on master)        select id from t where cast(case when 1 = 1 then ? else ? end as integer) = ?;
+fixed (fails on master)        select id from t where ? = cast(case when 1 = 1 then ? else ? end as integer);
+fixed (fails on master)        select id from t where id in (cast(case when 1 = 1 then ? else ? end as integer), ?);
+fixed (fails on master)        select id from t where id between cast(iif(1 = 1, ?, ?) as integer) and ?;
+fixed (fails on master)        select coalesce(cast(case when 1 = 1 then ? else ? end as integer), ?) from t;
+fails on both, same error      select cast(case when 1 = 1 then ? else ? end as varchar(10)) || ? from t;
+fails on both, same error      select cast(case when 1 = 1 then ? else ? end as integer) + ? from t;
+fixed (fails on master)        select case when 1 = 1 then cast(case when 1 = 1 then ? else ? end as integer) else ? end from t;
+fixed (fails on master)        insert into t (id) values (cast(case when 1 = 1 then ? else ? end as integer));
+fixed (fails on master)        insert into t (v) values (cast(case when 1 = 1 then ? else ? end as varchar(5)));
+fixed (fails on master)        update t set n = cast(iif(id = 1, ?, ?) as numeric(5,1)) where id = ?;
+fails on both, same error      update t set v = cast(? + 1 as varchar(10));
+fixed (fails on master)        select id from t group by id having count(*) = cast(case when 1 = 1 then ? else ? end as integer);
+fails on both, same error      select first cast(case when 1 = 1 then ? else ? end as integer) id from t;
+fixed (fails on master)        select id from t order by cast(case when 1 = 1 then ? else ? end as integer);
+fixed (fails on master)        select cast(? as integer) + cast(case when 1 = 1 then ? else ? end as integer) from t;
+same                           select id from t where cast(case when 1 = 1 then :a else :a end as varchar(10)) = 'x' and id = :a;
+same                           select id from t where cast(iif(1 = 1, :a, :a) as varchar(10)) = 'x' or n = :a;
+same                           select id from t where cast(upper(:a) as varchar(5)) = 'x' and id = :a;
+same                           select id from t where cast(case when 1 = 1 then :a else :a end as varchar(10)) = 'x' and dt = :a;
+same                           select id from t where cast(case when 1 = 1 then :a else :b end as integer) = 1 and v = :a and dt = :b;
+same                           select id from t where cast(case when 1 = 1 then :a else :a end as integer) = 1 and ts = :a;
+same                           select id from t where dt = :b and cast(case when 1 = 1 then :a else :b end as integer) = 1;
+fails on both, same error      select cast(case when 1 = 1 then :a else :b end as integer) from t;
+same                           select cast(case when 1 = 1 then null else ? end as varchar(5)) from t;
+same                           select id from t where v = cast(case when 1 = 1 then null else ? end as varchar(20));
+same                           select cast(iif(id = 1, ?, null) as numeric(10,2)) from t;
+fixed (fails on master)        select cast(decode(id, 2, null, ?) as date) from t;
+same                           select cast(case when 1 = 1 then null else null end as integer) from t;
+same                           select cast(null as integer) from t where id = ?;
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(255)) from t') ('abc', 'def') in
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select cast(iif(id = 1, ?, ?) as bigint) from t') ('12345678901', 2) into r; suspend;
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select cast(case id when 1 then ? else ? end as numeric(10,2)) from t') ('2.345', 1) into
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(? + 1 as varchar(10)) from t') (2) into r; suspend;
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(id + ? as varchar(10)) from t') (2) into r; suspend;
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(n * ? as integer) from t') ('1.5') into r; suspend;
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(coalesce(?, 1) as varchar(5)) from t') (7) into r; suspend;
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else 1 end as varchar(5)) from t') ('3') into r; suspe
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else v end as integer) from t') ('42') into r; suspend
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(iif(id = 1, ?, n) as integer) from t') ('1.6') into r; suspend;
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(? || ''x'' as varchar(10)) from t') ('ab') into r; suspend;
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(dt - ? as integer) from t') (1) into r; suspend;
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(? as date format ''YYYY-MM-DD'') from t') ('2026-01-02') into r; suspend;
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select id from t where v = cast(case when 1 = 1 then ? else ? end as varchar(255))') ('ab
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select coalesce(cast(case when 1 = 1 then ? else ? end as integer), ?) from t') (null, nu
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(10)) || ? from t') ('a', 'b', 'c
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else ? end as integer) + ? from t') ('2', 3, '1.5') in
+fixed (fails on master)        execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else ? end as char(3)) from t') ('ab', 'c') into r; su
+fails on both, other error     execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 1 then ? else ? end as varchar(3)) from t') ('abcd', 'c') into 
+same                           execute block returns (r varchar(40)) as for execute statement ('select id from t where cast(case when 1 = 1 then :a else :b end as integer) = 1 and v
+same                           execute block returns (r varchar(40)) as for execute statement ('select id from t where v = cast(case when 1 = 0 then null else ? end as varchar(20))'
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(case when 1 = 0 then null else ? end as integer) from t') ('7') into r; suspe
+fails on both, same error      execute block returns (r varchar(40)) as execute statement ('select cast(case when id = 1 then ? end as integer) from t') (5) into r; suspend;
+same                           execute block returns (r varchar(40)) as execute statement ('select cast(case when id = 1 then ? end as integer) from t') (null) into r; suspend;
+
+0 statement(s) that work on master changed on the fix
