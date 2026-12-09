@@ -1925,8 +1925,8 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			case dtype_long:
 			{
 				// A column value has up to 10 digits, so a value can only be rounded onto
-				// another one's double with more than 15: text, DECFLOAT, or a BIGINT or
-				// INT128 value over 5 places finer than the column
+				// the double of a different column value with more than 15: text, DECFLOAT,
+				// or a BIGINT or INT128 value over 5 places finer than the column
 				const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
 					valueDesc.dsc_dtype == dtype_int128);
 

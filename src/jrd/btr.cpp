@@ -1000,7 +1000,8 @@ void IndexScanListIterator::makeKeys(thread_db* tdbb, temporary_key* lower, temp
 		INTL_KEY_SORT;
 
 	// Make the lower bound key. BTR_make_bounds() checked the bounds for rounding once:
-	// that holds for every list value, as it's the range segment after the list
+	// a bound that can be excluded ends in the segment after the list, which every
+	// list value shares
 
 	idx_e errorCode = BTR_make_key(tdbb, m_retrieval->irb_lower_count, getLowerValues(),
 		getScale(), &m_retrieval->irb_desc, lower, keyType, nullptr);
@@ -2707,6 +2708,9 @@ idx_e BTR_make_key(thread_db* tdbb,
  * Functional description
  *	Construct a (possibly) compound search key given a key count,
  *	a vector of value expressions, and a place to put the key.
+ *	forceInclude is set when the key's bound must not be excluded;
+ *	roundSign (1: "v < x", -1: "v > x") asks for that when the last
+ *	segment's value was rounded to a key inside the range.
  *
  **************************************/
 	const auto dbb = tdbb->getDatabase();
@@ -4346,7 +4350,7 @@ static void compress(thread_db* tdbb,
 					}
 
 					if (roundSign && forceInclude && !*forceInclude &&
-						!(desc->dsc_dtype == dtype_int128 && desc->dsc_scale == scale))
+						!(desc->isExact() && desc->dsc_scale >= scale))
 					{
 						dsc keyDesc;
 						keyDesc.makeInt128(static_cast<SCHAR>(scale), &i);
@@ -4565,7 +4569,7 @@ static void compress(thread_db* tdbb,
 		}
 
 		if (roundSign && forceInclude && !*forceInclude &&
-			!(desc->dsc_dtype == dtype_int64 && desc->dsc_scale == scale))
+			!(desc->isExact() && desc->dsc_scale >= scale))
 		{
 			dsc keyDesc;
 			keyDesc.makeInt64(static_cast<SCHAR>(scale), &v);
