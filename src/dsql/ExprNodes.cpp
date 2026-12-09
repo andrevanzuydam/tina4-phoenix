@@ -218,6 +218,8 @@ static SINT64 getDayFraction(const dsc* d);
 static SINT64 getTimeStampToIscTicks(thread_db* tdbb, const dsc* d);
 static bool isDateAndTime(const dsc& d1, const dsc& d2);
 static void setParameterInfo(dsql_par* parameter, const dsql_ctx* context);
+static void setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch, ValueExprNode* param,
+	ValueExprNode* sibling);
 
 
 //--------------------
@@ -810,11 +812,11 @@ void ArithmeticNode::make(DsqlCompilerScratch* dsqlScratch, dsc* desc)
 		desc->makeLong(0);
 		desc->setNullable(true);
 	}
-	else if (!dialect1 && (desc1.dsc_dtype == dtype_unknown || desc2.dsc_dtype == dtype_unknown))
+	else if (!dialect1 && (desc1.isUnknown() || desc2.isUnknown()))
 	{
 		// An operand without a type yet (a parameter nothing has typed) leaves the result
 		// without one too, so the statement fails with "Data type unknown" instead of an
-		// error about the operator (#547). A type handed down later still resolves it.
+		// error about the operator. A type handed down later still resolves it.
 		desc->clear();
 	}
 	else if (dialect1)
@@ -3194,7 +3196,7 @@ ValueExprNode* ArithmeticNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 
 	if (!dialect1)
 	{
-		// Try to force arg1 to be same type as arg2 eg: ? + FIELD case (#547)
+		// Try to force arg1 to be same type as arg2 eg: ? + FIELD case
 		setParameterTypeFromSibling(dsqlScratch, node->arg1, node->arg2);
 
 		// Try to force arg2 to be same type as arg1 eg: FIELD * ? case
@@ -3202,31 +3204,6 @@ ValueExprNode* ArithmeticNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 	}
 
 	return node;
-}
-
-// Give a parameter that nothing has typed yet the type of the numeric value it's combined
-// with. Only a bare parameter is typed here, so a parameter already typed inside a nested
-// expression keeps its type.
-void ArithmeticNode::setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch,
-	ValueExprNode* param, ValueExprNode* sibling)
-{
-	const auto paramNode = nodeAs<ParameterNode>(param);
-	dsql_par* const parameter = paramNode ? paramNode->dsqlParameter : nullptr;
-
-	if (!parameter || parameter->par_node)
-		return;
-
-	dsc siblingDesc;
-	DsqlDescMaker::fromNode(dsqlScratch, &siblingDesc, sibling);
-
-	if (siblingDesc.isNumeric() && !siblingDesc.isNull())
-	{
-		// The type is only provisional: par_node stays unset, so a type handed down from
-		// outside later on - an assignment target, the other side of a comparison -
-		// replaces it, where ParameterNode::setParameterType would otherwise merge the two.
-		parameter->par_desc = siblingDesc;
-		parameter->par_desc.setNullable(true);
-	}
 }
 
 
@@ -3649,14 +3626,15 @@ bool CastNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
 	else if (source)
 	{
 		// Hand the target type down to parameters inside the source, eg:
-		// CAST(CASE WHEN ... THEN ? ELSE ? END AS ...) case (#5748).
+		// CAST(CASE WHEN ... THEN ? ELSE ? END AS ...) case.
 		// Only when the source has no type of its own yet, or CAST(? + 1 AS VARCHAR(10))
-		// would turn the parameter of the addition into a string.
+		// would turn the parameter of the addition into a string. With FORMAT the source
+		// is a string, not the target type.
 
 		dsc sourceDesc;
 		DsqlDescMaker::fromNode(dsqlScratch, &sourceDesc, source);
 
-		if (!sourceDesc.dsc_dtype)
+		if (sourceDesc.isUnknown() && format.isEmpty())
 		{
 			const auto makeDesc = [&] (dsc* desc)
 				{
@@ -3954,41 +3932,9 @@ void CoalesceNode::setParameterName(dsql_par* parameter) const
 }
 
 bool CoalesceNode::setParameterType(DsqlCompilerScratch* dsqlScratch,
-	std::function<void (dsc*)> makeDesc, bool forceVarChar)
+	std::function<void (dsc*)> makeDesc, bool /*forceVarChar*/)
 {
-	// A type handed down from outside wins over the one dsqlPass built from the items,
-	// eg: COALESCE(FIELD, '') = COALESCE(?, '') case, where the literal alone would make
-	// the parameter CHAR(0) (#6432). Without a type to hand down, keep the one we have.
-
-	if (!makeDesc)
-		return false;
-
-	// Only a type of the same kind - text for text, number for number. A TIMESTAMP handed
-	// down through || to COALESCE(?, 1) would make the items incomparable (CORE-6108).
-	const dsc& itemsDesc = getDsqlDesc();
-
-	if (!itemsDesc.isUnknown())
-	{
-		dsc outsideDesc;
-		makeDesc(&outsideDesc);
-
-		const bool sameKind =
-			(itemsDesc.isText() && outsideDesc.isText()) ||
-			(itemsDesc.isNumeric() && outsideDesc.isNumeric()) ||
-			(itemsDesc.isDateTime() && outsideDesc.isDateTime()) ||
-			(itemsDesc.isBlob() && outsideDesc.isBlob()) ||
-			(itemsDesc.isBoolean() && outsideDesc.isBoolean());
-
-		if (!sameKind)
-			return false;
-	}
-
-	bool ret = false;
-
-	for (auto& item : args->items)
-		ret |= PASS1_set_parameter_type(dsqlScratch, item, makeDesc, forceVarChar);
-
-	return ret;
+	return false;
 }
 
 void CoalesceNode::genBlr(DsqlCompilerScratch* dsqlScratch)
@@ -14745,6 +14691,44 @@ static SINT64 getTimeStampToIscTicks(thread_db* tdbb, const dsc* d)
 static bool isDateAndTime(const dsc& d1, const dsc& d2)
 {
 	return ((d1.isTime() && d2.isDate()) || (d2.isTime() && d1.isDate()));
+}
+
+// Give a parameter that nothing has typed yet the type of the numeric value it's combined
+// with. Only a bare parameter is typed here, so a parameter already typed inside a nested
+// expression keeps its type.
+static void setParameterTypeFromSibling(DsqlCompilerScratch* dsqlScratch, ValueExprNode* param,
+	ValueExprNode* sibling)
+{
+	const auto paramNode = nodeAs<ParameterNode>(param);
+	dsql_par* const parameter = paramNode ? paramNode->dsqlParameter : nullptr;
+
+	if (!parameter || parameter->par_node)
+		return;
+
+	dsc siblingDesc;
+	DsqlDescMaker::fromNode(dsqlScratch, &siblingDesc, sibling);
+
+	if (!siblingDesc.isNumeric() || siblingDesc.isNull())
+		return;
+
+	// The type only - a literal's descriptor also points at its value.
+	siblingDesc.dsc_address = nullptr;
+	siblingDesc.setNullable(true);
+
+	// The type is only provisional: par_node stays unset, so a type handed down from
+	// outside later on - an assignment target, the other side of a comparison -
+	// replaces it, where ParameterNode::setParameterType would otherwise merge the two.
+
+	if (parameter->par_desc.isUnknown())
+		parameter->par_desc = siblingDesc;
+	else if (parameter->par_desc.isNumeric())
+	{
+		// A named parameter used beside more than one number takes a type that fits them all.
+		const dsc oldDesc = parameter->par_desc;
+		const dsc* args[] = {&oldDesc, &siblingDesc};
+		DSqlDataTypeUtil(dsqlScratch).makeFromList(&parameter->par_desc,
+			parameter->par_name.c_str(), 2, args);
+	}
 }
 
 // Set parameter info based on a context.
