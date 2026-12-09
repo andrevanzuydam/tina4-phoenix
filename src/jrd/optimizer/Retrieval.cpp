@@ -1913,9 +1913,9 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 		}
 
 		// A double key can be a rounded value: on an INTEGER column
-		// "v < 1.0000000000000000001" looks up 1.0. Once converted that can't be told,
-		// so include the bound by the value's type - the boolean is still checked on
-		// every row found. Scaled (INT64, INT128) keys check the value in compress()
+		// "v < 1.0000000000000000001" looks up 1.0, and the double doesn't show it.
+		// So include the bound by the value's type - the boolean is still checked on
+		// every row found. Scaled (INT64, INT128) keys check the value in compress().
 		if (excludeBound)
 		{
 			switch (matchDesc.dsc_dtype)
@@ -1941,6 +1941,9 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 				case dtype_double:
 					if (valueDesc.isDecFloat())
 						excludeBound = false;
+					break;
+
+				default:
 					break;
 			}
 		}

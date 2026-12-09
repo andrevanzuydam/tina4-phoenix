@@ -261,7 +261,7 @@ namespace
 static ULONG add_node(thread_db*, WIN*, index_insertion*, temporary_key*, RecordNumber*,
 					  ULONG*, ULONG*);
 static void compress(thread_db*, const dsc*, const SSHORT scale, temporary_key*,
-					 USHORT, SSHORT, bool, USHORT, bool*);
+					 USHORT, SSHORT, bool, USHORT, bool*, SSHORT = 0);
 static USHORT compress_root(thread_db*, index_root_page*);
 static void copy_key(const temporary_mini_key*, temporary_mini_key*);
 static contents delete_node(thread_db*, WIN*, UCHAR*);
@@ -286,7 +286,7 @@ static void generate_jump_nodes(thread_db*, btree_page*, JumpNodeList*, USHORT,
 
 static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 						 RecordNumber*, ULONG*, ULONG*);
-static bool keyRounded(thread_db*, const dsc*, const dsc*);
+static bool keyRounded(thread_db*, const dsc*, const dsc*, SSHORT);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -2628,15 +2628,22 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 
 		bool forceIncludeUpper = false, forceIncludeLower = false;
 
+		// A bound that excludes its key must include it when the value was rounded to a key
+		// on the side of the range: "v < x" (the upper key, or the lower one of a descending
+		// index) when the value is above its key, "v > x" when it's below
+		const bool descendingScan = (retrieval->irb_generic & irb_descending);
+		const SSHORT upperSign = !(retrieval->irb_generic & irb_exclude_upper) ? 0 :
+			descendingScan ? -1 : 1;
+		const SSHORT lowerSign = !(retrieval->irb_generic & irb_exclude_lower) ? 0 :
+			descendingScan ? 1 : -1;
+
 		if (const auto count = retrieval->irb_upper_count)
 		{
 			const auto values = iterator ? iterator->getUpperValues() :
 				retrieval->irb_value + retrieval->irb_desc.idx_count;
 
-			// Only a bound that excludes its key needs to know the key isn't the value
 			errorCode = BTR_make_key(tdbb, count, values, retrieval->irb_scale,
-				idx, upper, keyType,
-				(retrieval->irb_generic & irb_exclude_upper) ? &forceIncludeUpper : nullptr);
+				idx, upper, keyType, &forceIncludeUpper, upperSign);
 		}
 
 		if (errorCode == idx_e_ok)
@@ -2647,8 +2654,7 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 					retrieval->irb_value;
 
 				errorCode = BTR_make_key(tdbb, count, values, retrieval->irb_scale,
-					idx, lower, keyType,
-					(retrieval->irb_generic & irb_exclude_lower) ? &forceIncludeLower : nullptr);
+					idx, lower, keyType, &forceIncludeLower, lowerSign);
 			}
 		}
 
@@ -2687,7 +2693,8 @@ idx_e BTR_make_key(thread_db* tdbb,
 				   const index_desc* idx,
 				   temporary_key* key,
 				   USHORT keyType,
-				   bool* forceInclude)
+				   bool* forceInclude,
+				   SSHORT roundSign)
 {
 /**************************************
  *
@@ -2732,7 +2739,8 @@ idx_e BTR_make_key(thread_db* tdbb,
 
 		key->key_flags |= key_empty;
 
-		compress(tdbb, desc, scale ? *scale : 0, key, tail->idx_itype, tail->idx_length, descending, keyType, forceInclude);
+		compress(tdbb, desc, scale ? *scale : 0, key, tail->idx_itype, tail->idx_length, descending, keyType,
+			forceInclude, roundSign);
 
 		if (fuzzy && (key->key_flags & key_empty))
 		{
@@ -2768,7 +2776,7 @@ idx_e BTR_make_key(thread_db* tdbb,
 			compress(tdbb, desc, scale ? *scale++ : 0, &temp, tail->idx_itype, tail->idx_length, descending,
 				(n == count - 1 ?
 					keyType : ((idx->idx_flags & idx_unique) ? INTL_KEY_UNIQUE : INTL_KEY_SORT)),
-				forceInclude);
+				forceInclude, (n == count - 1 ? roundSign : 0));
 
 			if (!(temp.key_flags & key_empty))
 				is_key_empty = false;
@@ -4249,7 +4257,8 @@ static void compress(thread_db* tdbb,
 					 USHORT itype,
 					 SSHORT ilength,
 					 bool descending, USHORT key_type,
-					 bool* forceInclude)
+					 bool* forceInclude,
+					 SSHORT roundSign)
 {
 /**************************************
  *
@@ -4334,11 +4343,11 @@ static void compress(thread_db* tdbb,
 							*forceInclude = true;
 					}
 
-					if (forceInclude && !*forceInclude)
+					if (roundSign && forceInclude && !*forceInclude)
 					{
 						dsc keyDesc;
-						keyDesc.makeInt128(scale, &i);
-						*forceInclude = keyRounded(tdbb, desc, &keyDesc);
+						keyDesc.makeInt128(static_cast<SCHAR>(scale), &i);
+						*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
 					}
 
 					length = i.makeIndexKey(&buffer, scale);
@@ -4552,11 +4561,11 @@ static void compress(thread_db* tdbb,
 				*forceInclude = true;
 		}
 
-		if (forceInclude && !*forceInclude)
+		if (roundSign && forceInclude && !*forceInclude)
 		{
 			dsc keyDesc;
-			keyDesc.makeInt64(scale, &v);
-			*forceInclude = keyRounded(tdbb, desc, &keyDesc);
+			keyDesc.makeInt64(static_cast<SCHAR>(scale), &v);
+			*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
 		}
 
 		temp.temp_int64_key = make_int64_key(v, scale);
@@ -7913,7 +7922,7 @@ static ULONG insert_node(thread_db* tdbb,
 }
 
 
-static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc)
+static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, SSHORT roundSign)
 {
 /**************************************
  *
@@ -7922,21 +7931,32 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc)
  **************************************
  *
  * Functional description
- *	Whether a search value differs from its key, which compress() rounded
- *	to the column's scale: on a NUMERIC(18,1) column "v < 0.01" looks up 0.0,
- *	and a bound that excluded that key would lose v = 0.0. The comparison is
- *	the boolean's own, which is still checked on every row found; if it fails,
- *	include the key and let the boolean raise the error on the rows.
+ *	Whether compress() rounded a search value to a key on the side of the
+ *	range (roundSign > 0: the value is above its key, < 0: below it). On a
+ *	NUMERIC(18,1) column "v < 0.01" looks up 0.0, and a bound excluding that
+ *	key would lose v = 0.0. The comparison is the one the boolean makes on
+ *	every row found. If it fails (it can overflow where the conversion to the
+ *	key didn't, issue 567), the bound stays as it was.
  *
  **************************************/
 	try
 	{
-		return MOV_compare(tdbb, desc, keyDesc) != 0;
+		const int result = MOV_compare(tdbb, desc, keyDesc);
+		return (roundSign > 0) ? (result > 0) : (result < 0);
 	}
-	catch (const Exception&)
+	catch (const Exception& ex)
 	{
+		ex.stuffException(tdbb->tdbb_status_vector);
+		const ISC_STATUS* st = tdbb->tdbb_status_vector->getErrors();
+		if (!(fb_utils::containsErrorCode(st, isc_arith_except) ||
+			fb_utils::containsErrorCode(st, isc_decfloat_invalid_operation) ||
+			fb_utils::containsErrorCode(st, isc_decfloat_inexact_result)))
+		{
+			throw;
+		}
+
 		tdbb->tdbb_status_vector->init();
-		return true;
+		return false;
 	}
 }
 
