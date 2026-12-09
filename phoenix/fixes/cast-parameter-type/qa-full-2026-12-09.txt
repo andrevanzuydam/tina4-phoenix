@@ -1,0 +1,12 @@
+--- 19:21:54 pair on master 52d10d4ff8 / fix 10ced026ae
+firebird pid 35460 on 3411 (/Users/mac/projects/phoenix-engines/cpt-m)
+== 20:38:10 cpt-m-full: = 84 failed, 2992 passed, 181 skipped, 129 deselected, 7 warnings, 1 error in 4565.51s (1:16:05) =
+stopped
+firebird pid 3737 on 3412 (/Users/mac/projects/phoenix-engines/cpt-f)
+== 21:42:54 cpt-f-full: = 84 failed, 2992 passed, 181 skipped, 129 deselected, 7 warnings, 1 error in 3866.47s (1:04:26) =
+stopped
+failing on the fix, not on master:
+tests/bugs/gh_8219_test.py::test_1
+failing on master, not on the fix:
+tests/bugs/core_5478_test.py::test_1
+== 21:43:05 full done
