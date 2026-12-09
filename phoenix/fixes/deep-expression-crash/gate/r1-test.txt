@@ -1,0 +1,10 @@
+PASS  sum-1k      value: 1000
+PASS  concat-1k   value: 1000
+PASS  sum-20k     error: stack size insufficient to execute current request
+PASS  sum-200k    error: stack size insufficient to execute current request
+PASS  mul-20k     error: stack size insufficient to execute current request
+PASS  concat-20k  error: stack size insufficient to execute current request
+PASS  parens-20k  value: 1
+PASS  case-20k    error: stack size insufficient to execute current request
+PASS  psql-20k    error: unsuccessful metadata update | -CREATE OR ALTER PROCEDURE "PUBLIC"."P_DEEP" failed | -stack size insufficient 
+9 passed, 0 failed

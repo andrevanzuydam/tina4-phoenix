@@ -1,0 +1,12 @@
+PASS  sum-1k      value: 1000
+PASS  concat-1k   value: 1000
+PASS  sum-20k     value: 20000
+FAIL  sum-200k    CRASH - the server process died
+PASS  mul-20k     value: 1
+FAIL  concat-20k  CRASH - the server process died
+FAIL  case-20k    CRASH - the server process died
+PASS  psql-20k    value: None
+PASS  computed-40k error: unsuccessful metadata update | -RECREATE TABLE "PUBLIC"."T_DEEP" failed | -invalid request BLR at offset 3393
+PASS  index-40k   error: unsuccessful metadata update | -CREATE INDEX "PUBLIC"."T_IX_DEEP" failed | -Dynamic SQL Error | -SQL error cod
+PASS  agg-sum-20k value: 20001
+3 failed

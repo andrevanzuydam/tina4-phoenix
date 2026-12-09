@@ -1,0 +1,23 @@
+sum             works up to   32716; next: crash
+concat          works up to    7375; next: crash
+case            works up to   16357; next: crash
+coalesce        works up to   19387; next: crash
+abs             works up to   14146; next: crash
+where-and       works up to   18049; next: crash
+where-or        works up to   30789; next: crash
+not             works up to  200000; next: ok at the top of the range
+group-by        works up to   26170; next: crash
+order-by        works up to   32717; next: crash
+view-col        works up to    8191; next: error: invalid request BLR at offset 1
+computed        works up to   13106; next: error: -invalid request BLR at offset 0
+check           works up to   32710; next: crash
+expr-index      works up to   32691; next: crash
+psql-run        works up to   32673; next: crash
+execute-block   works up to   32716; next: crash
+psql-recursion  works up to    1000; next: error: At procedure "PUBLIC"."P_REC" li
+func-recursion  works up to    1000; next: error: At fun
+cte-recursion   works up to    1024; next: error: Too many concurrent executions of the same request
+subquery        works up to       1; next: error: -1
+derived         works up to    2000; next: ok at the top of the range
+exists          works up to     254; next: error: -Too many Contexts of Relation/Procedure/Views. Maximum allowed is 256
+nested-views    works up to     980 (step 10); next: error: create: Error writing data to the connection.

@@ -1,0 +1,13 @@
+sum             works up to   16405; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+concat          works up to    3649; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+case            works up to    8201; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+coalesce        works up to    9721; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+abs             works up to    6905; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+where-and       works up to    9049; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+where-or        works up to   14580; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+not             works up to  200000; next: ok at the top of the range
+group-by        works up to   13120; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+order-by        works up to   16405; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+view-col        works up to    8191; next: error: invalid request BLR at offset 1
+computed        works up to   13106; next: error: -invalid request BLR at offset 0
+check           works up to   16399; next: error: Stack overflow.  The resource requirements of the runtime stack have e

@@ -18,7 +18,7 @@ What each fix's record already proves against the seven release-gate steps, read
 ## What each needs, shortest first
 
 - **#567**: gate run 2026-12-09 stopped at reviews - see [numeric-compare-scale/GATE-2026-12-09.md](numeric-compare-scale/GATE-2026-12-09.md). Before that run: answer review r1 test-first (hash-join and IN/EXISTS cases, INT128 nit), fresh review round, a firebird-qa test, merge master, rerun proof, debug build, CI.
-- **#739**: answer review r1, fresh round, a firebird-qa test (the deep expression, isql), merge master, debug build (lifetime change - most important of the five), rerun proof, CI.
+- **#739**: answer review r1, fresh round, a firebird-qa test (the deep expression, isql), merge master, debug build (lifetime change - most important of the five), rerun proof, CI. **2026-12-09:** taken through - stopped at step 2 for a design call, see [deep-expression-crash/GATE-2026-12-09.md](deep-expression-crash/GATE-2026-12-09.md).
 - **#791**: first review round, decide how a firebird-qa test can run gpre (or name the gap in the PR), a master/fix pair, debug gpre run, CI on a fresh merge.
 - **#1497**: first review round, a new firebird-qa test for #1497 alongside the two updated ones, merge master, rerun proof, debug build, CI, then the issue comment.
 - **#1560**: first review round, a new firebird-qa test, merge master (2 upstream commits in its files - check the message numbers), rerun proof, debug build, CI, then the issue comment.

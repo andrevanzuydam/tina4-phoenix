@@ -1,0 +1,10 @@
+PASS  sum-1k      value: 1000
+PASS  concat-1k   value: 1000
+PASS  sum-20k     error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  sum-200k    error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  mul-20k     error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  concat-20k  error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  parens-20k  value: 1
+PASS  case-20k    error: Stack overflow.  The resource requirements of the runtime stack have exceeded the memory available to it.
+PASS  psql-20k    error: unsuccessful metadata update | -CREATE OR ALTER PROCEDURE "PUBLIC"."P_DEEP" failed | -Stack overflow.  The res
+9 passed, 0 failed

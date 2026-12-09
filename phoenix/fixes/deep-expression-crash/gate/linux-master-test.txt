@@ -1,0 +1,9 @@
+PASS  sum-1k      value: 1000
+PASS  concat-1k   value: 1000
+PASS  sum-20k     value: 20000
+FAIL  sum-200k    CRASH - the server process died
+PASS  mul-20k     value: 1
+FAIL  concat-20k  CRASH - the server process died
+FAIL  case-20k    CRASH - the server process died
+PASS  psql-20k    value: None
+3 failed

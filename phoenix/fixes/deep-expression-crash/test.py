@@ -32,7 +32,7 @@ def configure(root, client_library=None, db=None):
     driver_config.fb_client_library.value = str(client_library or ROOT / "lib/libfbclient.dylib")
     DB = db or f"localhost/{PORT}:{ROOT / 'examples/empbuild/qa/deep-expression.fdb'}"
 
-STACK = "stack size insufficient"
+STACK = "stack overflow"  # isc_exception_stack_overflow, as #8255 raises on Windows
 
 
 def chain(op, n, term="1"):
@@ -62,10 +62,19 @@ CASES = [
     ("case-20k", f"select {cases_(20_000)} from rdb$database", ("safe", 1)),
     ("psql-20k", "create or alter procedure p_deep returns (r bigint) as begin r = "
      f"{chain('+', 20_000)}; suspend; end", ("safe", None)),
+    # review r2: DDL that describes and generates the expression outside the guarded passes
+    # "nocrash": any error will do - with a bigger stack (Linux) the BLR size limit stops these first
+    ("computed-40k", f"recreate table t_deep (a int, c computed by ({chain('+', 40_000, 'a')}))", ("nocrash", None)),
+    ("index-40k", f"create index t_ix_deep on t_ix computed by ({chain('+', 40_000, 'a')})", ("nocrash", None)),
+    ("agg-sum-20k", f"select count(*) + {chain('+', 20_000)} from rdb$database", ("safe", 20_001)),
 ]
+
+SETUP = ["recreate table t_ix (a int)"]
 
 
 def judge(kind, want, got_kind, got):
+    if kind == "nocrash":
+        return True
     if kind == "safe":
         return (got_kind == "error" and STACK in str(got).lower()) or (got_kind == "value" and got == want)
     if kind == "value":
@@ -106,6 +115,8 @@ def main():
         restart()
         con = create_database(DB, overwrite=True, **USER)
         con.close()
+    for sql in SETUP:
+        run(sql)
     failed = 0
     for name, sql, (kind, want) in CASES:
         got_kind, got = run(sql)

@@ -1,0 +1,3 @@
+sum             works up to   31694; next: error: Stack overflow.  The resource requirements of the runtime stack have e
+case            works up to   15625; next: crash
+where-or        works up to       0; next: crash

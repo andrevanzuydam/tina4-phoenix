@@ -1,0 +1,49 @@
+# Review r2 - Fix #739 (add1eea1aa against master 991799369b)
+
+Setup: macOS arm64 release builds, SuperServer, fix on 3743 (d739-rvf), master on 3744 (d739-rvm). Test databases under review2/db/. Scripts in review2/scripts/ (copies of the author's test.py/limits.py with my DB path and the qa.sh path fixed; lim2.py logs every crash; steps.py runs one shape at one depth). Crash reports were matched to a build by the libEngine14 UUID (fix 31ED8B19, master EC8215D9).
+
+## What holds up (measured)
+
+- The issue statements no longer kill the server on macOS. The proposed QA script run by hand on the fix: all four deep statements give `Stack overflow` (HY001), then `SHALLOW_SUM 1000`. test_1 took 25 s, test_2 2.4 s.
+- Depth on macOS is at least master's on every shape I compared. Deepest statement that works, fix / master (master's next level crashes, the fix's next level gives the error):
+  sum 16405/16403, case 8201/8200, where-and 9049/9049, where-or 14580/14578, group-by 13120/13119, concat 3649/3648, coalesce 9721/9720, abs 6905/6905, derived 1831/1816, not >60000 on both, psql/func recursion 1000 on both (the PSQL recursion limit), exists 254 on both (the 256 contexts limit).
+  The margin is +0 to +2 levels except derived (+15), so the extra STACK_RESERVE given to engine threads only just pays for the reserve.
+- No crash on the fix for sum, case, concat, coalesce, abs, not, where-and/or, group-by, order-by, CHECK, PSQL compile/run, EXECUTE BLOCK, derived, aggregate/HAVING/UNION variants (binary searches plus spot checks at 15k/25k/30k/37.5k/40k/60k).
+- Hot path: a 15M-iteration EXECUTE BLOCK loop took 5.3-6.0 s on the fix and 4.0-5.4 s on master. The machine is shared and the spread inside each build is wider than the gap, so I can't measure a cost. I didn't measure x86-64, where `__builtin_frame_address(0)` can force a frame pointer into every function that inlines EVL_expr.
+
+## Blockers
+
+1. **src/common/ThreadStart.cpp:162-175 - Linux threads never get the extra stack, so Linux goes less deep than master.**
+   The new `#if defined(DARWIN) || defined(LINUX)` block sits inside the `#else` of `#if defined (LINUX) || defined (FREEBSD)` (line 125). On Linux that branch calls `pthread_create(..., NULL, ...)` at line 126 and never reaches the new code, so `defined(LINUX)` at line 162 is dead (read in source). Meanwhile `initStackBounds()` does set a limit on Linux (Synchronize.cpp:240-270). Every Linux server thread keeps the glibc default stack (RLIMIT_STACK, usually 8 MB) and now stops 256 KB early, about 3% fewer levels than master for every shape. That breaks the "nothing that works on master stops working" rule on the main platform. Not measured: no Linux build here. It's the same arithmetic that gives +0 to +2 on macOS, where the extra stack is applied.
+   Change: on Linux, build a `pthread_attr_t` in the Linux branch as well. Read the default size (`pthread_attr_getstacksize` on a fresh attr), add STACK_RESERVE, then pass the attr to `pthread_create` (keep the detach as is). Or move the attr setup out of the `#else` so both branches use it. Then measure limits.py on Linux x64 against master.
+
+2. **src/dsql/DdlNodes.epp:424 (`DsqlDescMaker::fromNode` -> `ValueExprNode::make`) and the GEN_expr that follows - computed columns and expression indexes still kill the server.**
+   Measured on the fix: `recreate table t_deep (a int, c computed by (a+a+...+a))` with 37,500 terms, and `create index t_deep_x on t_deep computed by (a+a+...+a)` with 37,500 or 50,000 terms, both give "Error writing data to the connection" and the server process dies. At 25,000 terms they give a clean error. Master dies the same way at 37,500, so this isn't a regression, but it's the #739 crash in a one-statement form any user with CREATE TABLE can send.
+   The crash report from the fix build (14:43:24, UUID 31ED8B19) shows the overflow in an `ArithmeticNode::make` <-> `DsqlDescMaker::fromNode` recursion, called from `defineComputed` <- `CreateIndexNode::execute`. `doDsqlPass` at line 418 is guarded, but DSQL nodes created this way have no cached desc, so `fromNode` recurses the whole tree without a check. `GEN_expr`/`genBlr` (gen.cpp:115) recurses unguarded right after (read in source).
+   Change: call `checkStack()` in `DsqlDescMaker::fromNode` (both overloads, make.cpp:104/118) and in `GEN_expr` (gen.cpp:115). These are single choke points like `doDsqlPass`. Add both statements to the QA test.
+
+## Should-fix
+
+3. **src/dsql/Nodes.h:681-706 (`ExprNode::dsqlFieldRemapper`, `doDsqlFieldRemapper`) - the guard in `FieldRemapper::visit` (pass1.cpp:324) only covers the top node.**
+   The default `ExprNode::dsqlFieldRemapper` and both `doDsqlFieldRemapper` helpers call `child->dsqlFieldRemapper(visitor)` directly, not `visitor.visit(child)`, so the recursion under the first level is unguarded (read in source). Evidence: a crash report from the fix build at 14:31:35 (UUID 31ED8B19) overflowed in an `ExprNode::dsqlFieldRemapper` <-> `ValueExprNode::dsqlFieldRemapper` recursion under `pass1_rse_impl` -> `ValueListNode::dsqlFieldRemapper`. I couldn't tie it to one of my statements: it happened while my first limits run was going, and someone else was using the servers too. My follow-ups (GROUP BY, HAVING, aggregate over a derived table, UNION at 15k-60k) gave the clean error each time. Treat this one as read in source plus an unattributed crash dump.
+   Change: put `checkStack()` in `ExprNode::dsqlFieldRemapper` and the two `doDsqlFieldRemapper` templates, or route them through `visitor.visit()`.
+
+4. **Other unguarded walks over the same trees (read in source, no crash measured on macOS):** JRD `ExprNode::getDesc` overrides (e.g. `ArithmeticNode::getDesc`, ExprNodes.cpp:1377, called from `pass2` at every level), `NodeCopier::copy` (Visitors.h:221), and `sameAs`, `computable`, `findDependentFromStreams`, `possiblyUnknown`, `deterministic`, `collectStreams`, `unmappable`, `ignoreNulls` (ExprNodes.cpp:373-513). On arm64/clang their frames are smaller than the guarded passes, so the guard trips first. That ratio depends on compiler and ABI. Linux x64/gcc can differ, and the fix was only measured on macOS.
+   Change: either guard the base `ExprNode` implementations (they all loop over `getChildren`), or run limits.py with a crash detector on Linux x64 before merging and record the result in the PR.
+
+5. **Synchronize.cpp:266 / Synchronize.h:93 - the reserve comes out of stacks the engine doesn't start.**
+   On the main thread (embedded isql/gbak/user apps on macOS and Linux) and on client-created threads in embedded use, the limit is now 256 KB below the end of a stack the engine can't enlarge (read in source). A 1 MB application thread loses 25% of its depth. A thread of 512 KB or less (the macOS default for secondary threads) isn't checked at all and crashes as before. That breaks the hard rule in a small way for embedded use.
+   Change: measure what raising the error really needs (ERR_post + unwind from the deepest guarded frame, plus the largest unguarded run between two checks), then size STACK_RESERVE to that, probably well under 256 KB. Or scale it with the stack, e.g. `min(STACK_RESERVE, size / 16)`. Document the embedded trade-off in the PR either way.
+
+6. **Commit message (add1eea1aa) describes the reply to a review, not the change.** "Answer the first review: ..." will end up in upstream history, and the earlier commit 236902e3ee still says the error is `isc_err_stack_limit`. Squash into one commit, `Fix #739 - Stack overflow on large arithmeitcs in select`, with a body that describes the mechanism, the per-platform behaviour (Linux/macOS guarded, Windows SEH unchanged, other POSIX unchanged) and the depth comparison.
+
+## Nits
+
+7. **gh_739_test.py, test_2 skip reason.** "Evaluation is not guarded by the SEH frame of #8255" isn't what the source says: `looper_seh` (exe.cpp:1980) wraps `looper` in `START_CHECK_FOR_EXCEPTIONS` on WIN_NT, and a SELECT's fetch goes `EXE_receive` -> `execute_looper` -> `looper_seh` (read in source). test_2 probably passes on Windows too. Run it there or fix the reason text.
+8. **gh_739_test.py NOTES.** "On Linux, firebird-qa runs the server under fbguard, which starts it again" is unverified, and on master every deep statement crashes the server, so a wrong claim here costs the rest of the run. Either confirm it with the QA maintainers or keep the claim out. Otherwise the test is right as written: on the fix the output matches the expected text exactly (measured), it fails on master on Linux/macOS (crash), and on Windows test_1 passes on both builds (#8255), which is fine. It adds 25 s of runtime (1M-term statements); 200k terms would prove the same thing faster.
+9. **Placement.** Stack bounds aren't synchronization state. `ThreadSync` is just the per-thread object that happens to exist. A core developer would more likely put a small `Firebird::StackLimit`/`getStackBounds()` helper in `common/os/` (next to the other per-OS code) and keep `ThreadSync` untouched. The repeated `JRD_get_thread_data()->checkStack()` in pass1.cpp could use the `tdbb` some of those functions already have, or a `DsqlCompilerScratch`-level helper.
+10. **src/jrd/tdbb.h:265-272.** `__builtin_frame_address(0)` in an inline function forces a frame pointer into each caller on targets that omit it (x86-64 gcc -O2). Comparing the address of a local (or `__builtin_stack_address()` where available) avoids that. FreeBSD could use `pthread_attr_get_np`, which would cover the other POSIX target cheaply.
+11. **Issue numbers in code comments** (Synchronize.h:90-96, ThreadStart.cpp:163, tdbb.h:264). Firebird code rarely cites tickets in comments. Describe the mechanism instead.
+12. **limits.py `subquery` shape is broken:** it fails at depth 2 with error `-1` on both builds, so it measures nothing.
+
+VERDICT: rework

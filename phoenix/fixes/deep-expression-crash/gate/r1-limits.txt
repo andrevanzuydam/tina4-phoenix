@@ -1,0 +1,15 @@
+sum             works up to   14476; next: error: stack size insufficient to execute current request
+concat          works up to    3421; next: error: stack size insufficient to execute current request
+case            works up to    7236; next: error: stack size insufficient to execute current request
+coalesce        works up to    8485; next: error: stack size insufficient to execute current request
+abs             works up to    6308; next: error: stack size insufficient to execute current request
+where-and       works up to    9049; next: crash
+where-or        works up to   12949; next: error: stack size insufficient to execute current request
+not             works up to  200000; next: ok at the top of the range
+group-by        works up to   13119; next: crash
+order-by        works up to   14476; next: error: stack size insufficient to execute current request
+view-col        works up to    8191; next: error: invalid request BLR at offset 1
+computed        works up to   13106; next: error: -invalid request BLR at offset 0
+check           works up to   14470; next: error: stack size insufficient to execute current request
+expr-index      works up to   14452; next: crash
+# the rest of this run was lost: its server was stopped under it (2026-12-09); expr-index above is a real crash

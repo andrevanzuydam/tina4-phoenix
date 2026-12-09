@@ -1,0 +1,4 @@
+master 991799369b: embedded sum works up to 32637; next: crash
+fix 83e42610a5: embedded sum works up to 31615; next: error: Stack overflow.  The resource requirements of the runtime st
+
+[exited with code 0]
