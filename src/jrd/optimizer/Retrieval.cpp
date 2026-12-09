@@ -1923,9 +1923,10 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 				case dtype_short:
 				case dtype_long:
 				{
-					// SMALLINT, INTEGER and double values convert exactly, and a BIGINT or
-					// INT128 one no finer than the column can't be rounded onto a column
-					// value: its double is only inexact far beyond the column's range
+					// A SMALLINT or INTEGER value of any scale has at most 10 digits, so its
+					// double can't be one of another column value, a double value is compared
+					// as a double, and a BIGINT or INT128 value no finer than the column can't
+					// land on a column value's double either: it's only rounded far beyond them
 					const bool wide = (valueDesc.dsc_dtype == dtype_int64 ||
 						valueDesc.dsc_dtype == dtype_int128);
 

@@ -2628,14 +2628,15 @@ bool BTR_make_bounds(thread_db* tdbb, const IndexRetrieval* retrieval,
 
 		bool forceIncludeUpper = false, forceIncludeLower = false;
 
-		// A bound that excludes its key must include it when the value was rounded to a key
-		// on the side of the range: "v < x" (the upper key, or the lower one of a descending
-		// index) when the value is above its key, "v > x" when it's below
-		const bool descendingScan = (retrieval->irb_generic & irb_descending);
+		// If the search value was rounded on its way to the key and the key lies inside
+		// the range, rows equal to the key satisfy the condition, so an excluded bound has
+		// to include it. For "v < x" (the upper key, or the lower one of a descending index)
+		// that's x above its key (sign 1), for "v > x" x below it (sign -1).
+		const bool descendingIndex = (retrieval->irb_generic & irb_descending);
 		const SSHORT upperSign = !(retrieval->irb_generic & irb_exclude_upper) ? 0 :
-			descendingScan ? -1 : 1;
+			descendingIndex ? -1 : 1;
 		const SSHORT lowerSign = !(retrieval->irb_generic & irb_exclude_lower) ? 0 :
-			descendingScan ? 1 : -1;
+			descendingIndex ? 1 : -1;
 
 		if (const auto count = retrieval->irb_upper_count)
 		{
@@ -7935,8 +7936,9 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, SSH
  *	range (roundSign > 0: the value is above its key, < 0: below it). On a
  *	NUMERIC(18,1) column "v < 0.01" looks up 0.0, and a bound excluding that
  *	key would lose v = 0.0. The comparison is the one the boolean makes on
- *	every row found. If it fails (it can overflow where the conversion to the
- *	key didn't, issue 567), the bound stays as it was.
+ *	the rows. If it fails where the conversion to the key didn't - comparing at
+ *	the value's finer scale can overflow, and the conversion takes text the
+ *	comparison refuses ('0x10') - the bound stays as it was.
  *
  **************************************/
 	try
@@ -7950,7 +7952,8 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, SSH
 		const ISC_STATUS* st = tdbb->tdbb_status_vector->getErrors();
 		if (!(fb_utils::containsErrorCode(st, isc_arith_except) ||
 			fb_utils::containsErrorCode(st, isc_decfloat_invalid_operation) ||
-			fb_utils::containsErrorCode(st, isc_decfloat_inexact_result)))
+			fb_utils::containsErrorCode(st, isc_decfloat_inexact_result) ||
+			fb_utils::containsErrorCode(st, isc_convert_error)))
 		{
 			throw;
 		}
