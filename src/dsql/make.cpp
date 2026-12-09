@@ -105,6 +105,7 @@ void DsqlDescMaker::fromNode(DsqlCompilerScratch* scratch, dsc* desc,
 							 ValueExprNode* node, bool nullable)
 {
 	DEV_BLKCHK(node, dsql_type_nod);
+	JRD_get_thread_data()->checkStack();
 
 	// If we already know the datatype, don't worry about anything.
 	if (node->getDsqlDesc().dsc_dtype)
@@ -118,6 +119,7 @@ void DsqlDescMaker::fromNode(DsqlCompilerScratch* scratch, dsc* desc,
 void DsqlDescMaker::fromNode(DsqlCompilerScratch* scratch, ValueExprNode* node)
 {
 	DEV_BLKCHK(node, dsql_type_nod);
+	JRD_get_thread_data()->checkStack();
 
 	// If we already know the datatype, don't worry about anything.
 	if (!node->getDsqlDesc().dsc_dtype)

@@ -114,6 +114,8 @@ void GEN_hidden_variables(DsqlCompilerScratch* dsqlScratch)
  **/
 void GEN_expr(DsqlCompilerScratch* dsqlScratch, ExprNode* node)
 {
+	JRD_get_thread_data()->checkStack();
+
 	RseNode* rseNode = nodeAs<RseNode>(node);
 	if (rseNode)
 	{

@@ -680,6 +680,8 @@ public:
 
 	virtual ExprNode* dsqlFieldRemapper(FieldRemapper& visitor)
 	{
+		JRD_get_thread_data()->checkStack();
+
 		NodeRefsHolder holder(visitor.getPool());
 		getChildren(holder, true);
 

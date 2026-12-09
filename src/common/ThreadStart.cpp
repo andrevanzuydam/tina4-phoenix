@@ -123,8 +123,28 @@ void Thread::start(ThreadEntryPoint* routine, void* arg, int priority_arg, Threa
 	int state;
 
 #if defined (LINUX) || defined (FREEBSD)
+#ifdef LINUX
+	// Deep recursion stops ThreadSync::STACK_RESERVE above the end of the stack, keeping that
+	// for raising the error. Add it to the default size, so threads recurse as deep as before.
+	pthread_attr_t pattr;
+	if ((state = pthread_attr_init(&pattr)))
+		Firebird::system_call_failed::raise("pthread_attr_init", state);
+
+	size_t stack_size;
+	if ((state = pthread_attr_getstacksize(&pattr, &stack_size)) == 0)
+		state = pthread_attr_setstacksize(&pattr, stack_size + Firebird::ThreadSync::STACK_RESERVE);
+
+	if (state == 0)
+		state = pthread_create(&pThread->m_handle, &pattr, THREAD_ENTRYPOINT, THREAD_ARG);
+
+	pthread_attr_destroy(&pattr);
+
+	if (state)
+		Firebird::system_call_failed::raise("pthread_create", state);
+#else
 	if ((state = pthread_create(&pThread->m_handle, NULL, THREAD_ENTRYPOINT, THREAD_ARG)))
 		Firebird::system_call_failed::raise("pthread_create", state);
+#endif
 
 	if (pThread == &thread)
 	{
@@ -159,9 +179,8 @@ void Thread::start(ThreadEntryPoint* routine, void* arg, int priority_arg, Threa
 	}
 #endif // _AIX
 
-#if defined(DARWIN) || defined(LINUX)
-	// Deep recursion stops ThreadSync::STACK_RESERVE above the end of the stack, keeping
-	// that for raising the error. Add it, so threads recurse as deep as before (#739).
+#ifdef DARWIN
+	// As on Linux above: room for raising the error that stops deep recursion
 	{
 		size_t stack_size;
 		state = pthread_attr_getstacksize(&pattr, &stack_size);
