@@ -1,4 +1,5 @@
-"""Index lookups on scaled INT64/INT128 columns that round the search value (index key).
+"""Index lookups whose key is a rounded search value: INT64/INT128 keys (NUMERIC(18,x), NUMERIC(38,x),
+BIGINT) and double keys (SMALLINT, INTEGER, NUMERIC(<=9,x), DOUBLE PRECISION, FLOAT).
 
     python3 phoenix/fixes/index-key-scale-rounding/test.py <engine root>
 
@@ -41,14 +42,28 @@ create table jn (x numeric(18,4));
 create table rdi (v integer); create index rdi_v on rdi (v);
 create table rdb (v bigint); create index rdb_v on rdb (v);
 create table rdn (v numeric(18,1)); create index rdn_v on rdn (v);
+create table rdd (v double precision); create index rdd_v on rdd (v);
+create table iw (v numeric(9,2)); create index iw_v on iw (v);
+create table bo (b integer, a integer); create index bo_ba on bo (b, a);
+create table cl (b integer, a numeric(18,1)); create index cl_ba on cl (b, a);
+create table lj (x numeric(18,2), y numeric(18,2));
+create table rds (v smallint); create index rds_v on rds (v);
+create table s41 (v numeric(4,1)); create index s41_v on s41 (v);
 create table ov (v numeric(18,1)); create index ov_v on ov (v);
 create table cp2 (v numeric(18,1)); create index cp2_v on cp2 (v) where v > 0.05;
 create table jx (s varchar(10), n numeric(18,3));
+create table co (x numeric(18,4)); create table ct (v numeric(18,2)); create index ct_v on ct (v);
 create table ra (v numeric(18,1)); create index ra_v on ra (v);
 create table rad (v numeric(18,1)); create descending index rad_v on rad (v);
 create table ra128 (v numeric(38,1)); create index ra128_v on ra128 (v);
 create table rab (a numeric(18,1), b integer); create index rab_ab on rab (a, b);
 create table lim (v numeric(18,1)); create index lim_v on lim (v);
+create table emp (v numeric(18,1)); create index emp_v on emp (v);
+create table empb (v bigint); create index empb_v on empb (v);
+create table t4 (id integer, v numeric(18,1)); create index t4_v on t4 (v);
+create table ic (a integer, v numeric(18,1)); create index ic_av on ic (a, v);
+create table icl (b integer, a numeric(18,1)); create descending index icl_ba on icl (b, a);
+create table icl128 (b integer, a numeric(38,1)); create descending index icl128_ba on icl128 (b, a);
 commit;
 insert into c1 values (0); insert into c1 values (1);
 insert into c2 values (0); insert into c2 values (1);
@@ -68,16 +83,25 @@ insert into src values ('1', ' 1 ');
 insert into ce values (0); insert into ce values (1);
 insert into cp values (0); insert into cp values (1);
 insert into bac values (1, 0, 1); insert into bac values (1, 1, 1);
-insert into dbl values (0); insert into dbl values (1);
+insert into dbl values (0); insert into dbl values (1); insert into dbl values (0.1);
 insert into jn values (0.01);
 insert into ov values (922337203685477580.7); insert into ov values (-922337203685477580.8); insert into ov values (0);
 insert into cp2 values (0); insert into cp2 values (0.1); insert into cp2 values (1);
 insert into jx values ('0.01', 0.001);
+insert into s41 values (0); insert into s41 values (1);
+insert into iw values (0); insert into iw values (1); insert into iw values (0.001);
+insert into cl values (1, 0.5); insert into cl values (2, 0.5); insert into cl values (1, 0.0);
+insert into lj values (0.96, 0.98); insert into lj values (0.01, 0.02); insert into lj values (0.96, 1.04);
+insert into bo values (1, 1); insert into bo values (3, 1); insert into bo values (2, 1);
+insert into ct values (0.10); insert into ct values (0.20); insert into ct values (0.30);
+insert into co select v + 0.0001 from ct;
 set term ^;
 execute block as declare i integer = 0; begin
   insert into rdi values (0); insert into rdb values (0); insert into rdn values (0);
+  insert into rdd values (0); insert into rds values (0);
   while (i < 100) do begin
-    insert into rdi values (1); insert into rdb values (1); insert into rdn values (1); i = i + 1;
+    insert into rdi values (1); insert into rdb values (1); insert into rdn values (1);
+    insert into rdd values (1); insert into rds values (1); i = i + 1;
   end
   i = 0;
   while (i < 100) do begin
@@ -91,6 +115,13 @@ execute block as declare i integer = 0; begin
   insert into ra128 values (0); insert into ra128 values (1);
 end^
 set term ;^
+insert into t4 values (1, 0); insert into t4 values (2, 1); insert into t4 values (3, 0.5); insert into t4 values (4, null);
+insert into ic values (1, 0); insert into ic values (2, 0); insert into ic values (3, 0);
+insert into icl values (3, 0); insert into icl values (3, 1);
+insert into icl128 values (2, 0); insert into icl128 values (2, 1);
+commit;
+alter table iw alter v type numeric(18,2);
+commit;
 insert into lim values (922337203685.4); insert into lim values (922337203685.5); insert into lim values (0);
 commit;
 """
@@ -158,8 +189,10 @@ CASES = [
     ("traps-inexact-eq", "set decfloat traps to inexact^\nselect count(*) from h0big where v = 1.2345678901234567e37", "0"),
     # review r2: DOUBLE columns keyed from a DECFLOAT value, the value on the left, PSQL
     # variables, OR of two ranges, a join into a finer NUMERIC, and the included key filtered again
-    ("double-decfloat-lt", "select count(*) from dbl where v < cast(1.0000000000000000000001 as decfloat(34))", "2"),
+    ("double-decfloat-lt", "select count(*) from dbl where v < cast(1.0000000000000000000001 as decfloat(34))", "3"),
     ("double-decfloat-gt", "select count(*) from dbl where v > cast(0.9999999999999999999999 as decfloat(34))", "1"),
+    # several outer rows rounding different ways in one join: the bounds are decided per lookup
+    ("join-mixed-rounding", "select count(*) from (select cast(0.01 as numeric(18,2)) x from rdb$database union all select 0.06 from rdb$database union all select 1.00 from rdb$database union all select null from rdb$database) o join c1 on c1.v < o.x", "3"),
     ("value-left", "select count(*) from c1 where 0.01 > v", "1"),
     ("value-left-desc", "select count(*) from c2 where 0.999 < v", "1"),
     ("psql-double", "execute block returns (n integer) as declare x double precision = 0.01; begin select count(*) from c1 where v < :x into n; suspend; end", "1"),
@@ -167,10 +200,14 @@ CASES = [
     ("psql-varchar", "execute block returns (n integer) as declare x varchar(10) = '0.96'; begin select count(*) from c1 where v > :x into n; suspend; end", "1"),
     ("or-ranges", "select count(*) from c1 where v < 0.01 or v > 0.96", "2"),
     ("join-numeric", "select count(*) from jn join c1 on c1.v < jn.x", "1"),
-    ("bound-filtered-lt", "select count(*) from c1 where v < 0.00", "0"),
-    ("bound-filtered-gt", "select count(*) from c1 where v > 1.00", "0"),
-    ("bound-filtered-desc", "select count(*) from c2 where v < 0.000", "0"),
-    ("bound-filtered-int128", "select count(*) from h1 where v > 1.00", "0"),
+    # exact values at a finer scale: the key is the value, the bound stays exclusive
+    ("exact-bound-lt", "select count(*) from c1 where v < 0.00", "0"),
+    ("exact-bound-gt", "select count(*) from c1 where v > 1.00", "0"),
+    ("exact-bound-desc", "select count(*) from c2 where v < 0.000", "0"),
+    ("exact-bound-int128", "select count(*) from h1 where v > 1.00", "0"),
+    # double keys: a value that converts exactly keeps its bound, the boolean has the last word
+    ("double-key-text-filtered", "select count(*) from rdi where v < '1'", "1"),
+    ("double-key-decfloat-filtered", "select count(*) from rdi where v > cast(1 as decfloat(16))", "0"),
     # review r2: lookups that can't round keep excluding their bound - index reads, 101 rows
     # equal to the bound and one row below it
     ("reads-integer-double", READS.format(t="rdi", w="v < cast(1 as double precision)"), "1"),
@@ -204,11 +241,78 @@ CASES = [
     ("reads-toward-lt", READS.format(t="ra", w="v < 0.14"), "101"),
     # near the INT64 limit the value rounds up, away from "<": master's answer, no overflow
     ("limit-rounded-away", "select count(*) from lim where v < 922337203685.4775807", "2"),
-    # double keys: text, DECFLOAT and finer BIGINT values are converted before the key exists,
-    # so their bound is always included - the price of that, pinned
-    ("reads-integer-text", READS.format(t="rdi", w="v < '1'"), "101"),
-    ("reads-integer-numeric", READS.format(t="rdi", w="v < cast(1 as numeric(18,2))"), "101"),
-    ("reads-integer-decfloat", READS.format(t="rdi", w="v < cast(1 as decfloat(16))"), "101"),
+    # review r10: double keys are checked against the column value with that key too, so a
+    # value that converts exactly keeps its bound excluded, one rounded onto 1 doesn't
+    ("reads-integer-text", READS.format(t="rdi", w="v < '1'"), "1"),
+    ("reads-integer-rounded", READS.format(t="rdi", w="v < 1.00000000000000000001"), "101"),
+    ("reads-integer-decfloat-exact", READS.format(t="rdi", w="v < cast(1 as decfloat(16))"), "1"),
+    # review r7: a finer value that converts exactly keeps its bound excluded
+    ("reads-integer-numeric", READS.format(t="rdi", w="v < cast(1 as numeric(18,2))"), "1"),
+    ("reads-integer-numeric-5", READS.format(t="rdi", w="v < cast(1 as numeric(18,5))"), "1"),
+    ("reads-integer-numeric-6", READS.format(t="rdi", w="v < cast(1 as numeric(18,6))"), "1"),
+    # review r11: a DOUBLE column's key is the column value - only a DECFLOAT value rounded
+    # into the range includes it - and SMALLINT keys are checked like INTEGER ones
+    ("reads-double-decfloat-exact", READS.format(t="rdd", w="v < cast(1 as decfloat(16))"), "1"),
+    ("reads-double-decfloat-rounded", READS.format(t="rdd", w="v < cast(1.0000000000000000000001 as decfloat(34))"), "101"),
+    ("reads-double-exact-finer", READS.format(t="rdd", w="v < 1.00000000000000000001"), "1"),
+    ("reads-smallint-text", READS.format(t="rds", w="v < '1'"), "1"),
+    ("reads-smallint-rounded", READS.format(t="rds", w="v < 1.00000000000000000001"), "101"),
+    ("numeric-4-1-finer", "select count(*) from s41 where v > 0.9999999999999999999", "1"),
+    ("smallint-finer", "select count(*) from rds where v < 1.00000000000000000001", "101"),
+    # review r12: double keys under DECFLOAT traps and with an underflowing DECFLOAT, an index
+    # on a column widened by ALTER, OR of equalities before a rounded INTEGER segment
+    ("traps-integer-decfloat", "set decfloat traps to inexact^\nselect count(*) from ix where v < cast(1.0000000000000000000001 as decfloat(34))", "2"),
+    ("traps-double-decfloat", "set decfloat traps to inexact^\nselect count(*) from dbl where v < cast(1.0000000000000000000001 as decfloat(34))", "3"),
+    ("integer-decfloat-underflow", "select count(*) from ix where v > cast(-1e-400 as decfloat(34))", "2"),
+    ("altered-column-lt", "select count(*) from iw where v < 0.001", "2"),
+    ("altered-column-gt", "select count(*) from iw where v > 0.999", "1"),
+    ("or-compound-double-key", "select count(*) from bo where a < 1.00000000000000000001 and (b = 1 or b = 3)", "2"),
+    # review r13: strict bounds through an OR (the copied index scratch has no column scale -
+    # its equality bug is a separate finding, or-scratch-scale.md); a LEFT JOIN decides
+    # NULL-extension on the rechecked rows; underflow under traps; a binary literal
+    ("or-strict-text", "select count(*) from cl where a < '0.4' and (b = 1 or b = 2)", "1"),
+    ("or-strict-double", "select count(*) from cl where a < cast(0.4 as double precision) and (b = 1 or b = 2)", "1"),
+    ("left-join-two-sided", "select count(c1.v) from lj left join c1 on c1.v > lj.x and c1.v < lj.y", "1"),
+    ("left-join-upper", "select count(c1.v) from lj left join c1 on c1.v < lj.y", "4"),
+    ("traps-underflow", "set decfloat traps to underflow^\nselect count(*) from c1 where v < cast(1e-6000 as decfloat(34))", "1"),
+    ("binary-literal", "select count(*) from c1 where v < x'302E3031'", "1"),
+    ("pk-double", "select count(*) from pk where id > cast(1.5 as double precision)", "1"),
+    ("pk-double-lt", "select count(*) from pk where id < cast(1.5 as double precision)", "1"),
+    ("sort-over-bitmap", "select first 1 v from c1 where v < 0.01 order by v desc", "0.0"),
+    # review r5: a text value the key conversion takes but the comparison doesn't (hex),
+    # on empty tables, as master answers; more paths master got wrong
+    ("hex-text-gt", "select count(*) from emp where v > '0x10'", "0"),
+    ("hex-text-lt", "select count(*) from empb where v < '0xFF'", "0"),
+    ("min-max", "select max(v) from t4 where v < 0.51", "0.5"),
+    ("exists-correlated", "select count(*) from t4 where exists (select * from t4 x where x.v < t4.v + 0.01 and x.id <> t4.id)", "2"),
+    ("self-join", "select count(*) from t4 a join t4 b on b.v > a.v - 0.01 and b.v < a.v + 0.01", "3"),
+    ("in-list-first-segment", "select count(*) from ic where a in (1, 2, 3) and v < 0.01", "3"),
+    ("in-list-later-item", "select count(*) from icl where b in (1, 2, 3) and a < 0.01", "1"),
+    ("decfloat-round-ceiling", "set decfloat round ceiling^\nselect count(*) from c1 where v > cast(0.96 as decfloat(16))", "1"),
+    ("n92-decfloat", "select count(*) from n92 where v > cast(0.9999999999999999999999 as decfloat(34))", "1"),
+    # review r6: two strict bounds rounded onto one key, one side included and one not;
+    # a pure navigational plan; an INT128 range after an IN list on a descending index
+    ("two-bounds-one-key-in", "select count(*) from c1 where v > 0.96 and v < 1.04", "1"),
+    ("two-bounds-one-key-out", "select count(*) from c1 where v > 0.96 and v < 0.98", "0"),
+    ("two-bounds-desc", "select count(*) from c2 where v > 0.996 and v < 1.004", "1"),
+    ("navigational", "select v from c1 where v < 0.01 plan (c1 order c1_v) order by v", "0.0"),
+    ("in-list-int128-desc", "select count(*) from icl128 where b in (1, 2) and a > 0.96", "1"),
+    # review r9: text that stays text (PSQL variables) on INT128 keys - a text literal there
+    # becomes a number at prepare - other text forms, a FLOAT value, DECFLOAT traps on text,
+    # DECFLOAT specials, and a two-sided correlated EXISTS
+    ("psql-text-int128", "execute block returns (n integer) as declare a varchar(20) = '0.01'; begin select count(*) from h1 where v < :a into n; suspend; end", "1"),
+    ("psql-text-int128-desc", "execute block returns (n integer) as declare a varchar(20) = '0.999'; begin select count(*) from h2 where v > :a into n; suspend; end", "1"),
+    ("psql-text-int128-0", "execute block returns (n integer) as declare a varchar(20) = '0.4'; begin select count(*) from h0 where v < :a into n; suspend; end", "1"),
+    ("text-exponent", "select count(*) from c1 where v > '9.6e-1'", "1"),
+    ("text-signed", "select count(*) from c1 where v > '+0.96'", "1"),
+    ("text-utf8", "select count(*) from c1 where v < _utf8 '0.01'", "1"),
+    ("text-octets", "select count(*) from c1 where v < cast('0.01' as varchar(10) character set octets)", "1"),
+    ("float-value", "select count(*) from c1 where v > cast(0.96 as float)", "1"),
+    ("int128-double", "select count(*) from h1 where v > cast(0.96 as double precision)", "1"),
+    ("traps-all-text", "set decfloat traps to division_by_zero, inexact, invalid_operation, overflow, underflow^\nselect count(*) from c1 where v > '0.96'", "1"),
+    ("decfloat-infinity", "select count(*) from c1 where v < cast('Infinity' as decfloat(16))", "2"),
+    ("decfloat-minus-infinity", "select count(*) from c1 where v > cast('-Infinity' as decfloat(16))", "2"),
+    ("exists-two-sided", "select count(*) from co where exists (select * from ct where ct.v < co.x and ct.v > co.x - 0.01)", "3"),
     # controls: values that convert exactly, and INTEGER keys (doubles)
     ("exact-lt", "select count(*) from c1 where v < 1", "1"),
     ("exact-gt", "select count(*) from c1 where v > 0.0", "1"),

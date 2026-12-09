@@ -1,0 +1,17 @@
+# firebird-qa pull request draft - not posted
+
+**Title:** Add test for #ISSUE: index lookup with < or > misses rows when the value has more decimal places than the column
+**From:** a fresh branch with `tests/bugs/gh_ISSUE_test.py` (now `gh_NNNN_test.py` on `andrevanzuydam/firebird-qa:fix/index-key-scale-rounding-test`, cut from `3bc3ec95`) **into** `FirebirdSQL/firebird-qa:master`
+
+---
+
+Adds `tests/bugs/gh_ISSUE_test.py` for FirebirdSQL/firebird#ISSUE. An indexed `<` or `>` skipped the key the search value was rounded to, so a row equal to that key never came back; the test runs each case with the optimizer's own plan and checks both the plan and the count.
+
+- **Checks:** NUMERIC(18,1) with `<` and `>`, text and DECFLOAT values, a descending index, NUMERIC(38,1), BIGINT with a DOUBLE value, a compound key and an IN list in front of it, INTEGER and NUMERIC(9,2) (keyed as doubles) with values a double can't hold, DOUBLE PRECISION with a DECFLOAT value, padded text, the value on the left.
+- **Controls:** values rounded away from the range, `<=`, an exact value at a finer scale, a CHAR column joined to a BIGINT primary key, and one index read count - a value that converts exactly still reads only the keys inside the range.
+- **Fixed by:** PR_LINK, not merged yet, so this should wait for it.
+- **Measured:** fails on master (6.0.0.2561, `52d10d4ff8`: every checked count one row short) and passes with the fix (`TIP`), run as pytest on both. Marked `>=6.0` for the plan text; 5.0.4 has the bug too.
+
+Prepared with help from Claude (AI); I reviewed it and ran the tests.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

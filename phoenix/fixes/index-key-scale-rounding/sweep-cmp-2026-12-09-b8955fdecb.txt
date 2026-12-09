@@ -1,6 +1,6 @@
-# sweep (gen.py, run.sh), master 52d10d4ff8 vs fix 1807bb8b83. The 42 statements the fix still gets
+# sweep (gen.py, run.sh), master 52d10d4ff8 vs fix b8955fdecb. The 42 statements the fix still gets
 # wrong are wrong the same way on master: 8 int64-key-edge (int64-key-edge.md), 34 FLOAT (gen.py docstring).
-statements 12509, found 12509 in /private/tmp/claude-501/s/708443145185/scratchpad/sweep4-m.out
+statements 12781, found 12781 in /private/tmp/claude-501/s/708443145185/scratchpad/sweepL-m.out
   INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.01 plan (n181a index (n181a_v));
       index:   'COUNT                           4\nSUM                             6'
       natural: 'COUNT                           5\nSUM                             10'
@@ -931,8 +931,110 @@ statements 12509, found 12509 in /private/tmp/claude-501/s/708443145185/scratchp
   INDEX != NATURAL  select count(*), sum(id) from clast128 where b in (1, 2) and a > -0.01 plan (clast128 index (clast128_ba));
       index:   'COUNT                           12\nSUM                             198'
       natural: 'COUNT                           14\nSUM                             217'
-/private/tmp/claude-501/s/708443145185/scratchpad/sweep4-m.out: index plan disagrees with natural plan in 310 statements
-statements found 12509 in /private/tmp/claude-501/s/708443145185/scratchpad/sweep4-f3.out
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.01 or v > 0.96 plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < -0.06 or v > 0.06 plan (n181a index (n181a_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < '0.01' or v > '0.96' plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.01 or v > 0.96 plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < -0.06 or v > 0.06 plan (n181d index (n181d_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < '0.01' or v > '0.96' plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < '0.01' or v > '0.96' plan (biga index (biga_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (biga index (biga_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < '0.01' or v > '0.96' plan (bigd index (bigd_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (bigd index (bigd_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < '0.01' or v > '0.96' plan (n180a index (n180a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n180a index (n180a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < '0.01' or v > '0.96' plan (n180d index (n180d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n180d index (n180d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.01 or v > 0.96 plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < -0.06 or v > 0.06 plan (n381a index (n381a_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < '0.01' or v > '0.96' plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.01 or v > 0.96 plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < -0.06 or v > 0.06 plan (n381d index (n381d_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < '0.01' or v > '0.96' plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n380a index (n380a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n380d index (n380d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a < 0.01 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           9\nSUM                             45'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > 0.06 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           10\nSUM                             172'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > 0.96 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           4\nSUM                             79'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > -0.01 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           13\nSUM                             207'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a < 0.01 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           9\nSUM                             45'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > 0.06 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           10\nSUM                             172'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > 0.96 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           4\nSUM                             79'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > -0.01 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           13\nSUM                             207'
+      natural: 'COUNT                           14\nSUM                             217'
+/private/tmp/claude-501/s/708443145185/scratchpad/sweepL-m.out: index plan disagrees with natural plan in 344 statements
+statements found 12781 in /private/tmp/claude-501/s/708443145185/scratchpad/sweepN-f.out
   INDEX != NATURAL  select count(*), sum(id) from biga where v < 1.0000000000000000000001 plan (biga index (biga_v));
       index:   'COUNT                           8\nSUM                             28'
       natural: 'COUNT                           10\nSUM                             45'
@@ -1059,7 +1161,7 @@ statements found 12509 in /private/tmp/claude-501/s/708443145185/scratchpad/swee
   INDEX != NATURAL  select count(*), sum(id) from fltd where v between 0.05 and 0.15 plan (fltd index (fltd_v));
       index:   'COUNT                           2\nSUM                             11'
       natural: 'COUNT                           3\nSUM                             18'
-/private/tmp/claude-501/s/708443145185/scratchpad/sweep4-f3.out: index plan disagrees with natural plan in 42 statements
+/private/tmp/claude-501/s/708443145185/scratchpad/sweepN-f.out: index plan disagrees with natural plan in 42 statements
   CHANGED (not an index plan)  select count(*), sum(id) from n181a where v < 0.01;
     a: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           4\nSUM                             6'
     b: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           5\nSUM                             10'
@@ -1078,4 +1180,4 @@ statements found 12509 in /private/tmp/claude-501/s/708443145185/scratchpad/swee
   CHANGED (not an index plan)  select count(*), sum(id) from n381a where v < '0.01';
     a: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           4\nSUM                             6'
     b: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           5\nSUM                             10'
-between the builds: 268 index-plan statements differ, 6 other statements differ
+between the builds: 302 index-plan statements differ, 6 other statements differ

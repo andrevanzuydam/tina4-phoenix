@@ -1,0 +1,13 @@
+select count(*) from cl where a = '0.5' and (b = 1 or b = 2);
+COUNT                           1
+select count(*) from cl where a = '0.5' and (b = 1 or b = 2) plan (cl natural);
+COUNT                           2
+select count(*) from cl where a = cast(0.5 as double precision) and (b = 1 or b = 2);
+COUNT                           1
+select count(*) from cl where a = cast(0.5 as double precision) and (b = 1 or b = 2) plan (cl natural);
+COUNT                           2
+-- control: without the OR the segment keeps its scale
+select count(*) from cl where a = '0.5' and b = 1;
+COUNT                           1
+select count(*) from cl where a = '0.5' and b in (1, 2);
+COUNT                           2

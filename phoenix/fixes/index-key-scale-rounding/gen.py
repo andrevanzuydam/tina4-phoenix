@@ -7,7 +7,9 @@ Columns: exact types the index keys as INT64 (idx_numeric2) or INT128 (idx_bcd) 
 scales, ascending and descending, a compound index with the numeric first and last, and the
 types keyed as doubles (INTEGER, NUMERIC(9,2), SMALLINT, DOUBLE PRECISION, FLOAT). Search values: finer,
 equal and coarser scales, exact and inexact at the column's scale, both signs, halves that
-round either way, as typed literals, strings, DOUBLE and DECFLOAT. STARTING WITH can't use
+round either way, as typed literals, strings, DOUBLE and DECFLOAT. A string literal stays text on
+INT64 and SMALLINT/INTEGER columns; on INT128 and DOUBLE columns the parser turns it into a number at
+prepare (test.py has PSQL text variables for INT128). STARTING WITH can't use
 these indexes (the index statement is refused at prepare), so it's there as a control. Values stay small, so no
 comparison overflows (issue 567) on either build. One value doesn't fit an INT64 at its own scale:
 1.0000000000000000000001 on BIGINT and NUMERIC(18,0) gives 8 index/natural mismatches on master and on
@@ -93,6 +95,17 @@ for tab, idx in (("clast", "clast_ba"), ("clast128", "clast128_ba")):
         # an IN list on the first segment goes through the list iterator
         for op in ("<", ">"):
             pair(tab, idx, f"b in (1, 2) and a {op} {s}")
+# review r12: OR copies the index scratch (its segment scale with it): ORs of ranges on one
+# column, and ORs of equalities in front of a range segment
+for name, t in TYPES:
+    for d in ("a", "d"):
+        tab = f"{name}{d}"
+        for lo, hi in (("0.01", "0.96"), ("-0.06", "0.06"), ("'0.01'", "'0.96'"), ("cast(0.01 as double precision)", "cast(0.96 as double precision)")):
+            pair(tab, f"{tab}_v", f"v < {lo} or v > {hi}")
+for tab, idx in (("clast", "clast_ba"), ("clast128", "clast128_ba")):
+    for s in ("0.01", "0.06", "0.96", "-0.01"):
+        for op in ("<", ">"):
+            pair(tab, idx, f"a {op} {s} and (b = 1 or b = 2)")
 # the optimizer's own plan, with the plan printed: must match master's
 out.append("set plan on;")
 for name, t in TYPES:

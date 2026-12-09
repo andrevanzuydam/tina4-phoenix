@@ -1,6 +1,6 @@
 # Why an index lookup on BIGINT misses a value written with a decimal place
 
-A separate finding from the index-key rounding fix, kept out of its PR. Found by the earlier agent on 2026-12-09, measured here on master `52d10d4ff8` (`phoenix-engines/ikr-m`) and on the fix (first `e3de0beb31`, then `b85c78d745`, `5c2aad5436` and `1807bb8b83` after reviews r1-r3, `phoenix-engines/ikr-fix`). Both builds give byte-identical output ([master](int64-key-edge-master-52d10d4ff8.out), [fix](int64-key-edge-fix-1807bb8b83.out)), so the rounding fix doesn't touch it and it doesn't share that cause. Script: [int64-key-edge.sql](int64-key-edge.sql), embedded isql.
+A separate finding from the index-key rounding fix, kept out of its PR. Found by the earlier agent on 2026-12-09, measured here on master `52d10d4ff8` (`phoenix-engines/ikr-m`) and on the fix (first `e3de0beb31`, then `b85c78d745`, `5c2aad5436`, `1807bb8b83`, `1039c7281e`, `9218f9329a`, `2b51b15acf`, `b19f853143`, `8b904bc52f`, `fa3ba83920` and later tips up to `b8955fdecb` after reviews r1-r15, `phoenix-engines/ikr-fix`). Both builds give byte-identical output ([master](int64-key-edge-master-52d10d4ff8.out), [fix](int64-key-edge-fix-b8955fdecb.out)), so the rounding fix doesn't touch it and it doesn't share that cause. Script: [int64-key-edge.sql](int64-key-edge.sql), embedded isql.
 
 ## What happens
 
@@ -21,7 +21,7 @@ select count(*) from sx where v = 1.0000000000000000000000 plan (sx index (sx_v)
 select count(*) from sx where v <= 1.0000000000000000000001 plan (sx index (sx_v));  -- 1, natural plan 2
 ```
 
-The fix's sweep finds the same shape: 8 statements on BIGINT and NUMERIC(18,0) with `1.0000000000000000000001`, wrong on master and on the fix alike ([sweep](sweep-cmp-2026-12-09-1807bb8b83.txt)).
+The fix's sweep finds the same shape: 8 statements on BIGINT and NUMERIC(18,0) with `1.0000000000000000000001`, wrong on master and on the fix alike ([sweep](sweep-cmp-2026-12-09-b8955fdecb.txt)).
 
 ## Cause (read in source, the measurements above agree)
 
