@@ -4541,12 +4541,23 @@ static void compress(thread_db* tdbb,
 		temp.temp_double = MOV_get_double(tdbb, desc);
 		temp_is_negative = (temp.temp_double < 0);
 
-		// A double key can be a rounded value too; an exact value no finer than the
-		// column, or a double, can't be rounded onto a column value's key
-		if (roundSign && forceInclude && !*forceInclude &&
-			!((desc->isExact() && desc->dsc_scale >= matchScale) || desc->isApprox()))
+		// A double key can be a rounded value too. A double can't be rounded, and an
+		// exact value no finer than an exact column can't land on a column value's key.
+		if (roundSign && forceInclude && !*forceInclude && !desc->isApprox())
 		{
-			*forceInclude = doubleKeyRounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
+			if (matchScale == IRB_SCALE_APPROX)
+			{
+				// DOUBLE or FLOAT column: the key is the column value. Only a DECFLOAT
+				// value is compared with it as something else than a double.
+				if (desc->isDecFloat())
+				{
+					dsc keyDesc;
+					keyDesc.makeDouble(&temp.temp_double);
+					*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
+				}
+			}
+			else if (!(desc->isExact() && desc->dsc_scale >= matchScale))
+				*forceInclude = doubleKeyRounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
 		}
 
 #ifdef DEBUG_INDEXKEY

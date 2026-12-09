@@ -1912,13 +1912,6 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			excludeBound = false;
 		}
 
-		if ((matchDesc.dsc_dtype == dtype_real || matchDesc.dsc_dtype == dtype_double) &&
-			valueDesc.isDecFloat())
-		{
-			// A DECFLOAT value is compared as DECFLOAT but keyed as a double, which can be
-			// rounded onto a column value; compress() checks exact columns' keys itself
-			excludeBound = false;
-		}
 	}
 
 	// match the field to an index, if possible, and save the value to be matched
@@ -2118,16 +2111,21 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			return false;
 		}
 
-		// Scale for big exact numerics
+		// Scale of numeric columns: compress() keys at it and checks rounded keys against it
 		if (!missingNode)
 		{
 			switch (matchDesc.dsc_dtype)
 			{
 			case dtype_int64:
 			case dtype_int128:
-			case dtype_short:		// keyed as doubles, the scale tells compress() the column's values
+			case dtype_short:
 			case dtype_long:
 				segment->scale = matchDesc.dsc_scale;
+				break;
+
+			case dtype_real:
+			case dtype_double:
+				segment->scale = IRB_SCALE_APPROX;
 				break;
 			}
 		}
