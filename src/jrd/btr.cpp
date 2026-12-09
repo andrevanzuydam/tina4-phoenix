@@ -4309,7 +4309,7 @@ static void compress(thread_db* tdbb,
 	size_t multiKeyLength;
 	UCHAR* ptr;
 	UCHAR* p = key->key_data;
-	SSHORT scale = matchScale ? matchScale : desc->dsc_scale;
+	SSHORT scale = (matchScale && matchScale != irb_scale_approx) ? matchScale : desc->dsc_scale;
 
 	if (itype == idx_string || itype == idx_byte_array || itype == idx_metadata ||
 		itype == idx_decimal || itype == idx_bcd || itype >= idx_first_intl_string)
@@ -8006,10 +8006,9 @@ static bool doubleKeyRounded(thread_db* tdbb, const dsc* desc, double key, SSHOR
  * Functional description
  *	The same as keyRounded() for a double key of an exact column (SMALLINT,
  *	INTEGER, NUMERIC up to 9 digits) at the given scale: on an INTEGER column
- *	"v < 1.0000000000000000001" looks up 1.0. The key itself can't tell, so
- *	compare the value with the column value whose key it is, if there's one.
- *	Such values have at most 10 digits, so each converts to its own double, and
- *	the only one that can have this key is the key rounded to the column's scale.
+ *	"v < 1.0000000000000000001" looks up 1.0. The key can't tell, but the only
+ *	column value that can have it is the key rounded to the column's scale:
+ *	such values have at most 10 digits, so each has its own double.
  *
  **************************************/
 	// Beyond 10 digits at the column's scale no column value has this key
@@ -8020,31 +8019,12 @@ static bool doubleKeyRounded(thread_db* tdbb, const dsc* desc, double key, SSHOR
 	if (!(fabs(units) < 1e10))
 		return false;
 
-	SINT64 column;
 	dsc keyDesc;
 	keyDesc.makeDouble(&key);
-
-	try
-	{
-		column = MOV_get_int64(tdbb, &keyDesc, scale);
-	}
-	catch (const Exception& ex)
-	{
-		// Out of the column's range: no column value has this key
-		ex.stuffException(tdbb->tdbb_status_vector);
-		const ISC_STATUS* st = tdbb->tdbb_status_vector->getErrors();
-		if (!fb_utils::containsErrorCode(st, isc_arith_except))
-			throw;
-
-		tdbb->tdbb_status_vector->init();
-		return false;
-	}
+	SINT64 columnValue = MOV_get_int64(tdbb, &keyDesc, scale);
 
 	dsc columnDesc;
-	columnDesc.makeInt64(static_cast<SCHAR>(scale), &column);
-
-	if (MOV_get_double(tdbb, &columnDesc) != key)
-		return false;
+	columnDesc.makeInt64(static_cast<SCHAR>(scale), &columnValue);
 
 	return keyRounded(tdbb, desc, &columnDesc, roundSign);
 }
