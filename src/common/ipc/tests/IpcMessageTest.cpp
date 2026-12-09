@@ -34,6 +34,8 @@
 #include <vector>
 #include <cstdio>
 #include <cstdlib>
+#include <cerrno>
+#include <cstring>
 
 #ifndef WIN_NT
 #include <signal.h>
@@ -374,7 +376,8 @@ BOOST_AUTO_TEST_CASE(SendToDeadReceiverFileTest)
 		_exit(0);
 	}
 
-	BOOST_REQUIRE(child > 0);
+	const int forkErrno = errno;
+	BOOST_REQUIRE_MESSAGE(child > 0, "fork() returned " << child << ", errno " << forkErrno << " (" << strerror(forkErrno) << ")");
 
 	int status = 0;
 	pid_t waited = 0;
