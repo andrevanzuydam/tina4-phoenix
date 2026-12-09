@@ -622,7 +622,7 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 		}
 
 	case dtype_long:
-		// Compare longs as int64 too
+		// Since longs may overflow when scaled, use int64 instead
 	case dtype_int64:
 		{
 			if (arg2->isText())
