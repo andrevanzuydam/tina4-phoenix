@@ -1912,12 +1912,41 @@ bool Retrieval::matchBoolean(IndexScratch* indexScratch,
 			excludeBound = false;
 		}
 
-		if (matchDesc.isExact() &&
-			(!valueDesc.isExact() || valueDesc.dsc_scale < matchDesc.dsc_scale))
+		// The value's key can be rounded: on a NUMERIC(18,1) column "v < 0.01" looks up
+		// the key 0.0. Then the bound must include that key - the boolean is still checked
+		// on every row found, so that costs reads, never rows
+		if (excludeBound)
 		{
-			// The index keys the value at the column's scale, or as a double, and that can round it:
-			// on a NUMERIC(18,1) column "v < 0.01" looks up the key 0.0, so it must not be excluded
-			excludeBound = false;
+			switch (matchDesc.dsc_dtype)
+			{
+				case dtype_int64:
+				case dtype_int128:
+					// Scaled keys: at the column's scale, at the value's own if the column's is 0
+					if (!valueDesc.isExact() ||
+						(matchDesc.dsc_scale && valueDesc.dsc_scale < matchDesc.dsc_scale))
+					{
+						excludeBound = false;
+					}
+					break;
+
+				case dtype_short:
+				case dtype_long:
+					// Double keys: SMALLINT, INTEGER and double values convert exactly
+					if (!(valueDesc.isExact() || valueDesc.isApprox()) ||
+						((valueDesc.dsc_dtype == dtype_int64 || valueDesc.dsc_dtype == dtype_int128) &&
+							valueDesc.dsc_scale < matchDesc.dsc_scale))
+					{
+						excludeBound = false;
+					}
+					break;
+
+				case dtype_real:
+				case dtype_double:
+					// A DECFLOAT value is rounded to a double
+					if (valueDesc.isDecFloat())
+						excludeBound = false;
+					break;
+			}
 		}
 	}
 
