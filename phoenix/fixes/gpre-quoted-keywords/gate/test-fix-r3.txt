@@ -1,0 +1,78 @@
+gpre:   gpre version UA-T6.0.0.2561 Firebird 6.0 Initial
+server: embedded   work dir: /var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T//gpre791.DrsqPA
+
+== Fails today, passes after the fix (dialect 3) ==
+-- a C string that spells a gpre keyword
+PASS  cstring-DATABASE               DATABASE
+PASS  cstring-READY                  READY
+PASS  cstring-FINISH                 FINISH
+PASS  cstring-COMMIT                 COMMIT
+PASS  cstring-ROLLBACK               ROLLBACK
+PASS  cstring-START_TRANSACTION      START_TRANSACTION
+PASS  cstring-STORE                  STORE
+PASS  cstring-MODIFY                 MODIFY
+PASS  cstring-BASED_ON               BASED_ON
+PASS  cstring-EVENT_INIT             EVENT_INIT
+-- a C char literal at file scope
+PASS  cchar-brace                    { 1
+-- a quoted column or alias that spells a keyword
+PASS  quoted-column-COUNT            11
+PASS  quoted-column-SELECT           14
+PASS  quoted-alias-ORDER             3
+-- a string literal that spells a keyword: rejected today
+PASS  string-literal-COUNT           2
+PASS  string-literal-DATE            3
+PASS  gdml-literal-DATE              3
+PASS  string-literal-TIME            4
+PASS  gdml-literal-TIME              4
+PASS  string-literal-TIMESTAMP       5
+PASS  gdml-literal-TIMESTAMP         5
+PASS  insert-literal-VALUE           VALUE
+PASS  insert-literal-COUNT           COUNT
+PASS  insert-literal-MAX             MAX
+PASS  insert-literal-SELECT          SELECT
+-- a string literal that spells a keyword: accepted today, but the wrong value stored or compared
+PASS  insert-literal-NULL            NULL
+PASS  insert-literal-USER            USER
+PASS  string-literal-USER            1
+PASS  update-literal-USER            USER
+PASS  ddl-default-USER               preprocessed
+-- a string literal that is punctuation
+PASS  insert-literal-paren           (
+-- no -sql_dialect switch: gpre takes dialect 3 from the database, as in the report
+PASS  db-cstring-DATABASE            DATABASE
+PASS  db-quoted-column-COUNT         11
+-- dialect 2, which looks quoted words up as dialect 3 does
+PASS  d2-string-literal-COUNT        2
+PASS  d2-cstring-READY               READY
+
+== Must not change ==
+-- dialect 3 cases that already work
+PASS  quoted-column-DATE             12
+PASS  quoted-column-ORDER            13
+PASS  string-literal-NULL            2
+PASS  string-literal-DATABASE        3
+PASS  quoted-cursor-COUNT            1 2
+PASS  quoted-table-ORDER             7
+PASS  gdml-quoted-table-ORDER        7
+PASS  gdml-quoted-context            1
+PASS  quoted-column-then-table-ORDER 13 7
+PASS  connect-quoted-handle          1
+PASS  gdml-context-field             1
+PASS  d3-lowercase-cstring           database
+PASS  d3-unquoted-count-star         3
+PASS  d3-plain-column                1
+PASS  d3-commit-statement            1
+-- dialect 1, where gpre never looks quoted words up
+PASS  d1-cstring-DATABASE            DATABASE
+PASS  d1-cstring-context-X           X
+PASS  d1-dblquote-string             2
+PASS  d1-string-literal-DATE         3
+PASS  d1-insert-literal-NULL         NULL
+
+== Not fixed here: a quoted word that names an open FOR context (dialect 3) ==
+KNOWN gdml-literal-context-X         expected [6] got [gpre: expected dot after context variable, encountered "printf"]
+KNOWN cchar-context-X                expected [X] got [gpre: expected dot after context variable, encountered ")"]
+KNOWN cstring-context-X              expected [X] got [gpre: expected dot after context variable, encountered ")"]
+
+55 passed, 0 failed, 3 known

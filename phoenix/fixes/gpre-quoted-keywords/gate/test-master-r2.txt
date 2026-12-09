@@ -1,0 +1,78 @@
+gpre:   gpre version UA-T6.0.0.2561 Firebird 6.0 Initial
+server: embedded   work dir: /var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T//gpre791.wA8Hhn
+
+== Fails today, passes after the fix (dialect 3) ==
+-- a C string that spells a gpre keyword
+FAIL  cstring-DATABASE               expected [DATABASE] got [gpre: symbol ; is already in use]
+FAIL  cstring-READY                  expected [READY] got [cc: cstring-READY.epp:22:6: error: expected expression]
+FAIL  cstring-FINISH                 expected [FINISH] got [cc: cstring-FINISH.epp:22:6: error: expected expression]
+FAIL  cstring-COMMIT                 expected [COMMIT] got [cc: cstring-COMMIT.epp:22:6: error: expected expression]
+FAIL  cstring-ROLLBACK               expected [ROLLBACK] got [cc: cstring-ROLLBACK.epp:22:6: error: expected expression]
+FAIL  cstring-START_TRANSACTION      expected [START_TRANSACTION] got [cc: cstring-START_TRANSACTION.epp:22:6: error: expected expression]
+FAIL  cstring-STORE                  expected [STORE] got [gpre: expected IN, encountered "printf"]
+FAIL  cstring-MODIFY                 expected [MODIFY] got [gpre: ; is not a valid context variable]
+FAIL  cstring-BASED_ON               expected [BASED_ON] got [gpre: expected <identifier>, encountered ";"]
+FAIL  cstring-EVENT_INIT             expected [EVENT_INIT] got [gpre: expected <identifier>, encountered ";"]
+-- a C char literal at file scope
+FAIL  cchar-brace                    expected [{ 1] got [cc: cchar-brace.epp:5:29: error: expected expression]
+-- a quoted column or alias that spells a keyword
+FAIL  quoted-column-COUNT            expected [11] got [gpre: expected left parenthesis in statistical function, encountered "INTO"]
+FAIL  quoted-column-SELECT           expected [14] got [gpre: expected FROM, encountered ":"]
+FAIL  quoted-alias-ORDER             expected [3] got [gpre: column "ORDER.ID" cannot be resolved]
+-- a string literal that spells a keyword: rejected today
+FAIL  string-literal-COUNT           expected [2] got [gpre: Invalid aggregate reference]
+FAIL  string-literal-DATE            expected [3] got [gpre: conversion error: illegal string literal]
+FAIL  gdml-literal-DATE              expected [3] got [gpre: conversion error: illegal string literal]
+FAIL  string-literal-TIME            expected [4] got [gpre: conversion error: illegal string literal]
+FAIL  gdml-literal-TIME              expected [4] got [gpre: conversion error: illegal string literal]
+FAIL  string-literal-TIMESTAMP       expected [5] got [gpre: conversion error: illegal string literal]
+FAIL  gdml-literal-TIMESTAMP         expected [5] got [gpre: conversion error: illegal string literal]
+FAIL  insert-literal-VALUE           expected [VALUE] got [gpre: VALUE cannot be used in this context]
+FAIL  insert-literal-COUNT           expected [COUNT] got [gpre: Invalid aggregate reference]
+FAIL  insert-literal-MAX             expected [MAX] got [gpre: Invalid aggregate reference]
+FAIL  insert-literal-SELECT          expected [SELECT] got [gpre: expected <column name>, encountered ")"]
+-- a string literal that spells a keyword: accepted today, but the wrong value stored or compared
+FAIL  insert-literal-NULL            expected [NULL] got [null]
+FAIL  insert-literal-USER            expected [USER] got [SYSDBA]
+FAIL  string-literal-USER            expected [1] got [-1]
+FAIL  update-literal-USER            expected [USER] got [SYSDBA]
+FAIL  ddl-default-USER               expected [preprocessed] got [blr_literal, blr_text, 4,0, 'U','S','E','R' missing from the generated C]
+-- a string literal that is punctuation
+FAIL  insert-literal-paren           expected [(] got [gpre: expected <column name>, encountered ")"]
+-- a single-quoted word that names the open FOR context
+FAIL  gdml-literal-context-X         expected [6] got [gpre: expected dot after context variable, encountered "printf"]
+FAIL  cchar-context-X                expected [X] got [gpre: expected dot after context variable, encountered ")"]
+-- no -sql_dialect switch: gpre takes dialect 3 from the database, as in the report
+FAIL  db-cstring-DATABASE            expected [DATABASE] got [gpre: symbol ; is already in use]
+FAIL  db-quoted-column-COUNT         expected [11] got [gpre: expected left parenthesis in statistical function, encountered "INTO"]
+-- dialect 2, which looks quoted words up as dialect 3 does
+FAIL  d2-string-literal-COUNT        expected [2] got [gpre: Invalid aggregate reference]
+FAIL  d2-cstring-READY               expected [READY] got [cc: d2-cstring-READY.epp:22:6: error: expected expression]
+
+== Must not change ==
+-- dialect 3 cases that already work
+PASS  quoted-column-DATE             12
+PASS  quoted-column-ORDER            13
+PASS  string-literal-NULL            2
+PASS  string-literal-DATABASE        3
+PASS  quoted-cursor-COUNT            1 2
+PASS  quoted-table-ORDER             7
+PASS  gdml-quoted-table-ORDER        7
+PASS  gdml-quoted-context            1
+PASS  gdml-context-field             1
+PASS  d3-lowercase-cstring           database
+PASS  d3-unquoted-count-star         3
+PASS  d3-plain-column                1
+PASS  d3-commit-statement            1
+-- dialect 1, where gpre never looks quoted words up
+PASS  d1-cstring-DATABASE            DATABASE
+PASS  d1-cstring-context-X           X
+PASS  d1-dblquote-string             2
+PASS  d1-string-literal-DATE         3
+PASS  d1-insert-literal-NULL         NULL
+
+== Not fixed here: a C string that names an open FOR context (dialect 3) ==
+KNOWN cstring-context-X              expected [X] got [gpre: expected dot after context variable, encountered ")"]
+
+18 passed, 37 failed, 1 known
+failed: cstring-DATABASE cstring-READY cstring-FINISH cstring-COMMIT cstring-ROLLBACK cstring-START_TRANSACTION cstring-STORE cstring-MODIFY cstring-BASED_ON cstring-EVENT_INIT cchar-brace quoted-column-COUNT quoted-column-SELECT quoted-alias-ORDER string-literal-COUNT string-literal-DATE gdml-literal-DATE string-literal-TIME gdml-literal-TIME string-literal-TIMESTAMP gdml-literal-TIMESTAMP insert-literal-VALUE insert-literal-COUNT insert-literal-MAX insert-literal-SELECT insert-literal-NULL insert-literal-USER string-literal-USER update-literal-USER ddl-default-USER insert-literal-paren gdml-literal-context-X cchar-context-X db-cstring-DATABASE db-quoted-column-COUNT d2-string-literal-COUNT d2-cstring-READY

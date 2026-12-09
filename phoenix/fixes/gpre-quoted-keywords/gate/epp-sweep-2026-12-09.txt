@@ -1,0 +1,68 @@
+# epp-sweep.sh: master 52d10d4ff8 (g791-m) vs fix 9a54b7e8e1 (gpre/gpre_boot byte-identical to 006d9341c6), 2026-12-09
+# sources: phoenix-slots/dec/src (the .epp files are identical in both trees); metadata: copies of dec/gen/metadata.fdb, security.fdb
+/private/tmp/claude-501/s/708443145185/scratchpad/sweep-master: 81 generated, 33 with errors
+/private/tmp/claude-501/s/708443145185/scratchpad/sweep-r3: 83 generated, 31 with errors, 2 stopped after a minute (inconclusive: gpre/d3/gpre/std/gpre_meta.err gpre_boot/d3/gpre/std/gpre_meta.err)
+gpre build: output and messages identical to master 28/28; clean on master 23, on the fix 23
+gpre d3: output and messages identical to master 25/28; clean on master 14, on the fix 15
+gpre_boot build: output and messages identical to master 28/28; clean on master 26, on the fix 26
+gpre_boot d3: output and messages identical to master 24/28; clean on master 16, on the fix 17
+# differences (d3 only):
+Files sweep-master/gpre/d3/gpre/std/gpre_meta.err and sweep-r3/gpre/d3/gpre/std/gpre_meta.err differ
+Only in sweep-r3/gpre/d3/isql: isql.cpp
+Files sweep-master/gpre/d3/isql/isql.err and sweep-r3/gpre/d3/isql/isql.err differ
+Files sweep-master/gpre/d3/isql/show.err and sweep-r3/gpre/d3/isql/show.err differ
+Files sweep-master/gpre_boot/d3/dsql/DdlNodes.err and sweep-r3/gpre_boot/d3/dsql/DdlNodes.err differ
+Files sweep-master/gpre_boot/d3/gpre/std/gpre_meta.err and sweep-r3/gpre_boot/d3/gpre/std/gpre_meta.err differ
+Only in sweep-r3/gpre_boot/d3/isql: isql.cpp
+Files sweep-master/gpre_boot/d3/isql/isql.err and sweep-r3/gpre_boot/d3/isql/isql.err differ
+Files sweep-master/gpre_boot/d3/isql/show.err and sweep-r3/gpre_boot/d3/isql/show.err differ
+# build-mode sha256 of every generated .cpp (fix):
+78c6e2d62b48fab34185b5d217fb6e43339d4fc2c4540ceac444108867c12dde  gpre/build/alice/alice_meta.cpp
+cf536bc4c72a61f10eb1d68954dacd824a24a4fd57fad273648cdde8effef380  gpre/build/auth/SecurityDatabase/LegacyManagement.cpp
+0d01fe09769105f6e76047233a48609aa69695c054fdd87c8e157abbe6d533b9  gpre/build/burp/OdsDetection.cpp
+5ae3835f80642fa52159e8f979ec33e240f7a7d5d286b142bfed24fc477d4cc6  gpre/build/burp/backup.cpp
+fc55720f1d0f011cadc2390a7eac603147ffa21b74cdb1b6d9c4ea673f852237  gpre/build/burp/restore.cpp
+c27a10f38535edade05942b130aaf8b6338adae59706c417bcb1ba1784894e59  gpre/build/dsql/metd.cpp
+7cdeb82d12497073d17990c0489ff620be0f0459ff6ac7733273681819ae1520  gpre/build/gpre/std/gpre_meta.cpp
+06ff50813ac17212fe79bea99045eedba2223d748e91a6e667a9c2da15840d9d  gpre/build/isql/extract.cpp
+f0f2ee47b23601e7837fd373f8d5f811910c7aaabd251ef6aefdc9dc2bd56488  gpre/build/isql/isql.cpp
+f59350a14d9e465dd9efea692bf2ca435c8eae9067fbfcc4194a707e58b6089c  gpre/build/isql/show.cpp
+fe46030d4ee4474896cc61b442f3d7ded9f912e35de8fdf9efc234d3722a0ccf  gpre/build/jrd/Function.cpp
+c947e5d513177d8bdc617ff355f4dbf049c66f64d68d12b90ae052b5aa19bee9  gpre/build/jrd/Package.cpp
+7b68552620ac38ac3781e2267c2719fd206a4031de7c4f95352250833637c551  gpre/build/jrd/SystemTriggers.cpp
+f470333c5cc53c265f9240e631073bc29eba334533e8935503369667eee3d177  gpre/build/jrd/dfw.cpp
+ccac2bb1ded6ab6fbe11d1144a38344156f058a16480b94142ff6e9e11215695  gpre/build/jrd/dpm.cpp
+9b2091542eb9b4951f45252b11e608131280de9d6be2b406c9a2764be1e7f5f4  gpre/build/jrd/dyn_util.cpp
+3d8c5518a2c33bae2cd0e7fc3d9c8e6972698376ca9342cb8ba16ade6a51e3a3  gpre/build/jrd/fun.cpp
+276c5012b1193fc5b3d3a79662b43b519cc8d905d29b9fcf8ac3c1c2f98e6a1c  gpre/build/jrd/grant.cpp
+1424069455988dc0668c713fa5f24c32071fcb36bc9adead38bd6505345ce3ce  gpre/build/jrd/ini.cpp
+1c8deec1ae531966b2d0d314ad599775dd0bdd449a4a737adce9c2cc3070612c  gpre/build/jrd/met.cpp
+5632eb1e16d47d973fb2496210036653df3b110f05717724754a518387176c7b  gpre/build/jrd/scl.cpp
+693caffa6fe9aeb7eac2839ad31dbf7367d12f3aa3ee0576168bf7988d44db40  gpre/build/utilities/gstat/dba.cpp
+3c40641072846c469de940b26758de872b1cd951653d392413bdd34af880061b  gpre/build/utilities/stats.cpp
+78c6e2d62b48fab34185b5d217fb6e43339d4fc2c4540ceac444108867c12dde  gpre_boot/build/alice/alice_meta.cpp
+0d01fe09769105f6e76047233a48609aa69695c054fdd87c8e157abbe6d533b9  gpre_boot/build/burp/OdsDetection.cpp
+5ae3835f80642fa52159e8f979ec33e240f7a7d5d286b142bfed24fc477d4cc6  gpre_boot/build/burp/backup.cpp
+fc55720f1d0f011cadc2390a7eac603147ffa21b74cdb1b6d9c4ea673f852237  gpre_boot/build/burp/restore.cpp
+931927b23c26b042ed4d162791c14385a6c66ff09d3f5ba40dc0c90abbdf211e  gpre_boot/build/dsql/DdlNodes.cpp
+509b29eacb1fce478b4fd668f5b212ac0f9033e2a3e92454f4af88ff4b0cd6f8  gpre_boot/build/dsql/PackageNodes.cpp
+2dd9e763c325581a2e5939e7edad3ff742b95689d225307221d54c5883c2f6c3  gpre_boot/build/dsql/TablespaceNodes.cpp
+c27a10f38535edade05942b130aaf8b6338adae59706c417bcb1ba1784894e59  gpre_boot/build/dsql/metd.cpp
+7cdeb82d12497073d17990c0489ff620be0f0459ff6ac7733273681819ae1520  gpre_boot/build/gpre/std/gpre_meta.cpp
+06ff50813ac17212fe79bea99045eedba2223d748e91a6e667a9c2da15840d9d  gpre_boot/build/isql/extract.cpp
+f0f2ee47b23601e7837fd373f8d5f811910c7aaabd251ef6aefdc9dc2bd56488  gpre_boot/build/isql/isql.cpp
+f59350a14d9e465dd9efea692bf2ca435c8eae9067fbfcc4194a707e58b6089c  gpre_boot/build/isql/show.cpp
+fe46030d4ee4474896cc61b442f3d7ded9f912e35de8fdf9efc234d3722a0ccf  gpre_boot/build/jrd/Function.cpp
+c947e5d513177d8bdc617ff355f4dbf049c66f64d68d12b90ae052b5aa19bee9  gpre_boot/build/jrd/Package.cpp
+7b68552620ac38ac3781e2267c2719fd206a4031de7c4f95352250833637c551  gpre_boot/build/jrd/SystemTriggers.cpp
+f470333c5cc53c265f9240e631073bc29eba334533e8935503369667eee3d177  gpre_boot/build/jrd/dfw.cpp
+ccac2bb1ded6ab6fbe11d1144a38344156f058a16480b94142ff6e9e11215695  gpre_boot/build/jrd/dpm.cpp
+9b2091542eb9b4951f45252b11e608131280de9d6be2b406c9a2764be1e7f5f4  gpre_boot/build/jrd/dyn_util.cpp
+3d8c5518a2c33bae2cd0e7fc3d9c8e6972698376ca9342cb8ba16ade6a51e3a3  gpre_boot/build/jrd/fun.cpp
+276c5012b1193fc5b3d3a79662b43b519cc8d905d29b9fcf8ac3c1c2f98e6a1c  gpre_boot/build/jrd/grant.cpp
+1424069455988dc0668c713fa5f24c32071fcb36bc9adead38bd6505345ce3ce  gpre_boot/build/jrd/ini.cpp
+1c8deec1ae531966b2d0d314ad599775dd0bdd449a4a737adce9c2cc3070612c  gpre_boot/build/jrd/met.cpp
+5632eb1e16d47d973fb2496210036653df3b110f05717724754a518387176c7b  gpre_boot/build/jrd/scl.cpp
+693caffa6fe9aeb7eac2839ad31dbf7367d12f3aa3ee0576168bf7988d44db40  gpre_boot/build/utilities/gstat/dba.cpp
+3f726be74363b5f5fbb17d1aa891aa07ff2a4c4acd8a7552ed9965e15d9ceeb4  gpre_boot/build/utilities/rebuild/rmet.cpp
+3c40641072846c469de940b26758de872b1cd951653d392413bdd34af880061b  gpre_boot/build/utilities/stats.cpp

@@ -1,0 +1,5 @@
+test.sh: 67 passed, 0 failed, 8 known
+sweep: /work/g791-dbg-out/fix/sweep: 83 generated, 31 with errors, 2 stopped after a minute (inconclusive: gpre/d3/gpre/std/gpre_meta.err gpre_boot/d3/gpre/std/gpre_meta.err)
+gpre exits by signal (128+):       2 exit 142 
+assert/abort text in gpre messages and test output: 0
+firebird.log lines added: 0
