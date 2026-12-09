@@ -135,6 +135,95 @@ static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 }
 
 
+static void get_exact_range(UCHAR dtype, SINT64& min, SINT64& max)
+{
+	switch (dtype)
+	{
+	case dtype_short:
+		min = MIN_SSHORT;
+		max = MAX_SSHORT;
+		break;
+
+	case dtype_long:
+		min = MIN_SLONG;
+		max = MAX_SLONG;
+		break;
+
+	default:
+		fb_assert(dtype == dtype_int64);
+		min = MIN_SINT64;
+		max = MAX_SINT64;
+		break;
+	}
+}
+
+
+static bool rescale_fits(UCHAR dtype, int shift, UCHAR target)
+{
+/**************************************
+ *
+ *	r e s c a l e _ f i t s
+ *
+ **************************************
+ *
+ * Functional description
+ *	Check whether every value of the exact type dtype, multiplied by 10^shift,
+ *	fits in the exact type target.
+ *
+ **************************************/
+	SINT64 min, max, targetMin, targetMax;
+	get_exact_range(dtype, min, max);
+	get_exact_range(target, targetMin, targetMax);
+
+	for (; shift > 0; shift--)
+	{
+		targetMin /= 10;
+		targetMax /= 10;
+	}
+
+	return min >= targetMin && max <= targetMax;
+}
+
+
+static int cmp_rescaled_int64(const dsc* arg1, const dsc* arg2, DecimalStatus decSt)
+{
+/**************************************
+ *
+ *	c m p _ r e s c a l e d _ i n t 6 4
+ *
+ **************************************
+ *
+ * Functional description
+ *	Compare two exact numerics, arg1 with fewer decimal places than arg2.
+ *	Return (-1, 0, 1) if a<b, a=b, or a>b.
+ *
+ *	arg1 is rescaled to the scale of arg2. If it doesn't fit in 64 bits
+ *	there, it's out of the range of arg2 too, and its sign decides.
+ *
+ **************************************/
+	fb_assert(arg1->dsc_scale > arg2->dsc_scale);
+
+	SINT64 value1 = CVT_get_int64(arg1, arg1->dsc_scale, decSt, ERR_post);
+	const SINT64 value2 = CVT_get_int64(arg2, arg2->dsc_scale, decSt, ERR_post);
+
+	for (int shift = arg1->dsc_scale - arg2->dsc_scale; shift > 0; shift--)
+	{
+		if (value1 > MAX_SINT64 / 10)
+			return 1;
+		if (value1 < MIN_SINT64 / 10)
+			return -1;
+
+		value1 *= 10;
+	}
+
+	if (value1 == value2)
+		return 0;
+	if (value1 > value2)
+		return 1;
+	return -1;
+}
+
+
 bool CVT2_get_binary_comparable_desc(dsc* result, const dsc* arg1, const dsc* arg2)
 {
 /**************************************
@@ -197,25 +286,30 @@ bool CVT2_get_binary_comparable_desc(dsc* result, const dsc* arg1, const dsc* ar
 
 		if (arg1->isExact() && arg2->isExact())
 		{
-			const SCHAR scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
-			result->dsc_scale = scale;
+			result->dsc_scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
 
 			// Rescaled to the smaller scale, the value with fewer decimal places may not fit
-			// the key's type: widen it the same way CVT2_compare() widens the comparison
-			if (arg1->dsc_scale != arg2->dsc_scale)
+			// the common type, so take the next wider one
+			const dsc* const rescaled = (arg1->dsc_scale > arg2->dsc_scale) ? arg1 : arg2;
+
+			if (rescaled->dsc_scale != result->dsc_scale && result->dsc_dtype != dtype_int128 &&
+				!rescale_fits(rescaled->dsc_dtype, rescaled->dsc_scale - result->dsc_scale, result->dsc_dtype))
 			{
 				switch (result->dsc_dtype)
 				{
 				case dtype_short:
-					result->makeLong(scale);
+					result->dsc_dtype = dtype_long;
+					result->dsc_length = sizeof(SLONG);
 					break;
 
 				case dtype_long:
-					result->makeInt64(scale);
+					result->dsc_dtype = dtype_int64;
+					result->dsc_length = sizeof(SINT64);
 					break;
 
 				case dtype_int64:
-					result->makeInt128(scale);
+					result->dsc_dtype = dtype_int128;
+					result->dsc_length = sizeof(Int128);
 					break;
 				}
 			}
@@ -619,17 +713,14 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			if (arg2->isText())
 				return cmp_numeric_string(arg1, arg2, decSt);
 
+			// Rescaled to the smaller scale, the value with fewer decimal places may not fit
+			// in 64 bits, but the comparison still has an answer
+			if (arg1->dsc_scale > arg2->dsc_scale)
+				return cmp_rescaled_int64(arg1, arg2, decSt);
+			if (arg1->dsc_scale < arg2->dsc_scale)
+				return -cmp_rescaled_int64(arg2, arg1, decSt);
+
 			SSHORT scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
-
-			if (arg1->dsc_scale != arg2->dsc_scale)
-			{
-				// Rescaled to the smaller scale, the value with fewer decimal places may not fit
-				// in 64 bits, though a comparison can't overflow. Compare in 128 bits instead.
-				const Int128 temp1 = CVT_get_int128(arg1, scale, decSt, ERR_post);
-				const Int128 temp2 = CVT_get_int128(arg2, scale, decSt, ERR_post);
-				return temp1.compare(temp2);
-			}
-
 			const SINT64 temp1 = CVT_get_int64(arg1, scale, decSt, ERR_post);
 			const SINT64 temp2 = CVT_get_int64(arg2, scale, decSt, ERR_post);
 
