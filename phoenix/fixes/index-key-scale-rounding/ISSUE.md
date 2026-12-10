@@ -1,4 +1,4 @@
-# Issue draft - not posted
+# Issue - posted as #9438
 
 **Title:** Index lookup with < or > misses rows when the search value has more decimal places than the column
 

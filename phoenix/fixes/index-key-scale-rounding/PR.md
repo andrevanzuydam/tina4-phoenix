@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted as #9439
 
 **Title:** Fix #9438 - Index lookup with < or > misses rows when the search value has more decimal places than the column
 **From:** a fresh one-commit branch cut from `fix/index-key-scale-rounding` (tip `1ad83dca0d`) **into** `FirebirdSQL/firebird:master`
