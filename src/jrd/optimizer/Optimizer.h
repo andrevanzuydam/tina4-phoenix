@@ -679,6 +679,7 @@ struct IndexScratchSegment
 		  excludeUpper(other.excludeUpper),
 		  scope(other.scope),
 		  scanType(other.scanType),
+		  scale(other.scale),
 		  matches(p, other.matches)
 	{}
 
