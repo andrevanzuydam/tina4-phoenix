@@ -290,6 +290,7 @@ static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 static bool key_rounded(thread_db*, const dsc*, const dsc*, int);
 template <typename T>
 static bool key_at_column_scale(thread_db*, const dsc*, SSHORT, SSHORT&, T*);
+static bool whole_number(const dsc*);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -4318,6 +4319,18 @@ static void compress(thread_db* tdbb,
 	SSHORT scale = (matchScale && matchScale != irb_scale_approx && matchScale != irb_scale_zero) ?
 		columnScale : desc->dsc_scale;
 
+	// A scale-0 column's key is made at scale 0, as its own values' keys are, for a whole
+	// number (near the INT64 limit the same value keyed at a finer scale gets another key:
+	// "v = 922337203685477580.0" missed its row), and for an INT64 key past scale -18, which
+	// make_int64_key() can't normalise. A value with a fraction keeps its own scale, so an
+	// equality that can't match reads no key.
+	if (matchScale == irb_scale_zero && scale < 0 &&
+		(desc->dsc_dtype == dtype_int64 || desc->dsc_dtype == dtype_int128) &&
+		((itype == idx_numeric2 && scale < -18) || whole_number(desc)))
+	{
+		scale = 0;
+	}
+
 	if (itype == idx_string || itype == idx_byte_array || itype == idx_metadata ||
 		itype == idx_decimal || itype == idx_bcd || itype >= idx_first_intl_string)
 	{
@@ -4552,8 +4565,10 @@ static void compress(thread_db* tdbb,
 	{
 		// An INT128 value finer than an exact column: its conversion to double rounds twice, so
 		// "v = cast(-0.07 as numeric(38,38))" on NUMERIC(4,2) got a double next to the column's
-		// -0.07. It is keyed as the column value it rounds to, made the way the column's own
-		// keys are; a strict bound this rounds into the range is included below.
+		// -0.07. Where that double lands on or past the double of the column value nearest the
+		// value (made the way the column's own keys are), the key is that column double; a
+		// strict bound this rounds into the range is included below. Otherwise it is the
+		// value's own double, which then still orders against every column value.
 		bool keyed = false;
 
 		if (matchScale && matchScale != irb_scale_approx && desc->dsc_dtype == dtype_int128 &&
@@ -4564,7 +4579,15 @@ static void compress(thread_db* tdbb,
 				SINT64 columnValue = MOV_get_int64(tdbb, desc, columnScale);
 				dsc columnDesc;
 				columnDesc.makeInt64(static_cast<SCHAR>(columnScale), &columnValue);
-				temp.temp_double = MOV_get_double(tdbb, &columnDesc);
+				const double columnDouble = MOV_get_double(tdbb, &columnDesc);
+				const double valueDouble = MOV_get_double(tdbb, desc);
+
+				// Which side of that column value the value is on, compared at the value's scale
+				const int side = ((Int128*) desc->dsc_address)->compare(
+					MOV_get_int128(tdbb, &columnDesc, desc->dsc_scale));
+
+				temp.temp_double = (side == 0 || (side > 0 && valueDouble <= columnDouble) ||
+					(side < 0 && valueDouble >= columnDouble)) ? columnDouble : valueDouble;
 				keyed = true;
 			}
 			catch (const Exception& ex)
@@ -8072,6 +8095,38 @@ static bool key_rounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, in
 		tdbb->tdbb_status_vector->init();
 		return overflow;
 	}
+}
+
+
+static bool whole_number(const dsc* desc)
+{
+/**************************************
+ *
+ *	w h o l e _ n u m b e r
+ *
+ **************************************
+ *
+ * Functional description
+ *	Whether an INT64 or INT128 value with a negative scale has no fraction.
+ *
+ **************************************/
+	Int128 value;
+
+	if (desc->dsc_dtype == dtype_int64)
+		value.set(*(SINT64*) desc->dsc_address, 0);
+	else
+		value = *(Int128*) desc->dsc_address;
+
+	for (SSHORT i = desc->dsc_scale; i < 0; i++)
+	{
+		int remainder;
+		value.divMod(10, &remainder);
+
+		if (remainder)
+			return false;
+	}
+
+	return true;
 }
 
 
