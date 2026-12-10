@@ -266,6 +266,7 @@ static USHORT compress_root(thread_db*, index_root_page*);
 static void copy_key(const temporary_mini_key*, temporary_mini_key*);
 static contents delete_node(thread_db*, WIN*, UCHAR*);
 static void delete_tree(thread_db*, MetaId, MetaId, PageNumber, PageNumber);
+static bool double_key_rounded(thread_db*, const dsc*, double, SSHORT, int);
 
 template<typename RS>
 static ULONG fast_load(thread_db*, IndexCreation&, SelectivityList&, RS* scb);
@@ -286,8 +287,7 @@ static void generate_jump_nodes(thread_db*, btree_page*, JumpNodeList*, USHORT,
 
 static ULONG insert_node(thread_db*, WIN*, index_insertion*, temporary_key*,
 						 RecordNumber*, ULONG*, ULONG*);
-static bool keyRounded(thread_db*, const dsc*, const dsc*, int);
-static bool doubleKeyRounded(thread_db*, const dsc*, double, SSHORT, int);
+static bool key_rounded(thread_db*, const dsc*, const dsc*, int);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -4356,7 +4356,7 @@ static void compress(thread_db* tdbb,
 					{
 						dsc keyDesc;
 						keyDesc.makeInt128(static_cast<SCHAR>(scale), &i);
-						*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
+						*forceInclude = key_rounded(tdbb, desc, &keyDesc, roundSign);
 					}
 
 					length = i.makeIndexKey(&buffer, scale);
@@ -4554,11 +4554,11 @@ static void compress(thread_db* tdbb,
 				{
 					dsc keyDesc;
 					keyDesc.makeDouble(&temp.temp_double);
-					*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
+					*forceInclude = key_rounded(tdbb, desc, &keyDesc, roundSign);
 				}
 			}
 			else if (!(desc->isExact() && desc->dsc_scale >= matchScale))
-				*forceInclude = doubleKeyRounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
+				*forceInclude = double_key_rounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
 		}
 
 #ifdef DEBUG_INDEXKEY
@@ -4595,7 +4595,7 @@ static void compress(thread_db* tdbb,
 		{
 			dsc keyDesc;
 			keyDesc.makeInt64(static_cast<SCHAR>(scale), &v);
-			*forceInclude = keyRounded(tdbb, desc, &keyDesc, roundSign);
+			*forceInclude = key_rounded(tdbb, desc, &keyDesc, roundSign);
 		}
 
 		temp.temp_int64_key = make_int64_key(v, scale);
@@ -5306,6 +5306,40 @@ static void delete_tree(thread_db* tdbb,
 	}
 }
 
+
+static bool double_key_rounded(thread_db* tdbb, const dsc* desc, double key, SSHORT scale, int roundSign)
+{
+/**************************************
+ *
+ *	d o u b l e _ k e y _ r o u n d e d
+ *
+ **************************************
+ *
+ * Functional description
+ *	The same as key_rounded() for a double key of an exact column (SMALLINT,
+ *	INTEGER, NUMERIC up to 9 digits) at the given scale: on an INTEGER column
+ *	"v < 1.0000000000000000001" looks up 1.0. The key can't tell, but the only
+ *	column value that can have it is the key rounded to the column's scale:
+ *	such values have at most 10 digits, so each has its own double.
+ *
+ **************************************/
+	// Beyond 10 digits at the column's scale no column value has this key
+	double units = key;
+	for (SSHORT i = scale; i < 0; i++)
+		units *= 10;
+
+	if (!(fabs(units) < 1e10))
+		return false;
+
+	dsc keyDesc;
+	keyDesc.makeDouble(&key);
+	SINT64 columnValue = MOV_get_int64(tdbb, &keyDesc, scale);
+
+	dsc columnDesc;
+	columnDesc.makeInt64(static_cast<SCHAR>(scale), &columnValue);
+
+	return key_rounded(tdbb, desc, &columnDesc, roundSign);
+}
 
 
 template<typename RS>
@@ -7952,11 +7986,11 @@ static ULONG insert_node(thread_db* tdbb,
 }
 
 
-static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, int roundSign)
+static bool key_rounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, int roundSign)
 {
 /**************************************
  *
- *	k e y R o u n d e d
+ *	k e y _ r o u n d e d
  *
  **************************************
  *
@@ -7992,41 +8026,6 @@ static bool keyRounded(thread_db* tdbb, const dsc* desc, const dsc* keyDesc, int
 		tdbb->tdbb_status_vector->init();
 		return false;
 	}
-}
-
-
-static bool doubleKeyRounded(thread_db* tdbb, const dsc* desc, double key, SSHORT scale, int roundSign)
-{
-/**************************************
- *
- *	d o u b l e K e y R o u n d e d
- *
- **************************************
- *
- * Functional description
- *	The same as keyRounded() for a double key of an exact column (SMALLINT,
- *	INTEGER, NUMERIC up to 9 digits) at the given scale: on an INTEGER column
- *	"v < 1.0000000000000000001" looks up 1.0. The key can't tell, but the only
- *	column value that can have it is the key rounded to the column's scale:
- *	such values have at most 10 digits, so each has its own double.
- *
- **************************************/
-	// Beyond 10 digits at the column's scale no column value has this key
-	double units = key;
-	for (SSHORT i = scale; i < 0; i++)
-		units *= 10;
-
-	if (!(fabs(units) < 1e10))
-		return false;
-
-	dsc keyDesc;
-	keyDesc.makeDouble(&key);
-	SINT64 columnValue = MOV_get_int64(tdbb, &keyDesc, scale);
-
-	dsc columnDesc;
-	columnDesc.makeInt64(static_cast<SCHAR>(scale), &columnValue);
-
-	return keyRounded(tdbb, desc, &columnDesc, roundSign);
 }
 
 
