@@ -135,6 +135,38 @@ static inline int QUAD_COMPARE(const SQUAD* arg1, const SQUAD* arg2)
 }
 
 
+// Compare two exact numerics of different scales: rescale the one with fewer
+// decimal places to the other's scale. If it leaves the range of V on the way,
+// it's out of the other value's range too, and its sign decides.
+// limit is the type's maximum / 10: a value past it can't be multiplied by 10.
+// Return (-1, 0, 1) if value1 < value2, value1 = value2, or value1 > value2.
+template <typename V>
+static int cmp_rescaled(V value1, SSHORT scale1, V value2, SSHORT scale2, const V limit)
+{
+	if (scale1 < scale2)
+		return -cmp_rescaled(value2, scale2, value1, scale1, limit);
+
+	const V lowLimit = -limit;
+
+	for (int shift = scale1 - scale2; shift > 0; shift--)
+	{
+		if (value1 > limit)
+			return 1;
+		// Written with > as Int128 has no operator <
+		if (lowLimit > value1)
+			return -1;
+
+		value1 *= 10;
+	}
+
+	if (value1 == value2)
+		return 0;
+	if (value1 > value2)
+		return 1;
+	return -1;
+}
+
+
 bool CVT2_get_binary_comparable_desc(dsc* result, const dsc* arg1, const dsc* arg2)
 {
 /**************************************
@@ -596,9 +628,16 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			if (arg2->isText())
 				return cmp_numeric_string(arg1, arg2, decSt);
 
-			SSHORT scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
-			const SINT64 temp1 = CVT_get_int64(arg1, scale, decSt, ERR_post);
-			const SINT64 temp2 = CVT_get_int64(arg2, scale, decSt, ERR_post);
+			const SINT64 temp1 = CVT_get_int64(arg1, arg1->dsc_scale, decSt, ERR_post);
+			const SINT64 temp2 = CVT_get_int64(arg2, arg2->dsc_scale, decSt, ERR_post);
+
+			// Rescaled to the smaller scale, the value with fewer decimal places may
+			// not fit in 64 bits, but the comparison still has an answer
+			if (arg1->dsc_scale != arg2->dsc_scale)
+			{
+				return cmp_rescaled<SINT64>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale,
+					MAX_SINT64 / 10);
+			}
 
 			if (temp1 == temp2)
 				return 0;
@@ -668,9 +707,17 @@ int CVT2_compare(const dsc* arg1, const dsc* arg2, Firebird::DecimalStatus decSt
 			if (arg2->isText())
 				return cmp_numeric_string(arg1, arg2, decSt);
 
-			SSHORT scale = MIN(arg1->dsc_scale, arg2->dsc_scale);
-			const Int128 temp1 = CVT_get_int128(arg1, scale, decSt, ERR_post);
-			const Int128 temp2 = CVT_get_int128(arg2, scale, decSt, ERR_post);
+			const Int128 temp1 = CVT_get_int128(arg1, arg1->dsc_scale, decSt, ERR_post);
+			const Int128 temp2 = CVT_get_int128(arg2, arg2->dsc_scale, decSt, ERR_post);
+
+			// As above: the rescaled value may not fit in 128 bits
+			if (arg1->dsc_scale != arg2->dsc_scale)
+			{
+				static const CInt128 limit(MAX_Int128 / 10);
+				return cmp_rescaled<Int128>(temp1, arg1->dsc_scale, temp2, arg2->dsc_scale,
+					limit);
+			}
+
 			return temp1.compare(temp2);
 		}
 
