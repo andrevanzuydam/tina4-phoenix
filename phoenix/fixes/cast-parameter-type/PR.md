@@ -34,7 +34,8 @@ Not covered:
 - COLLATE on a CASE of parameters (`v = (case when 1 = 1 then ? else ? end collate none)`) still fails: the cast COLLATE builds around it has no type to hand down.
 - `cast(? as varchar(20) format 'YYYY')` describes its parameter as `VARCHAR(20)` rather than a date or time, on master and here; that's the direct-parameter path this change leaves alone.
 - A NOT NULL domain target describes the parameters as nullable through CASE, as `col = case when ... then ? else ? end` does today: the CASE has already touched its parameters, so the CAST's type is merged with an unknown one, which makes it nullable. Passing a NULL still fails the domain check.
-- CI_LINE
+
+My fork's CI ([run 48357972857](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/48357972857)) passes on every platform apart from the Android arm32 and arm64 jobs. Those fail the same way on master, on a unit test I added in #9407; a fix for that is on its way.
 
 The branch has a few review follow-up commits; please squash it into one when merging.
 
