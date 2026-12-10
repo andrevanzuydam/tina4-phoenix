@@ -166,6 +166,12 @@ EOF
     # Clients a test left behind (not the server, which the caller stops)
     LEFT=$(pids_from "$R" | while read -r p; do [[ "$(ps -o comm= -p "$p")" == */firebird ]] || echo "$p"; done)
     [[ -n "$LEFT" ]] && { echo "== ending $(echo $LEFT | wc -w | tr -d ' ') leftover client(s)"; end_pids $LEFT; }
+    # Keep only out/ (junit.xml, md_report.md, each test's output): the checkout copy and
+    # tmp/ (test databases, up to 4 GB) are rebuilt by the next run. QA_KEEP=1 keeps them.
+    if [[ -z "${QA_KEEP:-}" ]]; then
+      cd "$RUNS"
+      find "$D" -mindepth 1 -maxdepth 1 ! -name out -exec rm -rf {} +
+    fi
     exit "${RC:-0}"
     ;;
 
