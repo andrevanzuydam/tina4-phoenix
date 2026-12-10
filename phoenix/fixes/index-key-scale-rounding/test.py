@@ -138,6 +138,7 @@ create table z42d (v numeric(4,2)); create descending index z42d_v on z42d (v);
 create table z92 (v numeric(9,2)); create index z92_v on z92 (v);
 create table z38 (w numeric(38,38));
 create table z380 (v numeric(38,0)); create index z380_v on z380 (v);
+create table bl2 (v bigint); create index bl2_v on bl2 (v);
 commit;
 insert into zb values (4); insert into zb values (5); insert into zb values (6);
 insert into zbd select v from zb; insert into z18 select v from zb; insert into zs select v from zb; insert into zi select v from zb;
@@ -147,6 +148,7 @@ insert into z42 values (-0.08); insert into z42 values (-0.07); insert into z42 
 insert into z42d select v from z42; insert into z92 select v from z42;
 insert into z38 values (0.5); insert into z38 values (-0.5);
 insert into z380 values (-1); insert into z380 values (0); insert into z380 values (1);
+insert into bl2 values (922337203685477580); insert into bl2 values (5);
 commit;
 """
 
@@ -263,8 +265,10 @@ CASES = [
     ("reads-away-int128", READS.format(t="ra128", w="v > 0.94"), "1"),
     ("reads-compound-equality", READS.format(t="rab", w="a = 0.05 and b < 5"), "0"),
     ("reads-toward-lt", READS.format(t="ra", w="v < 0.14"), "101"),
-    # near the INT64 limit the value rounds up, away from "<": master's answer, no overflow
-    ("limit-rounded-away", "select count(*) from lim where v < 922337203685.4775807", "2"),
+    # near the INT64 limit the key is the value rounded up; whether it's inside the range can't
+    # be compared without overflowing, so its rows are read and raise what the natural plan
+    # raises (issue 567; master's index plan skipped them and gave 2, the right count, by luck)
+    ("limit-rounded-away", "select count(*) from lim where v < 922337203685.4775807", "contains: numeric value is out of range"),
     # review r10: double keys are checked against the column value with that key too, so a
     # value that converts exactly keeps its bound excluded, one rounded onto 1 doesn't
     ("reads-integer-text", READS.format(t="rdi", w="v < '1'"), "1"),
@@ -373,6 +377,26 @@ CASES = [
     ("int128-38-38-numeric38-0-eq", "select count(*) from z380 where v = cast(1 as numeric(38,38))", "1"),
     ("int128-38-38-numeric38-0-lt", "select count(*) from z380 where v < cast(0.99999999999999999999999999999999999999 as numeric(38,38))", "2"),
     ("int128-38-digits-traps", "set decfloat traps to division_by_zero, inexact, invalid_operation, overflow, underflow^\nselect count(*) from z42 where v >= cast(-0.07000000000000000000000000000000000001 as numeric(38,38))", "2"),
+    # a scale-0 column keys a finer value at the value's own scale while it fits, as master did:
+    # an equality that can't match reads no key; only a value that overflows there goes to scale 0
+    ("reads-bigint-half", READS.format(t="rdb", w="v = 0.5"), "0"),
+    # too fine for a 64-bit key at its own scale: keyed at scale 0, so the rounded key's rows are
+    # read and the boolean drops them (master clamped it to MAX_SINT64 and read none - and missed
+    # "v = cast(1 as numeric(38,38))" that way)
+    ("reads-bigint-int128-half", READS.format(t="rdb", w="v = cast(0.5 as numeric(38,20))"), "100"),
+    ("int128-38-38-bigint-lt-half", "select count(*) from rdb where v < cast(0.5 as numeric(38,38))", "1"),
+    ("int128-38-38-numeric38-0-gt-overflow", "select count(*) from z380 where v > cast(0.6 as numeric(38,38)) and v < 1", "0"),
+    # review r19: past scale -18 an INT64 key is made at scale 0 (make_int64_key() can't
+    # normalise it), and so is a whole number, which near the INT64 limit got another key
+    ("int128-38-38-bigint-zero", "select count(*) from zb1 where v = cast(0 as numeric(38,38))", "1"),
+    ("int128-38-19-bigint-ge-tiny", "select count(*) from zb1 where v >= cast(0.0000000000000000001 as numeric(38,19))", "1"),
+    ("int128-38-38-bigint-lt-tiny", "select count(*) from zb1 where v < cast(-0.000000000000000000005 as numeric(38,38))", "1"),
+    ("bigint-limit-whole-eq", "select count(*) from bl2 where v = 922337203685477580.0", "1"),
+    ("bigint-limit-whole-between", "select count(*) from bl2 where v between 922337203685477580.0 and 922337203685477581.0", "1"),
+    # an INT128 value on a double-keyed column keeps its own double unless that crosses the
+    # nearest column value's: an equality that can't match reads no key
+    ("reads-integer-int128-half", READS.format(t="rdi", w="v = cast(0.5 as numeric(38,4))"), "0"),
+    ("reads-integer-int128-fine", READS.format(t="rdi", w="v = cast(0.07 as numeric(38,38))"), "0"),
     # controls: NUMERIC(18,x) values and NUMERIC(38,10) were right already
     ("int64-value-bigint-eq", "select count(*) from zb where v = cast(5 as numeric(18,10))", "1"),
     ("int128-10-numeric4-ge", "select count(*) from z42 where v >= cast(-0.07 as numeric(38,10))", "2"),
