@@ -270,7 +270,8 @@ public:
 	QualifiedName* irb_name;		// Index name
 	ValueExprNode** irb_value;		// Matching value (for equality search)
 	LookupValueList* irb_list;		// Matching values list (for IN <list>)
-	SSHORT* irb_scale;				// Scale of a numeric key's column (irb_scale_approx: DOUBLE, FLOAT)
+	SSHORT* irb_scale;				// Scale of a numeric key's column (irb_scale_approx: DOUBLE, FLOAT;
+									// irb_scale_zero: scale 0; 0: not given)
 };
 
 // irb_scale of a DOUBLE or FLOAT column's segment: a column scale is never positive

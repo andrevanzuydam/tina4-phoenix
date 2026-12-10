@@ -8162,7 +8162,8 @@ static bool below_int64_key_top(const dsc* desc)
 	else
 		value = *(Int128*) desc->dsc_address;
 
-	return limit > value.abs();
+	// abs() would overflow on MIN_Int128
+	return (value.sign() < 0) ? value > limit.neg() : limit > value;
 }
 
 
