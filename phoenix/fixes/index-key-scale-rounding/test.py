@@ -126,6 +126,27 @@ commit;
 alter table iw alter v type numeric(18,2);
 commit;
 insert into lim values (922337203685.4); insert into lim values (922337203685.5); insert into lim values (0);
+create table zb (v bigint); create index zb_v on zb (v);
+create table zbd (v bigint); create descending index zbd_v on zbd (v);
+create table z18 (v numeric(18,0)); create index z18_v on z18 (v);
+create table zbc (b integer, v bigint); create index zbc_bv on zbc (b, v);
+create table zb1 (v bigint); create index zb1_v on zb1 (v);
+create table zs (v smallint); create index zs_v on zs (v);
+create table zi (v integer); create descending index zi_v on zi (v);
+create table z42 (v numeric(4,2)); create index z42_v on z42 (v);
+create table z42d (v numeric(4,2)); create descending index z42d_v on z42d (v);
+create table z92 (v numeric(9,2)); create index z92_v on z92 (v);
+create table z38 (w numeric(38,38));
+create table z380 (v numeric(38,0)); create index z380_v on z380 (v);
+commit;
+insert into zb values (4); insert into zb values (5); insert into zb values (6);
+insert into zbd select v from zb; insert into z18 select v from zb; insert into zs select v from zb; insert into zi select v from zb;
+insert into zbc select 1, v from zb; insert into zbc select 2, v from zb;
+insert into zb1 values (-1); insert into zb1 values (0); insert into zb1 values (1);
+insert into z42 values (-0.08); insert into z42 values (-0.07); insert into z42 values (-0.06);
+insert into z42d select v from z42; insert into z92 select v from z42;
+insert into z38 values (0.5); insert into z38 values (-0.5);
+insert into z380 values (-1); insert into z380 values (0); insert into z380 values (1);
 commit;
 """
 
@@ -323,6 +344,38 @@ CASES = [
     ("decfloat-infinity", "select count(*) from c1 where v < cast('Infinity' as decfloat(16))", "2"),
     ("decfloat-minus-infinity", "select count(*) from c1 where v > cast('-Infinity' as decfloat(16))", "2"),
     ("exists-two-sided", "select count(*) from co where exists (select * from ct where ct.v < co.x and ct.v > co.x - 0.01)", "3"),
+    # INT128 values finer than scale -18 against 64-bit keys of scale-0 columns (BIGINT,
+    # NUMERIC(18,0)): the key was made at the value's scale and clamped to MIN/MAX
+    ("int128-fine-bigint-eq", "select count(*) from zb where v = cast(5 as numeric(38,25))", "1"),
+    ("int128-fine-bigint-lt", "select count(*) from zb where v < cast(5 as numeric(38,25))", "1"),
+    ("int128-fine-bigint-le", "select count(*) from zb where v <= cast(5 as numeric(38,25))", "2"),
+    ("int128-fine-bigint-ge", "select count(*) from zb where v >= cast(5 as numeric(38,25))", "2"),
+    ("int128-fine-bigint-gt-rounded", "select count(*) from zb where v > cast(4.9999999999999999999999999 as numeric(38,25))", "2"),
+    ("int128-fine-bigint-lt-rounded", "select count(*) from zb where v < cast(5.0000000000000000000000001 as numeric(38,25))", "2"),
+    ("int128-fine-bigint-desc-le", "select count(*) from zbd where v <= cast(5 as numeric(38,25))", "2"),
+    ("int128-fine-numeric18-0-eq", "select count(*) from z18 where v = cast(5 as numeric(38,25))", "1"),
+    ("int128-fine-bigint-compound", "select count(*) from zbc where b = 1 and v <= cast(5 as numeric(38,25))", "2"),
+    ("int128-fine-bigint-in", "select count(*) from zb where v in (cast(5 as numeric(38,25)), cast(6 as numeric(38,25)))", "2"),
+    ("int128-38-38-bigint-eq", "select count(*) from zb1 where v = cast(1 as numeric(38,38))", "1"),
+    ("int128-38-38-bigint-or", "select count(*) from zb1 where v < cast(-0.5 as numeric(38,38)) or v > cast(0.5 as numeric(38,38))", "2"),
+    ("int128-38-38-bigint-join", "select count(*) from z38 join zb1 on zb1.v < z38.w", "3"),
+    # INT128 values at a fine scale against double keys of exact columns: the value's double
+    # wasn't the column value's double
+    ("int128-fine-smallint-eq", "select count(*) from zs where v = cast(5 as numeric(38,25))", "1"),
+    ("int128-fine-integer-desc-le", "select count(*) from zi where v <= cast(5 as numeric(38,25))", "2"),
+    ("int128-38-38-numeric4-eq", "select count(*) from z42 where v = cast(-0.07 as numeric(38,38))", "1"),
+    ("int128-38-38-numeric4-ge", "select count(*) from z42 where v >= cast(-0.07 as numeric(38,38))", "2"),
+    ("int128-38-38-numeric4-le", "select count(*) from z42 where v <= cast(-0.07 as numeric(38,38))", "2"),
+    ("int128-38-38-numeric4-desc-ge", "select count(*) from z42d where v >= cast(-0.07 as numeric(38,38))", "2"),
+    ("int128-fine-numeric9-eq", "select count(*) from z92 where v = cast(-0.07 as numeric(38,25))", "1"),
+    ("int128-fine-numeric9-gt-rounded", "select count(*) from z92 where v > cast(-0.0700000000000000000000001 as numeric(38,25))", "2"),
+    ("int128-fine-numeric9-lt-rounded", "select count(*) from z92 where v < cast(-0.0699999999999999999999999 as numeric(38,25))", "2"),
+    ("int128-38-38-numeric38-0-eq", "select count(*) from z380 where v = cast(1 as numeric(38,38))", "1"),
+    ("int128-38-38-numeric38-0-lt", "select count(*) from z380 where v < cast(0.99999999999999999999999999999999999999 as numeric(38,38))", "2"),
+    ("int128-38-digits-traps", "set decfloat traps to division_by_zero, inexact, invalid_operation, overflow, underflow^\nselect count(*) from z42 where v >= cast(-0.07000000000000000000000000000000000001 as numeric(38,38))", "2"),
+    # controls: NUMERIC(18,x) values and NUMERIC(38,10) were right already
+    ("int64-value-bigint-eq", "select count(*) from zb where v = cast(5 as numeric(18,10))", "1"),
+    ("int128-10-numeric4-ge", "select count(*) from z42 where v >= cast(-0.07 as numeric(38,10))", "2"),
     # controls: values that convert exactly, and INTEGER keys (doubles)
     ("exact-lt", "select count(*) from c1 where v < 1", "1"),
     ("exact-gt", "select count(*) from c1 where v > 0.0", "1"),
