@@ -2,7 +2,7 @@
 
 **Title:** Index lookup with < or > misses rows when the search value has more decimal places than the column
 
-An indexed `<` or `>` can return fewer rows than the same query without the index, when the value searched for has more decimal places than the column - the key is built from the rounded value, and the strict bound skips it. I've tested it on 6.0.0.2561 (master `52d10d4ff8`) and on 5.0.4, and it is still an issue on both.
+An indexed `<` or `>` can return fewer rows than the same query without the index. It happens when the value searched for has more decimal places than the column: the key is built from the rounded value, and the strict bound skips it. I've tested it on 6.0.0.2561 (master `52d10d4ff8`) and on 5.0.4, and it is still an issue on both.
 
 ```sql
 create table c1 (v numeric(18,1)); create index c1_v on c1 (v); commit;
@@ -22,7 +22,7 @@ The plan for the first two is `PLAN ("PUBLIC"."C1" INDEX ("PUBLIC"."C1_V"))`. Th
 
 Otherwise `<=`, `>=`, `=` and BETWEEN give the right counts. Released 5.0.4, embedded isql, same script: `v < 0.01` and `v > 0.96` give 0, the natural plan 1.
 
-It looks like `compress()` in `btr.cpp` converts the value to the key's type and scale with rounding, and nothing tells the scan that the key it excludes is no longer the value. The overflow case next to it already makes the bound inclusive. The OR case is a different line: the optimizer's copy of the index scratch (`IndexScratchSegment` in `Optimizer.h`) leaves out the segment's scale.
+It looks like `compress()` in `btr.cpp` rounds the value to the key's type and scale. Nothing then tells the scan that the key it excludes is no longer the value. The overflow case next to it already makes the bound inclusive. The OR case is a different line: the optimizer's copy of the index scratch (`IndexScratchSegment` in `Optimizer.h`) leaves out the segment's scale.
 
 On master a big value in the table can make the same comparison fail with "numeric value is out of range" instead (#567), which hides the miss.
 
