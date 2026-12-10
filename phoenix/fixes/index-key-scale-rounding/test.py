@@ -139,6 +139,7 @@ create table z92 (v numeric(9,2)); create index z92_v on z92 (v);
 create table z38 (w numeric(38,38));
 create table z380 (v numeric(38,0)); create index z380_v on z380 (v);
 create table bl2 (v bigint); create index bl2_v on bl2 (v);
+create table bk (v bigint); create index bk_v on bk (v);
 commit;
 insert into zb values (4); insert into zb values (5); insert into zb values (6);
 insert into zbd select v from zb; insert into z18 select v from zb; insert into zs select v from zb; insert into zi select v from zb;
@@ -149,6 +150,7 @@ insert into z42d select v from z42; insert into z92 select v from z42;
 insert into z38 values (0.5); insert into z38 values (-0.5);
 insert into z380 values (-1); insert into z380 values (0); insert into z380 values (1);
 insert into bl2 values (922337203685477580); insert into bl2 values (5);
+insert into bk values (92233720368547757); insert into bk values (92233720368547758); insert into bk values (92233720368547759); insert into bk values (922337203685477580); insert into bk values (922337203685477581); insert into bk values (5); insert into bk values (-5); insert into bk values (9223372036854775807);
 commit;
 """
 
@@ -393,6 +395,12 @@ CASES = [
     ("int128-38-38-bigint-lt-tiny", "select count(*) from zb1 where v < cast(-0.000000000000000000005 as numeric(38,38))", "1"),
     ("bigint-limit-whole-eq", "select count(*) from bl2 where v = 922337203685477580.0", "1"),
     ("bigint-limit-whole-between", "select count(*) from bl2 where v between 922337203685477580.0 and 922337203685477581.0", "1"),
+    # review r20: a fraction whose integer at its own scale is in make_int64_key()'s top range
+    # is keyed at scale 0 too, and a value beyond the key at any scale clamps at scale 0
+    ("bigint-top-range-fraction", "select count(*) from bk where v > cast(92233720368547758.05 as numeric(38,2))", "4"),
+    ("bigint-top-range-half", "select count(*) from bk where v > cast(922337203685477580.5 as numeric(38,1))", "2"),
+    ("bigint-beyond-lt", "select count(*) from bk where v < cast(99999999999999999999.5 as numeric(38,1))", "8"),
+    ("bigint-beyond-le", "select count(*) from bk where v <= cast(99999999999999999999.5 as numeric(38,1))", "8"),
     # an INT128 value on a double-keyed column keeps its own double unless that crosses the
     # nearest column value's: an equality that can't match reads no key
     ("reads-integer-int128-half", READS.format(t="rdi", w="v = cast(0.5 as numeric(38,4))"), "0"),
