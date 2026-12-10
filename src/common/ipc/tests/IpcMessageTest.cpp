@@ -333,7 +333,7 @@ BOOST_AUTO_TEST_CASE(SendToGoneReceiverTest)
 }
 
 
-// Not on Android: fork() fails there in the ARM test runs.
+// Not on Android: on the CI emulator, ARM builds get EFAULT from fork().
 #if !defined(WIN_NT) && !defined(ANDROID)
 BOOST_AUTO_TEST_CASE(SendToDeadReceiverFileTest)
 {
