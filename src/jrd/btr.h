@@ -276,6 +276,10 @@ public:
 // irb_scale of a DOUBLE or FLOAT column's segment: a column scale is never positive
 inline constexpr SSHORT irb_scale_approx = 1;
 
+// irb_scale of an exact column of scale 0 (SMALLINT, INTEGER, BIGINT, NUMERIC(n,0)): 0 itself
+// means no scale was given
+inline constexpr SSHORT irb_scale_zero = 2;
+
 // Flag values for irb_generic
 inline constexpr int irb_partial	= 1;				// Partial match: not all segments or starting of key only
 inline constexpr int irb_starting	= 2;				// Only compute "starting with" key for index segment

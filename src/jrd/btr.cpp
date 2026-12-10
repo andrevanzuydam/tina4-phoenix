@@ -4309,7 +4309,9 @@ static void compress(thread_db* tdbb,
 	size_t multiKeyLength;
 	UCHAR* ptr;
 	UCHAR* p = key->key_data;
-	SSHORT scale = (matchScale && matchScale != irb_scale_approx) ? matchScale : desc->dsc_scale;
+	// The column's scale when the optimizer gave it, else the value's own
+	const SSHORT columnScale = (matchScale == irb_scale_zero) ? 0 : matchScale;
+	SSHORT scale = (matchScale && matchScale != irb_scale_approx) ? columnScale : desc->dsc_scale;
 
 	if (itype == idx_string || itype == idx_byte_array || itype == idx_metadata ||
 		itype == idx_decimal || itype == idx_bcd || itype >= idx_first_intl_string)
@@ -4539,7 +4541,24 @@ static void compress(thread_db* tdbb,
 
 	if (itype == idx_numeric)
 	{
-		temp.temp_double = MOV_get_double(tdbb, desc);
+		// An exact value finer than an exact column: converting it to double scales by a power
+		// of 10 that a double can't hold exactly, so the key could miss the column value's own
+		// (correctly rounded) double - "v = cast(-0.07 as numeric(38,38))" on NUMERIC(4,2).
+		// Through DECFLOAT, without traps, it gets the correctly rounded double too.
+		if (matchScale && matchScale != irb_scale_approx && desc->dsc_scale < columnScale &&
+			(desc->dsc_dtype == dtype_int64 || desc->dsc_dtype == dtype_int128))
+		{
+			Decimal128 d;
+
+			if (desc->dsc_dtype == dtype_int64)
+				d.set(*(SINT64*) desc->dsc_address, DecimalStatus(0), -desc->dsc_scale);
+			else
+				d.set(*(Int128*) desc->dsc_address, DecimalStatus(0), -desc->dsc_scale);
+
+			temp.temp_double = d.toDouble(DecimalStatus(0));
+		}
+		else
+			temp.temp_double = MOV_get_double(tdbb, desc);
 		temp_is_negative = (temp.temp_double < 0);
 
 		// A double key can be a rounded value too. A DOUBLE or FLOAT value is its own key,
@@ -4557,8 +4576,8 @@ static void compress(thread_db* tdbb,
 					*forceInclude = key_rounded(tdbb, desc, &keyDesc, roundSign);
 				}
 			}
-			else if (!(desc->isExact() && desc->dsc_scale >= matchScale))
-				*forceInclude = double_key_rounded(tdbb, desc, temp.temp_double, matchScale, roundSign);
+			else if (!(desc->isExact() && desc->dsc_scale >= columnScale))
+				*forceInclude = double_key_rounded(tdbb, desc, temp.temp_double, columnScale, roundSign);
 		}
 
 #ifdef DEBUG_INDEXKEY
