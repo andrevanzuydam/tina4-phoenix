@@ -6,3 +6,4 @@ select count(*) from c1 where v < 0.01;                   PLAN (C1 INDEX (C1_V))
 select count(*) from c1 where v > 0.96;                   PLAN (C1 INDEX (C1_V))   COUNT 0
 select count(*) from c1 where v + 0 < 0.01;               PLAN (C1 NATURAL)        COUNT 1
 select count(*) from it where v < 1.00000000000000000001; PLAN (IT INDEX (IT_V))   COUNT 1
+# Released 5.0.4 (~/.local/firebird/server), embedded isql, 2026-12-10 - or-scratch-scale.sql: OR equality 1 (natural 2) for text and DOUBLE, IN-list control 2
