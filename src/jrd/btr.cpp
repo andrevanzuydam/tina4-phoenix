@@ -291,6 +291,7 @@ static bool key_rounded(thread_db*, const dsc*, const dsc*, int);
 template <typename T>
 static bool key_at_column_scale(thread_db*, const dsc*, SSHORT, SSHORT&, T*);
 static bool whole_number(const dsc*);
+static bool below_int64_key_top(const dsc*);
 
 static INT64_KEY make_int64_key(SINT64, SSHORT);
 #ifdef DEBUG_INDEXKEY
@@ -4320,13 +4321,14 @@ static void compress(thread_db* tdbb,
 		columnScale : desc->dsc_scale;
 
 	// A scale-0 column's key is made at scale 0, as its own values' keys are, for a whole
-	// number (near the INT64 limit the same value keyed at a finer scale gets another key:
-	// "v = 922337203685477580.0" missed its row), and for an INT64 key past scale -18, which
-	// make_int64_key() can't normalise. A value with a fraction keeps its own scale, so an
-	// equality that can't match reads no key.
+	// number, and for an INT64 key make_int64_key() would normalise differently from the
+	// column's: past scale -18 (beyond its powers of 10), or with the value's integer at its
+	// own scale in the top range, where the same value at another scale gets another key
+	// ("v = 922337203685477580.0" missed its row). A value with a fraction otherwise keeps
+	// its own scale, so an equality that can't match reads no key.
 	if (matchScale == irb_scale_zero && scale < 0 &&
 		(desc->dsc_dtype == dtype_int64 || desc->dsc_dtype == dtype_int128) &&
-		((itype == idx_numeric2 && scale < -18) || whole_number(desc)))
+		((itype == idx_numeric2 && (scale < -18 || !below_int64_key_top(desc))) || whole_number(desc)))
 	{
 		scale = 0;
 	}
@@ -4369,6 +4371,10 @@ static void compress(thread_db* tdbb,
 
 						if (!key_at_column_scale(tdbb, desc, matchScale, scale, &i))
 						{
+							// Beyond the key at any scale: the end of the range, at the column's
+							if (matchScale == irb_scale_zero)
+								scale = 0;
+
 							i = MOV_get_dec128(tdbb, desc).sign() < 0 ? MIN_Int128 : MAX_Int128;
 							if (forceInclude)
 								*forceInclude = true;
@@ -4651,6 +4657,10 @@ static void compress(thread_db* tdbb,
 
 			if (!key_at_column_scale(tdbb, desc, matchScale, scale, &v))
 			{
+				// Beyond the key at any scale: the end of the range, at the column's
+				if (matchScale == irb_scale_zero)
+					scale = 0;
+
 				v = MOV_get_dec128(tdbb, desc).sign() < 0 ? MIN_SINT64 : MAX_SINT64;
 				if (forceInclude)
 					*forceInclude = true;
@@ -8127,6 +8137,32 @@ static bool whole_number(const dsc* desc)
 	}
 
 	return true;
+}
+
+
+static bool below_int64_key_top(const dsc* desc)
+{
+/**************************************
+ *
+ *	b e l o w _ i n t 6 4 _ k e y _ t o p
+ *
+ **************************************
+ *
+ * Functional description
+ *	Whether an INT64 or INT128 value's integer at its own scale is below the
+ *	top range make_int64_key() keeps unscaled (int64_scale_control[0]).
+ *
+ **************************************/
+	Int128 limit;
+	limit.set(static_cast<SINT64>(int64_scale_control[0].limit), 0);
+	Int128 value;
+
+	if (desc->dsc_dtype == dtype_int64)
+		value.set(*(SINT64*) desc->dsc_address, 0);
+	else
+		value = *(Int128*) desc->dsc_address;
+
+	return limit > value.abs();
 }
 
 
