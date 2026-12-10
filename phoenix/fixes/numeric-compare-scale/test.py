@@ -215,17 +215,17 @@ CASES = [
     ("bigint-vs-40-places", "select 1 from rdb$database where cast(1 as bigint) > "
      "'0.0000000000000000000000000000000000000001'", "1"),
     ("bigint-min-equal", "select count(*) from bmin where b = cast(-922337203685477580.8 as numeric(18,1))", "0"),
-    # review r2: index lookups round the search value to the column's scale, an older bug
-    # (see NOT_COVERED); counted with today's wrong answers so a fix there shows up here.
-    # Natural plans give 1 and 2.
-    ("index-key-rounding", "select count(*) from c1 where v < 0.01 plan (c1 index (c1_v))", "0"),
+    # review r2: index lookups round the search value to the column's scale, an older bug,
+    # FirebirdSQL/firebird#9438, fixed by #9439. These expect the right counts (the natural
+    # plans'), so they pass only with #9439 under this change; the split alone gives 0, 1, 1.
+    ("index-key-rounding", "select count(*) from c1 where v < 0.01 plan (c1 index (c1_v))", "1"),
     ("index-key-rounding-edge", "select count(*) from bx where v < cast(-922337203685477580.8 as numeric(18,1)) "
      "plan (bx index (bx_v))", "1"),
     # review r3: no plan hint and ordinary values - the optimizer's own index plan; natural gives 2
-    ("index-key-rounding-default-plan", "select count(*) from nx where v < 0.0000001", "1"),
+    ("index-key-rounding-default-plan", "select count(*) from nx where v < 0.0000001", "2"),
     ("index-key-rounding-plan", "set planonly^\nselect count(*) from nx where v < 0.0000001",
      'contains: PLAN ("PUBLIC"."NX" INDEX ("PUBLIC"."NX_V"))'),
-    ("index-key-rounding-default-plan-gt", "select count(*) from nx where v > -0.0000001", "1"),
+    ("index-key-rounding-default-plan-gt", "select count(*) from nx where v > -0.0000001", "2"),
     ("index-key-rounding-default-plan-le", "select count(*) from nx where v <= 0.0000001", "2"),
     # controls - must not change
     # INTEGER against NUMERIC(9,x) never overflowed, and now goes through the rescale too
@@ -267,8 +267,8 @@ NOT_COVERED = [
     ("string-hash-key", "select count(*) from a join vc on a.n = vc.v"),
     ("in-list-common-type", "select count(*) from li where i in (2, 99999999999999, 0.00001)"),
     # review r1 of the split: an index lookup rounds the search value to the column's scale
-    # before it compares (a separate, older bug). Through the index master gives 0 and
-    # overflows, the split gives 0 and 1 (counted above); without it, 1 and 2.
+    # before it compares (FirebirdSQL/firebird#9438). Through the index master gives 0 and
+    # overflows, the split alone 0 and 1, the split on #9439 1 and 2 (counted above), as these.
     ("index-key-rounding-natural-c1", "select count(*) from c1 where v < 0.01 plan (c1 natural)"),
     ("index-key-rounding-natural-nx", "select count(*) from nx where v < 0.0000001 plan (nx natural)"),
     ("index-key-rounding-natural", "select count(*) from bx where v < cast(-922337203685477580.8 as numeric(18,1)) "

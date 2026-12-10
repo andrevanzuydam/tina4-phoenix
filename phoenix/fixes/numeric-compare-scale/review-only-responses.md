@@ -36,3 +36,18 @@ Every reviewer, every round: the code is right, no answer master gives changes, 
 - **three-way-plan's statement overflows** (r3a nit) - the case says it's a plan check only.
 - **Three commits with the same title** (r3b) - a one-commit branch for the PR once the index decision is made.
 - **An Int128-at-the-smaller-scale alternative** (r3a nit) - not taken: ttmath arithmetic on every compare, and INT128 would still need the loop.
+
+## r4 (2026-12-10, on top of #9439)
+
+Both fresh reviewers "merge after fixes"; the cvt2.cpp logic holds (r4a 35,720 + 2,640 statements, r4b 49,115 scalar + 31,840 index statements, against Python Decimal): nothing #9439 alone answers changes.
+
+- **Blocker (both): index keys still wrong where master overflowed** - two older index bugs #9439 doesn't fix, measured here on all four engines:
+  - 64-bit keys of scale-0 columns (BIGINT, NUMERIC(18,0)): btr.cpp reads a column scale of 0 as "none", so the key is made at the value's scale and clamps to MIN/MAX. `bigint = cast(1 as numeric(38,38))` finds 0 through the index on master already.
+  - Double keys (SMALLINT, INTEGER, NUMERIC(<=9,x)) with an INT128 value at a fine scale: the value's double isn't the column value's double. `numeric(4,2) = cast(-0.07 as numeric(38,38))` finds 0 on master.
+  - Probe and red results: [../index-key-int128-scale/](../index-key-int128-scale/). **Open: where the fix goes (Andre).**
+- **Correction not mentioned (r4b):** NUMERIC(18,2) index, `v < cast(-92233720368547.75808 as numeric(18,5))` gives a silent 0 on master and #9439, 1 (right) on the split. To add to the PR text.
+- **FOR loop (r4a):** the body now runs twice and fails with SQLCODE -901 ("Integer overflow") instead of -802; a `WHEN SQLCODE -802` handler no longer catches it. Measured. PR text to say so.
+- **PR text:** "three index lookups above" names two; "only wrong counts ... #9439 fixes" is false until the open item lands.
+- **Tests:** descending, compound, OR/IN index cases; the blockers' statements.
+- **Nits:** `cmp_rescaled` header block, `SSHORT shift`.
+- **Older bugs noted, not this PR:** window-frame RANGE arithmetic overflow; BIGINT index with >18-digit text; text vs INT128 parsed to 34 digits; IN list items cast at prepare time.

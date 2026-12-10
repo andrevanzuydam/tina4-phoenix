@@ -1,0 +1,10 @@
+create table a1 (v bigint); create index a1_v on a1 (v); commit;
+insert into a1 values (4); insert into a1 values (5); insert into a1 values (6); commit;
+create table b1 (v bigint); create index b1_v on b1 (v); commit;
+insert into b1 values (922337203685477580); insert into b1 values (922337203685477581); commit;
+create table n4 (v numeric(4,2)); create index n4_v on n4 (v); commit;
+insert into n4 values (-0.08); insert into n4 values (-0.07); insert into n4 values (-0.06); commit;
+select 'A idx', count(*) from a1 where v <= cast(5 as numeric(38,25)) union all select 'A nat', count(*) from a1 where v+0 <= cast(5 as numeric(38,25));
+select 'B idx', count(*) from b1 where v >= cast(922337203685477580.0 as numeric(18,1)) union all select 'B nat', count(*) from b1 where v+0 >= cast(922337203685477580.0 as numeric(18,1));
+select 'B= idx', count(*) from b1 where v = cast(922337203685477580.0 as numeric(18,1)) union all select 'B= nat', count(*) from b1 where v+0 = cast(922337203685477580.0 as numeric(18,1));
+select 'C idx', count(*) from n4 where v >= cast(-0.07 as numeric(38,38)) union all select 'C nat', count(*) from n4 where v+0 >= cast(-0.07 as numeric(38,38));
