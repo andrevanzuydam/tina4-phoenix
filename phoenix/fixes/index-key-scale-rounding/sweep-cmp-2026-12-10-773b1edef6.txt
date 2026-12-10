@@ -1,0 +1,1182 @@
+# sweep (gen.py, run.sh), master 52d10d4ff8 vs fix 773b1edef6 (one PR, OR scale line in): same 344 / 42 as b8955fdecb, the statement lists line for line the same.
+statements 12781, found 12781 in /Users/mac/projects/phoenix-qa-runs/ikr-sweep16/m.out
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.01 plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > -0.01 plan (n181a index (n181a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.04 plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.05 plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.06 plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < -0.05 plan (n181a index (n181a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < -0.06 plan (n181a index (n181a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.95 plan (n181a index (n181a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.96 plan (n181a index (n181a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.149 plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.151 plan (n181a index (n181a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.0000001 plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > -0.0000001 plan (n181a index (n181a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.99999 plan (n181a index (n181a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < '0.01' plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < '-0.06' plan (n181a index (n181a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(0.01 as double precision) plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > cast(0.96 as double precision) plan (n181a index (n181a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(0.01 as decfloat(16)) plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(-0.06 as decfloat(16)) plan (n181a index (n181a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(0.01 as numeric(38,4)) plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 1.0000000000000000000001 plan (n181a index (n181a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v > 0.9999999999999999999999 plan (n181a index (n181a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n181a index (n181a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < ' 0.01 ' plan (n181a index (n181a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.01 plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > -0.01 plan (n181d index (n181d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.04 plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.05 plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.06 plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < -0.05 plan (n181d index (n181d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < -0.06 plan (n181d index (n181d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.95 plan (n181d index (n181d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.96 plan (n181d index (n181d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.149 plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.151 plan (n181d index (n181d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.0000001 plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > -0.0000001 plan (n181d index (n181d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.99999 plan (n181d index (n181d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < '0.01' plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < '-0.06' plan (n181d index (n181d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(0.01 as double precision) plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > cast(0.96 as double precision) plan (n181d index (n181d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(0.01 as decfloat(16)) plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(-0.06 as decfloat(16)) plan (n181d index (n181d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(0.01 as numeric(38,4)) plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 1.0000000000000000000001 plan (n181d index (n181d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v > 0.9999999999999999999999 plan (n181d index (n181d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n181d index (n181d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < ' 0.01 ' plan (n181d index (n181d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v > 0.149 plan (n182a index (n182a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v < 0.151 plan (n182a index (n182a_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v < 0.0000001 plan (n182a index (n182a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v > -0.0000001 plan (n182a index (n182a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v > 0.99999 plan (n182a index (n182a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v < 1.0000000000000000000001 plan (n182a index (n182a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v > 0.9999999999999999999999 plan (n182a index (n182a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n182a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n182a index (n182a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v > 0.149 plan (n182d index (n182d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v < 0.151 plan (n182d index (n182d_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v < 0.0000001 plan (n182d index (n182d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v > -0.0000001 plan (n182d index (n182d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v > 0.99999 plan (n182d index (n182d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v < 1.0000000000000000000001 plan (n182d index (n182d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v > 0.9999999999999999999999 plan (n182d index (n182d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n182d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n182d index (n182d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v < 0.0000001 plan (n184a index (n184a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v > -0.0000001 plan (n184a index (n184a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v > 0.99999 plan (n184a index (n184a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v < 1.0000000000000000000001 plan (n184a index (n184a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v > 0.9999999999999999999999 plan (n184a index (n184a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n184a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n184a index (n184a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v < 0.0000001 plan (n184d index (n184d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v > -0.0000001 plan (n184d index (n184d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v > 0.99999 plan (n184d index (n184d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v < 1.0000000000000000000001 plan (n184d index (n184d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v > 0.9999999999999999999999 plan (n184d index (n184d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n184d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n184d index (n184d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v > 0.149 plan (d182a index (d182a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v < 0.151 plan (d182a index (d182a_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v < 0.0000001 plan (d182a index (d182a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v > -0.0000001 plan (d182a index (d182a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v > 0.99999 plan (d182a index (d182a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v < 1.0000000000000000000001 plan (d182a index (d182a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v > 0.9999999999999999999999 plan (d182a index (d182a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from d182a where v < cast(1.00000000000000001 as numeric(18,17)) plan (d182a index (d182a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v > 0.149 plan (d182d index (d182d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v < 0.151 plan (d182d index (d182d_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v < 0.0000001 plan (d182d index (d182d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v > -0.0000001 plan (d182d index (d182d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v > 0.99999 plan (d182d index (d182d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v < 1.0000000000000000000001 plan (d182d index (d182d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v > 0.9999999999999999999999 plan (d182d index (d182d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from d182d where v < cast(1.00000000000000001 as numeric(18,17)) plan (d182d index (d182d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < '0.01' plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < '0.1' plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v > '-0.06' plan (biga index (biga_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.01 as double precision) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.1 as double precision) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v > cast(0.96 as double precision) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.01 as decfloat(16)) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.1 as decfloat(34)) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v > cast(-0.06 as decfloat(16)) plan (biga index (biga_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < 1.0000000000000000000001 plan (biga index (biga_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v <= 1.0000000000000000000001 plan (biga index (biga_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < ' 0.01 ' plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast('0.1' as char(5)) plan (biga index (biga_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < '0.01' plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < '0.1' plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v > '-0.06' plan (bigd index (bigd_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.01 as double precision) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.1 as double precision) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v > cast(0.96 as double precision) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.01 as decfloat(16)) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.1 as decfloat(34)) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v > cast(-0.06 as decfloat(16)) plan (bigd index (bigd_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < 1.0000000000000000000001 plan (bigd index (bigd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v <= 1.0000000000000000000001 plan (bigd index (bigd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < ' 0.01 ' plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast('0.1' as char(5)) plan (bigd index (bigd_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < '0.01' plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < '0.1' plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v > '-0.06' plan (n180a index (n180a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.01 as double precision) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.1 as double precision) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v > cast(0.96 as double precision) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.01 as decfloat(16)) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.1 as decfloat(34)) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v > cast(-0.06 as decfloat(16)) plan (n180a index (n180a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < 1.0000000000000000000001 plan (n180a index (n180a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v <= 1.0000000000000000000001 plan (n180a index (n180a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < ' 0.01 ' plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast('0.1' as char(5)) plan (n180a index (n180a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < '0.01' plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < '0.1' plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v > '-0.06' plan (n180d index (n180d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.01 as double precision) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.1 as double precision) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v > cast(0.96 as double precision) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.01 as decfloat(16)) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.1 as decfloat(34)) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v > cast(-0.06 as decfloat(16)) plan (n180d index (n180d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < 1.0000000000000000000001 plan (n180d index (n180d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v <= 1.0000000000000000000001 plan (n180d index (n180d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < ' 0.01 ' plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast('0.1' as char(5)) plan (n180d index (n180d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.01 plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > -0.01 plan (n381a index (n381a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.04 plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.05 plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.06 plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < -0.05 plan (n381a index (n381a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < -0.06 plan (n381a index (n381a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.95 plan (n381a index (n381a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.96 plan (n381a index (n381a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.149 plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.151 plan (n381a index (n381a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.0000001 plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > -0.0000001 plan (n381a index (n381a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.99999 plan (n381a index (n381a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < '0.01' plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < '-0.06' plan (n381a index (n381a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(0.01 as double precision) plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > cast(0.96 as double precision) plan (n381a index (n381a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(0.01 as decfloat(16)) plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(-0.06 as decfloat(16)) plan (n381a index (n381a_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(0.01 as numeric(38,4)) plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 1.0000000000000000000001 plan (n381a index (n381a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v > 0.9999999999999999999999 plan (n381a index (n381a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n381a index (n381a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < ' 0.01 ' plan (n381a index (n381a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.01 plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > -0.01 plan (n381d index (n381d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.04 plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.05 plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.06 plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           6\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < -0.05 plan (n381d index (n381d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < -0.06 plan (n381d index (n381d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.95 plan (n381d index (n381d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.96 plan (n381d index (n381d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.149 plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.151 plan (n381d index (n381d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.0000001 plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > -0.0000001 plan (n381d index (n381d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.99999 plan (n381d index (n381d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < '0.01' plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < '-0.06' plan (n381d index (n381d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(0.01 as double precision) plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > cast(0.96 as double precision) plan (n381d index (n381d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(0.01 as decfloat(16)) plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(-0.06 as decfloat(16)) plan (n381d index (n381d_v));
+      index:   'COUNT                           2\nSUM                             1'
+      natural: 'COUNT                           4\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(0.01 as numeric(38,4)) plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 1.0000000000000000000001 plan (n381d index (n381d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v > 0.9999999999999999999999 plan (n381d index (n381d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n381d index (n381d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < ' 0.01 ' plan (n381d index (n381d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v > 0.149 plan (n382a index (n382a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v < 0.151 plan (n382a index (n382a_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v < 0.0000001 plan (n382a index (n382a_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v > -0.0000001 plan (n382a index (n382a_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v > 0.99999 plan (n382a index (n382a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v < 1.0000000000000000000001 plan (n382a index (n382a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v > 0.9999999999999999999999 plan (n382a index (n382a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n382a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n382a index (n382a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v > 0.149 plan (n382d index (n382d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           4\nSUM                             34'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v < 0.151 plan (n382d index (n382d_v));
+      index:   'COUNT                           7\nSUM                             21'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v < 0.0000001 plan (n382d index (n382d_v));
+      index:   'COUNT                           4\nSUM                             6'
+      natural: 'COUNT                           5\nSUM                             10'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v > -0.0000001 plan (n382d index (n382d_v));
+      index:   'COUNT                           6\nSUM                             45'
+      natural: 'COUNT                           7\nSUM                             49'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v > 0.99999 plan (n382d index (n382d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v < 1.0000000000000000000001 plan (n382d index (n382d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v > 0.9999999999999999999999 plan (n382d index (n382d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n382d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n382d index (n382d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.01 as double precision) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.1 as double precision) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v > cast(0.96 as double precision) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.01 as decfloat(16)) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.1 as decfloat(34)) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v > cast(-0.06 as decfloat(16)) plan (n380a index (n380a_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast('0.1' as char(5)) plan (n380a index (n380a_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.01 as double precision) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.1 as double precision) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v > cast(0.96 as double precision) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.01 as decfloat(16)) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.1 as decfloat(34)) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v > cast(-0.06 as decfloat(16)) plan (n380d index (n380d_v));
+      index:   'COUNT                           3\nSUM                             27'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast('0.1' as char(5)) plan (n380d index (n380d_v));
+      index:   'COUNT                           1\nSUM                             0'
+      natural: 'COUNT                           8\nSUM                             28'
+  INDEX != NATURAL  select count(*), sum(id) from inta where v < 1.0000000000000000000001 plan (inta index (inta_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from inta where v > 0.9999999999999999999999 plan (inta index (inta_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from inta where v < cast(1.00000000000000001 as numeric(18,17)) plan (inta index (inta_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from intd where v < 1.0000000000000000000001 plan (intd index (intd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from intd where v > 0.9999999999999999999999 plan (intd index (intd_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from intd where v < cast(1.00000000000000001 as numeric(18,17)) plan (intd index (intd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n92a where v < 1.0000000000000000000001 plan (n92a index (n92a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n92a where v > 0.9999999999999999999999 plan (n92a index (n92a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n92a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n92a index (n92a_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n92d where v < 1.0000000000000000000001 plan (n92d index (n92d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n92d where v > 0.9999999999999999999999 plan (n92d index (n92d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           2\nSUM                             19'
+  INDEX != NATURAL  select count(*), sum(id) from n92d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n92d index (n92d_v));
+      index:   'COUNT                           9\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from smla where v < 1.0000000000000000000001 plan (smla index (smla_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from smla where v > 0.9999999999999999999999 plan (smla index (smla_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from smla where v < cast(1.00000000000000001 as numeric(18,17)) plan (smla index (smla_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from smld where v < 1.0000000000000000000001 plan (smld index (smld_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from smld where v > 0.9999999999999999999999 plan (smld index (smld_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from smld where v < cast(1.00000000000000001 as numeric(18,17)) plan (smld index (smld_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n41a where v < 1.0000000000000000000001 plan (n41a index (n41a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n41a where v > 0.9999999999999999999999 plan (n41a index (n41a_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n41a where v < cast(1.00000000000000001 as numeric(18,17)) plan (n41a index (n41a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n41d where v < 1.0000000000000000000001 plan (n41d index (n41d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n41d where v > 0.9999999999999999999999 plan (n41d index (n41d_v));
+      index:   'COUNT                           1\nSUM                             10'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from n41d where v < cast(1.00000000000000001 as numeric(18,17)) plan (n41d index (n41d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from dbla where v > cast(0.1 as decfloat(34)) plan (dbla index (dbla_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           5\nSUM                             40'
+  INDEX != NATURAL  select count(*), sum(id) from dbld where v > cast(0.1 as decfloat(34)) plan (dbld index (dbld_v));
+      index:   'COUNT                           4\nSUM                             34'
+      natural: 'COUNT                           5\nSUM                             40'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.1 plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.1 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.10 plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.10 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.05 plan (flta index (flta_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           6\nSUM                             15'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.05 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             5'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v >= -0.05 plan (flta index (flta_v));
+      index:   'COUNT                           7\nSUM                             49'
+      natural: 'COUNT                           8\nSUM                             52'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = -0.05 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             3'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v >= 0.96 plan (flta index (flta_v));
+      index:   'COUNT                           2\nSUM                             19'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.96 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             8'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= '0.1' plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = '0.1' plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= cast(0.1 as numeric(38,4)) plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = cast(0.1 as numeric(38,4)) plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= cast('0.1' as char(5)) plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = cast('0.1' as char(5)) plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v between 0.05 and 0.15 plan (flta index (flta_v));
+      index:   'COUNT                           2\nSUM                             11'
+      natural: 'COUNT                           3\nSUM                             18'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.1 plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.1 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.10 plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.10 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           6\nSUM                             15'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             5'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v >= -0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           7\nSUM                             49'
+      natural: 'COUNT                           8\nSUM                             52'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = -0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             3'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v >= 0.96 plan (fltd index (fltd_v));
+      index:   'COUNT                           2\nSUM                             19'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.96 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             8'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= '0.1' plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = '0.1' plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= cast(0.1 as numeric(38,4)) plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = cast(0.1 as numeric(38,4)) plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= cast('0.1' as char(5)) plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = cast('0.1' as char(5)) plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v between 0.05 and 0.15 plan (fltd index (fltd_v));
+      index:   'COUNT                           2\nSUM                             11'
+      natural: 'COUNT                           3\nSUM                             18'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst where a < 0.01 plan (cfirst index (cfirst_ab));
+      index:   'COUNT                           8\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst where a > 0.06 plan (cfirst index (cfirst_ab));
+      index:   'COUNT                           8\nSUM                             148'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst where a > 0.96 plan (cfirst index (cfirst_ab));
+      index:   'COUNT                           2\nSUM                             43'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst where a > -0.01 plan (cfirst index (cfirst_ab));
+      index:   'COUNT                           12\nSUM                             198'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst128 where a < 0.01 plan (cfirst128 index (cfirst128_ab));
+      index:   'COUNT                           8\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst128 where a > 0.06 plan (cfirst128 index (cfirst128_ab));
+      index:   'COUNT                           8\nSUM                             148'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst128 where a > 0.96 plan (cfirst128 index (cfirst128_ab));
+      index:   'COUNT                           2\nSUM                             43'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from cfirst128 where a > -0.01 plan (cfirst128 index (cfirst128_ab));
+      index:   'COUNT                           12\nSUM                             198'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b = 1 and a < 0.01 plan (clast index (clast_ba));
+      index:   'COUNT                           4\nSUM                             16'
+      natural: 'COUNT                           5\nSUM                             25'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b in (1, 2) and a < 0.01 plan (clast index (clast_ba));
+      index:   'COUNT                           8\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b = 1 and a > 0.06 plan (clast index (clast_ba));
+      index:   'COUNT                           4\nSUM                             72'
+      natural: 'COUNT                           6\nSUM                             96'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b in (1, 2) and a > 0.06 plan (clast index (clast_ba));
+      index:   'COUNT                           8\nSUM                             148'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b = 1 and a > 0.96 plan (clast index (clast_ba));
+      index:   'COUNT                           1\nSUM                             21'
+      natural: 'COUNT                           3\nSUM                             57'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b in (1, 2) and a > 0.96 plan (clast index (clast_ba));
+      index:   'COUNT                           2\nSUM                             43'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b = 1 and a > -0.01 plan (clast index (clast_ba));
+      index:   'COUNT                           6\nSUM                             96'
+      natural: 'COUNT                           7\nSUM                             105'
+  INDEX != NATURAL  select count(*), sum(id) from clast where b in (1, 2) and a > -0.01 plan (clast index (clast_ba));
+      index:   'COUNT                           12\nSUM                             198'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b = 1 and a < 0.01 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           4\nSUM                             16'
+      natural: 'COUNT                           5\nSUM                             25'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b in (1, 2) and a < 0.01 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           8\nSUM                             36'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b = 1 and a > 0.06 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           4\nSUM                             72'
+      natural: 'COUNT                           6\nSUM                             96'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b in (1, 2) and a > 0.06 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           8\nSUM                             148'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b = 1 and a > 0.96 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           1\nSUM                             21'
+      natural: 'COUNT                           3\nSUM                             57'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b in (1, 2) and a > 0.96 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           2\nSUM                             43'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b = 1 and a > -0.01 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           6\nSUM                             96'
+      natural: 'COUNT                           7\nSUM                             105'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where b in (1, 2) and a > -0.01 plan (clast128 index (clast128_ba));
+      index:   'COUNT                           12\nSUM                             198'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < 0.01 or v > 0.96 plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < -0.06 or v > 0.06 plan (n181a index (n181a_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < '0.01' or v > '0.96' plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n181a index (n181a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < 0.01 or v > 0.96 plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < -0.06 or v > 0.06 plan (n181d index (n181d_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < '0.01' or v > '0.96' plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n181d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n181d index (n181d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < '0.01' or v > '0.96' plan (biga index (biga_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (biga index (biga_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < '0.01' or v > '0.96' plan (bigd index (bigd_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (bigd index (bigd_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < '0.01' or v > '0.96' plan (n180a index (n180a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n180a index (n180a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < '0.01' or v > '0.96' plan (n180d index (n180d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n180d index (n180d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < 0.01 or v > 0.96 plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < -0.06 or v > 0.06 plan (n381a index (n381a_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < '0.01' or v > '0.96' plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n381a index (n381a_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < 0.01 or v > 0.96 plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < -0.06 or v > 0.06 plan (n381d index (n381d_v));
+      index:   'COUNT                           6\nSUM                             35'
+      natural: 'COUNT                           10\nSUM                             51'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < '0.01' or v > '0.96' plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n381d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n381d index (n381d_v));
+      index:   'COUNT                           5\nSUM                             16'
+      natural: 'COUNT                           8\nSUM                             37'
+  INDEX != NATURAL  select count(*), sum(id) from n380a where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n380a index (n380a_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from n380d where v < cast(0.01 as double precision) or v > cast(0.96 as double precision) plan (n380d index (n380d_v));
+      index:   'COUNT                           2\nSUM                             10'
+      natural: 'COUNT                           11\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a < 0.01 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           9\nSUM                             45'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > 0.06 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           10\nSUM                             172'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > 0.96 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           4\nSUM                             79'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast where a > -0.01 and (b = 1 or b = 2) plan (clast index (clast_ba));
+      index:   'COUNT                           13\nSUM                             207'
+      natural: 'COUNT                           14\nSUM                             217'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a < 0.01 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           9\nSUM                             45'
+      natural: 'COUNT                           10\nSUM                             55'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > 0.06 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           10\nSUM                             172'
+      natural: 'COUNT                           12\nSUM                             198'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > 0.96 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           4\nSUM                             79'
+      natural: 'COUNT                           6\nSUM                             117'
+  INDEX != NATURAL  select count(*), sum(id) from clast128 where a > -0.01 and (b = 1 or b = 2) plan (clast128 index (clast128_ba));
+      index:   'COUNT                           13\nSUM                             207'
+      natural: 'COUNT                           14\nSUM                             217'
+/Users/mac/projects/phoenix-qa-runs/ikr-sweep16/m.out: index plan disagrees with natural plan in 344 statements
+statements found 12781 in /Users/mac/projects/phoenix-qa-runs/ikr-sweep16/f.out
+  INDEX != NATURAL  select count(*), sum(id) from biga where v < 1.0000000000000000000001 plan (biga index (biga_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from biga where v <= 1.0000000000000000000001 plan (biga index (biga_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v < 1.0000000000000000000001 plan (bigd index (bigd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from bigd where v <= 1.0000000000000000000001 plan (bigd index (bigd_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v < 1.0000000000000000000001 plan (n180a index (n180a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180a where v <= 1.0000000000000000000001 plan (n180a index (n180a_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v < 1.0000000000000000000001 plan (n180d index (n180d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from n180d where v <= 1.0000000000000000000001 plan (n180d index (n180d_v));
+      index:   'COUNT                           8\nSUM                             28'
+      natural: 'COUNT                           10\nSUM                             45'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.1 plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.1 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.10 plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.10 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= 0.05 plan (flta index (flta_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           6\nSUM                             15'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.05 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             5'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v >= -0.05 plan (flta index (flta_v));
+      index:   'COUNT                           7\nSUM                             49'
+      natural: 'COUNT                           8\nSUM                             52'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = -0.05 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             3'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v >= 0.96 plan (flta index (flta_v));
+      index:   'COUNT                           2\nSUM                             19'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = 0.96 plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             8'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= '0.1' plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = '0.1' plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= cast(0.1 as numeric(38,4)) plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = cast(0.1 as numeric(38,4)) plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v <= cast('0.1' as char(5)) plan (flta index (flta_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v = cast('0.1' as char(5)) plan (flta index (flta_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from flta where v between 0.05 and 0.15 plan (flta index (flta_v));
+      index:   'COUNT                           2\nSUM                             11'
+      natural: 'COUNT                           3\nSUM                             18'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.1 plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.1 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.10 plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.10 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= 0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           5\nSUM                             10'
+      natural: 'COUNT                           6\nSUM                             15'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             5'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v >= -0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           7\nSUM                             49'
+      natural: 'COUNT                           8\nSUM                             52'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = -0.05 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             3'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v >= 0.96 plan (fltd index (fltd_v));
+      index:   'COUNT                           2\nSUM                             19'
+      natural: 'COUNT                           3\nSUM                             27'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = 0.96 plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             8'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= '0.1' plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = '0.1' plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= cast(0.1 as numeric(38,4)) plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = cast(0.1 as numeric(38,4)) plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v <= cast('0.1' as char(5)) plan (fltd index (fltd_v));
+      index:   'COUNT                           6\nSUM                             15'
+      natural: 'COUNT                           7\nSUM                             21'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v = cast('0.1' as char(5)) plan (fltd index (fltd_v));
+      index:   'COUNT                           0\nSUM                             <null>'
+      natural: 'COUNT                           1\nSUM                             6'
+  INDEX != NATURAL  select count(*), sum(id) from fltd where v between 0.05 and 0.15 plan (fltd index (fltd_v));
+      index:   'COUNT                           2\nSUM                             11'
+      natural: 'COUNT                           3\nSUM                             18'
+/Users/mac/projects/phoenix-qa-runs/ikr-sweep16/f.out: index plan disagrees with natural plan in 42 statements
+  CHANGED (not an index plan)  select count(*), sum(id) from n181a where v < 0.01;
+    a: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           4\nSUM                             6'
+    b: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           5\nSUM                             10'
+  CHANGED (not an index plan)  select count(*), sum(id) from n181a where v < '0.01';
+    a: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           4\nSUM                             6'
+    b: 'PLAN ("PUBLIC"."N181A" INDEX ("PUBLIC"."N181A_V"))\n\nCOUNT                           5\nSUM                             10'
+  CHANGED (not an index plan)  select count(*), sum(id) from biga where v < '0.01';
+    a: 'PLAN ("PUBLIC"."BIGA" INDEX ("PUBLIC"."BIGA_V"))\n\nCOUNT                           1\nSUM                             0'
+    b: 'PLAN ("PUBLIC"."BIGA" INDEX ("PUBLIC"."BIGA_V"))\n\nCOUNT                           8\nSUM                             28'
+  CHANGED (not an index plan)  select count(*), sum(id) from n180a where v < '0.01';
+    a: 'PLAN ("PUBLIC"."N180A" INDEX ("PUBLIC"."N180A_V"))\n\nCOUNT                           1\nSUM                             0'
+    b: 'PLAN ("PUBLIC"."N180A" INDEX ("PUBLIC"."N180A_V"))\n\nCOUNT                           8\nSUM                             28'
+  CHANGED (not an index plan)  select count(*), sum(id) from n381a where v < 0.01;
+    a: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           4\nSUM                             6'
+    b: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           5\nSUM                             10'
+  CHANGED (not an index plan)  select count(*), sum(id) from n381a where v < '0.01';
+    a: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           4\nSUM                             6'
+    b: 'PLAN ("PUBLIC"."N381A" INDEX ("PUBLIC"."N381A_V"))\n\nCOUNT                           5\nSUM                             10'
+between the builds: 302 index-plan statements differ, 6 other statements differ

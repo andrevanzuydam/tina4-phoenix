@@ -46,6 +46,8 @@ create table rdd (v double precision); create index rdd_v on rdd (v);
 create table iw (v numeric(9,2)); create index iw_v on iw (v);
 create table bo (b integer, a integer); create index bo_ba on bo (b, a);
 create table cl (b integer, a numeric(18,1)); create index cl_ba on cl (b, a);
+create table cd (b integer, a numeric(18,1)); create descending index cd_ba on cd (b, a);
+create table ch (b integer, a numeric(38,1)); create index ch_ba on ch (b, a);
 create table lj (x numeric(18,2), y numeric(18,2));
 create table rds (v smallint); create index rds_v on rds (v);
 create table s41 (v numeric(4,1)); create index s41_v on s41 (v);
@@ -91,6 +93,7 @@ insert into jx values ('0.01', 0.001);
 insert into s41 values (0); insert into s41 values (1);
 insert into iw values (0); insert into iw values (1); insert into iw values (0.001);
 insert into cl values (1, 0.5); insert into cl values (2, 0.5); insert into cl values (1, 0.0);
+insert into cd select b, a from cl; insert into ch select b, a from cl; insert into ch values (2, 0.0);
 insert into lj values (0.96, 0.98); insert into lj values (0.01, 0.02); insert into lj values (0.96, 1.04);
 insert into bo values (1, 1); insert into bo values (3, 1); insert into bo values (2, 1);
 insert into ct values (0.10); insert into ct values (0.20); insert into ct values (0.30);
@@ -274,6 +277,10 @@ CASES = [
     ("or-strict-double", "select count(*) from cl where a < cast(0.4 as double precision) and (b = 1 or b = 2)", "1"),
     ("or-equal-text", "select count(*) from cl where a = '0.5' and (b = 1 or b = 2)", "2"),
     ("or-equal-double", "select count(*) from cl where a = cast(0.5 as double precision) and (b = 1 or b = 2)", "2"),
+    ("or-equal-swapped", "select count(*) from cl where a = '0.5' and (b = 2 or b = 1)", "2"),
+    ("or-equal-desc", "select count(*) from cd where a = '0.5' and (b = 1 or b = 2)", "2"),
+    ("or-int128-finer", "select count(*) from ch where a < 0.51 and (b = 1 or b = 2)", "4"),
+    ("or-in-list", "select count(*) from cl where (b = 1 or b = 2) and a in (cast(0.5 as double precision), 0.7)", "2"),
     ("or-equal-in-control", "select count(*) from cl where a = '0.5' and b in (1, 2)", "2"),
     ("left-join-two-sided", "select count(c1.v) from lj left join c1 on c1.v > lj.x and c1.v < lj.y", "1"),
     ("left-join-upper", "select count(c1.v) from lj left join c1 on c1.v < lj.y", "4"),

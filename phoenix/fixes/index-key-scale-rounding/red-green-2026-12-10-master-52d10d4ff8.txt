@@ -103,6 +103,10 @@ FAIL  or-strict-text       0   (expected 1)
 FAIL  or-strict-double     0   (expected 1)
 FAIL  or-equal-text        1   (expected 2)
 FAIL  or-equal-double      1   (expected 2)
+FAIL  or-equal-swapped     1   (expected 2)
+FAIL  or-equal-desc        1   (expected 2)
+FAIL  or-int128-finer      3   (expected 4)
+FAIL  or-in-list           1   (expected 2)
 PASS  or-equal-in-control  2
 FAIL  left-join-two-sided  0   (expected 1)
 FAIL  left-join-upper      2   (expected 4)
@@ -142,4 +146,4 @@ PASS  exact-lt             1
 PASS  exact-gt             1
 PASS  exact-finer-zeros    1
 PASS  integer              1
-55 passed, 89 failed
+55 passed, 93 failed
