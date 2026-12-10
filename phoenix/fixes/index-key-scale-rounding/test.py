@@ -267,11 +267,14 @@ CASES = [
     ("altered-column-lt", "select count(*) from iw where v < 0.001", "2"),
     ("altered-column-gt", "select count(*) from iw where v > 0.999", "1"),
     ("or-compound-double-key", "select count(*) from bo where a < 1.00000000000000000001 and (b = 1 or b = 3)", "2"),
-    # review r13: strict bounds through an OR (the copied index scratch has no column scale -
-    # its equality bug is a separate finding, or-scratch-scale.md); a LEFT JOIN decides
+    # review r13: strict bounds through an OR (the copied index scratch lost the column scale;
+    # the copy keeps it now, so equalities through an OR find their rows too); a LEFT JOIN decides
     # NULL-extension on the rechecked rows; underflow under traps; a binary literal
     ("or-strict-text", "select count(*) from cl where a < '0.4' and (b = 1 or b = 2)", "1"),
     ("or-strict-double", "select count(*) from cl where a < cast(0.4 as double precision) and (b = 1 or b = 2)", "1"),
+    ("or-equal-text", "select count(*) from cl where a = '0.5' and (b = 1 or b = 2)", "2"),
+    ("or-equal-double", "select count(*) from cl where a = cast(0.5 as double precision) and (b = 1 or b = 2)", "2"),
+    ("or-equal-in-control", "select count(*) from cl where a = '0.5' and b in (1, 2)", "2"),
     ("left-join-two-sided", "select count(c1.v) from lj left join c1 on c1.v > lj.x and c1.v < lj.y", "1"),
     ("left-join-upper", "select count(c1.v) from lj left join c1 on c1.v < lj.y", "4"),
     ("traps-underflow", "set decfloat traps to underflow^\nselect count(*) from c1 where v < cast(1e-6000 as decfloat(34))", "1"),

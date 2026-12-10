@@ -1,0 +1,145 @@
+FAIL  lt-finer             0   (expected 1)
+FAIL  gt-finer             0   (expected 1)
+FAIL  gt-negative          1   (expected 2)
+PASS  le-finer             1
+PASS  ge-finer             1
+PASS  eq-finer             0
+PASS  between-finer        0
+FAIL  string               0   (expected 1)
+FAIL  double               0   (expected 1)
+FAIL  decfloat             0   (expected 1)
+PASS  plan-unchanged       PLAN ("PUBLIC"."C1" INDEX ("PUBLIC"."C1_V"))
+FAIL  descending           0   (expected 1)
+FAIL  descending-gt        0   (expected 1)
+FAIL  decimal-18-4         0   (expected 1)
+FAIL  int128-lt            0   (expected 1)
+FAIL  int128-gt-desc       0   (expected 1)
+FAIL  bigint-string        0   (expected 1)
+FAIL  bigint-double        0   (expected 1)
+FAIL  int128-0-decfloat    0   (expected 1)
+FAIL  compound-first       0   (expected 1)
+FAIL  compound-last        0   (expected 1)
+FAIL  compound-in-list     0   (expected 1)
+FAIL  compound-middle      0   (expected 1)
+FAIL  expression-index     0   (expected 1)
+FAIL  partial-index        0   (expected 1)
+FAIL  two-sided            0   (expected 1)
+FAIL  order-and-index      None   (expected 1.0)
+FAIL  join-double          0   (expected 1)
+PASS  in-list-rounded      1
+FAIL  delete               0   (expected 1)
+FAIL  integer-finer        1   (expected 2)
+FAIL  integer-max-finer    1   (expected 2)
+FAIL  n92-finer-lt         1   (expected 2)
+FAIL  n92-finer-gt         0   (expected 1)
+PASS  char-eq              1
+FAIL  blank-string-lt      0   (expected 1)
+PASS  bigint-pk-blank      1
+PASS  char-join-pk         1
+PASS  varchar-join-pk      1
+PASS  traps-inexact-lt     1
+PASS  traps-inexact-eq     0
+FAIL  double-decfloat-lt   2   (expected 3)
+FAIL  double-decfloat-gt   0   (expected 1)
+FAIL  join-mixed-rounding  2   (expected 3)
+FAIL  value-left           0   (expected 1)
+FAIL  value-left-desc      0   (expected 1)
+FAIL  psql-double          0   (expected 1)
+FAIL  psql-numeric         0   (expected 1)
+FAIL  psql-varchar         0   (expected 1)
+FAIL  or-ranges            0   (expected 2)
+FAIL  join-numeric         0   (expected 1)
+PASS  exact-bound-lt       0
+PASS  exact-bound-gt       0
+PASS  exact-bound-desc     0
+PASS  exact-bound-int128   0
+PASS  double-key-text-filtered 1
+PASS  double-key-decfloat-filtered 0
+PASS  reads-integer-double 1
+PASS  reads-integer-scaled 1
+PASS  reads-bigint-scaled  1
+PASS  reads-numeric-exact  1
+FAIL  limit-gt             0   (expected 1)
+FAIL  limit-lt             0   (expected 1)
+FAIL  partial-two-bounds   1   (expected 2)
+FAIL  iif-value            0   (expected 1)
+FAIL  coalesce-value       0   (expected 1)
+FAIL  arith-value          0   (expected 1)
+FAIL  subquery-varchar     0   (expected 1)
+FAIL  subquery-numeric     0   (expected 1)
+PASS  reads-numeric-finer  1
+PASS  reads-numeric-text   1
+PASS  reads-numeric-double 1
+PASS  reads-bigint-text    1
+PASS  reads-bigint-double  1
+PASS  reads-bigint-decfloat 1
+PASS  reads-away-lt        1
+PASS  reads-away-gt        1
+PASS  reads-away-desc      1
+PASS  reads-away-int128    1
+PASS  reads-compound-equality 0
+FAIL  reads-toward-lt      1   (expected 101)
+PASS  limit-rounded-away   2
+PASS  reads-integer-text   1
+FAIL  reads-integer-rounded 1   (expected 101)
+PASS  reads-integer-decfloat-exact 1
+PASS  reads-integer-numeric 1
+PASS  reads-integer-numeric-5 1
+PASS  reads-integer-numeric-6 1
+PASS  reads-double-decfloat-exact 1
+FAIL  reads-double-decfloat-rounded 1   (expected 101)
+PASS  reads-double-exact-finer 1
+PASS  reads-smallint-text  1
+FAIL  reads-smallint-rounded 1   (expected 101)
+FAIL  numeric-4-1-finer    0   (expected 1)
+FAIL  smallint-finer       1   (expected 101)
+FAIL  traps-integer-decfloat 1   (expected 2)
+FAIL  traps-double-decfloat 2   (expected 3)
+FAIL  integer-decfloat-underflow 1   (expected 2)
+FAIL  altered-column-lt    0   (expected 2)
+FAIL  altered-column-gt    0   (expected 1)
+FAIL  or-compound-double-key 0   (expected 2)
+FAIL  or-strict-text       0   (expected 1)
+FAIL  or-strict-double     0   (expected 1)
+FAIL  or-equal-text        1   (expected 2)
+FAIL  or-equal-double      1   (expected 2)
+PASS  or-equal-in-control  2
+FAIL  left-join-two-sided  0   (expected 1)
+FAIL  left-join-upper      2   (expected 4)
+FAIL  traps-underflow      0   (expected 1)
+FAIL  binary-literal       0   (expected 1)
+FAIL  pk-double            0   (expected 1)
+PASS  pk-double-lt         1
+FAIL  sort-over-bitmap     None   (expected 0.0)
+PASS  hex-text-gt          0
+PASS  hex-text-lt          0
+FAIL  min-max              0.0   (expected 0.5)
+PASS  exists-correlated    2
+FAIL  self-join            0   (expected 3)
+FAIL  in-list-first-segment 0   (expected 3)
+FAIL  in-list-later-item   0   (expected 1)
+FAIL  decfloat-round-ceiling 0   (expected 1)
+FAIL  n92-decfloat         0   (expected 1)
+FAIL  two-bounds-one-key-in 0   (expected 1)
+PASS  two-bounds-one-key-out 0
+FAIL  two-bounds-desc      0   (expected 1)
+PASS  navigational         0.0
+FAIL  in-list-int128-desc  0   (expected 1)
+FAIL  psql-text-int128     0   (expected 1)
+FAIL  psql-text-int128-desc 0   (expected 1)
+FAIL  psql-text-int128-0   0   (expected 1)
+FAIL  text-exponent        0   (expected 1)
+FAIL  text-signed          0   (expected 1)
+FAIL  text-utf8            0   (expected 1)
+FAIL  text-octets          0   (expected 1)
+FAIL  float-value          0   (expected 1)
+FAIL  int128-double        0   (expected 1)
+FAIL  traps-all-text       0   (expected 1)
+PASS  decfloat-infinity    2
+PASS  decfloat-minus-infinity 2
+FAIL  exists-two-sided     0   (expected 3)
+PASS  exact-lt             1
+PASS  exact-gt             1
+PASS  exact-finer-zeros    1
+PASS  integer              1
+55 passed, 89 failed
