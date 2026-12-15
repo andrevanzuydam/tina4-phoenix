@@ -1,0 +1,28 @@
+
+ID                              1
+SAME_AS_CONCAT                  <true>
+
+ID                              2
+SAME_AS_CONCAT                  <true>
+
+ID                              3
+SAME_AS_CONCAT                  <true>
+
+
+
+FIRST_ROW_LENGTH                403
+FIRST_ROW_FIRST_BYTE            0
+
+
+
+BINARY_PLACING_SAME             <true>
+
+
+
+CHARSET_FIRST_ROW_BYTES         12
+
+
+
+CHARSET_FIRST_ROW               abáécdefgh
+
+

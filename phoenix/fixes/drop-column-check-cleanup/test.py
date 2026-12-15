@@ -3,7 +3,7 @@
     uv run --project phoenix/bench python phoenix/fixes/drop-column-check-cleanup/test.py <engine root>
 
 Uses the tree's own isql, embedded, a fresh database per case. On 6.0 the system trigger run when a column is
-deleted (SystemTriggers.epp, afterDeleteRelationField) erased every CHECK constraint of the table as soon as
+deleted (SystemTriggers.epp, beforeDeleteRelationField) erased every CHECK constraint of the table as soon as
 one check trigger read the column: its query didn't join RDB$CHECK_CONSTRAINTS to the constraint it erases.
 Exit code = failed cases.
 """

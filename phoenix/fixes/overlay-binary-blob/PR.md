@@ -32,8 +32,8 @@ The first row will also transliterate a text blob in another character set into 
 ## Testing
 
 - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/overlay-binary-blob/test.py) (isql, embedded): 12 checks, each result compared in full with the same value built from SUBSTRING and ||. It covers the issue's 403-byte first row, every row, a single-row query, a longer insert, a binary placing blob, the charset case, the three subtype cases above, and text blobs and VARCHAR as controls. On master `b84db08316` 10 fail; with the change all 15 pass.
-- firebird-qa: new test `gh_5629_test.py` on [andrevanzuydam/firebird-qa:fix/gh-5629-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-5629-test/tests/bugs/gh_5629_test.py). QA_LINE
-- Debug build: DEBUG_LINE
+- firebird-qa: new test `gh_5629_test.py` on [andrevanzuydam/firebird-qa:fix/gh-5629-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-5629-test/tests/bugs/gh_5629_test.py). It fails on master and passes with the fix. The ten firebird-qa tests that use OVERLAY fail nothing new, and the full suite fails nothing that passes on master: 122 failures against master's 123, the one fewer being this test itself.
+- Debug build: a Linux debug build of the fix (aarch64, `--enable-developer`) runs the test cases and the qa script with no assertion in firebird.log. Its only failed statement is the BLR blob with a text blob placed in it, which is meant to raise "filter not found". The debug build of master fails the two first-row cases and raises no assertion either.
 - Fork CI: CI_LINE
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.

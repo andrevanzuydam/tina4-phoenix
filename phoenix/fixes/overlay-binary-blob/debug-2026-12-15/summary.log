@@ -1,0 +1,9 @@
+ncs-dbg make exit 0
+ncs-mdbg make exit 0
+ncs-dbg qa-gh5629: exit 0 statements failed 0 asserts in firebird.log 0
+ncs-dbg test-cases: exit 1 statements failed 1 asserts in firebird.log 0
+ncs-dbg done
+ncs-mdbg qa-gh5629: exit 1 statements failed 1 asserts in firebird.log 0
+ncs-mdbg test-cases: exit 1 statements failed 2 asserts in firebird.log 0
+ncs-mdbg done
+all done

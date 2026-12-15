@@ -1,0 +1,60 @@
+
+R                               0
+
+
+
+R                               2
+
+
+
+R                               46
+
+
+
+R                               403
+
+
+
+R                               1
+
+
+
+R                               46
+
+
+
+R                               0
+
+
+
+R                               0
+
+
+
+R                               čXž-one
+
+
+
+R                               tXi
+
+
+
+R                               abXYef
+
+
+
+Statement failed, SQLSTATE = 22000
+Malformed string
+After line 38 in file /tmp/ovl-ncs-mdbg-test-cases.sql
+
+Statement failed, SQLSTATE = HY000
+filter not found to convert type -1 to type 1
+After line 40 in file /tmp/ovl-ncs-mdbg-test-cases.sql
+
+R                               76
+
+
+
+R                               89
+
+

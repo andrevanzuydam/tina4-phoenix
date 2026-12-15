@@ -1,0 +1,28 @@
+
+ID                              1
+SAME_AS_CONCAT                  <false>
+
+ID                              2
+SAME_AS_CONCAT                  <true>
+
+ID                              3
+SAME_AS_CONCAT                  <true>
+
+
+
+FIRST_ROW_LENGTH                403
+FIRST_ROW_FIRST_BYTE            46
+
+
+
+BINARY_PLACING_SAME             <false>
+
+
+
+CHARSET_FIRST_ROW_BYTES         10
+
+
+
+Statement failed, SQLSTATE = 22000
+Malformed string
+After line 41 in file /tmp/ovl-ncs-mdbg-qa-gh5629.sql

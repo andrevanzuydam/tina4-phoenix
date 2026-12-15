@@ -2,20 +2,32 @@
 
 **Title:** Dropping a column erases every CHECK constraint of its table
 
-Dropping a column that one CHECK constraint uses also removes all the other CHECK constraints of the table, silently. Seen on master (6.0); the code is in `afterDeleteRelationField`, reimplemented in C++ in 9926ab88b4.
+Dropping a column that one CHECK constraint reads also removes every other CHECK constraint of the table, column-level ones included, without an error or a warning. It's a 6.0 regression: 3.0, 4.0 and 5.0 keep the other constraints.
 
 ```sql
-create table t (abc int not null, foo int,
+create table t (abc int not null, foo int, bar int check (bar < 10),
     constraint c_foo check (foo > 0),
     constraint c_abc check (abc > 0));
 commit;
 alter table t drop foo;
 commit;
-insert into t (abc) values (-1);   -- accepted: C_ABC is gone too
-select rdb$constraint_name from rdb$relation_constraints
- where rdb$relation_name = 'T' and rdb$constraint_type = 'CHECK';   -- no rows
+select count(*) from rdb$relation_constraints
+ where rdb$relation_name = 'T' and rdb$constraint_type = 'CHECK';  -- 2 expected, 0 on master
+insert into t (abc) values (-1);         -- accepted on master: C_ABC is gone
+insert into t (abc, bar) values (1, 20); -- accepted on master: the CHECK on BAR is gone
 ```
 
-The query looking for the CHECK constraints that depend on the dropped field joins RDB$RELATION_CONSTRAINTS, RDB$CHECK_CONSTRAINTS and RDB$DEPENDENCIES, but doesn't tie RDB$CHECK_CONSTRAINTS to the constraint it erases, so every CHECK of the table matches.
+**Versions measured**
+- 3.0.14, 4.0.7, 5.0.4: two CHECKs left, both inserts refused.
+- master `b84db08316`: no CHECKs left, both inserts accepted.
 
-Found with help from Claude (AI); I reviewed it and ran the script.
+**Cause**
+- BISECT_LINE
+- The query is in `beforeDeleteRelationField` (src/jrd/SystemTriggers.epp, the `FOR ... RCL IN RDB$RELATION_CONSTRAINTS CROSS CHK IN RDB$CHECK_CONSTRAINTS CROSS DEP IN RDB$DEPENDENCIES` loop). It finds the check triggers that read the dropped field, but nothing ties CHK to the RCL row it erases. Once one check trigger reads the field, every CHECK of the table matches and each is erased.
+- 5.0's trigger 23 on RDB$RELATION_FIELDS (src/jrd/trig.h before 9926ab88b4) had that join, `CHK.RDB$CONSTRAINT_NAME = RCL.RDB$CONSTRAINT_NAME`.
+
+**Test**
+- A firebird-qa test is ready on our fork, [andrevanzuydam/firebird-qa:fix/drop-column-check-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/drop-column-check-test/tests/bugs/gh_NNNN_drop_column_check_test.py). It fails on master and passes on 6.0 with the join put back. I'll rename it to this issue's number.
+- If a patch would help I'm happy to send one. Putting the join back with the schema half of the key, as the other RCL/CHK joins in the file have it, makes the test pass.
+
+Found with help from Claude (AI); I reviewed it and ran the scripts.

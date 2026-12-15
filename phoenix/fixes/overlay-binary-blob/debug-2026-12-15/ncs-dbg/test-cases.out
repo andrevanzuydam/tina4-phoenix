@@ -1,0 +1,60 @@
+
+R                               1
+
+
+
+R                               3
+
+
+
+R                               0
+
+
+
+R                               403
+
+
+
+R                               1
+
+
+
+R                               1
+
+
+
+R                               1
+
+
+
+R                               1
+
+
+
+R                               čXž-one
+
+
+
+R                               tXi
+
+
+
+R                               abXYef
+
+
+
+R                               abáécdefgh
+
+
+
+R                               1
+
+
+
+R                               1
+
+
+
+Statement failed, SQLSTATE = HY000
+filter not found to convert type 1 to type 2
+After line 44 in file /tmp/ovl-ncs-dbg-test-cases.sql

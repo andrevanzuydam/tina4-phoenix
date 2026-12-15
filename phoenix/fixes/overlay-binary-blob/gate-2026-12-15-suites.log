@@ -1,0 +1,20 @@
+firebird pid 39254 on 3481 (/Users/mac/projects/phoenix-engines/ovl-m)
+== 08:00:33 ovl-m-sub: =================== 3 failed, 7 passed, 2 warnings in 11.29s ===================
+stopped
+firebird pid 39393 on 3482 (/Users/mac/projects/phoenix-engines/ovl-fix)
+== 08:00:49 ovl-fix-sub: =================== 2 failed, 8 passed, 2 warnings in 11.59s ===================
+stopped
+sub - failing on the fix, not on master:
+sub - failing on master, not on the fix:
+tests/bugs/gh_5629_test.py::test_1
+== 08:00:50 sub done
+firebird pid 39552 on 3481 (/Users/mac/projects/phoenix-engines/ovl-m)
+== 08:47:21 ovl-m-full: = 123 failed, 2976 passed, 181 skipped, 129 deselected, 7 warnings, 2 errors in 2786.60s (0:46:26) =
+stopped
+firebird pid 47553 on 3482 (/Users/mac/projects/phoenix-engines/ovl-fix)
+== 09:33:17 ovl-fix-full: = 122 failed, 2977 passed, 181 skipped, 129 deselected, 7 warnings, 2 errors in 2741.12s (0:45:41) =
+stopped
+full - failing on the fix, not on master:
+full - failing on master, not on the fix:
+tests/bugs/gh_5629_test.py::test_1
+== 09:33:28 full done

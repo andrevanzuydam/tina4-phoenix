@@ -7,7 +7,7 @@
 
 Fixes #NNNN (to be filed, draft in ISSUE.md).
 
-`afterDeleteRelationField` erases the CHECK constraints whose trigger depends on the dropped field, but its query doesn't join RDB$CHECK_CONSTRAINTS to the RDB$RELATION_CONSTRAINTS row it erases, so all CHECK constraints of the table go once any of them reads the field.
+`beforeDeleteRelationField` erases the CHECK constraints whose trigger depends on the dropped field, but its query doesn't join RDB$CHECK_CONSTRAINTS to the RDB$RELATION_CONSTRAINTS row it erases, so all CHECK constraints of the table go once any of them reads the field.
 
 The change adds `CHK.RDB$SCHEMA_NAME = RCL.RDB$SCHEMA_NAME AND CHK.RDB$CONSTRAINT_NAME = RCL.RDB$CONSTRAINT_NAME`.
 
