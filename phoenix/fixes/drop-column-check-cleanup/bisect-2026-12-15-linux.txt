@@ -1,0 +1,38 @@
+parent make exit 0
+== 2c48a4ed06
+
+CHECK_COUNT                     2
+
+
+
+NAMED_CHECK                     C_ABC
+
+
+Statement failed, SQLSTATE = 23000
+Operation violates CHECK constraint C_ABC on view or table T
+-At trigger 'CHECK_5'
+Statement failed, SQLSTATE = 23000
+Operation violates CHECK constraint INTEG_2 on view or table T
+-At trigger 'CHECK_1'
+
+BAD_ROWS                        0
+
+
+bad make exit 0
+== 9926ab88b4
+
+CHECK_COUNT                     1
+
+
+
+NAMED_CHECK                     C_ABC
+
+
+Statement failed, SQLSTATE = 23000
+Operation violates CHECK constraint C_ABC on view or table T
+-At trigger 'CHECK_5'
+
+BAD_ROWS                        1
+
+
+bisect done
