@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted as https://github.com/FirebirdSQL/firebird/pull/9456 (2026-12-15)
 
 **Title:** Fix #4852 - Invalid DB_KEY based retrievals when concatenation is involved
 **From:** `andrevanzuydam/tina4-phoenix:fix/gh-4852` (`8503ea9570` + `c51a9d4cca` comment only, on `b84db08316`) **into** `FirebirdSQL/firebird:master`
@@ -35,7 +35,7 @@ An alternative is to keep these lookups and repair them: only DB_KEY-only concat
 - 25 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/dbkey-concatenation/test.py)). Each condition is counted as written and wrapped in `IIF`, so no lookup can be used, plus six plans. On master 10 fail, with the change all 25 pass.
 - firebird-qa: new test on [andrevanzuydam/firebird-qa:fix/gh-4852-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-4852-test/tests/bugs/gh_4852_test.py), with the issue's plans and the row counts. It fails on master and passes with the change. The 52 firebird-qa tests that mention DB_KEY and the full suite fail nothing on the change that passes on master: the full suite has 123 failures on each. Three tests failed once on the change, two with a temporary-file fopen error and one timing test, and passed three runs out of three on both builds.
 - Debug build: a Linux debug build of the change runs the qa script and the range query with no assertion; master's asserts on the range query as above.
-- Fork CI: CI_LINE
+- Fork CI: [run 49493192388](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/49493192388) on `c51a9d4cca`, all 23 builds green.
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 
