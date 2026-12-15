@@ -1,38 +1,41 @@
 # Pull request draft - not posted
 
 **Title:** Fix #4852 - Invalid DB_KEY based retrievals when concatenation is involved
-**From:** `andrevanzuydam/tina4-phoenix:fix/dbkey-concatenation` (`888b7bcc23`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-4852` (`8503ea9570` + `c51a9d4cca` comment only, on `b84db08316`) **into** `FirebirdSQL/firebird:master`
 
 ---
 
 Fixes #4852.
 
-A condition that compares a concatenation holding a DB_KEY is turned into a DB_KEY lookup, and the lookup can miss the row, so the query returns nothing where it should return it. For example `rdb$db_key || x'FFFFFFFFFFFFFFFF' = <key> || x'FFFFFFFFFFFFFFFF'`, or `t1.rdb$db_key || t2.rdb$db_key = <t1 key> || <t2 key>` over a join.
+A condition on a concatenation that holds RDB$DB_KEY is looked up by DB_KEY, and the lookup misses the row it should find. With this change the optimizer doesn't look into a concatenation any more, so those conditions are checked row by row and find their rows.
 
-Two causes:
-- `Retrieval::findDbKey` walks into any concatenation and counts only DB_KEYs, so other parts shift this stream's 8 bytes.
-- `EVL_bitmap` only accepts an 8-byte value, so a concatenation of two DB_KEYs never finds its row.
+```sql
+select count(*) from t
+ where rdb$db_key || x'FFFFFFFFFFFFFFFF' = (select rdb$db_key from t where id = 1) || x'FFFFFFFFFFFFFFFF';
+-- master 0, fixed 1
+```
 
-The change:
-- `findDbKey` only goes into a concatenation made of DB_KEYs alone.
-- Such a concatenation is used for equality and IN only, not ranges.
-- `EVL_bitmap` takes this stream's part from a value that's a whole number of DB_KEYs long.
+## Fix
 
-The comparison is still applied after the lookup, as before, so the lookup only needs to find the row, never to prove it matches.
+`Retrieval::findDbKey` walked into any concatenation and took the DB_KEY it found there as the lookup key. A literal in front shifts this stream's 8 bytes, and two DB_KEYs make a 16-byte value `EVL_bitmap` never matches. Each lookup came back with no row, even though the condition itself is true.
+
+The only concatenation of DB_KEYs the engine builds is a multi-table view's, and since CORE-1245 `RecordKeyNode::pass1` wraps it in IIF. So `findDbKey` never sees it as a plain concatenation, and a lookup by a view's DB_KEY already plans NATURAL on master and on 5.0.4. Every concatenation that reached this code was written by a user, which is your point on the issue. So the change removes that branch and nothing else.
+
+## Changes you'll see
+
+- The issue's statements: `rdb$db_key || '' = ...`, `rdb$db_key || x'FF..' = ...` and `rdb$db_key || rdb$db_key = ...` now plan NATURAL. A plain `rdb$db_key = ...` keeps `INDEX ()`.
+- `t1.rdb$db_key || t2.rdb$db_key = ...` over a join plans a HASH join instead of two DB_KEY lookups, and finds its row.
+- A range on a concatenation of two DB_KEYs, `a.rdb$db_key || b.rdb$db_key > x'00'`, stops a debug build of master on `Assertion (n == 0) failure` in Retrieval.cpp. With this change it isn't a lookup and returns its row.
+- `position` in `findDbKey` is now always 0. I've left the signature alone so the patch stays small, and can tidy it in a follow-up if you'd like.
+
+An alternative is to keep these lookups and repair them: only DB_KEY-only concatenations, equality only, and `EVL_bitmap` taking this stream's 8 bytes. That's on [fix/gh-4852-repair](https://github.com/andrevanzuydam/tina4-phoenix/compare/b84db08316...fix/gh-4852-repair). It's bigger, it still plans `rdb$db_key || rdb$db_key = ?` with `INDEX ()`, and it touches `EVL_bitmap`, so I've proposed the removal.
 
 ## Testing
 
-17 conditions, each counted as written and wrapped in `IIF` so no lookup can be used ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/dbkey-concatenation)):
-- the issue's statements
-- literals before and after a DB_KEY
-- the same DB_KEY twice
-- a join's two DB_KEYs in either order, with `=`, `IN` and a range
-- a value too short
-- controls: plain DB_KEY lookups, and a join view's own DB_KEY
-
-On master 6 give 0 rows where checking every row gives 1; with the change all 17 agree. Plans: a plain `rdb$db_key = ?` and a join's `t1.rdb$db_key || t2.rdb$db_key = ?` keep their DB_KEY lookup; a concatenation with anything else in it is read naturally.
-
-firebird-qa: the 51 tests that mention DB_KEY fail the same 1 test on master and with this change. Full suite: QA_RESULT. The fork's CI: CI_RESULT.
+- 25 checks ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/dbkey-concatenation/test.py)). Each condition is counted as written and wrapped in `IIF`, so no lookup can be used, plus six plans. On master 10 fail, with the change all 25 pass.
+- firebird-qa: new test on [andrevanzuydam/firebird-qa:fix/gh-4852-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-4852-test/tests/bugs/gh_4852_test.py), with the issue's plans and the row counts. It fails on master and passes with the change. QA_LINE
+- Debug build: a Linux debug build of the change runs the qa script and the range query with no assertion; master's asserts on the range query as above.
+- Fork CI: CI_LINE
 
 Prepared with help from Claude (AI); I reviewed the change and ran the tests.
 

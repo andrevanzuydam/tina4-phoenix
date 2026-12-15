@@ -1,0 +1,28 @@
+
+PLAN ("SYSTEM"."RDB$DATABASE" INDEX ())
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+LITERAL_AFTER                   1
+
+
+
+LITERAL_BEFORE                  1
+
+
+
+SAME_KEY_TWICE                  1
+
+
+
+TWO_TABLES                      1
+
+
+
+PLAIN                           1
+
+

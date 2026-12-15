@@ -48,6 +48,20 @@ CASES = [
     ("plain-range", "k", f"rdb$db_key > {K1}", 2),
     ("plain-wrong-length", "k", f"rdb$db_key = {K1} || {FF}", 0),
     ("view", "vj", f"rdb$db_key = {V1}", 1),
+    # values padded with zero bytes: review r1 thought these compare equal (OCTETS pads with \0);
+    # measured on master, they don't, even with every row checked - so both must find 0
+    ("octets-padded-concat", "k join k2 on k2.id = k.id cross join ko", "k.rdb$db_key || k2.rdb$db_key = ko.c20", 0),
+    ("octets-padded-plain", "k cross join ko", "k.rdb$db_key = ko.c10", 0),
+]
+
+# name, statement, whether its plan may look rdb$database / k up by DB_KEY ("INDEX ()")
+PLANS = [
+    ("4852-plain", "select * from rdb$database where rdb$db_key = x'0000000000000000'", True),
+    ("4852-empty-literal", "select * from rdb$database where rdb$db_key || '' = x'0000000000000000'", False),
+    ("4852-literal-after", f"select * from rdb$database where rdb$db_key || {FF} = x'0000000000000000'", False),
+    ("4852-twice", "select * from rdb$database where rdb$db_key || rdb$db_key = x'0000000000000000'", False),
+    ("join-concatenated", f"select * from k join k2 on k2.id = k.id where k.rdb$db_key || k2.rdb$db_key = {K1} || {J1}", False),
+    ("plain-in", f"select * from k where rdb$db_key in ({K1}, {K2})", True),
 ]
 
 
@@ -56,13 +70,16 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         con = create_database(str(Path(work) / "d.fdb"), user="SYSDBA")
         for ddl in ["create table k (id int)", "create table k2 (id int)",
-                    "create view vj as select k.id a, k2.id b from k join k2 on k2.id = k.id"]:
+                    "create view vj as select k.id a, k2.id b from k join k2 on k2.id = k.id",
+                    "create table ko (c20 char(20) character set octets, c10 char(10) character set octets)"]:
             con.execute_immediate(ddl)
         con.commit()
         cur = con.cursor()
         for i in (1, 2, 3):
             cur.execute("insert into k values (?)", (i,))
             cur.execute("insert into k2 values (?)", (i,))
+        con.commit()
+        cur.execute(f"insert into ko select {K1} || {J1}, {K1} from rdb$database")
         con.commit()
         for name, source, cond, want in CASES:
             got = []
@@ -76,8 +93,14 @@ def main():
             failed += not ok
             print(f"{'PASS' if ok else 'FAIL'}  {name:<22} as written {got[0]}, every row checked {got[1]}"
                   + ("" if ok else f"   (expected {want})"))
+        for name, sql, lookup in PLANS:
+            plan = cur.prepare(sql).plan.replace("\n", " ")
+            ok = ("INDEX ()" in plan) == lookup
+            failed += not ok
+            print(f"{'PASS' if ok else 'FAIL'}  plan {name:<17} {plan}"
+                  + ("" if ok else f"   (expected {'a' if lookup else 'no'} DB_KEY lookup)"))
         con.drop_database()
-    print(f"{len(CASES) - failed} passed, {failed} failed")
+    print(f"{len(CASES) + len(PLANS) - failed} passed, {failed} failed")
     return failed
 
 
