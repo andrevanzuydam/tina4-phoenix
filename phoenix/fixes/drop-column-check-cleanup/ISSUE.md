@@ -1,4 +1,4 @@
-# Issue draft - not posted
+# Issue - posted as https://github.com/FirebirdSQL/firebird/issues/9454 (2026-12-15)
 
 **Title:** Dropping a column erases every CHECK constraint of its table
 
