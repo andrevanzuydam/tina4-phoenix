@@ -40,4 +40,4 @@ for l in rows:
     behind = git("rev-list", "--count", f"{git('merge-base', tip, 'upstream/master').strip()}..upstream/master").strip() if tip else "?"
     out.append((title, ",".join("#"+n for n in nums) or "-", slug, tip or "?", behind, "; ".join(notes) or "clear"))
     print(f"{title[:55]:55} {','.join(nums):14} behind {behind:>4}  {'; '.join(notes) or 'clear'}", flush=True)
-Path("overlap.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_name("overlap-latest.json").write_text(json.dumps(out, indent=1))
