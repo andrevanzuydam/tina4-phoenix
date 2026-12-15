@@ -26,7 +26,7 @@ The result's blob descriptor (`getResultBlobSubType()` and the result text type)
 The first row will also transliterate a text blob in another character set into the result's, as later rows already did. Placing an ISO8859_1 blob into a UTF8 one used to pass its raw bytes into the UTF8 result on the first row, which made 10 bytes of broken UTF8 instead of 12. Blobs of other subtypes change the same way on the first row:
 
 - a user subtype (`blob sub_type -1`) no longer fails with "filter not found to convert type -1 to type 1";
-- a BLR blob (`rdb$view_blr`) with text placed in it is no longer turned into its printed form, 76 bytes longer;
+- a BLR blob (`rdb$view_blr`) with text placed in it is no longer turned into its printed form;
 - a BLR blob with a text blob placed in it now raises "filter not found", as later rows already did. Master returned the printed form with no error.
 
 ## Testing
