@@ -42,7 +42,7 @@ Why the check is made per lookup, and not by the value's type in the optimizer a
 - An OR sweep of 4,908 index/natural pairs ([`or-sweep/`](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/index-key-scale-rounding/or-sweep)): OR on the leading column of compound indexes, ascending and descending, INT64, INT128 and double keys, IN lists and ranges next to it. Master 669 wrong, the fix 131, all of them among master's and the same on both (the overflow cases below); plans unchanged.
 - firebird-qa: new test on [andrevanzuydam/firebird-qa:fix/gh-9438-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/gh-9438-test/tests/bugs/gh_9438_test.py), fails on master, passes with the fix. It has four more checks for the second commit, each red on master. The full firebird-qa suite on both commits fails nothing that passes on master: 85 failures against master's 86, the one fewer being this test itself.
 - Debug build: a Linux debug build fails the same statements as master's debug build on the test cases and both sweeps, apart from `v < 922337203685.4775807` above, which now raises what its natural plan raises, and asserts only where master's does.
-- Fork CI: [run 48492039077](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/48492039077), green apart from Android arm64/arm32 final (master's own `IpcMessageTest` failure, fixed by #9434).
+- Fork CI: [run 49467932099](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/49467932099) on both commits over `b84db08316`, 22 of 23 builds green. macOS arm64 never got a runner on the fork (cancelled after 15 minutes with no step, eight tries); the tests above ran on macOS arm64 builds.
 
 ## Changes you'll see
 
