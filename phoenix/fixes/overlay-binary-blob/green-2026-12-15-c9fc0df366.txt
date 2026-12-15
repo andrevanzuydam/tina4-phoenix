@@ -1,0 +1,16 @@
+ok   5629-first-row-403: 1
+ok   all-rows: 3
+ok   first-byte-kept: 0
+ok   length-kept: 403
+ok   placed-byte: 1
+ok   single-row-query: 1
+ok   insert-longer: 1
+ok   binary-placing-blob: 1
+ok   text-blob: čXž-one
+ok   text-blob-later-row: tXi
+ok   varchar: abXYef
+ok   charset-first-row: abáécdefgh
+ok   user-subtype-first-row: 1
+ok   blr-subtype-raw-first-row: 1
+ok   blr-with-text-blob: ERROR:nofilter
+15/15 passed

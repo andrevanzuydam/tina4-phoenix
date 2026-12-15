@@ -20,6 +20,7 @@ ISQL = str(ROOT / "bin/isql")
 
 SETUP = """
 create table users (id int, prava blob, txt blob sub_type text character set utf8);
+create view v1 as select id from users;
 commit;
 set term ^;
 execute block as declare s varchar(500) character set octets = ''; declare i int = 0; begin
@@ -61,6 +62,13 @@ CASES = [
     ("charset-first-row", "cast(overlay(cast('abcdefgh' as blob sub_type text character set utf8) placing "
                           "cast(cast('áé' as varchar(2) character set iso8859_1) as blob sub_type text character set iso8859_1) "
                           "from 3 for 0) as varchar(20) character set utf8)", "abáécdefgh"),
+    # review r2b: other subtypes on the first row behave as on later rows
+    ("user-subtype-first-row", "(select count(*) from rdb$database where crypt_hash(cast(overlay(cast(x'010203' as blob sub_type -1) "
+                               "placing x'FF' from 2 for 1) as blob sub_type binary) using sha256) = crypt_hash(x'01FF03' using sha256))", "1"),
+    ("blr-subtype-raw-first-row", "(select octet_length(overlay(rdb$view_blr placing 'x' from 1 for 0)) - octet_length(rdb$view_blr) "
+                                  "from rdb$relations where rdb$relation_name = 'V1')", "1"),
+    ("blr-with-text-blob", "(select octet_length(overlay(rdb$view_blr placing cast('x' as blob sub_type text) from 1 for 0)) "
+                           "from rdb$relations where rdb$relation_name = 'V1')", "ERROR:nofilter"),
 ]
 
 
@@ -79,6 +87,8 @@ def main():
                                  capture_output=True, text=True, env=ENV)
             m = re.search(r"^R\s+(.*?)\s*$", run.stdout, re.M)
             got = m.group(1) if m else (" ".join(run.stderr.split())[:100] or "(no row)")
+            if want.startswith("ERROR:") and not m and "filter" in run.stderr.lower():
+                got = "ERROR:nofilter"
             ok = got == want
             failed += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {name}: {got}" + ("" if ok else f" (want {want})"))
