@@ -10,6 +10,6 @@ select count(*) from zb where v = cast(1 as numeric(38,38));       -- 0 through 
 select count(*) from z42 where v = cast(-0.07 as numeric(38,38));  -- 0 through the index, should be 1
 ```
 
-Both need an INT128 value with more decimal places than the column. On BIGINT, a column scale of 0 reads as "no scale" when the key is built, so the key is made at the value's scale -38 and doesn't fit. On NUMERIC(4,2), keyed as a double, the INT128 value converts to a double next to the column's -0.07. #9439 now covers both, in a second commit.
+Both need an INT128 value with more decimal places than the column. On BIGINT, a column scale of 0 reads as "no scale" when the key is built. So the key is made at the value's scale of -38, and it doesn't fit. On NUMERIC(4,2), keyed as a double, the INT128 value converts to a double next to the column's -0.07. #9439 now covers both in a second commit, `56e0273224`, and FirebirdSQL/firebird-qa#65 has four more checks for them.
 
 Found with help from Claude (AI); I reviewed it and ran the scripts.

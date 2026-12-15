@@ -1,0 +1,6 @@
+master numeric(18,2): min 0.39 s  median 0.40 s  max 0.41 s  (16 runs)
+master numeric(38,2): min 0.41 s  median 0.42 s  max 0.48 s  (16 runs)
+first  numeric(18,2): min 0.40 s  median 0.41 s  max 0.42 s  (16 runs)
+first  numeric(38,2): min 0.43 s  median 0.43 s  max 0.60 s  (16 runs)
+addon  numeric(18,2): min 0.41 s  median 0.41 s  max 0.43 s  (16 runs)
+addon  numeric(38,2): min 0.44 s  median 0.45 s  max 0.49 s  (16 runs)

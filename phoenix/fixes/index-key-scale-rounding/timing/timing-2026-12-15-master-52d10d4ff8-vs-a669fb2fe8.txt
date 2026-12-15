@@ -1,0 +1,4 @@
+master numeric(18,2): min 0.39 s  median 0.39 s  max 0.40 s  (16 runs)
+master numeric(38,2): min 0.41 s  median 0.41 s  max 0.43 s  (16 runs)
+fix    numeric(18,2): min 0.41 s  median 0.41 s  max 0.42 s  (16 runs)
+fix    numeric(38,2): min 0.45 s  median 0.45 s  max 0.47 s  (16 runs)
