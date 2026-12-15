@@ -1,0 +1,642 @@
+[
+ [
+  "Parameter types in expressions",
+  "#547,#5748,#6432",
+  "fix/parameter-types-in-expressions",
+  "bc1b393b69",
+  "24",
+  "clear"
+ ],
+ [
+  "Deep expression crashes the server",
+  "#739",
+  "fix/deep-expression-crash",
+  "86ac1d2b48",
+  "22",
+  "clear"
+ ],
+ [
+  "Numbers of different scales overflow when compared",
+  "#567",
+  "fix/numeric-compare-scale",
+  "d88e95a53c",
+  "22",
+  "clear"
+ ],
+ [
+  "Numbers of different scales overflow when compared - compare-only split",
+  "#567",
+  "fix/numeric-compare-scale-only",
+  "ab2ed371d4",
+  "22",
+  "clear"
+ ],
+ [
+  "Nested parentheses: quadratic parser memory",
+  "-",
+  "fix/parser-trial-memory",
+  "855d6cf410",
+  "41",
+  "clear"
+ ],
+ [
+  "DEFAULT not checked against its type",
+  "#1497,#4455",
+  "fix/default-type-check",
+  "f353324c16",
+  "41",
+  "#4455 CLOSED COMPLETED 2013-06-20"
+ ],
+ [
+  "View CHECK OPTION names an empty constraint",
+  "#1560",
+  "fix/view-check-option",
+  "4b82b8465d",
+  "41",
+  "clear"
+ ],
+ [
+  "Floating-point NaN compares inconsistently",
+  "#2591",
+  "fix/nan-compare",
+  "d102b72f37",
+  "41",
+  "clear"
+ ],
+ [
+  "isql -x breaks on a trailing line comment",
+  "#2827",
+  "fix/isql-extract-line-comment",
+  "ca0db3a816",
+  "41",
+  "clear"
+ ],
+ [
+  "A routine using a column's generated domain can't be dropped",
+  "#2856",
+  "fix/drop-shared-implicit-domain",
+  "113c55911f",
+  "41",
+  "clear"
+ ],
+ [
+  "ALTER VIEW makes views select from each other",
+  "#3129",
+  "fix/view-cycle",
+  "59386b80e0",
+  "41",
+  "clear"
+ ],
+ [
+  "WITH CHECK OPTION on a view of a procedure crashes the engine",
+  "#3191",
+  "fix/view-check-option-procedure",
+  "6dadd4c278",
+  "41",
+  "clear"
+ ],
+ [
+  "A long numeric string won't convert to DOUBLE",
+  "#3242",
+  "fix/long-string-to-double",
+  "3c2b7ba90a",
+  "41",
+  "clear"
+ ],
+ [
+  "isql HELP SET and SET leave things out",
+  "#3386",
+  "fix/isql-help-set",
+  "87240167b2",
+  "41",
+  "clear"
+ ],
+ [
+  "A blob compares with a number or date as text",
+  "#3646",
+  "fix/blob-compare-priority",
+  "f26a8732f6",
+  "41",
+  "clear"
+ ],
+ [
+  "FOR UPDATE OF doesn't take qualified columns",
+  "#4070",
+  "fix/for-update-of-qualified",
+  "9f76816e36",
+  "41",
+  "clear"
+ ],
+ [
+  "An expression index reading its own table crashes the engine",
+  "#4107",
+  "fix/index-expression-self-read",
+  "73cdc94e0a",
+  "41",
+  "clear"
+ ],
+ [
+  "isc_decode_timestamp() says \"no daylight saving\"",
+  "#4214",
+  "fix/decode-timestamp-isdst",
+  "63aa7edd92",
+  "41",
+  "clear"
+ ],
+ [
+  "gbak usage doesn't name switch values",
+  "#4332",
+  "fix/gbak-usage-params",
+  "1147cf7f55",
+  "40",
+  "clear"
+ ],
+ [
+  "ROW_COUNT after MERGE counts only the last insert",
+  "#4722",
+  "fix/merge-row-count",
+  "54d539c4bb",
+  "39",
+  "clear"
+ ],
+ [
+  "DB_KEY lookup through a concatenation finds the wrong rows",
+  "#4852",
+  "fix/dbkey-concatenation",
+  "888b7bcc23",
+  "39",
+  "clear"
+ ],
+ [
+  "SHOW TABLE and isql -x drop a foreign key's own index",
+  "#5099",
+  "fix/isql-fk-index",
+  "7bb2c81f12",
+  "39",
+  "clear"
+ ],
+ [
+  "CREATE TABLE after a failed CREATE TABLE crashes the engine",
+  "#4067",
+  "fix/create-table-retry",
+  "531065b604",
+  "39",
+  "clear"
+ ],
+ [
+  "A view's COALESCE survives an outer join that finds no row",
+  "#5250",
+  "fix/view-outer-join-expr",
+  "3734717d2e",
+  "39",
+  "clear"
+ ],
+ [
+  "A NULL in a unique key blocks changes to the parent row",
+  "#5248",
+  "fix/fk-null-parent-key",
+  "f2cfb92b93",
+  "39",
+  "clear"
+ ],
+ [
+  "SET or DROP DEFAULT rebuilds the column's indices",
+  "#5262",
+  "fix/default-no-index-rebuild",
+  "f0b56cb93a",
+  "39",
+  "clear"
+ ],
+ [
+  "Filters on a derived table's expressions aren't pushed into it",
+  "#5169,#4314",
+  "fix/derived-expr-pushdown",
+  "1fa0c4de20",
+  "39",
+  "#4314 CLOSED COMPLETED 2012-11-14"
+ ],
+ [
+  "A condition on a USING column can't use an index",
+  "#5327",
+  "fix/using-join-column",
+  "54900813b3",
+  "39",
+  "clear"
+ ],
+ [
+  "A UNION view ignores its indices when compared with a subquery",
+  "#5267",
+  "fix/union-subquery-pushdown",
+  "d640567419",
+  "39",
+  "clear"
+ ],
+ [
+  "BIN_SHL and BIN_SHR wrap a shift of 64 or more",
+  "#5509",
+  "fix/bin-shift-width",
+  "3321da62d8",
+  "39",
+  "clear"
+ ],
+ [
+  "A cursor field computed by a subquery can be read only once",
+  "#5646",
+  "fix/cursor-subquery-field",
+  "1f58ef4a62",
+  "39",
+  "clear"
+ ],
+ [
+  "A derived table column made of GEN_ID changes at each reference",
+  "#2667,#6061,#8743",
+  "fix/derived-volatile-column",
+  "c1bfca6a22",
+  "39",
+  "clear"
+ ],
+ [
+  "`isql -x` writes routine bodies before the triggers they need",
+  "#5078",
+  "fix/isql-extract-bodies-after-triggers",
+  "a29272a377",
+  "39",
+  "clear"
+ ],
+ [
+  "CI_AI narrow collation: =, GROUP BY, DISTINCT and keys disagree",
+  "#4388",
+  "fix/ci-ai-expansion-compare",
+  "52a09dfb51",
+  "39",
+  "clear"
+ ],
+ [
+  "A column GRANT doesn't reach procedures and triggers compiled before it",
+  "#5392",
+  "fix/column-security-class-cache",
+  "92f3f9831c",
+  "39",
+  "clear"
+ ],
+ [
+  "isql SHOW CHECK needs a table name",
+  "#5471",
+  "fix/isql-show-check",
+  "23b120497d",
+  "39",
+  "clear"
+ ],
+ [
+  "UPPER fails on a character whose upper case the charset lacks",
+  "#5483",
+  "fix/upper-unmappable-char",
+  "4d3ed4ad26",
+  "39",
+  "clear"
+ ],
+ [
+  "isql stops a script at a COMMIT after DROP DATABASE",
+  "#5550",
+  "fix/isql-commit-without-db",
+  "9ffcc998bc",
+  "39",
+  "clear"
+ ],
+ [
+  "A GRANT on a table granted to a package stops the engine",
+  "#5558",
+  "fix/grant-package-acl",
+  "80d6601d79",
+  "39",
+  "clear"
+ ],
+ [
+  "OVERLAY on a binary blob corrupts the first row",
+  "#5629",
+  "fix/overlay-binary-blob",
+  "66b1f02a3b",
+  "39",
+  "clear"
+ ],
+ [
+  "Dropping a column erases every CHECK constraint of its table",
+  "-",
+  "fix/drop-column-check-cleanup",
+  "90196807b2",
+  "39",
+  "clear"
+ ],
+ [
+  "ALTER TABLE DROP CONSTRAINT c, DROP column fails",
+  "#5717",
+  "fix/drop-constraint-and-column",
+  "73ca2561fd",
+  "39",
+  "clear"
+ ],
+ [
+  "Renaming a column leaves its privileges on the old name",
+  "#5775",
+  "fix/rename-column-privileges",
+  "cae3f054ff",
+  "39",
+  "clear"
+ ],
+ [
+  "gbak through the service manager exits 0 after an error",
+  "#5789",
+  "fix/gbak-service-exit-code",
+  "f1ec614d3f",
+  "39",
+  "clear"
+ ],
+ [
+  "EXCEPTION with a non-ASCII replacing message on NONE",
+  "#5988",
+  "fix/exception-message-none",
+  "3c6fc66cc8",
+  "39",
+  "clear"
+ ],
+ [
+  "ROW_COUNT keeps counting across positioned UPDATEs",
+  "#6065",
+  "fix/positioned-row-count",
+  "b75e1b0c07",
+  "39",
+  "clear"
+ ],
+ [
+  "UNION result columns made of functions have no name",
+  "#6182,#8543",
+  "fix/union-column-names",
+  "71867ed0d0",
+  "39",
+  "clear"
+ ],
+ [
+  "ORDER BY a case-insensitive column, then another",
+  "#6196",
+  "fix/sort-ci-multi-key",
+  "ddf22ebb45",
+  "39",
+  "clear"
+ ],
+ [
+  "ALTER TRIGGER of a missing trigger says \"Column unknown\"",
+  "#6197,#8984",
+  "fix/alter-missing-trigger",
+  "46ac8d5678",
+  "39",
+  "clear"
+ ],
+ [
+  "`isql -x` drops the collation of computed columns",
+  "#6382",
+  "fix/isql-computed-collation",
+  "87136ed838",
+  "39",
+  "clear"
+ ],
+ [
+  "Predicate copied across text fields of different collations",
+  "#6343",
+  "fix/distribute-equalities-collation",
+  "0222d42464",
+  "39",
+  "clear"
+ ],
+ [
+  "nbackup header gives a dead e-mail address",
+  "#6470",
+  "fix/nbackup-header-email",
+  "2c5d244e80",
+  "39",
+  "clear"
+ ],
+ [
+  "UPDATE through a view WITH CHECK OPTION needs every column granted",
+  "#6491",
+  "fix/view-trigger-column-grant",
+  "4e483868eb",
+  "39",
+  "clear"
+ ],
+ [
+  "TYPE OF COLUMN on a view keeps a deleted domain",
+  "#6499,#6500",
+  "fix/type-of-view-column-source",
+  "7f9470ad7d",
+  "39",
+  "clear"
+ ],
+ [
+  "`isql -x` loses an external routine's hex body",
+  "#6535",
+  "fix/isql-external-body-hex",
+  "9d698eb7e1",
+  "39",
+  "clear"
+ ],
+ [
+  "A UDR in an expression index crashes the garbage collector",
+  "#6843",
+  "fix/udr-system-attachment",
+  "2ee5a548cd",
+  "39",
+  "PR #6844 by hvlad open: Fixed bug GH-6843 : Crash when UDR is used by system attachm"
+ ],
+ [
+  "`isql -x` declares TYPE OF COLUMN on a view too early",
+  "#6862",
+  "fix/isql-type-of-view-column",
+  "6e5d31f561",
+  "39",
+  "clear"
+ ],
+ [
+  "DROP TABLE / VIEW leave their default security class",
+  "#6868,#8002",
+  "fix/drop-relation-default-class",
+  "110de2c617",
+  "39",
+  "clear"
+ ],
+ [
+  "`isql -x` writes ALTER CHARACTER SET before its collation",
+  "#7315",
+  "fix/isql-collations-before-charsets",
+  "205ef8f02f",
+  "39",
+  "clear"
+ ],
+ [
+  "RDB$ERROR fails after an error inside EXECUTE STATEMENT",
+  "#7307",
+  "fix/es-error-charset",
+  "bfd04a6f17",
+  "39",
+  "clear"
+ ],
+ [
+  "decNumber project writes libtommath.bsc",
+  "#7595",
+  "fix/decnumber-vcxproj-bsc",
+  "1967cacd95",
+  "39",
+  "clear"
+ ],
+ [
+  "gbak can't restore with no page buffers",
+  "#7588",
+  "fix/gbak-buffers-zero",
+  "e6e437deec",
+  "39",
+  "clear"
+ ],
+ [
+  "HASH(... USING CRC32) is byte-swapped",
+  "#7898",
+  "fix/crc32-byte-order",
+  "57a2fd7f8c",
+  "39",
+  "clear"
+ ],
+ [
+  "Named parameters in EXECUTE STATEMENT ('CALL ...')",
+  "#7825",
+  "fix/es-preparse-call",
+  "0f92209982",
+  "39",
+  "clear"
+ ],
+ [
+  "`isql -x` writes SUSPEND for an external procedure without outputs",
+  "#7699",
+  "fix/isql-external-proc-no-outputs",
+  "37e2a4e869",
+  "39",
+  "clear"
+ ],
+ [
+  "CREATE DATABASE ... SET NAMES takes only a string",
+  "#7733",
+  "fix/create-db-set-names-ident",
+  "306b75128c",
+  "39",
+  "clear"
+ ],
+ [
+  "`gbak -se -y` leaves errors out of the log",
+  "#7803",
+  "fix/gbak-service-log-errors",
+  "fe7b5463e4",
+  "39",
+  "clear"
+ ],
+ [
+  "isql \"Rolling back work.\" for SET TRANSACTION",
+  "#8013",
+  "fix/isql-set-transaction-message",
+  "8ed61ef382",
+  "39",
+  "clear"
+ ],
+ [
+  "Grants to P1 and \"p1\" overwrite each other in the ACL",
+  "#8212",
+  "fix/acl-name-case",
+  "39a051a916",
+  "39",
+  "clear"
+ ],
+ [
+  "gsec ignores a password starting with '?'",
+  "#8313",
+  "fix/gsec-question-mark-password",
+  "f158e4927b",
+  "39",
+  "clear"
+ ],
+ [
+  "EXECUTE STATEMENT ON EXTERNAL prints bogus error codes",
+  "#8257",
+  "fix/eds-remote-error-codes",
+  "067dfa3ade",
+  "39",
+  "clear"
+ ],
+ [
+  "LIKE without wildcards fails on UTF8 from WIN1251",
+  "#8359",
+  "fix/like-prefix-canonical-length",
+  "049c443291",
+  "39",
+  "PR #8825 by aafemt open: Fix for #8359"
+ ],
+ [
+  "isql CREATE DATABASE with its own USER fails under -user",
+  "#8385",
+  "fix/isql-create-db-own-login",
+  "cdbf38e1a0",
+  "39",
+  "clear"
+ ],
+ [
+  "LIST(DISTINCT) pads a multi-byte CHAR",
+  "#8811",
+  "fix/list-distinct-char-padding",
+  "19ccc64f96",
+  "39",
+  "clear"
+ ],
+ [
+  "DOUBLE -> BIGINT at 2^63 flips sign",
+  "#8959",
+  "fix/double-to-bigint-range",
+  "152ba040fc",
+  "39",
+  "clear"
+ ],
+ [
+  "isql per-table stats garble a declared temporary table",
+  "#9103",
+  "fix/isql-pertable-unnamed",
+  "f5e4793f6e",
+  "39",
+  "clear"
+ ],
+ [
+  "gbak recurses endlessly when -se loses its value",
+  "#9228",
+  "fix/gbak-se-swallowed",
+  "23f10e6300",
+  "39",
+  "clear"
+ ],
+ [
+  "gbak -c stdin asks stdin for the next volume",
+  "#9187",
+  "fix/gbak-stdin-no-next-volume",
+  "f081272733",
+  "39",
+  "clear"
+ ],
+ [
+  "Reading a blob after a seek over the network runs past its end",
+  "#9101",
+  "fix/remote-blob-seek-segment",
+  "b2ff96b0f5",
+  "39",
+  "clear"
+ ],
+ [
+  "Plain blr_text / blr_varying fail on NONE and OCTETS in 6.0",
+  "#9222",
+  "fix/dsql-dynamic-text-as-none",
+  "00bd630c5a",
+  "39",
+  "PR #9223 by mariuz open: Fix #9222: Use oldFormat text type for ttype_dynamic text it"
+ ]
+]

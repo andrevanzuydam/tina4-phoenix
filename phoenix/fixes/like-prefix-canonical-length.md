@@ -1,6 +1,6 @@
 # LIKE without wildcards fails on a UTF8 column from a WIN1251 connection (#8359)
 
-**Upstream check (2026-12-06).** No upstream PR; sim1984 sees it on 4.0.2 too. `upstream/master` is `36fcb9c344`; this branch is cut from it.
+**Upstream check (2026-12-06), wrong - corrected 2026-12-15.** aafemt's PR [#8825](https://github.com/FirebirdSQL/firebird/pull/8825) "Fix for #8359" has been open since 2025-12-14 with no review. Ours is held until we've compared the two (run our `test.py` against #8825's branch). Earlier text: no upstream PR; sim1984 sees it on 4.0.2 too. `upstream/master` is `36fcb9c344`; this branch is cut from it.
 
 **Problem.** UTF8 database, WIN1251 connection: `where name_utf8 like 'Ават'` fails at prepare - "string right truncation, expected length 0, actual 1". Measured narrowing: one Cyrillic letter, ASCII, a pattern with a wildcard, the WIN1251 column and a UTF8 connection all work; two or more Cyrillic letters without a wildcard fail.
 

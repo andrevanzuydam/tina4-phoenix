@@ -1,0 +1,80 @@
+Parameter types in expressions                          547,5748,6432  behind   24  clear
+Deep expression crashes the server                      739            behind   22  clear
+Numbers of different scales overflow when compared      567            behind   22  clear
+Numbers of different scales overflow when compared - co 567            behind   22  clear
+Nested parentheses: quadratic parser memory                            behind   41  clear
+DEFAULT not checked against its type                    1497,4455      behind   41  #4455 CLOSED COMPLETED 2013-06-20
+View CHECK OPTION names an empty constraint             1560           behind   41  clear
+Floating-point NaN compares inconsistently              2591           behind   41  clear
+isql -x breaks on a trailing line comment               2827           behind   41  clear
+A routine using a column's generated domain can't be dr 2856           behind   41  clear
+ALTER VIEW makes views select from each other           3129           behind   41  clear
+WITH CHECK OPTION on a view of a procedure crashes the  3191           behind   41  clear
+A long numeric string won't convert to DOUBLE           3242           behind   41  clear
+isql HELP SET and SET leave things out                  3386           behind   41  clear
+A blob compares with a number or date as text           3646           behind   41  clear
+FOR UPDATE OF doesn't take qualified columns            4070           behind   41  clear
+An expression index reading its own table crashes the e 4107           behind   41  clear
+isc_decode_timestamp() says "no daylight saving"        4214           behind   41  clear
+gbak usage doesn't name switch values                   4332           behind   40  clear
+ROW_COUNT after MERGE counts only the last insert       4722           behind   39  clear
+DB_KEY lookup through a concatenation finds the wrong r 4852           behind   39  clear
+SHOW TABLE and isql -x drop a foreign key's own index   5099           behind   39  clear
+CREATE TABLE after a failed CREATE TABLE crashes the en 4067           behind   39  clear
+A view's COALESCE survives an outer join that finds no  5250           behind   39  clear
+A NULL in a unique key blocks changes to the parent row 5248           behind   39  clear
+SET or DROP DEFAULT rebuilds the column's indices       5262           behind   39  clear
+Filters on a derived table's expressions aren't pushed  5169,4314      behind   39  #4314 CLOSED COMPLETED 2012-11-14
+A condition on a USING column can't use an index        5327           behind   39  clear
+A UNION view ignores its indices when compared with a s 5267           behind   39  clear
+BIN_SHL and BIN_SHR wrap a shift of 64 or more          5509           behind   39  clear
+A cursor field computed by a subquery can be read only  5646           behind   39  clear
+A derived table column made of GEN_ID changes at each r 2667,6061,8743 behind   39  clear
+`isql -x` writes routine bodies before the triggers the 5078           behind   39  clear
+CI_AI narrow collation: =, GROUP BY, DISTINCT and keys  4388           behind   39  clear
+A column GRANT doesn't reach procedures and triggers co 5392           behind   39  clear
+isql SHOW CHECK needs a table name                      5471           behind   39  clear
+UPPER fails on a character whose upper case the charset 5483           behind   39  clear
+isql stops a script at a COMMIT after DROP DATABASE     5550           behind   39  clear
+A GRANT on a table granted to a package stops the engin 5558           behind   39  clear
+OVERLAY on a binary blob corrupts the first row         5629           behind   39  clear
+Dropping a column erases every CHECK constraint of its                 behind   39  clear
+ALTER TABLE DROP CONSTRAINT c, DROP column fails        5717           behind   39  clear
+Renaming a column leaves its privileges on the old name 5775           behind   39  clear
+gbak through the service manager exits 0 after an error 5789           behind   39  clear
+EXCEPTION with a non-ASCII replacing message on NONE    5988           behind   39  clear
+ROW_COUNT keeps counting across positioned UPDATEs      6065           behind   39  clear
+UNION result columns made of functions have no name     6182,8543      behind   39  clear
+ORDER BY a case-insensitive column, then another        6196           behind   39  clear
+ALTER TRIGGER of a missing trigger says "Column unknown 6197,8984      behind   39  clear
+`isql -x` drops the collation of computed columns       6382           behind   39  clear
+Predicate copied across text fields of different collat 6343           behind   39  clear
+nbackup header gives a dead e-mail address              6470           behind   39  clear
+UPDATE through a view WITH CHECK OPTION needs every col 6491           behind   39  clear
+TYPE OF COLUMN on a view keeps a deleted domain         6499,6500      behind   39  clear
+`isql -x` loses an external routine's hex body          6535           behind   39  clear
+A UDR in an expression index crashes the garbage collec 6843           behind   39  PR #6844 by hvlad open: Fixed bug GH-6843 : Crash when UDR is used by system attachm
+`isql -x` declares TYPE OF COLUMN on a view too early   6862           behind   39  clear
+DROP TABLE / VIEW leave their default security class    6868,8002      behind   39  clear
+`isql -x` writes ALTER CHARACTER SET before its collati 7315           behind   39  clear
+RDB$ERROR fails after an error inside EXECUTE STATEMENT 7307           behind   39  clear
+decNumber project writes libtommath.bsc                 7595           behind   39  clear
+gbak can't restore with no page buffers                 7588           behind   39  clear
+HASH(... USING CRC32) is byte-swapped                   7898           behind   39  clear
+Named parameters in EXECUTE STATEMENT ('CALL ...')      7825           behind   39  clear
+`isql -x` writes SUSPEND for an external procedure with 7699           behind   39  clear
+CREATE DATABASE ... SET NAMES takes only a string       7733           behind   39  clear
+`gbak -se -y` leaves errors out of the log              7803           behind   39  clear
+isql "Rolling back work." for SET TRANSACTION           8013           behind   39  clear
+Grants to P1 and "p1" overwrite each other in the ACL   8212           behind   39  clear
+gsec ignores a password starting with '?'               8313           behind   39  clear
+EXECUTE STATEMENT ON EXTERNAL prints bogus error codes  8257           behind   39  clear
+LIKE without wildcards fails on UTF8 from WIN1251       8359           behind   39  PR #8825 by aafemt open: Fix for #8359
+isql CREATE DATABASE with its own USER fails under -use 8385           behind   39  clear
+LIST(DISTINCT) pads a multi-byte CHAR                   8811           behind   39  clear
+DOUBLE -> BIGINT at 2^63 flips sign                     8959           behind   39  clear
+isql per-table stats garble a declared temporary table  9103           behind   39  clear
+gbak recurses endlessly when -se loses its value        9228           behind   39  clear
+gbak -c stdin asks stdin for the next volume            9187           behind   39  clear
+Reading a blob after a seek over the network runs past  9101           behind   39  clear
+Plain blr_text / blr_varying fail on NONE and OCTETS in 9222           behind   39  PR #9223 by mariuz open: Fix #9222: Use oldFormat text type for ttype_dynamic text it

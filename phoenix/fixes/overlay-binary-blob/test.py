@@ -56,6 +56,11 @@ CASES = [
     ("text-blob", "(select cast(overlay(txt placing 'X' from 2 for 1) as varchar(20)) from users where id = 1)", "čXž-one"),
     ("text-blob-later-row", "(select cast(overlay(txt placing 'X' from 2 for 1) as varchar(20)) from users where id = 3)", "tXi"),
     ("varchar", "overlay('abcdef' placing 'XY' from 3 for 2)", "abXYef"),
+    # review r1: the first row read a text blob in another charset untransliterated (raw ISO8859_1
+    # bytes inside a UTF8 result); later rows were transliterated
+    ("charset-first-row", "cast(overlay(cast('abcdefgh' as blob sub_type text character set utf8) placing "
+                          "cast(cast('áé' as varchar(2) character set iso8859_1) as blob sub_type text character set iso8859_1) "
+                          "from 3 for 0) as varchar(20) character set utf8)", "abáécdefgh"),
 ]
 
 
