@@ -140,6 +140,7 @@ create table z38 (w numeric(38,38));
 create table z380 (v numeric(38,0)); create index z380_v on z380 (v);
 create table bl2 (v bigint); create index bl2_v on bl2 (v);
 create table bk (v bigint); create index bk_v on bk (v);
+create table bmin (v bigint); create index bmin_v on bmin (v);
 commit;
 insert into zb values (4); insert into zb values (5); insert into zb values (6);
 insert into zbd select v from zb; insert into z18 select v from zb; insert into zs select v from zb; insert into zi select v from zb;
@@ -150,6 +151,7 @@ insert into z42d select v from z42; insert into z92 select v from z42;
 insert into z38 values (0.5); insert into z38 values (-0.5);
 insert into z380 values (-1); insert into z380 values (0); insert into z380 values (1);
 insert into bl2 values (922337203685477580); insert into bl2 values (5);
+insert into bmin values (0); insert into bmin values (-9223372036854775808);
 insert into bk values (92233720368547757); insert into bk values (92233720368547758); insert into bk values (92233720368547759); insert into bk values (922337203685477580); insert into bk values (922337203685477581); insert into bk values (5); insert into bk values (-5); insert into bk values (9223372036854775807);
 commit;
 """
@@ -401,6 +403,8 @@ CASES = [
     ("bigint-top-range-half", "select count(*) from bk where v > cast(922337203685477580.5 as numeric(38,1))", "2"),
     ("bigint-beyond-lt", "select count(*) from bk where v < cast(99999999999999999999.5 as numeric(38,1))", "8"),
     ("bigint-beyond-le", "select count(*) from bk where v <= cast(99999999999999999999.5 as numeric(38,1))", "8"),
+    # review r21: an INT128 value at its minimum (only an expression reaches it) mustn't overflow
+    ("bigint-int128-min", "select count(*) from bmin where v > cast(-8507059173023461586584365185794205286.4 as numeric(38,1)) * 2", "2"),
     # an INT128 value on a double-keyed column keeps its own double unless that crosses the
     # nearest column value's: an equality that can't match reads no key
     ("reads-integer-int128-half", READS.format(t="rdi", w="v = cast(0.5 as numeric(38,4))"), "0"),
