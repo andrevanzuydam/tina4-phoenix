@@ -1,0 +1,20 @@
+firebird pid 96019 on 3481 (/Users/mac/projects/phoenix-engines/ovl-m)
+== 09:59:05 ovl-m-sub: ============= 3 failed, 48 passed, 1 skipped, 2 warnings in 55.04s =============
+stopped
+firebird pid 96388 on 3484 (/Users/mac/projects/phoenix-engines/dbk)
+== 10:00:03 dbk-sub: ============= 4 failed, 47 passed, 1 skipped, 2 warnings in 54.67s =============
+stopped
+sub - failing on the fix, not on master:
+tests/bugs/gh_9160_test.py::test_1
+tests/functional/dtt/test_dtt_incompatible_datatypes.py::test_1
+sub - failing on master, not on the fix:
+tests/bugs/gh_4852_test.py::test_1
+== 10:00:04 sub done
+firebird pid 96652 on 3484 (/Users/mac/projects/phoenix-engines/dbk)
+== 10:44:26 dbk-full: = 123 failed, 2976 passed, 181 skipped, 129 deselected, 7 warnings, 2 errors in 2646.84s (0:44:06) =
+stopped
+full - failing on the fix, not on master:
+tests/functional/transactions/test_read_consist_sttm_restart_max_limit.py::test_1
+full - failing on master, not on the fix:
+tests/bugs/gh_5629_test.py::test_1
+== 10:44:36 full done
