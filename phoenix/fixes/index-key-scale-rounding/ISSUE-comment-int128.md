@@ -1,4 +1,4 @@
-# Comment on #9438 - not posted
+# Comment on #9438 - posted https://github.com/FirebirdSQL/firebird/issues/9438#issuecomment-7759509829 (2026-12-16)
 
 Two more ways this lookup misses rows turned up while I tested #567 on top of the PR. Both are on master too, and both miss even on an equality:
 
