@@ -1,4 +1,4 @@
-# Pull request draft - not posted
+# Pull request - posted as https://github.com/FirebirdSQL/firebird/pull/9463 (2026-12-16)
 
 **Title:** Fix #5629 - OVERLAY with binary blob - data corruption
 **From:** `andrevanzuydam/tina4-phoenix:fix/gh-5629` (`c9fc0df366`, one commit on `b84db08316`) **into** `FirebirdSQL/firebird:master`
