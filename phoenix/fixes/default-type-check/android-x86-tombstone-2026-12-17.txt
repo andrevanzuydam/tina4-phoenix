@@ -1,0 +1,36 @@
+== /data/tombstones/tombstone_00
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Build fingerprint: 'google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys'
+Revision: '0'
+ABI: 'x86'
+Timestamp: 2026-12-17 12:56:15+0000
+pid: 5406, tid: 5406, name: isql  >>> ./isql <<<
+uid: 0
+signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x41
+Cause: null pointer dereference
+    eax 00000041  ebx eed176b8  ecx ffdc00c0  edx ffdc00d8
+    edi 00000000  esi eef194a0
+    ebp ffdbfff8  esp ffdbffcc  eip ee916b44
+
+backtrace:
+      #00 pc 00b07b44  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Firebird::DefaultComparator<double>::greaterThan(double const&, double const&)+20)
+      #01 pc 00b079cf  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Firebird::SortedArray<double, Firebird::InlineStorage<double, 16u, double>, double, Firebird::DefaultKeyValue<double>, Firebird::DefaultComparator<double> >::find(double const&, unsigned int&) const+127)
+      #02 pc 00b046f7  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Firebird::SortedArray<double, Firebird::InlineStorage<double, 16u, double>, double, Firebird::DefaultKeyValue<double>, Firebird::DefaultComparator<double> >::add(double const&)+87)
+      #03 pc 00afad34  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Optimizer::estimateSelectivity(Firebird::Array<Jrd::BoolExprNode*, Firebird::InlineStorage<Jrd::BoolExprNode*, 16u, Jrd::BoolExprNode*> > const&, double, unsigned int)+244)
+      #04 pc 00b1489c  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::InversionCandidate::applyFilters(double)+92)
+      #05 pc 00b0bb8c  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Retrieval::getInversion()+2988)
+      #06 pc 00afed49  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Optimizer::findDependentStreams(Firebird::Array<Jrd::River*, Firebird::InlineStorage<Jrd::River*, 16u, Jrd::River*> > const&, Firebird::Array<unsigned long, Firebird::InlineStorage<unsigned long, 64u, unsigned long> > const&, Firebird::Array<unsigned long, Firebird::InlineStorage<unsigned long, 64u, unsigned long> >&, Firebird::Array<unsigned long, Firebird::InlineStorage<unsigned long, 64u, unsigned long> >&)+313)
+      #07 pc 00af76f8  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Optimizer::joinDependentStreams(Firebird::Array<unsigned long, Firebird::InlineStorage<unsigned long, 64u, unsigned long> >&, Firebird::Array<Jrd::River*, Firebird::InlineStorage<Jrd::River*, 16u, Jrd::River*> >&, Jrd::SortNode**)+152)
+      #08 pc 00af15ab  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Optimizer::compile(Firebird::Stack<Jrd::BoolExprNode*, 16u>*)+5115)
+      #09 pc 0062309c  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Optimizer::compile(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::RseNode*)+268)
+      #10 pc 0062222f  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (CMP_post_rse(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::RseNode*)+79)
+      #11 pc 009d8f7c  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::ForNode::pass2(Jrd::thread_db*, Jrd::CompilerScratch*)+428)
+      #12 pc 00558485  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (void Jrd::StmtNode::doPass2<Jrd::StmtNode>(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::StmtNode**, Jrd::StmtNode*)+117)
+      #13 pc 009adc7d  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::CompoundStmtNode::pass2(Jrd::thread_db*, Jrd::CompilerScratch*)+141)
+      #14 pc 00558485  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (void Jrd::StmtNode::doPass2<Jrd::StmtNode>(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::StmtNode**, Jrd::StmtNode*)+117)
+      #15 pc 009ec128  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::ReceiveNode::pass2(Jrd::thread_db*, Jrd::CompilerScratch*)+88)
+      #16 pc 00558485  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (void Jrd::StmtNode::doPass2<Jrd::StmtNode>(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::StmtNode**, Jrd::StmtNode*)+117)
+      #17 pc 009adc7d  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::CompoundStmtNode::pass2(Jrd::thread_db*, Jrd::CompilerScratch*)+141)
+      #18 pc 00558485  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (void Jrd::StmtNode::doPass2<Jrd::StmtNode>(Jrd::thread_db*, Jrd::CompilerScratch*, Jrd::StmtNode**, Jrd::StmtNode*)+117)
+      #19 pc 0055077c  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (Jrd::Statement::makeStatement(Jrd::thread_db*, Jrd::CompilerScratch*, bool, std::__ndk1::function<void ()>)+1292)
+      #20 pc 006202f8  /data/Firebird-6.0.0.2575-Initial-android-initial-x86/firebird/libEngine14.so (CMP_compile(Jrd::thread_db*, unsigned char const*, unsigned long, bool, unsigned long, unsigned char const*)+280)
