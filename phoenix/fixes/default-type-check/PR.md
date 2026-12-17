@@ -1,7 +1,7 @@
 # Pull request draft - not posted
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`d7b01a056c`, `15281c8eca`, `fd97a6f637` on `b84db08316`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`d7b01a056c`, `15281c8eca`, `fd97a6f637`, `7758529348` on `b84db08316`) **into** `FirebirdSQL/firebird:master`
 **Template:** the project's AI skill for issues and PRs (https://firebirdsql.org/en/ai-skill-issues-prs/), ASD-STE100.
 
 ---
@@ -37,6 +37,7 @@ The check does not include:
 - context variables such as `CURRENT_USER` and `CURRENT_DATE`, and the date words such as `'NOW'` and `'TODAY'`, because their value depends on when the statement runs;
 - text BLOB defaults, which can still fail at INSERT time (for example a character that the BLOB's character set does not have);
 - an existing default after `ALTER DOMAIN ... TYPE` or `ALTER TABLE ALTER ... TYPE`: a change of character set can make the stored default invalid;
+- a column default in an `ALTER TABLE` statement that changes the type of the same column in a later clause. The final type is not known when the default clause runs, so the check does not run;
 - PSQL local variables and the parameters of sub-procedures and sub-functions.
 
 Each of these items fails the same way on master. A different change can add them.
@@ -47,13 +48,13 @@ Rejected alternative: convert the literal text directly into the target. That co
 
 - Verified on: macOS arm64, embedded and SuperServer, `UA-T6.0.0.2575 Firebird 6.0 Initial`, master `b84db08316` with and without the change.
 - Result: Before (FAIL) → After (OK).
-  - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 69 statements: 23 bad defaults and 46 controls. Master accepts all 23 bad defaults. With the change, all 69 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
+  - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 72 statements: 25 bad defaults and 47 controls. Master accepts all 25 bad defaults. With the change, all 72 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
     - the date words, `-32768` into `SMALLINT` and rounding into `NUMERIC`;
     - long fractions and a mantissa with an exponent;
     - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
     - an INSERT or a call that uses each accepted default. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
   - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_LINE
-  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 69 statements and the qa script with no assertion in `firebird.log`.
+  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 72 statements and the qa script with no assertion in `firebird.log`.
   - Fork CI: CI_LINE
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
 
@@ -62,6 +63,8 @@ Rejected alternative: convert the literal text directly into the target. That co
 - No change to ODS, BLR, API, configuration, plugins or replication.
 - gbak restores a database that has a bad default: it writes the stored default and does not use this DDL. Measured: a backup from master restores with the change, and the INSERT then fails as on master.
 - A metadata script that defines a bad default fails with the change, even if nothing uses that default. This includes a script that `isql -x` extracts from an older database.
+- The check uses the settings of the DDL session, as an INSERT uses its own session's settings. For example, with DECFLOAT traps off, `decfloat(16) default 1e400` is accepted.
+- For a procedure, function or package parameter, the error comes when the statement is prepared. Thus it does not start with "unsuccessful metadata update", the same as the other prepare-time errors of these statements.
 
 ### Documentation
 
