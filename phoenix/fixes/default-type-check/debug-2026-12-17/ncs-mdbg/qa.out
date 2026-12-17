@@ -7,3 +7,8 @@ BL                              any text
 D_TODAY                         ok          
 
 
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 3
+After line 45 in file /tmp/dft-ncs-mdbg-qa.sql

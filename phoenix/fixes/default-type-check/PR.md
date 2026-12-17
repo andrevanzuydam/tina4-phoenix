@@ -62,7 +62,7 @@ The independent reviews found both problems in earlier versions.
   - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch:
     - `core_1842` (`DATE DEFAULT 0`): with the change, 6.0 refuses the CREATE TABLE ([fix/core-1842-default](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default)).
     - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters, and it passes on master too ([fix/gtcs-domain-06-charset](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-charset)).
-  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 83 statements and the qa script with no assertion in `firebird.log`.
+  - Debug build: Linux arm64 with `--enable-developer`, master and the change at `06063933d3`. Each build runs the 83 statements and the qa script in a UTF8 database, with no assertion in `firebird.log`.
   - Fork CI: CI_LINE
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
 

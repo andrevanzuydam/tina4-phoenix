@@ -146,20 +146,20 @@ Statement failed, SQLSTATE = 22000
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T12" failed
 -Decimal float invalid operation.  An indeterminant error occurred during an operation.
-After line 197 in file /tmp/dft-ncs-dbg-cases.sql
+After line 203 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T13" failed
 -arithmetic exception, numeric overflow, or string truncation
 -Integer overflow.  The result of an integer operation caused the most significant bit of the result to carry.
-After line 200 in file /tmp/dft-ncs-dbg-cases.sql
+After line 206 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T14" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 18, actual 22
-After line 203 in file /tmp/dft-ncs-dbg-cases.sql
+After line 209 in file /tmp/dft-ncs-dbg-cases.sql
 
           D 
 =========== 

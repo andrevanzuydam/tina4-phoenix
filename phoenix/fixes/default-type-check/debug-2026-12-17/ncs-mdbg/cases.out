@@ -72,10 +72,10 @@ Statement failed, SQLSTATE = 22001
 arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 1, actual 2
-After line 248 in file /tmp/dft-ncs-mdbg-cases.sql
-Statement failed, SQLSTATE = 22018
-conversion error from string ""
-After line 251 in file /tmp/dft-ncs-mdbg-cases.sql
-Statement failed, SQLSTATE = 22018
-conversion error from string ""
 After line 254 in file /tmp/dft-ncs-mdbg-cases.sql
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+After line 257 in file /tmp/dft-ncs-mdbg-cases.sql
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+After line 260 in file /tmp/dft-ncs-mdbg-cases.sql
