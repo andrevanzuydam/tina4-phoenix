@@ -1,16 +1,31 @@
 # Pull request draft - not posted
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`fix/gh-1497`, six commits on `b84db08316`, to be squashed into one before it goes up) **into** `FirebirdSQL/firebird:master`
+**From:** one squashed commit of `fix/gh-1497` on `b84db08316`, on a fresh branch `fix/gh-1497-pr` **into** `FirebirdSQL/firebird:master`
+
+**Squash commit message:**
+
+```
+Fix #1497 - DDL accepts default '' for a date type
+
+A literal DEFAULT is now converted to the type of its column, domain or
+parameter when it's defined, and a value the type can't hold fails the DDL
+with the error the INSERT or call would raise. Numeric literals DSQL keeps
+as text go through CVT_get_numeric() first, as LiteralNode::parse does.
+CREATE TABLE checks a column default at once; ALTER TABLE checks each new
+default after its last clause, against the column's final type, so a later
+clause may change, rename or drop the column. Array columns aren't checked.
+Also fixes #4455.
+```
 **Template:** the project's AI skill for issues and PRs (https://firebirdsql.org/en/ai-skill-issues-prs/), ASD-STE100.
 
 ---
 
 ### Summary
 
-Fixes #1497. Also fixes #4455, which is closed as its duplicate.
+Fixes #1497. Also fixes #4455, its closed duplicate.
 
-The DDL now converts a constant DEFAULT to the type of its column, domain or parameter. If the conversion fails, the DDL fails with the error that the INSERT or the call would raise. Before this change, the DDL was accepted and every later INSERT or call that used the default failed.
+The DDL now converts a constant DEFAULT to the type of its column, domain or parameter. If the conversion fails, the DDL fails with the error that the INSERT or the call would raise. Before, the DDL was accepted and each later INSERT or call that used the default failed.
 
 ```sql
 create table t (id int, fromdate date default '');
@@ -35,7 +50,7 @@ The engine stores a DEFAULT as written. It converts the value only when an INSER
 
 The check does not include:
 
-- context variables such as `CURRENT_USER` and `CURRENT_DATE`, and the date words such as `'NOW'` and `'TODAY'`, because their value depends on when the statement runs;
+- context variables such as `CURRENT_USER`, and date words such as `'NOW'` and `'TODAY'`: their value depends on when the statement runs;
 - text BLOB defaults, which can still fail at INSERT time (for example a character that the BLOB's character set does not have);
 - an existing default after `ALTER DOMAIN ... TYPE` or `ALTER TABLE ALTER ... TYPE`: a change of character set can make the stored default invalid;
 - PSQL local variables and the parameters of sub-procedures and sub-functions.
@@ -51,24 +66,27 @@ The independent reviews found both problems in earlier versions.
 
 ### Tests
 
-- Verified on: macOS arm64, embedded and SuperServer, `UA-T6.0.0.2575 Firebird 6.0 Initial`, master `b84db08316` with and without the change.
+- Verified on: macOS arm64, embedded and SuperServer, `UA-T6.0.0.2575 Firebird 6.0 Initial` (snapshot of 2026-12-15, master `b84db08316`), with and without the change.
 - Result: Before (FAIL) → After (OK).
   - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 83 statements: 27 bad defaults, 39 valid DDL statements, and 17 INSERTs or calls that use the defaults. Master accepts all 27 bad defaults. With the change, all 83 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
     - the date words, `-32768` into `SMALLINT` and rounding into `NUMERIC`;
     - long fractions and a mantissa with an exponent;
     - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
-    - `ALTER TABLE` statements with more than one clause on the same column, and array columns. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
-  - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. The full firebird-qa suite has 123 failures on master and 123 with the change. Only the two tests below fail with the change and not on master. Of the 169 tests that define a DEFAULT, only those two tests give a different result.
-  - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch:
-    - `core_1842` (`DATE DEFAULT 0`): with the change, 6.0 refuses the CREATE TABLE ([fix/core-1842-default](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default)).
-    - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters, and it passes on master too ([fix/gtcs-domain-06-charset](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-charset)).
-  - Debug build: Linux arm64 with `--enable-developer`, master and the change at `06063933d3`. Each build runs the 83 statements and the qa script in a UTF8 database, with no assertion in `firebird.log`.
+    - `ALTER TABLE` statements with more than one clause on the same column, and array columns.
+
+    The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
+  - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_FULL
+  - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch, and each update passes on master and with the change:
+    - `core_1842` checks that a DATE default is not evaluated when the INSERT gives a value. It used `DEFAULT 0`, which the change refuses. The update uses `DEFAULT USER`, which every version accepts and which a DATE cannot store ([fix/core-1842-default-user](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default-user)).
+    - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters ([fix/gtcs-domain-06-latin1](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-latin1)).
+  - Debug build: Linux arm64 with `--enable-developer`, master and the change at `06063933d3` (later commits change only comments). Each build runs the 83 statements and the qa script in a UTF8 database, with no assertion in `firebird.log`.
   - Fork CI: CI_LINE
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
 
 ### Compatibility
 
-- No change to ODS, BLR, API, configuration, plugins or replication.
+- No change to ODS, BLR, API, configuration or plugins.
+- Replication: the result of the DDL can depend on the session's DECFLOAT traps (next item). Hypothesis, not tested on a replica: the replica applies DDL without the primary's traps, so it can refuse a DDL that the primary accepted.
 - gbak restores a database that has a bad default: it writes the stored default and does not use this DDL. Measured: a backup from master restores with the change, and the INSERT then fails as on master.
 - A metadata script that defines a bad default fails with the change, even if nothing uses that default. This includes a script that `isql -x` extracts from an older database.
 - The check uses the settings of the DDL session, as an INSERT uses its own session's settings. For example, with DECFLOAT traps off, `decfloat(16) default 1e400` is accepted.
