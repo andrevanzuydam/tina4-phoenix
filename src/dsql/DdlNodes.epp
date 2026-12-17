@@ -208,9 +208,15 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 
 		text.append((const char*) literal->litDesc.dsc_address, literal->litNumStringLength);
 
+		// CVT_get_numeric() may reset the status vector, which holds the statement's warnings
+		// while a routine is prepared.
 		SSHORT scale = 0;
-		const UCHAR dtype = CVT_get_numeric((const UCHAR*) text.c_str(),
-			static_cast<USHORT>(text.length()), &scale, &value.vlu_misc);
+		UCHAR dtype;
+		{
+			ThreadStatusGuard tempStatus(tdbb);
+			dtype = CVT_get_numeric((const UCHAR*) text.c_str(),
+				static_cast<USHORT>(text.length()), &scale, &value.vlu_misc);
+		}
 
 		source.clear();
 		source.dsc_dtype = dtype;
@@ -239,9 +245,10 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 	{
 		EVL_make_value(tdbb, &source, &value);
 
+		// Double, DECFLOAT and INT128 literals are held as text and converted above. A hex literal
+		// can be the minimum of its type, and negating that overflows, so it's left to the engine.
 		switch (value.vlu_desc.dsc_dtype)
 		{
-			// Negating the minimum overflows its type, so that value is left to the engine.
 			case dtype_long:
 				if (value.vlu_misc.vlu_long == MIN_SLONG)
 					return;
@@ -252,18 +259,6 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 				if (value.vlu_misc.vlu_int64 == MIN_SINT64)
 					return;
 				value.vlu_misc.vlu_int64 = -value.vlu_misc.vlu_int64;
-				break;
-
-			case dtype_int128:
-				value.vlu_misc.vlu_int128 = value.vlu_misc.vlu_int128.neg();
-				break;
-
-			case dtype_double:
-				value.vlu_misc.vlu_double = -value.vlu_misc.vlu_double;
-				break;
-
-			case dtype_dec128:
-				value.vlu_misc.vlu_dec128 = value.vlu_misc.vlu_dec128.neg();
 				break;
 
 			default:
@@ -5061,10 +5056,7 @@ void CreateDomainNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 					dsqlScratch->appendUChar(dsqlScratch->isVersion4() ? blr_version4 : blr_version5);
 
 					ValueExprNode* node = doDsqlPass(dsqlScratch, defaultClause->value);
-
-					dsc target;
-					DsqlDescMaker::fromField(&target, type);
-					checkDefaultValue(tdbb, node, target);
+					checkDefaultValue(tdbb, node, dsqlScratch->domainValue);
 
 					GEN_expr(dsqlScratch, node);
 
@@ -7731,7 +7723,7 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 			dsc target;
 			DsqlDescMaker::fromField(&target, field);
 
-			if (defineDefault(tdbb, dsqlScratch, target, clause->defaultValue,
+			if (defineDefault(tdbb, dsqlScratch, &target, clause->defaultValue,
 					fieldDefinition.defaultSource, defaultValue) &&
 				notNullFlag)
 			{
@@ -7774,12 +7766,14 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 	clearPermanentField(relation, permanent);
 }
 
-// Define a DEFAULT clause. Return true for DEFAULT NULL.
+// Define a DEFAULT clause, checked against target unless it's null. Return true for DEFAULT NULL.
 bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
-	const dsc& target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
+	const dsc* target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
 {
 	ValueExprNode* input = doDsqlPass(dsqlScratch, clause->value);
-	checkDefaultValue(tdbb, input, target);
+
+	if (target)
+		checkDefaultValue(tdbb, input, *target);
 
 	// Generate the blr expression.
 
@@ -11286,11 +11280,32 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 						status_exception::raise(Arg::PrivateDyn(233) << field->fld_name);
 					}
 
+					// A later clause of this statement may change the column's type. The type the
+					// default has to fit isn't known yet then, so it's left unchecked, as before.
+					bool typeChangedLater = false;
+					bool later = false;
+
+					for (const auto& other : clauses)
+					{
+						if (other.getObject() == clause)
+							later = true;
+						else if (later && other->type == Clause::TYPE_ALTER_COL_TYPE)
+						{
+							const auto otherClause = static_cast<const AlterColTypeClause*>(other.getObject());
+
+							if (otherClause->field->fld_name == field->fld_name &&
+								!otherClause->defaultValue && !otherClause->dropDefault)
+							{
+								typeChangedLater = true;
+							}
+						}
+					}
+
 					string defaultSource;
 					BlrDebugWriter::BlrData defaultValue;
 
-					defineDefault(tdbb, dsqlScratch, origDom.dyn_dsc, clause->defaultValue,
-						defaultSource, defaultValue);
+					defineDefault(tdbb, dsqlScratch, typeChangedLater ? nullptr : &origDom.dyn_dsc,
+						clause->defaultValue, defaultSource, defaultValue);
 
 					RFR.RDB$DEFAULT_SOURCE.NULL = FALSE;
 					attachment->storeMetaDataBlob(tdbb, transaction,
