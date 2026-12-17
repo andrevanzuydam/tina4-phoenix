@@ -1,7 +1,7 @@
-# Pull request draft - not posted
+# Pull request - posted 2026-12-18 as https://github.com/FirebirdSQL/firebird/pull/9470
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** one squashed commit of `fix/gh-1497` on `b84db08316`, on a fresh branch `fix/gh-1497-pr` **into** `FirebirdSQL/firebird:master`
+**From:** one squashed commit of `fix/gh-1497` on `b84db08316`, on a fresh branch `fix/gh-1497-pr2` (`87e6721236`) **into** `FirebirdSQL/firebird:master`
 
 **Squash commit message:**
 
@@ -79,8 +79,8 @@ The independent reviews found both problems in earlier versions.
   - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch, and each update passes on master and with the change:
     - `core_1842` checks that a DATE default is not evaluated when the INSERT gives a value. It used `DEFAULT 0`, which the change refuses. The update uses `DEFAULT USER`, which every version accepts and which a DATE cannot store ([fix/core-1842-default-user](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default-user)).
     - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters ([fix/gtcs-domain-06-latin1](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-latin1)).
-  - Debug build: Linux arm64 with `--enable-developer`, master and the change at `06063933d3` (later commits change only comments). Each build runs the 83 statements and the qa script in a UTF8 database, with no assertion in `firebird.log`.
-  - Fork CI: CI_LINE
+  - Debug build: macOS arm64 with `--enable-developer`, with the change at `adb45ac4c9`. The 83 statements and the qa script run in a UTF8 database with no assertion in `firebird.log`. An earlier version also ran on a Linux arm64 debug build, for master and the change, with no assertion.
+  - Fork CI: every job passes on the squashed commit, Linux, macOS, Windows and Android included ([run 50073725466](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/50073725466)).
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
 
 ### Compatibility

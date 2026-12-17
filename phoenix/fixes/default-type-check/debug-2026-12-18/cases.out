@@ -1,0 +1,242 @@
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T1" failed
+-conversion error from string ""
+After line 13 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE DOMAIN "PUBLIC"."D1" failed
+-conversion error from string "foo"
+After line 16 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T2" failed
+-conversion error from string "noon"
+After line 19 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T3" failed
+-conversion error from string "abc"
+After line 22 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T4" failed
+-conversion error from string "maybe"
+After line 25 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T5" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 28 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T6" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 31 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T7" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 3, actual 4
+After line 34 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T8" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 3
+After line 37 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST" failed
+-conversion error from string "x"
+After line 40 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST" failed
+-conversion error from string "x"
+After line 43 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 46 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T9" failed
+-conversion error from string "x"
+After line 49 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-ALTER DOMAIN "PUBLIC"."D_DATE" failed
+-conversion error from string "x"
+After line 52 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-ALTER DOMAIN "PUBLIC"."D_SMALL" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 55 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+CREATE PROCEDURE "PUBLIC"."P1" failed
+-conversion error from string "x"
+After line 67 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+CREATE FUNCTION "PUBLIC"."F1" failed
+-conversion error from string "x"
+After line 70 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+CREATE PACKAGE "PUBLIC"."PK1" failed
+-conversion error from string "x"
+After line 73 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T10" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 127 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T11" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 130 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."C21" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 17
+After line 166 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST2" failed
+-New size specified for column "V" must be at least 4 characters.
+After line 169 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST2" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 1, actual 2
+After line 172 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-conversion error from string ""
+After line 187 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 190 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 1, actual 2
+After line 193 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22000
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T12" failed
+-Decimal float invalid operation.  An indeterminant error occurred during an operation.
+After line 202 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T13" failed
+-arithmetic exception, numeric overflow, or string truncation
+-Integer overflow.  The result of an integer operation caused the most significant bit of the result to carry.
+After line 205 in file debug-2026-12-17/cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T14" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 18, actual 22
+After line 208 in file debug-2026-12-17/cases.sql
+
+          D 
+=========== 
+2020-01-31  
+
+
+           N 
+============ 
+        1.23 
+
+
+           I 
+============ 
+          12 
+
+
+C      
+====== 
+abc    
+
+
+      S 
+======= 
+ -32768 
+
+
+          D 
+=========== 
+2021-03-04  
+
+
+         C_F 
+============ 
+           7 
+
+
+                                            Y 
+============================================= 
+                       9999999999999999991.50 
+
+
+           N 
+============ 
+        0.33 
+
+
+           M 
+============ 
+       -0.33 
+
+
+           I 
+============ 
+           1 
+
+
+                    B 
+===================== 
+      123456789012346 
+
+
+                    R 
+===================== 
+      123456789012346 
+
+
+V      
+====== 
+<null> 
+
+
+C      
+====== 
+xx     
+
+
+X      
+====== 
+x      
+
