@@ -46,7 +46,21 @@ PRS.md, triage/LOG.md, NOTES.md: nothing. Upstream issues (rename + type, alter 
 
 Read in source, not measured: the commit makes `DDL_resolve_intl_type` take the existing column's character set only when the clause names none, and stops attaching the database default when modifying. After `alter v to v2` in the same statement, the lookup of `v2` (`field->fld_next`) finds nothing, so `resolved_type` stays null and line 413 dereferences it. Whether the UTF8 size error comes from the same commit isn't measured yet.
 
+## Two regressions, not one (measured, 2026-12-17)
+
+[rtc-pair.sh](rtc-pair.sh) built `541d4fe9da` (the parent) and `11dec10f9f` and ran both repros in a UTF8 database ([output](pair-2026-12-17-11dec10f9f.txt)):
+
+| Build | rename then TYPE | UTF8 SET DEFAULT + TYPE |
+|---|---|---|
+| `541d4fe9da` | survives | both statements pass |
+| `11dec10f9f` | **SIGSEGV** | both statements pass |
+| master `b84db08316` | SIGSEGV | **"must be at least 4 characters"** |
+
+So the size error came later, from another commit. Its own bisect runs from `11dec10f9f` to master with [rtu-step.sh](rtu-step.sh) / [rtu-bisect.sh](rtu-bisect.sh). Each regression gets its own issue.
+
 ## Next
 
-- Build `11dec10f9f^` and `11dec10f9f` and run [repro-utf8-size.sql](repro-utf8-size.sql) on both: one regression or two.
+- The second bisect's result.
+- A firebird-qa test for each, red on master, green on 5.0.4.
+- Issue drafts in the project's template, for Andre to read.
 - Then the firebird-qa test (red on master, green on 5.0.4) and the issue draft in the project's template.

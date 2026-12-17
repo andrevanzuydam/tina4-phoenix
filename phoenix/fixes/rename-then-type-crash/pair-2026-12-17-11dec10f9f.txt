@@ -1,0 +1,34 @@
+541d4fe9da make exit 0
+== 541d4fe9da q5
+
+CONSTANT 
+======== 
+survived 
+
+isql exit 0
+== 541d4fe9da rtc-utf8
+
+CONSTANT                        both ok                     
+
+
+
+CONSTANT                        type alone ok                                       
+
+
+isql exit 0
+11dec10f9f make exit 0
+== 11dec10f9f q5
+bash: line 1: 1386763 Done                    { echo "create database '/tmp/rp.fdb' user SYSDBA default character set utf8;"; cat /work/q5.sql; }
+     1386764 Segmentation fault      (core dumped) | FIREBIRD=$R $R/bin/isql -q -user SYSDBA -ch utf8 2>&1
+isql exit 139
+== 11dec10f9f rtc-utf8
+
+CONSTANT                        both ok                     
+
+
+
+CONSTANT                        type alone ok                                       
+
+
+isql exit 0
+pair done
