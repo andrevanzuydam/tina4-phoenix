@@ -58,7 +58,7 @@ The independent reviews found both problems in earlier versions.
     - long fractions and a mantissa with an exponent;
     - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
     - `ALTER TABLE` statements with more than one clause on the same column, and array columns. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
-  - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_LINE
+  - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. The full firebird-qa suite has 123 failures on master and 123 with the change. Only the two tests below fail with the change and not on master. The 169 tests that define a DEFAULT give the same result.
   - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch:
     - `core_1842` (`DATE DEFAULT 0`): with the change, 6.0 refuses the CREATE TABLE ([fix/core-1842-default](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default)).
     - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters, and it passes on master too ([fix/gtcs-domain-06-charset](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-charset)).
