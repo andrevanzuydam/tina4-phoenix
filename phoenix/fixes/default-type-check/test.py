@@ -27,6 +27,7 @@ SETUP = [
     "create domain d_small2 smallint",
     "create table host (id int, d date, s smallint)",
     "create table host2 (id int, v varchar(1), w varchar(1))",
+    "create table host3 (id int, w varchar(1), x varchar(1), y varchar(1), d date, s smallint, r varchar(1))",
 ]
 
 # name, DDL, expected: "ok" or "error: <text the error must contain>"
@@ -95,6 +96,14 @@ DDL = [
     # review g2: a later clause of the same ALTER TABLE changes the type, so the default is left to it
     ("default-then-type", "alter table host2 alter v set default 'xx', alter v type varchar(2)", "ok"),
     ("default-alone-too-long", "alter table host2 alter w set default 'xx'", TRUNCATION),
+    # review g3: ALTER TABLE checks each new default once all its clauses are done, on the final type
+    ("add-then-type", "alter table host3 add c varchar(1) default 'xx', alter c type varchar(2)", "ok"),
+    ("default-then-drop-column", "alter table host3 alter w set default 'xx', drop w", "ok"),
+    ("default-replaced", "alter table host3 alter x set default 'xx', alter x set default 'x'", "ok"),
+    ("default-then-drop-default", "alter table host3 alter y set default 'xx', alter y drop default", "ok"),
+    ("default-then-type-date", "alter table host3 alter d set default '', alter d type date", CONVERSION),
+    ("default-then-type-smallint", "alter table host3 alter s set default 99999, alter s type smallint", RANGE),
+    ("default-then-rename", "alter table host3 alter r set default 'xx', alter r to r2", TRUNCATION),
     # and the error is the one the insert raises
     ("int128-overflow", "create table t12 (x int128 default 170141183460469231731687303715884105728)", "error: Decimal float invalid operation"),
     ("hex-bigint-overflow", "create table t13 (x bigint default 0xFFFFFFFFFFFFFFFF)", "error: Integer overflow"),
@@ -118,6 +127,8 @@ USE = [
     ("use-mantissa-exponent", "insert into c20 default values returning b", "123456789012346"),
     ("use-mantissa-param", "select r from c_p2", "123456789012346"),
     ("use-default-then-type", "insert into host2 (id) values (1) returning v", "xx"),
+    ("use-add-then-type", "insert into host3 (id) values (1) returning c", "xx"),
+    ("use-default-replaced", "insert into host3 (id) values (2) returning x", "x"),
 ]
 
 
