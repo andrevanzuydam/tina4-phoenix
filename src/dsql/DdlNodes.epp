@@ -7724,7 +7724,7 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 			DsqlDescMaker::fromField(&target, field);
 
 			if (defineDefault(tdbb, dsqlScratch, &target, clause->defaultValue,
-					fieldDefinition.defaultSource, defaultValue) &&
+					fieldDefinition.defaultSource, defaultValue, &field->fld_name) &&
 				notNullFlag)
 			{
 				status_exception::raise(
@@ -7766,13 +7766,23 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 	clearPermanentField(relation, permanent);
 }
 
-// Define a DEFAULT clause, checked against target unless it's null. Return true for DEFAULT NULL.
+// Define a DEFAULT clause and check it against target - in ALTER TABLE, once all its clauses are
+// done. Return true for DEFAULT NULL.
 bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
-	const dsc* target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
+	const dsc* target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value,
+	const MetaName* fieldName)
 {
 	ValueExprNode* input = doDsqlPass(dsqlScratch, clause->value);
 
-	if (target)
+	if (deferredDefaults && fieldName)
+	{
+		dropDeferredDefault(*fieldName);
+
+		DeferredDefault& deferred = deferredDefaults->add();
+		deferred.fieldName = *fieldName;
+		deferred.value = input;
+	}
+	else if (target)
 		checkDefaultValue(tdbb, input, *target);
 
 	// Generate the blr expression.
@@ -7790,6 +7800,22 @@ bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScrat
 	value.assign(dsqlScratch->getBlrData());
 
 	return nodeIs<NullNode>(input);
+}
+
+// Forget the deferred default of a column: it's replaced, dropped or its column is gone.
+void RelationNode::dropDeferredDefault(const MetaName& fieldName)
+{
+	if (!deferredDefaults)
+		return;
+
+	for (FB_SIZE_T i = 0; i < deferredDefaults->getCount(); ++i)
+	{
+		if ((*deferredDefaults)[i].fieldName == fieldName)
+		{
+			deferredDefaults->remove(i);
+			break;
+		}
+	}
 }
 
 // Make a constraint object from a legacy node.
@@ -10666,6 +10692,9 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 
 		std::optional<ULONG> pageSpaceId;
 
+		ObjectsArray<DeferredDefault> defaults;
+		AutoSetRestore<ObjectsArray<DeferredDefault>*> autoDefaults(&deferredDefaults, &defaults);
+
 		for (NestConst<Clause>* i = clauses.begin(); i != clauses.end(); ++i)
 		{
 			switch ((*i)->type)
@@ -10712,6 +10741,14 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 
 					const AlterColNameClause* clause =
 						static_cast<const AlterColNameClause*>(i->getObject());
+
+					// a default deferred under the old name follows the column
+					for (auto& deferred : defaults)
+					{
+						if (deferred.fieldName == clause->fromName)
+							deferred.fieldName = clause->toName;
+					}
+
 					AutoRequest request;
 					bool found = false;
 
@@ -10871,6 +10908,8 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 
 					const DropColumnClause* clause =
 						static_cast<const DropColumnClause*>(i->getObject());
+
+					dropDeferredDefault(clause->name);
 
 					if (clause->cascade)
 					{
@@ -11046,6 +11085,30 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 					fb_assert(false);
 					break;
 			}
+		}
+
+		// Check the literal defaults set by this statement against their columns' final types.
+		for (const auto& deferred : defaults)
+		{
+			AutoRequest request;
+
+			FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+				RFR IN RDB$RELATION_FIELDS CROSS
+				FLD IN RDB$FIELDS
+				WITH RFR.RDB$SCHEMA_NAME = name.schema.c_str() AND
+					 RFR.RDB$PACKAGE_NAME EQUIV NULLIF(name.package.c_str(), '') AND
+					 RFR.RDB$RELATION_NAME = name.object.c_str() AND
+					 RFR.RDB$FIELD_NAME = deferred.fieldName.c_str() AND
+					 FLD.RDB$SCHEMA_NAME = RFR.RDB$FIELD_SOURCE_SCHEMA_NAME AND
+					 FLD.RDB$FIELD_NAME = RFR.RDB$FIELD_SOURCE
+			{
+				dsc target;
+				DSC_make_descriptor(&target, FLD.RDB$FIELD_TYPE, FLD.RDB$FIELD_SCALE,
+					FLD.RDB$FIELD_LENGTH, FLD.RDB$FIELD_SUB_TYPE, CSetId(FLD.RDB$CHARACTER_SET_ID),
+					CollId(FLD.RDB$COLLATION_ID));
+				checkDefaultValue(tdbb, deferred.value, target);
+			}
+			END_FOR
 		}
 
 		for (ObjectsArray<CreateDropConstraint>::iterator constraint(constraints.begin());
@@ -11280,32 +11343,11 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 						status_exception::raise(Arg::PrivateDyn(233) << field->fld_name);
 					}
 
-					// A later clause of this statement may change the column's type. The type the
-					// default has to fit isn't known yet then, so it's left unchecked, as before.
-					bool typeChangedLater = false;
-					bool later = false;
-
-					for (const auto& other : clauses)
-					{
-						if (other.getObject() == clause)
-							later = true;
-						else if (later && other->type == Clause::TYPE_ALTER_COL_TYPE)
-						{
-							const auto otherClause = static_cast<const AlterColTypeClause*>(other.getObject());
-
-							if (otherClause->field->fld_name == field->fld_name &&
-								!otherClause->defaultValue && !otherClause->dropDefault)
-							{
-								typeChangedLater = true;
-							}
-						}
-					}
-
 					string defaultSource;
 					BlrDebugWriter::BlrData defaultValue;
 
-					defineDefault(tdbb, dsqlScratch, typeChangedLater ? nullptr : &origDom.dyn_dsc,
-						clause->defaultValue, defaultSource, defaultValue);
+					defineDefault(tdbb, dsqlScratch, &origDom.dyn_dsc, clause->defaultValue,
+						defaultSource, defaultValue, &field->fld_name);
 
 					RFR.RDB$DEFAULT_SOURCE.NULL = FALSE;
 					attachment->storeMetaDataBlob(tdbb, transaction,
@@ -11318,6 +11360,8 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 			}
 			else if (clause->dropDefault)
 			{
+				dropDeferredDefault(field->fld_name);
+
 				MODIFY RFR
 					if (RFR.RDB$DEFAULT_VALUE.NULL)
 					{
