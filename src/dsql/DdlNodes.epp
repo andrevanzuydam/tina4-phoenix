@@ -245,8 +245,8 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 	{
 		EVL_make_value(tdbb, &source, &value);
 
-		// Double, DECFLOAT and INT128 literals are held as text and converted above. Negating the
-		// minimum of a type would overflow, so such a value is left to the engine.
+		// Double, DECFLOAT and INT128 literals are held as text and converted above. The checks
+		// for the minimum only keep the negation below from overflowing.
 		switch (value.vlu_desc.dsc_dtype)
 		{
 			case dtype_long:
