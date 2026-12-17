@@ -1,0 +1,3 @@
+0 unsuccessful metadata update | -ALTER TABLE T failed | -Cannot rename column B to A.  A column with that name already exists in table T.
+1 unsuccessful metadata update | -ALTER TABLE T failed | -SQL error code = -204 | -Table unknown | -T
+2 unsuccessful metadata update | -ALTER TABLE T failed | -SQL error code = -204 | -Table unknown | -T

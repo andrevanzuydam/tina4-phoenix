@@ -1,0 +1,3 @@
+0 unsuccessful metadata update | -ALTER TABLE "PUBLIC"."T" failed | -Cannot rename column B to A.  A column with that name already exists in table "PUBLIC"."T".
+1 unsuccessful metadata update | -ALTER TABLE "PUBLIC"."T" failed | -SQL error code = -607 | -Invalid command | -Table "PUBLIC"."T" does not exist
+2 unsuccessful metadata update | -ALTER TABLE "PUBLIC"."T" failed | -SQL error code = -607 | -Invalid command | -Table "PUBLIC"."T" does not exist
