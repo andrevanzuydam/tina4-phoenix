@@ -606,7 +606,7 @@ jobs:
           script: |
             adb wait-for-device
             adb root
-            NDK=/usr/local/lib/android/sdk/ndk/28.2.13676358 builds/install/arch-specific/android/BuildFinalPackage.sh $ARCH
+            NDK=/usr/local/lib/android/sdk/ndk/28.2.13676358 builds/install/arch-specific/android/BuildFinalPackage.sh $ARCH || { echo '=== logcat crash buffer'; adb logcat -d -b crash | tail -300; echo '=== tombstones'; adb shell 'for f in /data/tombstones/tombstone_*; do echo "== $f"; head -150 $f; done'; exit 1; }
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
