@@ -2,7 +2,7 @@ Statement failed, SQLSTATE = 42000
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST2" failed
 -New size specified for column "V" must be at least 4 characters.
-After line 168 in file /tmp/dft-ncs-mdbg-cases.sql
+After line 170 in file /tmp/dft-ncs-mdbg-cases.sql
 
           D 
 =========== 
@@ -72,4 +72,10 @@ Statement failed, SQLSTATE = 22001
 arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 1, actual 2
-After line 225 in file /tmp/dft-ncs-mdbg-cases.sql
+After line 248 in file /tmp/dft-ncs-mdbg-cases.sql
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+After line 251 in file /tmp/dft-ncs-mdbg-cases.sql
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+After line 254 in file /tmp/dft-ncs-mdbg-cases.sql

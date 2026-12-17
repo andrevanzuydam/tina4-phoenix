@@ -2,146 +2,164 @@ Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T1" failed
 -conversion error from string ""
-After line 12 in file /tmp/dft-ncs-dbg-cases.sql
+After line 14 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE DOMAIN "PUBLIC"."D1" failed
 -conversion error from string "foo"
-After line 15 in file /tmp/dft-ncs-dbg-cases.sql
+After line 17 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T2" failed
 -conversion error from string "noon"
-After line 18 in file /tmp/dft-ncs-dbg-cases.sql
+After line 20 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T3" failed
 -conversion error from string "abc"
-After line 21 in file /tmp/dft-ncs-dbg-cases.sql
+After line 23 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T4" failed
 -conversion error from string "maybe"
-After line 24 in file /tmp/dft-ncs-dbg-cases.sql
+After line 26 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T5" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 27 in file /tmp/dft-ncs-dbg-cases.sql
+After line 29 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T6" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 30 in file /tmp/dft-ncs-dbg-cases.sql
+After line 32 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T7" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 3, actual 4
-After line 33 in file /tmp/dft-ncs-dbg-cases.sql
+After line 35 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T8" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 2, actual 3
-After line 36 in file /tmp/dft-ncs-dbg-cases.sql
+After line 38 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST" failed
 -conversion error from string "x"
-After line 39 in file /tmp/dft-ncs-dbg-cases.sql
+After line 41 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST" failed
 -conversion error from string "x"
-After line 42 in file /tmp/dft-ncs-dbg-cases.sql
+After line 44 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 45 in file /tmp/dft-ncs-dbg-cases.sql
+After line 47 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T9" failed
 -conversion error from string "x"
-After line 48 in file /tmp/dft-ncs-dbg-cases.sql
+After line 50 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 unsuccessful metadata update
 -ALTER DOMAIN "PUBLIC"."D_DATE" failed
 -conversion error from string "x"
-After line 51 in file /tmp/dft-ncs-dbg-cases.sql
+After line 53 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -ALTER DOMAIN "PUBLIC"."D_SMALL" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 54 in file /tmp/dft-ncs-dbg-cases.sql
+After line 56 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 CREATE PROCEDURE "PUBLIC"."P1" failed
 -conversion error from string "x"
-After line 66 in file /tmp/dft-ncs-dbg-cases.sql
+After line 68 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 CREATE FUNCTION "PUBLIC"."F1" failed
 -conversion error from string "x"
-After line 69 in file /tmp/dft-ncs-dbg-cases.sql
+After line 71 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22018
 CREATE PACKAGE "PUBLIC"."PK1" failed
 -conversion error from string "x"
-After line 72 in file /tmp/dft-ncs-dbg-cases.sql
+After line 74 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T10" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 126 in file /tmp/dft-ncs-dbg-cases.sql
+After line 128 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T11" failed
 -arithmetic exception, numeric overflow, or string truncation
 -numeric value is out of range
-After line 129 in file /tmp/dft-ncs-dbg-cases.sql
+After line 131 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."C21" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 5, actual 17
-After line 165 in file /tmp/dft-ncs-dbg-cases.sql
+After line 167 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 42000
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST2" failed
 -New size specified for column "V" must be at least 4 characters.
-After line 168 in file /tmp/dft-ncs-dbg-cases.sql
+After line 170 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -ALTER TABLE "PUBLIC"."HOST2" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 1, actual 2
-After line 171 in file /tmp/dft-ncs-dbg-cases.sql
+After line 173 in file /tmp/dft-ncs-dbg-cases.sql
+Statement failed, SQLSTATE = 22018
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-conversion error from string ""
+After line 188 in file /tmp/dft-ncs-dbg-cases.sql
+Statement failed, SQLSTATE = 22003
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+After line 191 in file /tmp/dft-ncs-dbg-cases.sql
+Statement failed, SQLSTATE = 22001
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."HOST3" failed
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 1, actual 2
+After line 194 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22000
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T12" failed
 -Decimal float invalid operation.  An indeterminant error occurred during an operation.
-After line 174 in file /tmp/dft-ncs-dbg-cases.sql
+After line 197 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22003
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T13" failed
 -arithmetic exception, numeric overflow, or string truncation
 -Integer overflow.  The result of an integer operation caused the most significant bit of the result to carry.
-After line 177 in file /tmp/dft-ncs-dbg-cases.sql
+After line 200 in file /tmp/dft-ncs-dbg-cases.sql
 Statement failed, SQLSTATE = 22001
 unsuccessful metadata update
 -CREATE TABLE "PUBLIC"."T14" failed
 -arithmetic exception, numeric overflow, or string truncation
 -string right truncation
 -expected length 18, actual 22
-After line 180 in file /tmp/dft-ncs-dbg-cases.sql
+After line 203 in file /tmp/dft-ncs-dbg-cases.sql
 
           D 
 =========== 
@@ -211,4 +229,14 @@ abc
 V      
 ====== 
 <null> 
+
+
+C      
+====== 
+xx     
+
+
+X      
+====== 
+x      
 
