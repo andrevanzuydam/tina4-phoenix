@@ -192,7 +192,7 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 	const auto negate = nodeAs<NegateNode>(node);
 	const auto literal = nodeAs<LiteralNode>(negate ? negate->arg.getObject() : node);
 
-	if (!literal || target.isUnknown() || target.isBlob() || target.dsc_dtype == dtype_array)
+	if (!literal || target.isUnknown() || target.isBlob())
 		return;
 
 	dsc source = literal->litDesc;
@@ -7720,11 +7720,8 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 
 		if (clause->defaultValue)
 		{
-			dsc target;
-			DsqlDescMaker::fromField(&target, field);
-
-			if (defineDefault(tdbb, dsqlScratch, &target, clause->defaultValue,
-					fieldDefinition.defaultSource, defaultValue, &field->fld_name) &&
+			if (defineDefault(tdbb, dsqlScratch, field, clause->defaultValue,
+					fieldDefinition.defaultSource, defaultValue) &&
 				notNullFlag)
 			{
 				status_exception::raise(
@@ -7766,24 +7763,12 @@ void RelationNode::defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch
 	clearPermanentField(relation, permanent);
 }
 
-// Define a DEFAULT clause and check it against target - in ALTER TABLE, once all its clauses are
-// done. Return true for DEFAULT NULL.
+// Define a DEFAULT clause. Return true for DEFAULT NULL.
 bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch,
-	const dsc* target, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value,
-	const MetaName* fieldName)
+	dsql_fld* field, ValueSourceClause* clause, string& source, BlrDebugWriter::BlrData& value)
 {
 	ValueExprNode* input = doDsqlPass(dsqlScratch, clause->value);
-
-	if (deferredDefaults && fieldName)
-	{
-		dropDeferredDefault(*fieldName);
-
-		DeferredDefault& deferred = deferredDefaults->add();
-		deferred.fieldName = *fieldName;
-		deferred.value = input;
-	}
-	else if (target)
-		checkDefaultValue(tdbb, input, *target);
+	checkFieldDefault(tdbb, field, input);
 
 	// Generate the blr expression.
 
@@ -7800,6 +7785,29 @@ bool RelationNode::defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScrat
 	value.assign(dsqlScratch->getBlrData());
 
 	return nodeIs<NullNode>(input);
+}
+
+// Check a column's literal default against its type: at once in CREATE TABLE, and in ALTER TABLE
+// once all its clauses are done, since a later one may change, rename or drop the column.
+void RelationNode::checkFieldDefault(thread_db* tdbb, dsql_fld* field, ValueExprNode* value)
+{
+	if (deferredDefaults)
+	{
+		dropDeferredDefault(field->fld_name);
+
+		DeferredDefault& deferred = deferredDefaults->add();
+		deferred.fieldName = field->fld_name;
+		deferred.value = value;
+		return;
+	}
+
+	// an array's default is checked against no element type
+	if (field->dimensions)
+		return;
+
+	dsc target;
+	DsqlDescMaker::fromField(&target, field);
+	checkDefaultValue(tdbb, value, target);
 }
 
 // Forget the deferred default of a column: it's replaced, dropped or its column is gone.
@@ -11088,11 +11096,11 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 		}
 
 		// Check the literal defaults set by this statement against their columns' final types.
+		AutoRequest defaultsRequest;
+
 		for (const auto& deferred : defaults)
 		{
-			AutoRequest request;
-
-			FOR(REQUEST_HANDLE request TRANSACTION_HANDLE transaction)
+			FOR(REQUEST_HANDLE defaultsRequest TRANSACTION_HANDLE transaction)
 				RFR IN RDB$RELATION_FIELDS CROSS
 				FLD IN RDB$FIELDS
 				WITH RFR.RDB$SCHEMA_NAME = name.schema.c_str() AND
@@ -11102,11 +11110,15 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 					 FLD.RDB$SCHEMA_NAME = RFR.RDB$FIELD_SOURCE_SCHEMA_NAME AND
 					 FLD.RDB$FIELD_NAME = RFR.RDB$FIELD_SOURCE
 			{
-				dsc target;
-				DSC_make_descriptor(&target, FLD.RDB$FIELD_TYPE, FLD.RDB$FIELD_SCALE,
-					FLD.RDB$FIELD_LENGTH, FLD.RDB$FIELD_SUB_TYPE, CSetId(FLD.RDB$CHARACTER_SET_ID),
-					CollId(FLD.RDB$COLLATION_ID));
-				checkDefaultValue(tdbb, deferred.value, target);
+				// an array's default is checked against no element type
+				if (FLD.RDB$DIMENSIONS.NULL || FLD.RDB$DIMENSIONS == 0)
+				{
+					dsc target;
+					DSC_make_descriptor(&target, FLD.RDB$FIELD_TYPE, FLD.RDB$FIELD_SCALE,
+						FLD.RDB$FIELD_LENGTH, FLD.RDB$FIELD_SUB_TYPE, CSetId(FLD.RDB$CHARACTER_SET_ID),
+						CollId(FLD.RDB$COLLATION_ID));
+					checkDefaultValue(tdbb, deferred.value, target);
+				}
 			}
 			END_FOR
 		}
@@ -11346,8 +11358,8 @@ void AlterRelationNode::modifyField(thread_db* tdbb, DsqlCompilerScratch* dsqlSc
 					string defaultSource;
 					BlrDebugWriter::BlrData defaultValue;
 
-					defineDefault(tdbb, dsqlScratch, &origDom.dyn_dsc, clause->defaultValue,
-						defaultSource, defaultValue, &field->fld_name);
+					defineDefault(tdbb, dsqlScratch, field, clause->defaultValue,
+						defaultSource, defaultValue);
 
 					RFR.RDB$DEFAULT_SOURCE.NULL = FALSE;
 					attachment->storeMetaDataBlob(tdbb, transaction,

@@ -1706,9 +1706,9 @@ protected:
 	void defineField(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch, jrd_tra* transaction,
 		AddColumnClause* clause, SSHORT position,
 		const Firebird::ObjectsArray<MetaName>* pkcols);
-	bool defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch, const dsc* target,
-		ValueSourceClause* clause, Firebird::string& source, BlrDebugWriter::BlrData& value,
-		const MetaName* fieldName = nullptr);
+	bool defineDefault(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch, dsql_fld* field,
+		ValueSourceClause* clause, Firebird::string& source, BlrDebugWriter::BlrData& value);
+	void checkFieldDefault(thread_db* tdbb, dsql_fld* field, ValueExprNode* value);
 	void dropDeferredDefault(const MetaName& fieldName);
 	void makeConstraint(thread_db* tdbb, DsqlCompilerScratch* dsqlScratch, jrd_tra* transaction,
 		AddConstraintClause* clause, Firebird::ObjectsArray<CreateDropConstraint>& constraints,
