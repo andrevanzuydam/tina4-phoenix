@@ -268,10 +268,10 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 		source = value.vlu_desc;
 	}
 
-	// double elements keep the buffer aligned for the numeric types it may receive
 	dsc desc = target;
-	HalfStaticArray<double, 16> buffer;
-	desc.dsc_address = (UCHAR*) buffer.getBuffer((desc.dsc_length + sizeof(double) - 1) / sizeof(double));
+	HalfStaticArray<UCHAR, BUFFER_SMALL> buffer;
+	desc.dsc_address = buffer.getBuffer(desc.dsc_length + FB_DOUBLE_ALIGN);
+	desc.dsc_address = FB_ALIGN(desc.dsc_address, FB_DOUBLE_ALIGN);
 
 	MOV_move(tdbb, &source, &desc);
 }
