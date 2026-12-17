@@ -1,0 +1,67 @@
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+CS_BEFORE                       4
+BYTES_BEFORE                    4
+
+
+
+CS_AFTER                        0
+BYTES_AFTER                     2
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 4
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+CS_BEFORE                       4
+BYTES_BEFORE                    4
+
+
+
+CS_AFTER                        0
+BYTES_AFTER                     2
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 4
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+CS_BEFORE                       4
+BYTES_BEFORE                    4
+
+
+
+CS_AFTER                        0
+BYTES_AFTER                     2
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 4
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+CS_BEFORE                       4
+BYTES_BEFORE                    4
+
+
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."SB" failed
+-New size specified for column "V" must be at least 4 characters.
+
+CS_AFTER                        4
+BYTES_AFTER                     4
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 1, actual 2
