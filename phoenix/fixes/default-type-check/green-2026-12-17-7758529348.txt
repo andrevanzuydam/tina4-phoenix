@@ -50,6 +50,8 @@ PASS  long-fraction-int      ok
 PASS  mantissa-exponent      ok
 PASS  mantissa-exponent-param ok
 PASS  double-into-varchar    ok
+PASS  default-then-type      ok
+PASS  default-alone-too-long error: unsuccessful metadata update | -ALTER TABLE "PUBLIC"."HOST2" failed | -arithmetic exception, 
 PASS  int128-overflow        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T12" failed | -Decimal float invalid o
 PASS  hex-bigint-overflow    error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T13" failed | -arithmetic exception, n
 PASS  double-too-long        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T14" failed | -arithmetic exception, n
@@ -67,4 +69,5 @@ PASS  use-long-fraction-neg  -0.33
 PASS  use-long-fraction-int  1
 PASS  use-mantissa-exponent  123456789012346
 PASS  use-mantissa-param     123456789012346
-69 passed, 0 failed
+PASS  use-default-then-type  xx
+72 passed, 0 failed

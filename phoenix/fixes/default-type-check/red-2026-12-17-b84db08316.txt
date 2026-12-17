@@ -50,6 +50,8 @@ PASS  long-fraction-int      ok
 PASS  mantissa-exponent      ok
 PASS  mantissa-exponent-param ok
 PASS  double-into-varchar    ok
+PASS  default-then-type      ok
+FAIL  default-alone-too-long ok   (expected error: string right truncation)
 FAIL  int128-overflow        ok   (expected error: Decimal float invalid operation)
 FAIL  hex-bigint-overflow    ok   (expected error: Integer overflow)
 FAIL  double-too-long        ok   (expected error: expected length 18, actual 22)
@@ -67,4 +69,5 @@ PASS  use-long-fraction-neg  -0.33
 PASS  use-long-fraction-int  1
 PASS  use-mantissa-exponent  123456789012346
 PASS  use-mantissa-param     123456789012346
-46 passed, 23 failed
+FAIL  use-default-then-type  error: arithmetic exception, numeric overflow, or string truncation | -string right truncation | -ex   (expected xx)
+47 passed, 25 failed

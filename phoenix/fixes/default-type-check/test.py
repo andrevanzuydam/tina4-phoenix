@@ -26,6 +26,7 @@ SETUP = [
     "create domain d_small smallint",
     "create domain d_small2 smallint",
     "create table host (id int, d date, s smallint)",
+    "create table host2 (id int, v varchar(1), w varchar(1))",
 ]
 
 # name, DDL, expected: "ok" or "error: <text the error must contain>"
@@ -91,6 +92,9 @@ DDL = [
     # charset NONE: master's insert stores 1.50; with UTF8 it fails "expected length 5, actual 17",
     # and the check then refuses the DDL with that error (measured on Linux debug builds, 2026-12-17)
     ("double-into-varchar", "create table c21 (v varchar(5) default 1.5e0)", "ok"),
+    # review g2: a later clause of the same ALTER TABLE changes the type, so the default is left to it
+    ("default-then-type", "alter table host2 alter v set default 'xx', alter v type varchar(2)", "ok"),
+    ("default-alone-too-long", "alter table host2 alter w set default 'xx'", TRUNCATION),
     # and the error is the one the insert raises
     ("int128-overflow", "create table t12 (x int128 default 170141183460469231731687303715884105728)", "error: Decimal float invalid operation"),
     ("hex-bigint-overflow", "create table t13 (x bigint default 0xFFFFFFFFFFFFFFFF)", "error: Integer overflow"),
@@ -113,6 +117,7 @@ USE = [
     ("use-long-fraction-int", "insert into c19 default values returning i", "1"),
     ("use-mantissa-exponent", "insert into c20 default values returning b", "123456789012346"),
     ("use-mantissa-param", "select r from c_p2", "123456789012346"),
+    ("use-default-then-type", "insert into host2 (id) values (1) returning v", "xx"),
 ]
 
 
