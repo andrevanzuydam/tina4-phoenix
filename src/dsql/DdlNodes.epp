@@ -78,6 +78,7 @@
 #include "../jrd/cch_proto.h"
 #include "../jrd/btr_proto.h"
 #include "../jrd/tra_proto.h"
+#include "../jrd/cvt_proto.h"
 #include "../jrd/mov_proto.h"
 #include "../jrd/ini.h"
 #include "../jrd/GarbageCollector.h"
@@ -200,13 +201,39 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 
 	if (literal->litNumStringLength)
 	{
-		// DSQL still holds this numeric literal as text (see MAKE_constant); the engine
-		// converts it later, so convert the text, with the sign it's written with.
+		// DSQL still holds this numeric literal as text (see MAKE_constant). Convert it to a
+		// number with its sign, as LiteralNode::parse does when the engine reads it.
 		if (negate)
 			text = "-";
 
 		text.append((const char*) literal->litDesc.dsc_address, literal->litNumStringLength);
-		source.makeText(static_cast<USHORT>(text.length()), ttype_ascii, (UCHAR*) text.c_str());
+
+		SSHORT scale = 0;
+		const UCHAR dtype = CVT_get_numeric((const UCHAR*) text.c_str(),
+			static_cast<USHORT>(text.length()), &scale, &value.vlu_misc);
+
+		source.clear();
+		source.dsc_dtype = dtype;
+		source.dsc_scale = static_cast<SCHAR>(scale);
+		source.dsc_address = (UCHAR*) &value.vlu_misc;
+
+		switch (dtype)
+		{
+			case dtype_double:
+				source.dsc_length = sizeof(double);
+				break;
+			case dtype_dec128:
+				source.dsc_length = sizeof(Decimal128);
+				break;
+			case dtype_int128:
+				source.dsc_length = sizeof(Int128);
+				break;
+			case dtype_long:
+				source.dsc_length = sizeof(SLONG);
+				break;
+			default:
+				source.dsc_length = sizeof(SINT64);
+		}
 	}
 	else if (negate)
 	{
@@ -214,6 +241,7 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 
 		switch (value.vlu_desc.dsc_dtype)
 		{
+			// Negating the minimum overflows its type, so that value is left to the engine.
 			case dtype_long:
 				if (value.vlu_misc.vlu_long == MIN_SLONG)
 					return;
@@ -245,9 +273,10 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 		source = value.vlu_desc;
 	}
 
+	// double elements keep the buffer aligned for the numeric types it may receive
 	dsc desc = target;
-	HalfStaticArray<UCHAR, 128> buffer;
-	desc.dsc_address = buffer.getBuffer(desc.dsc_length);
+	HalfStaticArray<double, 16> buffer;
+	desc.dsc_address = (UCHAR*) buffer.getBuffer((desc.dsc_length + sizeof(double) - 1) / sizeof(double));
 
 	MOV_move(tdbb, &source, &desc);
 }
@@ -2030,6 +2059,8 @@ DdlNode* CreateAlterFunctionNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		}
 	}
 
+	thread_db* tdbb = JRD_get_thread_data();
+
 	for (unsigned i = 0; i < parameters.getCount(); ++i)
 	{
 		ParameterClause* parameter = parameters[i];
@@ -2039,7 +2070,7 @@ DdlNode* CreateAlterFunctionNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		{
 			dsc target;
 			DsqlDescMaker::fromField(&target, parameter->type);
-			checkDefaultValue(JRD_get_thread_data(), parameter->defaultClause->value, target);
+			checkDefaultValue(tdbb, parameter->defaultClause->value, target);
 		}
 	}
 
@@ -3155,6 +3186,8 @@ DdlNode* CreateAlterProcedureNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		}
 	}
 
+	thread_db* tdbb = JRD_get_thread_data();
+
 	for (unsigned i = 0; i < parameters.getCount(); ++i)
 	{
 		ParameterClause* parameter = parameters[i];
@@ -3164,7 +3197,7 @@ DdlNode* CreateAlterProcedureNode::dsqlPass(DsqlCompilerScratch* dsqlScratch)
 		{
 			dsc target;
 			DsqlDescMaker::fromField(&target, parameter->type);
-			checkDefaultValue(JRD_get_thread_data(), parameter->defaultClause->value, target);
+			checkDefaultValue(tdbb, parameter->defaultClause->value, target);
 		}
 	}
 
