@@ -45,6 +45,14 @@ PASS  alter-column-ok        ok
 PASS  alter-domain-ok        ok
 PASS  procedure-param-ok     ok
 PASS  function-param-ok      ok
+PASS  long-fraction          ok
+PASS  long-fraction-int      ok
+PASS  mantissa-exponent      ok
+PASS  mantissa-exponent-param ok
+PASS  double-into-varchar    ok
+FAIL  int128-overflow        ok   (expected error: Decimal float invalid operation)
+FAIL  hex-bigint-overflow    ok   (expected error: Integer overflow)
+FAIL  double-too-long        ok   (expected error: expected length 18, actual 22)
 PASS  use-defaults           2020-01-31
 PASS  use-numeric            1.23
 PASS  use-int                12
@@ -54,4 +62,9 @@ PASS  use-domain             2021-03-04
 PASS  use-procedure          ok
 PASS  use-function           7
 PASS  use-int128             9999999999999999991.50
-36 passed, 20 failed
+PASS  use-long-fraction      0.33
+PASS  use-long-fraction-neg  -0.33
+PASS  use-long-fraction-int  1
+PASS  use-mantissa-exponent  123456789012346
+PASS  use-mantissa-param     123456789012346
+46 passed, 23 failed

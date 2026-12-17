@@ -83,6 +83,18 @@ DDL = [
     ("alter-domain-ok", "alter domain d_date set default 'NOW'", "ok"),
     ("procedure-param-ok", "create procedure c_p (a date = '2020-01-01', b int = -5) as begin end", "ok"),
     ("function-param-ok", "create function c_f (a int = '7') returns int as begin return a; end", "ok"),
+    # review g1: literals DSQL holds as text are converted to a number first, as the engine does
+    ("long-fraction", "create table c18 (n numeric(9,2) default 0.333333333333333333333, m numeric(9,2) default -0.333333333333333333333)", "ok"),
+    ("long-fraction-int", "create table c19 (i int default 1.0000000000000000000001, j int default 1.00000000000000000000000001e0)", "ok"),
+    ("mantissa-exponent", "create table c20 (b bigint default 12345678901234567890e-5)", "ok"),
+    ("mantissa-exponent-param", "create procedure c_p2 (a bigint = 12345678901234567890e-5) returns (r bigint) as begin r = a; suspend; end", "ok"),
+    # charset NONE: master's insert stores 1.50; with UTF8 it fails "expected length 5, actual 17",
+    # and the check then refuses the DDL with that error (measured on Linux debug builds, 2026-12-17)
+    ("double-into-varchar", "create table c21 (v varchar(5) default 1.5e0)", "ok"),
+    # and the error is the one the insert raises
+    ("int128-overflow", "create table t12 (x int128 default 170141183460469231731687303715884105728)", "error: Decimal float invalid operation"),
+    ("hex-bigint-overflow", "create table t13 (x bigint default 0xFFFFFFFFFFFFFFFF)", "error: Integer overflow"),
+    ("double-too-long", "create table t14 (x varchar(18) default 1.00000000000000000000e0)", "error: expected length 18, actual 22"),
 ]
 
 # the defaults that were accepted must still work when used
@@ -96,6 +108,11 @@ USE = [
     ("use-procedure", "execute procedure c_p", None),
     ("use-function", "select c_f() from rdb$database", "7"),
     ("use-int128", "insert into c16 default values returning y", "9999999999999999991.50"),
+    ("use-long-fraction", "insert into c18 default values returning n", "0.33"),
+    ("use-long-fraction-neg", "insert into c18 default values returning m", "-0.33"),
+    ("use-long-fraction-int", "insert into c19 default values returning i", "1"),
+    ("use-mantissa-exponent", "insert into c20 default values returning b", "123456789012346"),
+    ("use-mantissa-param", "select r from c_p2", "123456789012346"),
 ]
 
 

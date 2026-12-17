@@ -1,0 +1,31 @@
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+V                               3.0.14
+
+
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+V                               4.0.7
+
+
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+V                               5.0.4
+
+
+Statement failed, SQLSTATE = 22018
+conversion error from string ""
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+V                               6.0.0
+
+
+Statement failed, SQLSTATE = 22018
+conversion error from string ""

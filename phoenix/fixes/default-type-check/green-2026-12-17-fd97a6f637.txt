@@ -45,6 +45,14 @@ PASS  alter-column-ok        ok
 PASS  alter-domain-ok        ok
 PASS  procedure-param-ok     ok
 PASS  function-param-ok      ok
+PASS  long-fraction          ok
+PASS  long-fraction-int      ok
+PASS  mantissa-exponent      ok
+PASS  mantissa-exponent-param ok
+PASS  double-into-varchar    ok
+PASS  int128-overflow        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T12" failed | -Decimal float invalid o
+PASS  hex-bigint-overflow    error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T13" failed | -arithmetic exception, n
+PASS  double-too-long        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T14" failed | -arithmetic exception, n
 PASS  use-defaults           2020-01-31
 PASS  use-numeric            1.23
 PASS  use-int                12
@@ -54,4 +62,9 @@ PASS  use-domain             2021-03-04
 PASS  use-procedure          ok
 PASS  use-function           7
 PASS  use-int128             9999999999999999991.50
-56 passed, 0 failed
+PASS  use-long-fraction      0.33
+PASS  use-long-fraction-neg  -0.33
+PASS  use-long-fraction-int  1
+PASS  use-mantissa-exponent  123456789012346
+PASS  use-mantissa-param     123456789012346
+69 passed, 0 failed

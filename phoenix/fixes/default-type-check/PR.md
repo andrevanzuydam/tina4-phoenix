@@ -1,32 +1,75 @@
 # Pull request draft - not posted
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** `andrevanzuydam/tina4-phoenix:fix/default-type-check` (`f353324c16`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`d7b01a056c`, `15281c8eca`, `fd97a6f637` on `b84db08316`) **into** `FirebirdSQL/firebird:master`
+**Template:** the project's AI skill for issues and PRs (https://firebirdsql.org/en/ai-skill-issues-prs/), ASD-STE100.
 
 ---
 
-Fixes #1497 (and #4455, closed as its duplicate).
+### Summary
 
-A constant DEFAULT is stored as written and only converted when an INSERT or a call uses it, so `create table t (d date default '')` succeeds and every insert that leaves `d` out fails with "conversion error from string". With this change the constant is converted to its column, domain or parameter type when it's defined, and the DDL fails with the same error the insert would have raised.
+Fixes #1497. Also fixes #4455, which is closed as its duplicate.
 
-## Where it's checked
+The DDL now converts a constant DEFAULT to the type of its column, domain or parameter. If the conversion fails, the DDL fails with the error that the INSERT or the call would raise. Before this change, the DDL was accepted and every later INSERT or call that used the default failed.
 
-- **Columns** - `CREATE TABLE`, `ALTER TABLE ADD`, and `ALTER TABLE ALTER ... SET DEFAULT`, including columns based on a domain.
-- **Domains** - `CREATE DOMAIN`, and `ALTER DOMAIN ... SET DEFAULT` against the type the domain has after the statement, so `alter domain d set default 99999 type int` on a `SMALLINT` domain is accepted.
-- **Parameters** - procedure and function parameters, packaged ones included.
+```sql
+create table t (id int, fromdate date default '');
+-- before: accepted, then "insert into t (id) values (1)" fails with conversion error from string ""
+-- after:  the CREATE TABLE fails with conversion error from string ""
+```
 
-Only literals are checked, with a leading minus. Context variables such as `CURRENT_USER` or `CURRENT_DATE` aren't, since their value depends on who runs the statement and when. `'NOW'`, `'TODAY'` and the other date words still pass, and a blob takes any string, as before.
+### Cause
 
-One helper, `checkDefaultValue()` in `DdlNodes.epp`, does the conversion with `MOV_move` into a scratch buffer of the target's descriptor. `RelationNode::defineDefault()` now takes the target descriptor in place of its unused `dsql_fld*` argument.
+The engine stores a DEFAULT as written. It converts the value only when an INSERT or a routine call uses the default. No step converts the value when the DDL defines it.
 
-## Testing
+### Change
 
-56 statements on the embedded engine ([test script on my fork](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/fixes/default-type-check)): 20 bad defaults across every place above - wrong type, out of range, too long - and 36 controls, which include the date words, `-32768` into `SMALLINT`, rounding into `NUMERIC(5,2)`, blobs, booleans, `USER`, INT128 and DECIMAL literals, and inserts and calls that use the accepted defaults. On master the bad defaults are all accepted; with the change all 56 pass.
+- `checkDefaultValue()` in `DdlNodes.epp` moves a literal default into a scratch value of the target's descriptor with `MOV_move`. A literal with a leading minus is also checked.
+- A numeric literal that DSQL keeps as text goes through `CVT_get_numeric()` first, as `LiteralNode::parse` does. Thus the check and its error are the same as at INSERT time: `numeric(9,2) default 0.333333333333333333333` stays valid.
+- The check runs for:
+  - `CREATE TABLE`, `ALTER TABLE ADD` and `ALTER TABLE ALTER ... SET DEFAULT`, including columns based on a domain;
+  - `CREATE DOMAIN` and `ALTER DOMAIN ... SET DEFAULT`, against the type that the domain has after the statement;
+  - procedure and function parameters, packaged ones included.
+- `RelationNode::defineDefault()` now takes the target descriptor in place of its unused `dsql_fld*` argument.
 
-firebird-qa, full suite on macOS arm64, compared with master on the same build tree: nothing else fails only with the change. `core_5706` failed once on a garbled `firebird.log` line and passes when rerun alone. Two tests define defaults their types can't hold - `core_1842` (`DATE DEFAULT 0`) and `functional/gtcs/test_dsql_domain_06` (ISO8859_1 defaults with WIN1252 letters). Both are updated on my firebird-qa fork ([fix/default-type-check](https://github.com/andrevanzuydam/firebird-qa/tree/fix/default-type-check)) and pass with it; I'll open that PR in firebird-qa once this one is accepted. Unit tests pass. The fork's CI: 23 of 23 green.
+The check does not include:
 
-This changes behaviour for a script that defines a default it never uses: it now fails. A backup restores as before, because gbak writes the stored default without going through this DDL.
+- context variables such as `CURRENT_USER` and `CURRENT_DATE`, and the date words such as `'NOW'` and `'TODAY'`, because their value depends on when the statement runs;
+- text BLOB defaults, which can still fail at INSERT time (for example a character that the BLOB's character set does not have);
+- an existing default after `ALTER DOMAIN ... TYPE` or `ALTER TABLE ALTER ... TYPE`: a change of character set can make the stored default invalid;
+- PSQL local variables and the parameters of sub-procedures and sub-functions.
 
-Prepared with help from Claude (AI); I reviewed the change and ran the tests.
+Each of these items fails the same way on master. A different change can add them.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Rejected alternative: convert the literal text directly into the target. That counts every digit as significant, so it refuses valid defaults such as `numeric(9,2) default 0.333333333333333333333`. The independent review found this in the first version.
+
+### Tests
+
+- Verified on: macOS arm64, embedded and SuperServer, `UA-T6.0.0.2575 Firebird 6.0 Initial`, master `b84db08316` with and without the change.
+- Result: Before (FAIL) → After (OK).
+  - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 69 statements: 23 bad defaults and 46 controls. Master accepts all 23 bad defaults. With the change, all 69 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
+    - the date words, `-32768` into `SMALLINT` and rounding into `NUMERIC`;
+    - long fractions and a mantissa with an exponent;
+    - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
+    - an INSERT or a call that uses each accepted default. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
+  - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_LINE
+  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 69 statements and the qa script with no assertion in `firebird.log`.
+  - Fork CI: CI_LINE
+- All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
+
+### Compatibility
+
+- No change to ODS, BLR, API, configuration, plugins or replication.
+- gbak restores a database that has a bad default: it writes the stored default and does not use this DDL. Measured: a backup from master restores with the change, and the INSERT then fails as on master.
+- A metadata script that defines a bad default fails with the change, even if nothing uses that default. This includes a script that `isql -x` extracts from an older database.
+
+### Documentation
+
+Not necessary. The release notes can mention the compatibility item for metadata scripts.
+
+### Backport
+
+None proposed. The change refuses DDL that released versions accept.
+
+---
+This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
