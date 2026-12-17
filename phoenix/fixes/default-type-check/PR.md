@@ -59,6 +59,9 @@ The independent reviews found both problems in earlier versions.
     - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
     - `ALTER TABLE` statements with more than one clause on the same column, and array columns. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
   - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_LINE
+  - Two existing firebird-qa tests define a default that their type cannot hold. Each has an update on its own branch:
+    - `core_1842` (`DATE DEFAULT 0`): with the change, 6.0 refuses the CREATE TABLE ([fix/core-1842-default](https://github.com/andrevanzuydam/firebird-qa/tree/fix/core-1842-default)).
+    - `functional/gtcs/test_dsql_domain_06`: the ISO8859_1 defaults used WIN1252 letters. The update uses Latin-1 letters, and it passes on master too ([fix/gtcs-domain-06-charset](https://github.com/andrevanzuydam/firebird-qa/tree/fix/gtcs-domain-06-charset)).
   - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 83 statements and the qa script with no assertion in `firebird.log`.
   - Fork CI: CI_LINE
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
@@ -69,6 +72,8 @@ The independent reviews found both problems in earlier versions.
 - gbak restores a database that has a bad default: it writes the stored default and does not use this DDL. Measured: a backup from master restores with the change, and the INSERT then fails as on master.
 - A metadata script that defines a bad default fails with the change, even if nothing uses that default. This includes a script that `isql -x` extracts from an older database.
 - The check uses the settings of the DDL session, as an INSERT uses its own session's settings. For example, with DECFLOAT traps off, `decfloat(16) default 1e400` is accepted.
+- An error does not name the column or parameter. The INSERT error on master does not name it either.
+- A package body that repeats a default of its header now fails with the conversion error. Master fails the same statement with a different error.
 - For a procedure, function or package parameter, the error comes when the statement is prepared. Thus it does not start with "unsuccessful metadata update", the same as the other prepare-time errors of these statements.
 
 ### Documentation

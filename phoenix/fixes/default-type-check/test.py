@@ -93,7 +93,7 @@ DDL = [
     # charset NONE: master's insert stores 1.50; with UTF8 it fails "expected length 5, actual 17",
     # and the check then refuses the DDL with that error (measured on Linux debug builds, 2026-12-17)
     ("double-into-varchar", "create table c21 (v varchar(5) default 1.5e0)", "ok"),
-    # review g2: a later clause of the same ALTER TABLE changes the type, so the default is left to it
+    # review g2/g3: ALTER TABLE checks a default after all its clauses, against the column's final type
     ("default-then-type", "alter table host2 alter v set default 'xx', alter v type varchar(2)", "ok"),
     ("default-alone-too-long", "alter table host2 alter w set default 'xx'", TRUNCATION),
     # review g3: ALTER TABLE checks each new default once all its clauses are done, on the final type
