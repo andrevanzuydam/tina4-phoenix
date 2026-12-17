@@ -38,7 +38,15 @@ Measured 2026-12-17 on `LI-V5.0.4.1812` (docker, UTF8 database) and master `b84d
 
 PRS.md, triage/LOG.md, NOTES.md: nothing. Upstream issues (rename + type, alter column rename type crash): nothing that matches.
 
+## Bisect (measured, 2026-12-17, Linux release builds in docker `fb9280`)
+
+`git bisect run` between the 5.0 branch point `4f47587a72` (checked first: survives) and master `b84db08316` (crashes), with [rtc-step.sh](rtc-step.sh): build, run [repro.sql](repro.sql), crash = bad. Log: [bisect-2026-12-17-linux.txt](bisect-2026-12-17-linux.txt).
+
+**First bad commit: `11dec10f9f` "Fix both parts of #7924 (#7940)"** (Dimitry Sibiryakov, 2024-01-22). Its parent `541d4fe9da` survives. The commit isn't on `v5.0-release`, which fits 5.0.4 surviving.
+
+Read in source, not measured: the commit makes `DDL_resolve_intl_type` take the existing column's character set only when the clause names none, and stops attaching the database default when modifying. After `alter v to v2` in the same statement, the lookup of `v2` (`field->fld_next`) finds nothing, so `resolved_type` stays null and line 413 dereferences it. Whether the UTF8 size error comes from the same commit isn't measured yet.
+
 ## Next
 
-- Theory, not measured: the line was last changed by `cea9f33e96` (SQL Schemas). Bisect between 5.0's branch point and master on Linux before saying which commit.
+- Build `11dec10f9f^` and `11dec10f9f` and run [repro-utf8-size.sql](repro-utf8-size.sql) on both: one regression or two.
 - Then the firebird-qa test (red on master, green on 5.0.4) and the issue draft in the project's template.
