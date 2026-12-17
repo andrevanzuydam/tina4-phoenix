@@ -70,5 +70,6 @@ So the size error came from another commit: the bisect with [rtu-step.sh](rtu-st
 
 - The second bisect's result.
 - A firebird-qa test for each, red on master, green on 5.0.4.
-- Issue drafts in the project's template, for Andre to read.
+- Issue draft for the crash: [ISSUE.md](ISSUE.md) (2026-12-18), waiting on Andre. qa test pushed to the fork. Not run on 5.0.4 under pytest yet.
 - Then the firebird-qa test (red on master, green on 5.0.4) and the issue draft in the project's template.
+- 2026-12-18: charset-loss test pushed (firebird-qa fork `fix/type-clause-charset-test`, `eebde039`, red on master) and issue draft [ISSUE-charset.md](ISSUE-charset.md), waiting on Andre. Measured: TYPE alone keeps UTF8 on 5.0.4 and master; on 5.0.4 even `type varchar(2) character set utf8` after SET DEFAULT stores NONE ([repro-charset-named.sql](repro-charset-named.sql)); master keeps UTF8 with the name.
