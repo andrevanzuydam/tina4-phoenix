@@ -245,8 +245,8 @@ static void checkDefaultValue(thread_db* tdbb, const ValueExprNode* node, const 
 	{
 		EVL_make_value(tdbb, &source, &value);
 
-		// Double, DECFLOAT and INT128 literals are held as text and converted above. A hex literal
-		// can be the minimum of its type, and negating that overflows, so it's left to the engine.
+		// Double, DECFLOAT and INT128 literals are held as text and converted above. Negating the
+		// minimum of a type would overflow, so such a value is left to the engine.
 		switch (value.vlu_desc.dsc_dtype)
 		{
 			case dtype_long:
@@ -7801,7 +7801,7 @@ void RelationNode::checkFieldDefault(thread_db* tdbb, dsql_fld* field, ValueExpr
 		return;
 	}
 
-	// an array's default is checked against no element type
+	// an array column's default isn't converted to its element type, so it's not checked
 	if (field->dimensions)
 		return;
 
@@ -11110,7 +11110,7 @@ void AlterRelationNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScratc
 					 FLD.RDB$SCHEMA_NAME = RFR.RDB$FIELD_SOURCE_SCHEMA_NAME AND
 					 FLD.RDB$FIELD_NAME = RFR.RDB$FIELD_SOURCE
 			{
-				// an array's default is checked against no element type
+				// an array column's default isn't converted to its element type, so it's not checked
 				if (FLD.RDB$DIMENSIONS.NULL || FLD.RDB$DIMENSIONS == 0)
 				{
 					dsc target;
