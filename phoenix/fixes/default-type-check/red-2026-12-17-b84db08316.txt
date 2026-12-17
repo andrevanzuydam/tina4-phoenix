@@ -59,6 +59,8 @@ PASS  default-then-drop-default ok
 FAIL  default-then-type-date ok   (expected error: conversion error from string)
 FAIL  default-then-type-smallint ok   (expected error: numeric value is out of range)
 FAIL  default-then-rename    ok   (expected error: string right truncation)
+PASS  array-create           ok
+PASS  array-add              ok
 FAIL  int128-overflow        ok   (expected error: Decimal float invalid operation)
 FAIL  hex-bigint-overflow    ok   (expected error: Integer overflow)
 FAIL  double-too-long        ok   (expected error: expected length 18, actual 22)
@@ -79,4 +81,4 @@ PASS  use-mantissa-param     123456789012346
 FAIL  use-default-then-type  error: arithmetic exception, numeric overflow, or string truncation | -string right truncation | -ex   (expected xx)
 FAIL  use-add-then-type      error: conversion error from string ""   (expected xx)
 FAIL  use-default-replaced   error: conversion error from string ""   (expected x)
-51 passed, 30 failed
+53 passed, 30 failed

@@ -104,6 +104,10 @@ DDL = [
     ("default-then-type-date", "alter table host3 alter d set default '', alter d type date", CONVERSION),
     ("default-then-type-smallint", "alter table host3 alter s set default 99999, alter s type smallint", RANGE),
     ("default-then-rename", "alter table host3 alter r set default 'xx', alter r to r2", TRUNCATION),
+    # review g4: an array column's default isn't checked against its element type (master's insert
+    # fails "Unsupported conversion to target type ARRAY" for any default)
+    ("array-create", "create table c22 (a int[3] default 'x', b varchar(1)[3] default 'xx')", "ok"),
+    ("array-add", "alter table c22 add arr int[3] default 'x'", "ok"),
     # and the error is the one the insert raises
     ("int128-overflow", "create table t12 (x int128 default 170141183460469231731687303715884105728)", "error: Decimal float invalid operation"),
     ("hex-bigint-overflow", "create table t13 (x bigint default 0xFFFFFFFFFFFFFFFF)", "error: Integer overflow"),

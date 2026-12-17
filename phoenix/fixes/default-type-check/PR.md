@@ -1,7 +1,7 @@
 # Pull request draft - not posted
 
 **Title:** Fix #1497 - DDL accepts default '' for a date type
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`d7b01a056c`, `15281c8eca`, `fd97a6f637`, `7758529348` on `b84db08316`) **into** `FirebirdSQL/firebird:master`
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-1497` (`fix/gh-1497`, six commits on `b84db08316`, to be squashed into one before it goes up) **into** `FirebirdSQL/firebird:master`
 **Template:** the project's AI skill for issues and PRs (https://firebirdsql.org/en/ai-skill-issues-prs/), ASD-STE100.
 
 ---
@@ -30,31 +30,36 @@ The engine stores a DEFAULT as written. It converts the value only when an INSER
   - `CREATE TABLE`, `ALTER TABLE ADD` and `ALTER TABLE ALTER ... SET DEFAULT`, including columns based on a domain;
   - `CREATE DOMAIN` and `ALTER DOMAIN ... SET DEFAULT`, against the type that the domain has after the statement;
   - procedure and function parameters, packaged ones included.
-- `RelationNode::defineDefault()` now takes the target descriptor in place of its unused `dsql_fld*` argument.
+- `CREATE TABLE` checks a column default immediately. `ALTER TABLE` records each new column default and checks it after the last clause, against the final type of the column. Thus a later clause in the same statement can change the type, rename the column, drop it or replace the default. `RelationNode::defineDefault()` keeps its arguments and gives the default to the new `checkFieldDefault()`.
+- An array column is not checked. Master does not convert a default to the element type, and an INSERT that uses any default of an array column fails.
 
 The check does not include:
 
 - context variables such as `CURRENT_USER` and `CURRENT_DATE`, and the date words such as `'NOW'` and `'TODAY'`, because their value depends on when the statement runs;
 - text BLOB defaults, which can still fail at INSERT time (for example a character that the BLOB's character set does not have);
 - an existing default after `ALTER DOMAIN ... TYPE` or `ALTER TABLE ALTER ... TYPE`: a change of character set can make the stored default invalid;
-- a column default in an `ALTER TABLE` statement that changes the type of the same column in a later clause. The final type is not known when the default clause runs, so the check does not run;
 - PSQL local variables and the parameters of sub-procedures and sub-functions.
 
 Each of these items fails the same way on master. A different change can add them.
 
-Rejected alternative: convert the literal text directly into the target. That counts every digit as significant, so it refuses valid defaults such as `numeric(9,2) default 0.333333333333333333333`. The independent review found this in the first version.
+Rejected alternatives:
+
+- Convert the literal text directly into the target. That counts every digit as significant, so it refuses valid defaults such as `numeric(9,2) default 0.333333333333333333333`.
+- In `ALTER TABLE`, check each default when its clause runs. Then `alter c set default 'xx', alter c type varchar(2)` on a `varchar(1)` column fails, but master accepts it.
+
+The independent reviews found both problems in earlier versions.
 
 ### Tests
 
 - Verified on: macOS arm64, embedded and SuperServer, `UA-T6.0.0.2575 Firebird 6.0 Initial`, master `b84db08316` with and without the change.
 - Result: Before (FAIL) → After (OK).
-  - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 72 statements: 25 bad defaults and 47 controls. Master accepts all 25 bad defaults. With the change, all 72 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
+  - [`test.py`](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/default-type-check/test.py), 83 statements: 27 bad defaults, 39 valid DDL statements, and 17 INSERTs or calls that use the defaults. Master accepts all 27 bad defaults. With the change, all 83 statements give the expected result. The bad defaults include a wrong type, an out-of-range value and a value that is too long, in each place that the check covers. The controls include:
     - the date words, `-32768` into `SMALLINT` and rounding into `NUMERIC`;
     - long fractions and a mantissa with an exponent;
     - BLOBs, `BOOLEAN`, `USER`, `INT128` and `DECFLOAT`;
-    - an INSERT or a call that uses each accepted default. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
+    - `ALTER TABLE` statements with more than one clause on the same column, and array columns. The review compared the full error texts with master's INSERT for each kind of failure, and they are the same.
   - firebird-qa: new test `core_1075_test.py` on [andrevanzuydam/firebird-qa:fix/core-1075-test](https://github.com/andrevanzuydam/firebird-qa/blob/fix/core-1075-test/tests/bugs/core_1075_test.py). It fails on master and passes with the change. QA_LINE
-  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 72 statements and the qa script with no assertion in `firebird.log`.
+  - Debug build: Linux arm64 with `--enable-developer`, master and the change. Each build runs the 83 statements and the qa script with no assertion in `firebird.log`.
   - Fork CI: CI_LINE
 - All released versions have the bug: `LI-V3.0.14.33856`, `LI-V4.0.7.3271` and `LI-V5.0.4.1812` accept `date default ''` and refuse the INSERT.
 

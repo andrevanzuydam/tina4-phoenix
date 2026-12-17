@@ -59,6 +59,8 @@ PASS  default-then-drop-default ok
 PASS  default-then-type-date error: unsuccessful metadata update | -ALTER TABLE "PUBLIC"."HOST3" failed | -conversion error from 
 PASS  default-then-type-smallint error: unsuccessful metadata update | -ALTER TABLE "PUBLIC"."HOST3" failed | -arithmetic exception, 
 PASS  default-then-rename    error: unsuccessful metadata update | -ALTER TABLE "PUBLIC"."HOST3" failed | -arithmetic exception, 
+PASS  array-create           ok
+PASS  array-add              ok
 PASS  int128-overflow        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T12" failed | -Decimal float invalid o
 PASS  hex-bigint-overflow    error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T13" failed | -arithmetic exception, n
 PASS  double-too-long        error: unsuccessful metadata update | -CREATE TABLE "PUBLIC"."T14" failed | -arithmetic exception, n
@@ -79,4 +81,4 @@ PASS  use-mantissa-param     123456789012346
 PASS  use-default-then-type  xx
 PASS  use-add-then-type      xx
 PASS  use-default-replaced   x
-81 passed, 0 failed
+83 passed, 0 failed
