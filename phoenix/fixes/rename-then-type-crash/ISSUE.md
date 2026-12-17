@@ -1,4 +1,4 @@
-# Issue draft - not posted (Andre reads first)
+# Issue - posted 2026-12-18 as https://github.com/FirebirdSQL/firebird/issues/9471 (final text in ISSUE-posted-9471.md)
 
 **Title:** Crash on ALTER TABLE that renames a column and changes its type in one statement (regression in 6.0)
 

@@ -1,4 +1,4 @@
-# Issue draft - not posted (Andre reads first)
+# Issue - posted 2026-12-18 as https://github.com/FirebirdSQL/firebird/issues/9472 (final text in ISSUE-posted-9472.md)
 
 **Title:** ALTER TABLE with another clause before ALTER ... TYPE changes the column's character set to NONE
 
