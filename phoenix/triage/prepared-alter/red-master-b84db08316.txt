@@ -1,0 +1,9 @@
+FAIL failing ALTER keeps its error | -Cannot rename column B to A.  A column with that name already exists in table "PUBLIC"."T". / -Table "PUBLIC"."T" does not exist / -Table "PUBLIC"."T" does not exist
+FAIL failing ALTER succeeds once fixed | -Cannot rename column B to C.  A column with that name already exists in table "PUBLIC"."T". / -Table "PUBLIC"."T" does not exist
+PASS succeeding ALTER, 3 transactions | ok / ok / ok
+PASS succeeding ALTER after the column changed | ok / ok / ok
+PASS CREATE TABLE after DROP | ok / ok / ok
+PASS CREATE VIEW after DROP | ok / ok / ok
+FAIL CREATE OR ALTER VIEW 3 times | ok / ok / -column "A" does not exist in table/view "PUBLIC"."V"
+PASS failing CREATE TABLE keeps its error | -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N')
+5/8 passed
