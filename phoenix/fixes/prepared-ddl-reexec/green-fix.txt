@@ -6,4 +6,5 @@ PASS CREATE TABLE after DROP | ok / ok / ok
 PASS CREATE VIEW after DROP | ok / ok / ok
 PASS CREATE OR ALTER VIEW 3 times | ok / ok / ok
 PASS failing CREATE TABLE keeps its error | -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N')
-8/8 passed
+PASS EXECUTE STATEMENT loop renames once the clash is gone | ok / A,C
+9/9 passed

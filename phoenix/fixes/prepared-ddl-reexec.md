@@ -6,6 +6,7 @@
 - `alter table t alter b set default 'x', alter b to a` with A already there: the first run gives the right error, every later run "Table "PUBLIC"."T" does not exist" (master) or "Table unknown" (3.0.14, 5.0.4). Measured on all three.
 - It stays that way after the clash is gone: `alter table t alter b to c` fails while C exists, then C is dropped, and the next run still says the table doesn't exist (measured on master).
 - A debug build crashes on that second run (SIGSEGV in `saveRelation()`, null `dsqlScratch->relation` dereferenced by its `fb_assert`; lldb backtrace, measured on a macOS arm64 debug build).
+- An EXECUTE STATEMENT in a PSQL loop reuses its prepared statement and hits the same thing: a loop that tries `alter table t alter b to c`, drops C after the first failure and tries again ends with B still there (measured on master: columns A,B; with the fix A,C).
 - A prepared `create or alter view v as select a from t`, run three times, fails on the third with `column "A" does not exist in table/view "PUBLIC"."V"` (measured on master; not checked on 5.0.4).
 
 **Cause (read in source, confirmed by the fix).**
@@ -20,9 +21,13 @@
 **Proof.** [test.py](prepared-ddl-reexec/test.py), 8 cases, each statement prepared once and run three times in separate transactions:
 - failing ALTER keeps its error; failing ALTER succeeds once fixed; CREATE OR ALTER VIEW three times
 - controls: succeeding ALTER, succeeding ALTER after the column changed underneath, CREATE TABLE and CREATE VIEW after DROP, failing CREATE TABLE
-- [red 5/8 on master b84db08316](prepared-ddl-reexec/red-master-b84db08316.txt), [green 8/8 with the fix](prepared-ddl-reexec/green-fix.txt), [8/8 on a debug build with the fix](prepared-ddl-reexec/green-debug.txt), no crash, no new assert in firebird.log (debug tree also carries the 1497 patch)
-- firebird-qa test [qa-test.py](prepared-ddl-reexec/qa-test.py), fork branch `fix/prepared-ddl-reexec-test`: red on master, green on the fix
-- qa gate (206-test DDL subset, then full suite, master vs fix): running, `phoenix-qa-runs/pra-gate.log`
+- case 9, the EXECUTE STATEMENT loop, added after review 1
+- [red 5/9 on master b84db08316](prepared-ddl-reexec/red-master-b84db08316.txt), [green 9/9 with the fix](prepared-ddl-reexec/green-fix.txt), [8/8 on a debug build with the fix](prepared-ddl-reexec/green-debug.txt), no crash, no new assert in firebird.log (debug tree also carries the 1497 patch)
+- firebird-qa test [qa-test.py](prepared-ddl-reexec/qa-test.py), fork branch `fix/prepared-ddl-reexec-test` (`75e7ac71`), marked `>=6.0`: red on master, green on the fix
+- qa subset (206 DDL test files, 256 tests): master 18 failed, fix 17; the only difference is the new test (failing on master only). Full suite running, `phoenix-qa-runs/pra-gate.log`
+- [review 1](prepared-ddl-reexec/review-1.md): **merge after fixes**, all on the PR side: no upstream issue (15 searches), mark the qa test for 6.0 (done), mention EXECUTE STATEMENT (measured, added), mention that master reuses a relation from a finished transaction's pool after a successful ALTER (read in source, theory: no ASAN build), `regularCacheValid` also survives executions (theory, no red case). 18 extra cases matched or beat master.
 - fork CI: run 50386627009, queued
+
+**Separate bug, not this fix (measured on master and the fix).** A prepared `create table n as select a, b from t`, run again after `drop table n`, fails with a duplicate RDB$RELATION_FIELDS key for A: `defineQueryColumns` adds the query's columns to the node on every execution (review 1, read in source). CREATE TABLE AS SELECT is new in 6.0; logged in triage/LOG.md.
 
 **Not covered.** 5.0.4 and 3.0.14 measured only for the failing ALTER (screen); the fix is written for master.

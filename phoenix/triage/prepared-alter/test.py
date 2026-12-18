@@ -12,7 +12,7 @@ if server:
     tmp = '/tmp'
 
 
-def run(ps_text, setup, between=None, times=3, commit=True):
+def run(ps_text, setup, between=None, times=3, commit=True, after=None):
     """Prepare ps_text once, execute it `times` times; `between[i]` runs before execution i."""
     db = os.path.join(tmp, f'{abs(hash((ps_text, str(between))))}.fdb')
     if server:
@@ -36,6 +36,9 @@ def run(ps_text, setup, between=None, times=3, commit=True):
             except Exception as e:
                 con.rollback()
                 out.append(str(e).split('\n')[-1].strip())
+        if after:
+            cur.execute(after)
+            out.append(','.join(r[0].strip() for r in cur.fetchall()))
         return out
     finally:
         con.drop_database()
@@ -97,5 +100,14 @@ if only is None or "7" in only:
 if only is None or "8" in only:
     got = run("create table n (x int, x int)", [])
     case('failing CREATE TABLE keeps its error', got, [got[0]] * 3)
+
+# 9. The same through EXECUTE STATEMENT in a loop (PSQL reuses the prepared statement).
+if only is None or "9" in only:
+    got = run("execute block as declare i int = 0; begin while (i < 2) do begin "
+              "begin execute statement 'alter table t alter b to c'; when any do begin end end "
+              "if (i = 0) then execute statement 'alter table t drop c'; i = i + 1; end end",
+              T + ["alter table t add c int"], times=1,
+              after="select rdb$field_name from rdb$relation_fields where rdb$relation_name = 'T' order by 1")
+    case('EXECUTE STATEMENT loop renames once the clash is gone', got, ['ok', 'A,C'])
 
 print(f'{sum(cases)}/{len(cases)} passed')

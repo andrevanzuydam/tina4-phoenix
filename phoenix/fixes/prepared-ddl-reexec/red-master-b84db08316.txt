@@ -6,4 +6,5 @@ PASS CREATE TABLE after DROP | ok / ok / ok
 PASS CREATE VIEW after DROP | ok / ok / ok
 FAIL CREATE OR ALTER VIEW 3 times | ok / ok / -column "A" does not exist in table/view "PUBLIC"."V"
 PASS failing CREATE TABLE keeps its error | -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N') / -Problematic key value is ("RDB$FIELD_NAME" = 'X', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'N')
-5/8 passed
+FAIL EXECUTE STATEMENT loop renames once the clash is gone | ok / A,B
+5/9 passed
