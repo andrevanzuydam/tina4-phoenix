@@ -24,7 +24,9 @@
 - case 9, the EXECUTE STATEMENT loop, added after review 1
 - [red 5/9 on master b84db08316](prepared-ddl-reexec/red-master-b84db08316.txt), [green 9/9 with the fix](prepared-ddl-reexec/green-fix.txt), [9/9 on a debug build with the fix](prepared-ddl-reexec/green-debug.txt), no crash, no new assert in firebird.log (debug tree also carries the 1497 patch)
 - firebird-qa test [qa-test.py](prepared-ddl-reexec/qa-test.py), fork branch `fix/prepared-ddl-reexec-test` (`75e7ac71`), marked `>=6.0`: red on master, green on the fix
-- qa subset (206 DDL test files, 256 tests): master 18 failed, fix 17; the only difference is the new test (failing on master only). Full suite running, `phoenix-qa-runs/pra-gate.log`
+- qa subset (206 DDL test files, 256 tests): master 18 failed, fix 17; the only difference is the new test (failing on master only). 
+- full suite (3,321 tests, measured 2026-12-19): master 139 failed, fix 138. The new test fails on master only. core_6185 failed on the fix only ("invalid request BLR ... context not defined" in its init script) and gh_8219 on master only; re-run, core_6185 passed 20/20 on both engines and gh_8219 3/3, so both are flakes. `phoenix-qa-runs/pra-gate.log`
+- fork CI run 50386627009: green on Linux, Windows, Alpine and Android; macOS arm64 not run ("not acquired by Runner", GitHub capacity), macOS x64 still building at the body edit. Results added to the #9474 body 2026-12-19
 - [review 1](prepared-ddl-reexec/review-1.md): **merge after fixes**, all on the PR side: no upstream issue (15 searches), mark the qa test for 6.0 (done), mention EXECUTE STATEMENT (measured, added), mention that master reuses a relation from a finished transaction's pool after a successful ALTER (read in source, theory: no ASAN build), `regularCacheValid` also survives executions (theory, no red case). 18 extra cases matched or beat master.
 - fork CI: run 50386627009, queued
 

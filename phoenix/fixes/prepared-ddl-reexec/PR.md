@@ -1,6 +1,6 @@
 # Pull request - posted 2026-12-18 as https://github.com/FirebirdSQL/firebird/pull/9474 (qa test: https://github.com/FirebirdSQL/firebird-qa/pull/71)
 
-Posted with the full suite and fork CI still running (Andre: "make the pr"); results to be added to the PR body when they finish.
+Posted with the full suite and fork CI still running (Andre: "make the pr"); results added to the PR body 2026-12-19 (macOS CI still to add).
 
 **Title:** A prepared ALTER TABLE that failed once says the table doesn't exist on every later execution
 **From:** `andrevanzuydam/tina4-phoenix:fix/prepared-ddl-reexec` (`37a86252c2`) **into** `FirebirdSQL/firebird:master`
