@@ -18,11 +18,11 @@
 
 **Fix.** At the start of each execution, `DsqlDdlRequest::execute()` clears `FLAG_METADATA_SAVED` and `relation`, next to where it already clears `FLAG_ACTUAL_LTT_DDL`. `saveRelation()` is only called from the nodes' `execute()`, never from `dsqlPass()`, so nothing needs the old value. Four lines.
 
-**Proof.** [test.py](prepared-ddl-reexec/test.py), 8 cases, each statement prepared once and run three times in separate transactions:
+**Proof.** [test.py](prepared-ddl-reexec/test.py), 9 cases, each statement prepared once and run three times in separate transactions:
 - failing ALTER keeps its error; failing ALTER succeeds once fixed; CREATE OR ALTER VIEW three times
 - controls: succeeding ALTER, succeeding ALTER after the column changed underneath, CREATE TABLE and CREATE VIEW after DROP, failing CREATE TABLE
 - case 9, the EXECUTE STATEMENT loop, added after review 1
-- [red 5/9 on master b84db08316](prepared-ddl-reexec/red-master-b84db08316.txt), [green 9/9 with the fix](prepared-ddl-reexec/green-fix.txt), [8/8 on a debug build with the fix](prepared-ddl-reexec/green-debug.txt), no crash, no new assert in firebird.log (debug tree also carries the 1497 patch)
+- [red 5/9 on master b84db08316](prepared-ddl-reexec/red-master-b84db08316.txt), [green 9/9 with the fix](prepared-ddl-reexec/green-fix.txt), [9/9 on a debug build with the fix](prepared-ddl-reexec/green-debug.txt), no crash, no new assert in firebird.log (debug tree also carries the 1497 patch)
 - firebird-qa test [qa-test.py](prepared-ddl-reexec/qa-test.py), fork branch `fix/prepared-ddl-reexec-test` (`75e7ac71`), marked `>=6.0`: red on master, green on the fix
 - qa subset (206 DDL test files, 256 tests): master 18 failed, fix 17; the only difference is the new test (failing on master only). Full suite running, `phoenix-qa-runs/pra-gate.log`
 - [review 1](prepared-ddl-reexec/review-1.md): **merge after fixes**, all on the PR side: no upstream issue (15 searches), mark the qa test for 6.0 (done), mention EXECUTE STATEMENT (measured, added), mention that master reuses a relation from a finished transaction's pool after a successful ALTER (read in source, theory: no ASAN build), `regularCacheValid` also survives executions (theory, no red case). 18 extra cases matched or beat master.
