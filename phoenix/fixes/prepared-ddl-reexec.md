@@ -1,6 +1,6 @@
 # A prepared DDL statement remembers the relation from its last execution
 
-**Status (2026-12-18).** Fix on `fix/prepared-ddl-reexec` (`37a86252c2`, cut from upstream master `3522fcbad6`), not posted. No upstream issue or PR found: 5 issue searches by symptom, PR searches for `METD_drop_relation` and `AlterRelationNode`. Found by review g4 of issue 1497 and screened in [triage/prepared-alter](../triage/prepared-alter/).
+**Status (2026-12-18).** Fix on `fix/prepared-ddl-reexec` (`37a86252c2`, cut from upstream master `3522fcbad6`), posted as [#9474](https://github.com/FirebirdSQL/firebird/pull/9474), qa test [firebird-qa#71](https://github.com/FirebirdSQL/firebird-qa/pull/71) (`tests/bugs/gh_9474_test.py`). No upstream issue or PR found: 5 issue searches by symptom, PR searches for `METD_drop_relation` and `AlterRelationNode`. Found by review g4 of issue 1497 and screened in [triage/prepared-alter](../triage/prepared-alter/).
 
 **Problem.** Prepare an ALTER TABLE once and execute it more than once. If one execution fails, every later execution says the table doesn't exist:
 - `alter table t alter b set default 'x', alter b to a` with A already there: the first run gives the right error, every later run "Table "PUBLIC"."T" does not exist" (master) or "Table unknown" (3.0.14, 5.0.4). Measured on all three.
