@@ -358,8 +358,10 @@ Posted 2026-12-08: [comment](https://github.com/FirebirdSQL/firebird/issues/9280
 
 Text in `fixes/parallel-index-session-settings/wider/ISSUE.md`. Test on firebird-qa `fix/session-index-test` (`6c12abc4`), red on master through firebird-qa (index 1, natural 2, both cases). Posted 2026-12-08 as [#9420](https://github.com/FirebirdSQL/firebird/issues/9420) on Andre's word; test renamed `gh_9420_test.py`.
 
-## #724 (reply to hvlad's CORE-2672 pointer) - DRAFT, not posted
+## #724 (reply to hvlad's CORE-2672 pointer)
 
 Thank you, that's the one I missed. CORE-2672 (`789b069820`, 2009) is the commit I couldn't find for the drop from the 10-20x in the report. What's left is the growth inside one transaction - 1.35 s, 3.39 s, 5.52 s for three updates of the same 500,000 rows on master. Is that expected from the undo log, or is it worth an issue of its own?
 
 Prepared with help from Claude (AI); I reviewed it.
+
+Posted 2026-12-20 on Andre's "post it": [comment](https://github.com/FirebirdSQL/firebird/issues/724#issuecomment-7886418395)
