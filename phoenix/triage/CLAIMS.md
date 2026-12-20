@@ -360,6 +360,6 @@ Text in `fixes/parallel-index-session-settings/wider/ISSUE.md`. Test on firebird
 
 ## #724 (reply to hvlad's CORE-2672 pointer) - DRAFT, not posted
 
-Thank you, that's the one I missed. CORE-2672 (`789b069820`, 2009) cut the precedence writes, which accounts for the drop from the 10-20x in the report to what I see now. What's left is the growth inside one transaction - 1.35 s, 3.39 s, 5.52 s for three updates of the same 500,000 rows on master. Is that expected from the undo log, or is it worth an issue of its own?
+Thank you, that's the one I missed. CORE-2672 (`789b069820`, 2009) is the commit I couldn't find for the drop from the 10-20x in the report. What's left is the growth inside one transaction - 1.35 s, 3.39 s, 5.52 s for three updates of the same 500,000 rows on master. Is that expected from the undo log, or is it worth an issue of its own?
 
 Prepared with help from Claude (AI); I reviewed it.
