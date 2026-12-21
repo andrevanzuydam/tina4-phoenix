@@ -9,6 +9,6 @@ After the ALTER the old rows read back with the right UTF8 bytes, and the index 
 
 One limit, the same for both forms: going the other way, from UTF8 to WIN1250, the ALTER is accepted even if a row doesn't fit, and reading that row fails.
 
-@madorin is right about the crash: with only `11dec10f9f`, 5.0 crashes on the script from #9471. I have a fix for that, on 5.0 and on master, and can open the PRs if a backport is welcome.
+@madorin is right about the crash: with only `11dec10f9f`, 5.0 crashes on the script from #9471. #9479 fixes that on master, and #9480 is the backport to 5.0 with the same fix in it.
 
 Prepared with help from Claude (AI); I reviewed it.

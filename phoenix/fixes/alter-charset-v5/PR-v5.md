@@ -1,7 +1,7 @@
-# Draft - NOT posted
+# Posted 2026-12-21 as https://github.com/FirebirdSQL/firebird/pull/9480 (Andre: "put the prs in regardless"), with the debug build, firebird-qa and fork CI still running
 
 **Title:** Backport of #7940 to 5.0: ALTER COLUMN TYPE ignores a new character set (#4538)
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-4538-v5` (`69ea6b0fb1`, local, not pushed) **into** `FirebirdSQL/firebird:v5.0-release` (`e0329c79cd`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-4538-v5` (`69ea6b0fb1`) **into** `FirebirdSQL/firebird:v5.0-release` (`e0329c79cd`)
 
 ---
 

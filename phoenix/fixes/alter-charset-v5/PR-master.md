@@ -1,7 +1,7 @@
-# Draft - NOT posted (this one goes first: master crashes today)
+# Posted 2026-12-21 as https://github.com/FirebirdSQL/firebird/pull/9479 (Andre: "put the prs in regardless"), with the debug build, firebird-qa and fork CI still running
 
 **Title:** Fix #9471 - Crash on ALTER TABLE that renames a column and changes its type in one statement
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9471` (`2711e1f3be`, local, not pushed) **into** `FirebirdSQL/firebird:master` (`ab8ca77377`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9471` (`2711e1f3be`) **into** `FirebirdSQL/firebird:master` (`ab8ca77377`)
 
 ---
 

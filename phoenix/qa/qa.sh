@@ -42,6 +42,7 @@ port_of() { sed -n 's/^RemoteServicePort = //p' "$1/firebird.conf"; }
 case "${1:-}" in
   setup)
     R=$(root "${2:-}"); P="${3:?port}"
+    SEC=$(basename "$(ls "$R"/security[0-9].fdb | head -1)")
     # Same settings as docker/setup.sh, on our own port.
     cat > "$R/firebird.conf" <<EOF
 BugcheckAbort = 1
@@ -67,17 +68,18 @@ EOF
 employee.fdb = $(dir_sampleDb)/employee.fdb
 employee = $(dir_sampleDb)/employee.fdb
 
-security.db = $(dir_secDb)/security6.fdb
+security.db = $(dir_secDb)/@SEC@
 {
 	RemoteAccess = true
 	DefaultDbCachePages = 256
 }
 EOF
+    sed -i "" "s/@SEC@/$SEC/" "$R/databases.conf"
     cat "$QA_SRC/files/qa-databases.conf" >> "$R/databases.conf"
     mkdir -p "$R/examples/empbuild/qa" && chmod -R u+rwX "$R/examples/empbuild"
     # Local test credentials, as in the Docker image.
     printf "create or alter user SYSDBA password 'masterkey';\ncommit;\nquit;\n" \
-      | FIREBIRD="$R" "$R/bin/isql" -q -user sysdba "$R/security6.fdb"
+      | FIREBIRD="$R" "$R/bin/isql" -q -user sysdba "$R/$SEC"
     echo "configured $R for port $P"
     ;;
 
