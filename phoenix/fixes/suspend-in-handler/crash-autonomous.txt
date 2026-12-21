@@ -1,0 +1,19 @@
+== 3.0.14
+S  alive
+Segmentation fault (core dumped)
+== 4.0.7
+S  alive
+Segmentation fault (core dumped)
+== 5.0.4
+S  alive
+Segmentation fault (core dumped)
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+S  alive
+  86990 Segmentation fault: 11  | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1
+#### with the fix
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+W  n
+W  r
+W  h end
+W  after
+S  alive

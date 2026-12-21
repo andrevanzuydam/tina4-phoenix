@@ -30,20 +30,33 @@ end
 -- expected: 1. 5.0.4: request synchronization error. master: 2
 ```
 
-**Cause.** The loop in `BlockNode::execute()` goes on to the next matching handler even if the previous one isn't finished. That overwrites the pending operation and the resume point, so the SUSPEND or the jump is gone. For a lost LEAVE the flag stays set as well, and the next error in the routine skips its handlers.
+And one case crashes the server, on 3.0.14, 4.0.7, 5.0.4 and master: a handler with an autonomous transaction, in which a nested block handles its own error ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/suspend-in-handler/crash-autonomous.sql)).
 
-**Fix.** Go on only if the handler ran to its end: `EXE_looper()` then returns that handler's own node, and no jump is in progress. This also covers two cases that set no flag: a nested block in the handler that handled its own error, and a handler that raises an error for an outer block.
+```sql
+when exception e1 do
+  in autonomous transaction do begin
+    begin exception e2; when any do insert into log values ('n'); end
+    insert into log values ('r');
+  end
+when any do insert into log values ('any');
+```
+
+**Cause.** The loop in `BlockNode::execute()` goes on to the next matching handler even if the previous one isn't finished. That overwrites the pending operation and the resume point, so the SUSPEND or the jump is gone. For a lost LEAVE the flag stays set as well, and the next error in the routine can skip its handlers.
+
+**Fix.** Go on only if the handler ran to its end: `EXE_looper()` then returns that handler's own node, and no jump is in progress. This also covers a nested block in the handler that handled its own error, and a handler that raises an error for an outer block.
 
 **What changes for existing code**
 - #3643 stays as it is: `WHEN ANY` still runs after a handler that ran to its end.
-- It no longer runs after a handler that left with EXIT, LEAVE or CONTINUE. Code that logs in `WHEN ANY` and jumps in the specific handler loses that log.
-- It no longer runs if a nested block in the handler handled an error of its own. Before, it ran in place of the rest of the handler.
+- `WHEN ANY` no longer runs after a handler that left with SUSPEND, EXIT, LEAVE, CONTINUE or RETURN. Code that logs in `WHEN ANY` and jumps in the specific handler loses that log. After a SUSPEND, a `WHEN ANY` with a single INSERT, UPDATE or DELETE did run on master.
+- If a handler raises an error for an outer block, `WHEN ANY` of the inner block and the code after that block no longer run.
+- If a nested block in the handler handled an error of its own, the rest of the handler now runs and `WHEN ANY` doesn't. Before, it was the other way round. If the nested block is the last statement of the handler, there is no rest, and only `WHEN ANY` is lost.
+- Errors raised in the part of a handler that was skipped now reach the caller.
 
 ## Testing
 
-26 cases with the expected result written before the first run ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/suspend-in-handler/jumps.sql)). Master fails 17 of them, and with this change 25 pass. The last one is the nested block above: the handler now runs to its end, `WHEN ANY` doesn't run after it.
+26 cases, each with its expected result ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/suspend-in-handler/jumps.sql)). Master fails 17 of them, and with this change 25 pass. The last one is the nested block above: the handler now runs to its end, `WHEN ANY` doesn't run after it.
 
-A debug build gives the same results. Two related cases abort a debug build with a single handler too, where this change has no effect:
+A debug build gives the same results. Two related cases abort a debug build with a single handler too, where this change has no effect ([log](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/fixes/suspend-in-handler/debug-aborts.txt)):
 - An autonomous transaction fails inside a procedure that then suspends: the savepoint assert in `execute_looper()`.
 - A block inside a handler suspends, and then fails and handles its own error: the savepoint assert in `BlockNode::execute()`.
 

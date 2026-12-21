@@ -1,0 +1,19 @@
+--- m6-fixd crash.sql
+W
+n
+r
+h end
+after
+S
+alive
+exit 0
+--- m6-fixd h-auto.sql
+T no autonomous
+T no inner
+T single outer
+exit 134
+--- m6-fixd nested1.sql
+nested: row
+exit 134
+	Assertion ((request->req_flags & req_stall) || (transaction->tra_save_point && transaction->tra_save_point->getNumber() == savNumber)) failure: /work/m6-fixd/src/jrd/exe.cpp 1376
+	Assertion (transaction->tra_save_point && transaction->tra_save_point->getNumber() == savNumber) failure: /work/m6-fixd/src/dsql/StmtNodes.cpp 653

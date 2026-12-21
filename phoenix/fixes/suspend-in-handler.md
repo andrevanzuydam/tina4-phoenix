@@ -7,7 +7,8 @@
 - **How it got there:** version 1 tested `req_stall` (branch `fix/gh-1323`), version 2 the three flags (`fix/gh-1323-pr`), version 3 whether the handler ran to its end. Review 2 found the two cases without a flag.
 - **Measured** ([jumps.sql](suspend-in-handler/jumps.sql), expected results written first): master fails 17 of 26, 5.0.4 the same 17; the fix passes 25, release and debug. c23 is the known change: `WHEN ANY` doesn't run after a handler with a nested handled error, where it used to replace the rest of the handler.
 - **firebird-qa:** `core_3410_test.py` on `fix/core-3410-test`, two tests, red without the fix and green with it.
-- **Reviews:** [1](suspend-in-handler/review-1.md) and [2](suspend-in-handler/review-2.md) done and acted on; 3 running.
+- **Crash (measured):** a handler with an autonomous transaction in which a nested block handles its own error, plus a later `WHEN ANY`, takes the server down on 3.0.14, 4.0.7, 5.0.4 (embedded, segmentation fault) and master (embedded, and as a SuperServer). Fixed by version 3 ([crash-autonomous.sql](suspend-in-handler/crash-autonomous.sql)). Found by review 3.
+- **Reviews:** [1](suspend-in-handler/review-1.md), [2](suspend-in-handler/review-2.md) and [3](suspend-in-handler/review-3.md); 3 says merge, the code stands, all its text points are done.
 - **To do:** full firebird-qa (`phoenix-qa-runs/h1323-gate.log`, compare with `qa.sh compare a6-f-full h1323-f-full`), fork CI. 5.0 has the same bug (measured); a backport changes results there, ask first.
 
 Separate finds, all without the fix too:
