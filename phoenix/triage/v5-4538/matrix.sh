@@ -1,6 +1,6 @@
 #!/bin/bash
 # matrix.sh <build>: what each ALTER leaves behind. One database and one isql per case.
-R=/work/$1/gen/Release/firebird; export FIREBIRD=$R; D=/tmp/v5w/m.fdb; mkdir -p /tmp/v5w; unset FIREBIRD_BOOT_BUILD
+R=/work/$1/gen/Release/firebird; [ -x $R/bin/isql ] || R=/work/$1/gen/Debug/firebird; export FIREBIRD=$R; D=/tmp/v5w/m.fdb; mkdir -p /tmp/v5w; unset FIREBIRD_BOOT_BUILD
 one() { # label, column definition, alter clauses, final column, value
  rm -f $D
  cat > /tmp/v5w/c.sql <<SQL

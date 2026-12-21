@@ -1,6 +1,6 @@
 #!/bin/bash
 # $1 build  $2 route: type | domain
-R=/work/$1/gen/Release/firebird; export FIREBIRD=$R; D=/tmp/v5w/x.fdb; mkdir -p /tmp/v5w; tail -4 $R/firebird.log; rm -f $D
+R=/work/$1/gen/Release/firebird; [ -x $R/bin/isql ] || R=/work/$1/gen/Debug/firebird; export FIREBIRD=$R; D=/tmp/v5w/x.fdb; mkdir -p /tmp/v5w; tail -4 $R/firebird.log; rm -f $D
 if [ $2 = type ]; then A="type varchar(20) character set utf8"; else A="type d_utf"; fi
 I="$R/bin/isql -q -ch utf8 -user SYSDBA"
 echo "=== $1 via $2"

@@ -1,0 +1,11 @@
+create database 'r.fdb' default character set utf8;
+create domain d_utf varchar(20) character set utf8;
+create table t (id int, v varchar(20) character set win1250);
+create index t_x on t computed by (upper(v));
+commit;
+insert into t values (1, 'žába');
+commit;
+alter table t alter v type d_utf;
+commit;
+insert into t values (2, 'Привет');
+commit;
