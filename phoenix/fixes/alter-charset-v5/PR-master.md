@@ -26,7 +26,7 @@ Not in this PR: `gfix -v -full` reports one index page error after an ALTER TYPE
 
 firebird-qa tests for both issues, red on master, are on my fork: [gh_9471](https://github.com/andrevanzuydam/firebird-qa/tree/fix/rename-then-type-crash-test) and [gh_9472](https://github.com/andrevanzuydam/firebird-qa/tree/fix/type-clause-charset-test).
 
-Still running: the full firebird-qa suite with and without the change, and my fork's CI. I'll add their results here.
+Full firebird-qa suite, macOS arm64: 90 tests fail on master and 90 with this change. gh_9472 passes only with the change. gh_8219 failed only with it, and passes 20 out of 20 on both builds when run again. Two tests were kept out: gh_9471 of the master run, because it takes the server down there, and core_2668 of both, because it hung in a server shutdown. Run alone, core_2668 passes on both. CI is green on all platforms.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

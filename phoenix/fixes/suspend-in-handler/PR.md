@@ -1,4 +1,4 @@
-# Draft - NOT posted. Waits for review 3 and the full firebird-qa run (Andre: "only after the qa run")
+# Posted 2026-12-21 as FirebirdSQL/firebird#9482
 
 **Title:** Fix #1323 - Request synchronization error with SUSPEND inside two exceptions handling blocks
 **From:** `andrevanzuydam/tina4-phoenix:fix/gh-1323-v3` (`ea36b0f20f`, one commit) **into** `FirebirdSQL/firebird:master` (`ab8ca77377`)
@@ -60,7 +60,9 @@ A debug build gives the same results. Two related cases abort a debug build with
 - An autonomous transaction fails inside a procedure that then suspends: the savepoint assert in `execute_looper()`.
 - A block inside a handler suspends, and then fails and handles its own error: the savepoint assert in `BlockNode::execute()`.
 
-firebird-qa: `core_3410_test.py`, QA_RESULT.
+firebird-qa: `core_3410_test.py` is new, in FirebirdSQL/firebird-qa#72, and passes with this change.
+
+Full suite, macOS arm64, both builds with #9479 in them: 90 tests fail without this change and 90 with it. gh_8219 failed only without it and core_3323 only with it. Run again 20 times, both pass every time with the change, and core_3323 failed once on plain master. core_2668 was kept out of both runs, because it hung in a server shutdown. Run alone, it passes on both.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

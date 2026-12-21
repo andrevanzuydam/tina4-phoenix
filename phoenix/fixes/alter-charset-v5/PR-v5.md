@@ -51,7 +51,9 @@ The other 8 give the same result on all three. 8 more scripts cover views, compu
 
 For firebird-qa: `core_5093` expects NONE for this ALTER on versions before 6, so it needs a new expected result for 5.0. The `gh_7924` tests can be opened to 5.0.
 
-Still running: the full firebird-qa suite with and without the change, and my fork's CI. I'll add their results here.
+Full firebird-qa suite, macOS arm64: 33 tests fail on 5.0 and 33 with this change. gh_9472 passes only with the change, and core_5093 fails only with it, for the reason above. core_2668 was kept out of both runs, because it can hang in a server shutdown.
+
+CI is green except on macOS. The x64 build stops at `fatal error: 'string' file not found`, and the 5.0 branch stops at the same error without this change. The arm64 job never got a runner.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 
