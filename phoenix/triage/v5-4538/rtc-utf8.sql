@@ -1,0 +1,12 @@
+create database 'r.fdb' default character set utf8;
+set list on;
+create table sb (id int, v varchar(1));
+commit;
+alter table sb alter v set default 'x', alter v type varchar(2);
+commit;
+select 'both ok' from rdb$database;
+create table sc (id int, v varchar(1));
+commit;
+alter table sc alter v type varchar(2);
+commit;
+select 'type alone ok' from rdb$database;

@@ -1,0 +1,16 @@
+create database '/tmp/v5w/d.fdb' default character set utf8;
+create domain d_utf varchar(20) character set utf8;
+create domain d_win varchar(20) character set win1250;
+create table t (id int, note varchar(20) character set win1250);
+create table u (id int, note varchar(20) character set utf8);
+commit;
+insert into t values (1, 'žába');
+insert into u values (1, 'Привет');
+commit;
+alter table t alter column note type d_utf;
+alter table u alter column note type d_win;
+commit;
+set heading off;
+select 'domain to utf8', note, octet_length(note) from t;
+select 'domain to win1250, count', count(*) from u;
+select 'domain to win1250, read', note from u;
