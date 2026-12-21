@@ -11,7 +11,7 @@
 
 `modifyField()` has just read the stored column, so it now passes that character set and collation in, and the search is gone. A column that had no character set, such as an `INTEGER`, gets the database default, as a new column does. Until now it became NONE.
 
-`AlterConstantNode` in `PackageNodes.epp` also asked for the old column, but there is no list to search for a package constant. It now resolves the type as for a new one.
+`CreatePackageConstantNode::executeAlter()` in `PackageNodes.epp` also asked for the old column, but there is no list to search for a package constant. It now resolves the type as for a new one.
 
 ## Testing
 
