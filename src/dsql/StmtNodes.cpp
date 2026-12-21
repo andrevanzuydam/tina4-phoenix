@@ -706,6 +706,11 @@ const StmtNode* BlockNode::execute(thread_db* tdbb, Request* request, ExeState* 
 							request->req_caller = exeState->oldRequest;
 							handled = true;
 						}
+
+						// The request is suspended and will continue on the next fetch. Trying another
+						// handler now would replace its pending operation and resume point.
+						if (request->req_flags & req_stall)
+							break;
 					}
 				}
 
