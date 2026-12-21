@@ -1,6 +1,6 @@
 # ALTER COLUMN TYPE with a new character set on 5.0 (issue 4538, with 9471 and 9472)
 
-**Status 2026-12-21:** posted as [#9479](https://github.com/FirebirdSQL/firebird/pull/9479) (master) and [#9480](https://github.com/FirebirdSQL/firebird/pull/9480) (5.0) before the gate finished, on Andre's order. The reply isn't posted. [Reply](alter-charset-v5/REPLY-4538.md), [PR for master](alter-charset-v5/PR-master.md), [PR for 5.0](alter-charset-v5/PR-v5.md). Evidence and patches in [triage/v5-4538](../triage/v5-4538/) (`v5-final.log` is the last run).
+**Status 2026-12-21:** posted as [#9479](https://github.com/FirebirdSQL/firebird/pull/9479) (master) and [#9480](https://github.com/FirebirdSQL/firebird/pull/9480) (5.0) before the gate finished, on Andre's order. The reply on 4538 is posted: [comment](https://github.com/FirebirdSQL/firebird/issues/4538#issuecomment-7916419417). [Reply](alter-charset-v5/REPLY-4538.md), [PR for master](alter-charset-v5/PR-master.md), [PR for 5.0](alter-charset-v5/PR-v5.md). Evidence and patches in [triage/v5-4538](../triage/v5-4538/) (`v5-final.log` is the last run).
 
 - Branches: `fix/gh-9471` (`2711e1f3be`, on master `ab8ca77377`), `fix/gh-4538-v5` (`69ea6b0fb1`, on 5.0 `e0329c79cd`).
 - Measured: 15 ALTER forms on 5 builds; index against natural scan; gfix; the domain form on plain 5.0.
