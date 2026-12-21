@@ -1,0 +1,75 @@
+== 3.0.14
+   LI-V3.0.14.33856 Firebird 3.0
+c01 pred=ok  ok   one handler, EXIT
+c02 pred=BAD BAD  want [before h] got [before h any after]  EXIT, then WHEN ANY
+c03 pred=BAD BAD  want [h end] got [ERROR]  LEAVE, then WHEN ANY
+c04 pred=BAD BAD  want [h h end] got [ERROR]  CONTINUE, then WHEN ANY
+c05 pred=BAD ok   lost EXIT in a callee block, next error still handled
+c06 pred=ok  ok   WHEN ANY first and EXIT, specific one second
+c07 pred=ok  ok   EXIT, second handler for the same exception
+c08 pred=ok  ok   no jump: both run (issue 3643), must not change
+c09 pred=ok  ok   EXIT in the last handler that matches
+c10 pred=BAD BAD  want [h ret=1] got [ERROR]  RETURN in a function, then WHEN ANY
+c11 pred=BAD BAD  want [h x=1] got [h any x=99]  EXIT in a trigger, then WHEN ANY
+c12 pred=BAD BAD  want [h end] got [ERROR]  LEAVE an outer label
+c13 pred=BAD BAD  want [n] got [n any after]  EXIT from a block nested in the handler
+c14 pred=ok  ok   LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD BAD  want [1 h end] got [ERROR]  LEAVE a FOR SELECT
+c16 pred=BAD BAD  want [h] got [h any after in after]  EXIT inside an autonomous transaction
+c17 pred=BAD BAD  want [before h before h] got [before h any after before h any after]  c02 called twice
+== 4.0.7
+   LI-V4.0.7.3271 Firebird 4.0
+c01 pred=ok  ok   one handler, EXIT
+c02 pred=BAD BAD  want [before h] got [before h any after]  EXIT, then WHEN ANY
+c03 pred=BAD BAD  want [h end] got [ERROR]  LEAVE, then WHEN ANY
+c04 pred=BAD BAD  want [h h end] got [ERROR]  CONTINUE, then WHEN ANY
+c05 pred=BAD ok   lost EXIT in a callee block, next error still handled
+c06 pred=ok  ok   WHEN ANY first and EXIT, specific one second
+c07 pred=ok  ok   EXIT, second handler for the same exception
+c08 pred=ok  ok   no jump: both run (issue 3643), must not change
+c09 pred=ok  ok   EXIT in the last handler that matches
+c10 pred=BAD BAD  want [h ret=1] got [ERROR]  RETURN in a function, then WHEN ANY
+c11 pred=BAD BAD  want [h x=1] got [h any x=99]  EXIT in a trigger, then WHEN ANY
+c12 pred=BAD BAD  want [h end] got [ERROR]  LEAVE an outer label
+c13 pred=BAD BAD  want [n] got [n any after]  EXIT from a block nested in the handler
+c14 pred=ok  ok   LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD BAD  want [1 h end] got [ERROR]  LEAVE a FOR SELECT
+c16 pred=BAD BAD  want [h] got [h any after in after]  EXIT inside an autonomous transaction
+c17 pred=BAD BAD  want [before h before h] got [before h any after before h any after]  c02 called twice
+== 5.0.4
+   LI-V5.0.4.1812 Firebird 5.0
+c01 pred=ok  ok   one handler, EXIT
+c02 pred=BAD BAD  want [before h] got [before h any after]  EXIT, then WHEN ANY
+c03 pred=BAD BAD  want [h end] got [ERROR]  LEAVE, then WHEN ANY
+c04 pred=BAD BAD  want [h h end] got [ERROR]  CONTINUE, then WHEN ANY
+c05 pred=BAD ok   lost EXIT in a callee block, next error still handled
+c06 pred=ok  ok   WHEN ANY first and EXIT, specific one second
+c07 pred=ok  ok   EXIT, second handler for the same exception
+c08 pred=ok  ok   no jump: both run (issue 3643), must not change
+c09 pred=ok  ok   EXIT in the last handler that matches
+c10 pred=BAD BAD  want [h ret=1] got [ERROR]  RETURN in a function, then WHEN ANY
+c11 pred=BAD BAD  want [h x=1] got [h any x=99]  EXIT in a trigger, then WHEN ANY
+c12 pred=BAD BAD  want [h end] got [ERROR]  LEAVE an outer label
+c13 pred=BAD BAD  want [n] got [n any after]  EXIT from a block nested in the handler
+c14 pred=ok  ok   LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD BAD  want [1 h end] got [ERROR]  LEAVE a FOR SELECT
+c16 pred=BAD BAD  want [h] got [h any after in after]  EXIT inside an autonomous transaction
+c17 pred=BAD BAD  want [before h before h] got [before h any after before h any after]  c02 called twice
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+c01 pred=ok  ok   one handler, EXIT
+c02 pred=BAD BAD  want [before h] got [before h any after]  EXIT, then WHEN ANY
+c03 pred=BAD BAD  want [h end] got [ERROR]  LEAVE, then WHEN ANY
+c04 pred=BAD BAD  want [h h end] got [ERROR]  CONTINUE, then WHEN ANY
+c05 pred=BAD ok   lost EXIT in a callee block, next error still handled
+c06 pred=ok  ok   WHEN ANY first and EXIT, specific one second
+c07 pred=ok  ok   EXIT, second handler for the same exception
+c08 pred=ok  ok   no jump: both run (issue 3643), must not change
+c09 pred=ok  ok   EXIT in the last handler that matches
+c10 pred=BAD BAD  want [h ret=1] got [h ret=2]  RETURN in a function, then WHEN ANY
+c11 pred=BAD BAD  want [h x=1] got [h any x=99]  EXIT in a trigger, then WHEN ANY
+c12 pred=BAD BAD  want [h end] got [ERROR]  LEAVE an outer label
+c13 pred=BAD BAD  want [n] got [n any after]  EXIT from a block nested in the handler
+c14 pred=ok  ok   LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD BAD  want [1 h end] got [ERROR]  LEAVE a FOR SELECT
+c16 pred=BAD BAD  want [h] got [h any after in after]  EXIT inside an autonomous transaction
+c17 pred=BAD BAD  want [before h before h] got [before h any after before h any after]  c02 called twice

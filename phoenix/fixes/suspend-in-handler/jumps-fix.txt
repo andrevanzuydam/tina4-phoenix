@@ -1,0 +1,19 @@
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+c01 pred=ok  ok   one handler, EXIT
+c02 pred=BAD ok   EXIT, then WHEN ANY
+c03 pred=BAD ok   LEAVE, then WHEN ANY
+c04 pred=BAD ok   CONTINUE, then WHEN ANY
+c05 pred=ok  ok   LEAVE lost in WHILE: its own final LEAVE clears the flag
+c06 pred=ok  ok   WHEN ANY first and EXIT, specific one second
+c07 pred=ok  ok   EXIT, second handler for the same exception
+c08 pred=ok  ok   no jump: both run (issue 3643), must not change
+c09 pred=ok  ok   EXIT in the last handler that matches
+c10 pred=BAD ok   RETURN in a function, then WHEN ANY
+c11 pred=BAD ok   EXIT in a trigger, then WHEN ANY
+c12 pred=BAD ok   LEAVE an outer label
+c13 pred=BAD ok   EXIT from a block nested in the handler
+c14 pred=ok  ok   LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD ok   LEAVE a FOR SELECT
+c16 pred=BAD ok   EXIT inside an autonomous transaction
+c17 pred=BAD ok   c02 called twice
+c18 pred=BAD ok   LEAVE lost in FOR SELECT, then the next error

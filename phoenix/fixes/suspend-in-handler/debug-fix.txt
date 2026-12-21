@@ -1,0 +1,83 @@
+--- m6-fixd jumps.sql
+c01 pred=ok ok one handler, EXIT
+c02 pred=BAD ok EXIT, then WHEN ANY
+c03 pred=BAD ok LEAVE, then WHEN ANY
+c04 pred=BAD ok CONTINUE, then WHEN ANY
+c05 pred=ok ok LEAVE lost in WHILE: its own final LEAVE clears the flag
+c06 pred=ok ok WHEN ANY first and EXIT, specific one second
+c07 pred=ok ok EXIT, second handler for the same exception
+c08 pred=ok ok no jump: both run (issue 3643), must not change
+c09 pred=ok ok EXIT in the last handler that matches
+c10 pred=BAD ok RETURN in a function, then WHEN ANY
+c11 pred=BAD ok EXIT in a trigger, then WHEN ANY
+c12 pred=BAD ok LEAVE an outer label
+c13 pred=BAD ok EXIT from a block nested in the handler
+c14 pred=ok ok LEAVE a loop inside the handler: jump ends there
+c15 pred=BAD ok LEAVE a FOR SELECT
+c16 pred=BAD ok EXIT inside an autonomous transaction
+c17 pred=BAD ok c02 called twice
+c18 pred=BAD ok LEAVE lost in FOR SELECT, then the next error
+exit 0
+--- m6-fixd h-nop3.sql
+P p1
+T p1 specific
+Records affected: 1
+P p2
+T p2 row 1
+P p2
+T p2 row 2
+Records affected: 2
+P p4
+ID 1
+T p4 handled
+P p4
+ID 2
+T p4 fine
+P p4
+ID 3
+T p4 handled
+P p4
+ID 3
+T p4 end
+Records affected: 4
+P p5
+T p5 any
+Records affected: 1
+P p6
+T p6 row
+P p6
+T p6 outer
+Records affected: 2
+T p1 specific
+SRC_ROWS 4
+Records affected: 1
+WHO p2 after suspends
+WHO p5 specific
+WHO p5 any
+WHO p7 got p1 specific
+WHO p7 done
+Records affected: 5
+A alive
+Records affected: 1
+exit 0
+--- m6-fixd case1.sql
+outer row 1
+outer row 2
+before 335544321 22012
+after 335544321 22012
+inner row
+outer got e1
+row, then exit
+three: any
+second: row
+loops 1/1
+loops 1/2
+loops 2/1
+loops 2/2
+loops 1/1
+log: three: first
+log: second: after suspend
+log: second: after block
+second: row
+exit 0
+-rw-r--r-- 1 root root 1618 Dec 21 15:49 /work/m6-fixd/gen/Debug/firebird/firebird.log

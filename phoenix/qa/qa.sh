@@ -13,6 +13,10 @@
 #                                                  full suite (or the tests you name), in the
 #                                                  foreground - run it under nohup and tail the log
 #
+#   phoenix/qa/qa.sh compare <label base> <label fix>
+#                                                  failing tests by name, both directions; refuses
+#                                                  runs that stopped early or ran different tests
+#
 # Engine trees live in ~/projects/phoenix-engines, runs in ~/projects/phoenix-qa-runs/<label>.
 # QA source: ~/projects/firebird-qa (our fork; branch fix/pytest-9 until that's merged).
 set -euo pipefail
@@ -165,6 +169,10 @@ EOF
       `# 2026-12-04) - left out unless QA_WITH_GH_8176=1; fixed on fix/remote-profiler-hang.` \
       ${HANG_IGNORES[@]+"${HANG_IGNORES[@]}"} \
       "${@:-tests/}" || RC=$?
+    # A run that stopped early is no baseline: firebird-qa skips everything after 5 errors in a
+    # row, usually because a test took the server down (2026-12-21, gh_9471 on an unfixed engine).
+    CUT=$(grep -o 'consecutive errors reached' "$D/out/junit.xml" 2>/dev/null | wc -l | tr -d ' ')
+    [[ "$CUT" != 0 ]] && echo "== INCOMPLETE RUN: $CUT tests skipped after consecutive errors - don't compare it"
     # Clients a test left behind (not the server, which the caller stops)
     LEFT=$(pids_from "$R" | while read -r p; do [[ "$(ps -o comm= -p "$p")" == */firebird ]] || echo "$p"; done)
     [[ -n "$LEFT" ]] && { echo "== ending $(echo $LEFT | wc -w | tr -d ' ') leftover client(s)"; end_pids $LEFT; }
@@ -177,5 +185,33 @@ EOF
     exit "${RC:-0}"
     ;;
 
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  compare)
+    python3 - "$RUNS/${2:?label base}/out/junit.xml" "$RUNS/${3:?label fix}/out/junit.xml" <<'PY'
+import sys, xml.etree.ElementTree as ET
+def load(p):
+    r, cut = {}, 0
+    for c in ET.parse(p).getroot().iter('testcase'):
+        k = c.get('classname', '') + '::' + c.get('name', '')
+        s = 'passed'
+        for x in c:
+            if x.tag in ('failure', 'error'): s = 'failed'
+            elif x.tag == 'skipped' and s != 'failed':
+                s = 'skipped'; cut += 'consecutive errors reached' in (x.get('message') or '')
+        r[k] = 'failed' if r.get(k) == 'failed' else s
+    return r, cut
+a, ca = load(sys.argv[1]); b, cb = load(sys.argv[2])
+if ca or cb:
+    sys.exit(f'REFUSED: a run stopped early (skipped after consecutive errors: base {ca}, fix {cb}). Find the test that took the server down and run again.')
+def show(t, l):
+    print(f'{t}: {len(l)}'); [print('  ' + x) for x in sorted(l)]
+F = lambda r: {k for k, v in r.items() if v == 'failed'}
+print(f'base {len(a)} tests, {len(F(a))} failed; fix {len(b)} tests, {len(F(b))} failed')
+show('failed only with the fix', {k for k in F(b) - F(a) if k in a})
+show('failed only on the base', {k for k in F(a) - F(b) if k in b})
+show('only in one run', set(a) ^ set(b))
+show('skipped in one run only', {k for k in set(a) & set(b) if (a[k] == 'skipped') != (b[k] == 'skipped')})
+PY
+    ;;
+
+  *) sed -n '2,17p' "$0"; exit 2 ;;
 esac
