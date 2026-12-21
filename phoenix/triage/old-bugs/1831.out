@@ -1,0 +1,53 @@
+== 3.0.14
+
+PLAN (R2 NATURAL)
+PLAN (R1 INDEX (TABLE1_IDX1))
+PLAN (R NATURAL)
+
+N                               2
+
+
+
+SEQ_READS                       8
+IDX_READS                       6
+
+
+== 4.0.7
+
+PLAN (R2 NATURAL)
+PLAN (R1 INDEX (TABLE1_IDX1))
+PLAN (R NATURAL)
+
+N                               2
+
+
+
+SEQ_READS                                                                   8
+IDX_READS                                                                   6
+
+== 5.0.4
+
+PLAN (R2 NATURAL)
+PLAN (R1 INDEX (TABLE1_IDX1))
+PLAN (R NATURAL)
+
+N                               2
+
+
+
+SEQ_READS                                                                   8
+IDX_READS                                                                   6
+
+
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+PLAN ("R2" NATURAL)
+PLAN ("R1" INDEX ("PUBLIC"."TABLE1_IDX1"))
+PLAN ("R" NATURAL)
+
+N                               2
+
+
+
+SEQ_READS                                                                   8
+IDX_READS                                                                   6

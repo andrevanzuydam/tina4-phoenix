@@ -1,0 +1,75 @@
+== 3.0.14
+
+T                               one row
+
+
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+
+WHO                             specific
+
+WHO                             any
+
+WHO                             any first
+
+WHO                             sqlstate
+
+WHO                             any after 1/0
+
+
+== 4.0.7
+
+T                               one row
+
+
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+
+WHO                             specific
+
+WHO                             any
+
+WHO                             any first
+
+WHO                             sqlstate
+
+WHO                             any after 1/0
+
+
+== 5.0.4
+
+T                               one row
+
+
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+
+WHO                             specific
+
+WHO                             any
+
+WHO                             any first
+
+WHO                             sqlstate
+
+WHO                             any after 1/0
+
+
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+
+T                               one row
+
+
+
+WHO                             specific
+
+WHO                             any
+
+WHO                             any first
+
+WHO                             sqlstate
+
+WHO                             any after 1/0

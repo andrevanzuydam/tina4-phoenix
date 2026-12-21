@@ -1,0 +1,61 @@
+== 3.0.14
+
+C                               before
+R                               old
+
+
+C                               direct
+R                               new
+
+
+
+C                               through p2
+R                               new
+
+
+== 4.0.7
+
+C                               before
+R                               old
+
+
+
+C                               direct
+R                               new
+
+
+
+C                               through p2
+R                               new
+
+
+== 5.0.4
+
+C                               before
+R                               old
+
+
+
+C                               direct
+R                               new
+
+
+
+C                               through p2
+R                               new
+
+
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+C                               before
+R                               old
+
+
+
+C                               direct
+R                               new
+
+
+
+C                               through p2
+R                               new

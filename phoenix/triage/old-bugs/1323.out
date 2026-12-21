@@ -1,0 +1,35 @@
+== 3.0.14
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+C                               other_exc
+T                               any
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+== 4.0.7
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+C                               other_exc
+T                               any
+
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+== 5.0.4
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+
+C                               other_exc
+T                               any
+
+
+
+Statement failed, SQLSTATE = HY000
+request synchronization error
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+C                               other_exc
+T                               any

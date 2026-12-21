@@ -1,0 +1,89 @@
+== 3.0.14
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+ROWS_LEFT                       0
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+-At block line: 2, col: 56
+
+S                               survived
+N                               2
+
+
+== 4.0.7
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+
+ROWS_LEFT                       0
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+-At block line: 2, col: 56
+
+S                               survived
+N                               2
+
+
+== 5.0.4
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation TABLE1 is not found in cursor CUR
+
+ROWS_LEFT                       0
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+-At block line: 2, col: 56
+
+S                               survived
+N                               2
+
+
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation "PUBLIC"."TABLE1" is not found in cursor "CUR"
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation "PUBLIC"."TABLE1" is not found in cursor "CUR"
+
+ROWS_LEFT                       0
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+-At block line: 2, col: 56
+
+S                               survived
+N                               2

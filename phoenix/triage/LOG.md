@@ -571,6 +571,26 @@ The issues left "not checked" or "fix candidate" in earlier batches, oldest firs
 | [#9279](https://github.com/FirebirdSQL/firebird/issues/9279) Hang adding a FOREIGN KEY with parallel workers in the transaction that inserted the parent | 2026 | **Still there**, measured on master with 4 workers, NO WAIT: the issue's script fails "violation of FOREIGN KEY constraint ... target does not exist (P_ID = 1)"; with 1 worker the key is created. Read in source: each worker checks the partner index (`check_partner_index`, idx.cpp:966) in its own transaction, which can't see the creator's uncommitted parent row - NO WAIT gives the false violation, WAIT waits on the creator while the creator waits for the worker. Not run with WAIT (hangs the engine). | Briefed - fix is a design choice: one worker when the creator touched the partner, or workers that see the creator's changes |
 | [#9280](https://github.com/FirebirdSQL/firebird/issues/9280) Parallel index build: wrong results with non-default session settings | 2026 | **Still there**, measured: 4 workers, +12:00 / DECFLOAT DOWN, each expression or partial index finds 11,424 of 30,000 rows. Workers evaluate in their pooled attachment's default session. | **Fixed** on `fix/parallel-index-session-settings` |
 
+## Old bugs never looked at (from 2026-12-21)
+
+383 open bug reports had no row here and no mention in our notes. Oldest numbers first, those with something to run. Scripts and outputs in [old-bugs](old-bugs/), run with `qa/old-red.sh` on 3.0.14, 4.0.7, 5.0.4 and master `b84db08316`.
+
+| Issue | Filed | Result | Next |
+|---|---|---|---|
+| [#1323](https://github.com/FirebirdSQL/firebird/issues/1323) Request synchronization error, SUSPEND in two matching handlers | 2011 | **Still there, and worse on master.** 3.0.14, 4.0.7 and 5.0.4 give the error; master (`b84db08316` and `ab8ca77377`) returns no row and no error. `BlockNode::execute` runs the next matching handler over the suspended one (read in source). One handler alone works. | Fix candidate: leave the loop when a handler has suspended. Touches the open design question in issue 3643. Not bisected |
+| [#1508](https://github.com/FirebirdSQL/firebird/issues/1508) isql shows illegal NULLs as zeroes | 2007 | **Not reachable by DDL** - SET NOT NULL and ADD ... NOT NULL are refused while NULLs are present, on all four (measured). dyemanov asked in the issue whether it can go. isql's own handling not tested: no such NULL to show it. | Leave |
+| [#1622](https://github.com/FirebirdSQL/firebird/issues/1622) Compiling dependent procedures | 2007 | **Can't reproduce** on all four: after ALTER P1, P2 gives the new result in the same connection. The later comment is about other connections - see 1632. | Two-connection test still to do |
+| [#1648](https://github.com/FirebirdSQL/firebird/issues/1648) WHERE CURRENT OF on a join | 2007 | **Still there** on all four: a cursor over a join is refused. The crash in the comments (2.0.1) gives "no current record" now. The developers discuss it as an unsupported feature, not a bug. | Leave |
+| [#1675](https://github.com/FirebirdSQL/firebird/issues/1675) Illegal characters in a field name | 2007 | **Can't reproduce** on all four with a UTF8 connection. The report gives no connection character set, so the original case can't be rebuilt. | Leave |
+| [#1764](https://github.com/FirebirdSQL/firebird/issues/1764) DISTINCT and UNION on BLOB fields | 2007 | Not run as a bug: a deliberate change, still discussed. Measured with 1946. | Leave |
+| [#1772](https://github.com/FirebirdSQL/firebird/issues/1772) ROUND of floating point | 2007 | Not run. hvlad: no bug, 4.015 has no exact double; he considers closing it. | Leave |
+| [#1831](https://github.com/FirebirdSQL/firebird/issues/1831) Uncorrelated scalar subquery evaluated per row | 2007 | **Can't reproduce** on all four: 8 sequential reads for 4 rows, so MAX runs once; the report says 20. Fixing commit not looked for. | Leave |
+| [#1833](https://github.com/FirebirdSQL/firebird/issues/1833) Table stays read-only after a failed AFTER trigger | 2007 | **Still there on 3.0.14, 4.0.7 and 5.0.4, gone on master.** After CREATE TRIGGER assigns NEW.f01 in an AFTER trigger, fails and is rolled back, every INSERT and UPDATE in that connection is refused as read-only. | Find the commit on 6.0; a firebird-qa test for 6.0 |
+| [#1946](https://github.com/FirebirdSQL/firebird/issues/1946) UNION DISTINCT accepts BLOB fields | 2007 | **Still the same** on all four: equal blobs count as different (DISTINCT 2, UNION 3). dyemanov put the old behaviour back until DISTINCT on blobs exists. | Leave |
+| [#1973](https://github.com/FirebirdSQL/firebird/issues/1973) Computed column can't be made a plain one | 2015 | **Still refused** on all four. firebird-qa `core_0847` expects exactly this refusal. | Leave |
+
+Read but not run yet: [#1449](https://github.com/FirebirdSQL/firebird/issues/1449) (needs two processes, embedded or Classic) and [#1632](https://github.com/FirebirdSQL/firebird/issues/1632) (Classic only).
+
 ## New-issue screen
 
 Screened up to 2026-12-09 (issue 9428)

@@ -1,0 +1,62 @@
+== 3.0.14
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE T failed
+-Cannot add or remove COMPUTED from column B
+
+B_IS                            computed
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column
+
+A                               5
+B                               10
+
+
+== 4.0.7
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE T failed
+-Cannot add or remove COMPUTED from column B
+
+B_IS                            computed
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column T.B
+
+A                               5
+B                               10
+
+
+== 5.0.4
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE T failed
+-Cannot add or remove COMPUTED from column B
+
+B_IS                            computed
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column T.B
+
+A                               5
+B                               10
+
+
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."T" failed
+-Cannot add or remove COMPUTED from column B
+
+B_IS                            computed
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column "PUBLIC"."T"."B"
+
+A                               5
+B                               10

@@ -1,0 +1,74 @@
+== 3.0.14
+
+DISTINCT_ROWS                   2
+
+
+
+UNION_ROWS                      3
+
+
+
+ID                              1
+
+ID                              1
+
+
+
+COUNT                           2
+
+
+== 4.0.7
+
+DISTINCT_ROWS                   2
+
+
+
+UNION_ROWS                      3
+
+
+
+ID                              1
+
+ID                              1
+
+
+
+COUNT                           2
+
+
+== 5.0.4
+
+DISTINCT_ROWS                   2
+
+
+
+UNION_ROWS                      3
+
+
+
+ID                              1
+
+ID                              1
+
+
+
+COUNT                           2
+
+
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+
+DISTINCT_ROWS                   2
+
+
+
+UNION_ROWS                      3
+
+
+
+ID                              1
+
+ID                              1
+
+
+
+COUNT                           2

@@ -1,0 +1,72 @@
+== 3.0.14
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field A of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field C of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 23000
+validation error for column "T"."C", value "*** null ***"
+== 4.0.7
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field A of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field C of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 23000
+validation error for column "T"."C", value "*** null ***"
+== 5.0.4
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field A of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field C of table T NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 23000
+validation error for column "T"."C", value "*** null ***"
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field "A" of table "PUBLIC"."T" NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
+
+
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field "C" of table "PUBLIC"."T" NOT NULL because there are NULLs present
+
+A                               <null>
+B                               <null>
