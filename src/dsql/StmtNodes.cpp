@@ -707,10 +707,10 @@ const StmtNode* BlockNode::execute(thread_db* tdbb, Request* request, ExeState* 
 							handled = true;
 						}
 
-						// The handler is suspended until the next fetch, or it has left the block with
-						// EXIT, LEAVE or CONTINUE. Trying another handler now would replace its pending
-						// operation and lose the resume point or the jump.
-						if (request->req_flags & (req_stall | req_leave | req_continue_loop))
+						// Go on only if this handler ran to its end. Otherwise it's suspended, a jump is
+						// in progress or there are nodes left to execute, and the next handler would
+						// overwrite the pending operation and resume point.
+						if (temp != handlerNode || request->req_operation == Request::req_unwind)
 							break;
 					}
 				}
