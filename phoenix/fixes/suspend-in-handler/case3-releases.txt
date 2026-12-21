@@ -1,0 +1,64 @@
+== 3.0.14
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_LEAVE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_CONTINUE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 2
+-E2
+-E2
+-At procedure 'P_LATER' line: 8, col: 5
+
+CONCATENATION                   log: exit: any
+
+CONCATENATION                   log: exit: AFTER EXIT
+
+
+== 4.0.7
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_LEAVE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_CONTINUE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 2
+-E2
+-E2
+-At procedure 'P_LATER' line: 8, col: 5
+
+CONCATENATION                   log: exit: any
+
+CONCATENATION                   log: exit: AFTER EXIT
+
+
+== 5.0.4
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_LEAVE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 1
+-E1
+-E1
+-At procedure 'P_CONTINUE' line: 5, col: 7
+Statement failed, SQLSTATE = HY000
+exception 2
+-E2
+-E2
+-At procedure 'P_LATER' line: 8, col: 5
+
+CONCATENATION                   log: exit: any
+
+CONCATENATION                   log: exit: AFTER EXIT
