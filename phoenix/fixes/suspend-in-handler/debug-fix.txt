@@ -1,22 +1,31 @@
+1
 --- m6-fixd jumps.sql
 c01 pred=ok ok one handler, EXIT
-c02 pred=BAD ok EXIT, then WHEN ANY
-c03 pred=BAD ok LEAVE, then WHEN ANY
-c04 pred=BAD ok CONTINUE, then WHEN ANY
+c02 pred=BAD ok <-- not as predicted EXIT, then WHEN ANY
+c03 pred=BAD ok <-- not as predicted LEAVE, then WHEN ANY
+c04 pred=BAD ok <-- not as predicted CONTINUE, then WHEN ANY
 c05 pred=ok ok LEAVE lost in WHILE: its own final LEAVE clears the flag
 c06 pred=ok ok WHEN ANY first and EXIT, specific one second
 c07 pred=ok ok EXIT, second handler for the same exception
 c08 pred=ok ok no jump: both run (issue 3643), must not change
 c09 pred=ok ok EXIT in the last handler that matches
-c10 pred=BAD ok RETURN in a function, then WHEN ANY
-c11 pred=BAD ok EXIT in a trigger, then WHEN ANY
-c12 pred=BAD ok LEAVE an outer label
-c13 pred=BAD ok EXIT from a block nested in the handler
+c10 pred=BAD ok <-- not as predicted RETURN in a function, then WHEN ANY
+c11 pred=BAD ok <-- not as predicted EXIT in a trigger, then WHEN ANY
+c12 pred=BAD ok <-- not as predicted LEAVE an outer label
+c13 pred=BAD ok <-- not as predicted EXIT from a block nested in the handler
 c14 pred=ok ok LEAVE a loop inside the handler: jump ends there
-c15 pred=BAD ok LEAVE a FOR SELECT
-c16 pred=BAD ok EXIT inside an autonomous transaction
-c17 pred=BAD ok c02 called twice
-c18 pred=BAD ok LEAVE lost in FOR SELECT, then the next error
+c15 pred=BAD ok <-- not as predicted LEAVE a FOR SELECT
+c16 pred=BAD ok <-- not as predicted EXIT inside an autonomous transaction
+c17 pred=BAD ok <-- not as predicted c02 called twice
+c18 pred=BAD ok <-- not as predicted LEAVE lost in FOR SELECT, then the next error
+c19 pred=BAD ok <-- not as predicted nested handled error, then EXIT
+c20 pred=BAD ok <-- not as predicted nested handled error, then RETURN
+c21 pred=BAD ok <-- not as predicted nested handled error, then two SUSPENDs
+c22 pred=BAD ok <-- not as predicted handler raises, outer block handles it
+c23 pred=BAD BAD want [h n r any after] got [h n r after] nested handled error, normal end: issue 3643 says any
+c24 pred=BAD ok <-- not as predicted handler raises, outer handler ends, in a loop
+c25 pred=ok ok nested block without an error, normal end
+c26 pred=ok ok handler raises and nobody handles it
 exit 0
 --- m6-fixd h-nop3.sql
 P p1
@@ -80,4 +89,3 @@ log: second: after suspend
 log: second: after block
 second: row
 exit 0
--rw-r--r-- 1 root root 1618 Dec 21 15:49 /work/m6-fixd/gen/Debug/firebird/firebird.log
