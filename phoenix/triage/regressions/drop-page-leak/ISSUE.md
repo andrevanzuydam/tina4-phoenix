@@ -1,4 +1,4 @@
-# Issue - draft, NOT posted (waits for Andre)
+# Issue - posted 2026-12-24 as [#9496](https://github.com/FirebirdSQL/firebird/issues/9496)
 
 **Title:** DROP TABLE doesn't free the table's pages: the database grows with every create/fill/drop cycle (regression in 6.0)
 
