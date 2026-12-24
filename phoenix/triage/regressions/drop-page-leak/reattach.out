@@ -1,0 +1,16 @@
+== a5-m
+batch 1: pages 389 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 389 
+batch 2: pages 389 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 389 
+batch 3: pages 389 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 389 
+gfix -v -full: 
+== a6-m
+batch 1: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 2: pages 3443 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 3443 
+batch 3: pages 4979 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 4979 
+gfix -v -full:  Number of database page warnings : 3788
