@@ -1,6 +1,6 @@
 # 6.0 regression: DROP TABLE doesn't free the table's pages
 
-**Found:** 2026-12-24, while bisecting issue 1449 (DROP TABLE of a table in use). Posted 2026-12-24 as [FirebirdSQL/firebird#9496](https://github.com/FirebirdSQL/firebird/issues/9496) (text in [ISSUE.md](ISSUE.md)). firebird-qa test `tests/bugs/gh_9496_test.py` on our fork, branch `fix/drop-table-page-leak-test` (`01e94e0f`): passes on a5-m, fails on a6-m (grew by 1442 pages); qa PR not opened yet.
+**Found:** 2026-12-24, while bisecting issue 1449 (DROP TABLE of a table in use). Posted 2026-12-24 as [FirebirdSQL/firebird#9496](https://github.com/FirebirdSQL/firebird/issues/9496) (text in [ISSUE.md](ISSUE.md)). firebird-qa test `tests/bugs/gh_9496_test.py` on our fork, branch `fix/drop-table-page-leak-test` (`01e94e0f`): passes on a5-m, fails on a6-m (grew by 1442 pages); qa PR [firebird-qa#75](https://github.com/FirebirdSQL/firebird-qa/pull/75).
 
 **Symptom (measured):** create a table, fill it with 20,000 rows of 200 bytes, drop it, commit; repeat. Database size in pages afterwards, `gfix -v -full` orphan pages in brackets ([orphan-scale.out](orphan-scale.out)):
 
