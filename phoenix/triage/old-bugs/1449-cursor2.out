@@ -1,0 +1,34 @@
+######## a5-m reader
+A read 100 rows, last id 99
+B: lock conflict on no wait transaction | -unsuccessful metadata update | -object TABLE "T" is in use
+A read 19900 more rows, total 20000 last id 19999
+A rows with wrong data: 0
+A: COMMIT ok
+gfix -v -full: no errors
+######## a5-m control
+A read 100 rows, last id 99
+B: lock conflict on no wait transaction | -unsuccessful metadata update | -object TABLE "T" is in use
+A: no reader
+gfix -v -full: no errors
+   2 Validation finished: 0 errors, 0 warnings, 0 fixed
+######## a6-m reader
+A read 100 rows, last id 99
+B: DROP TABLE committed
+A read 19900 more rows, total 20000 last id 19999
+A rows with wrong data: 0
+A: COMMIT ok
+gfix -v -full: Summary of validation errors
+	Number of database page warnings	: 6
+######## a6-m control
+A read 100 rows, last id 99
+B: DROP TABLE committed
+A: no reader
+gfix -v -full: Summary of validation errors
+	Number of database page warnings	: 6
+   2 Validation finished: 0 errors, 6 warnings, 6 fixed
+   2 Warning: Page (1, 298) is an orphan
+   2 Warning: Page (1, 299) is an orphan
+   2 Warning: Page (1, 300) is an orphan
+   2 Warning: Page (1, 301) is an orphan
+   2 Warning: Page (1, 302) is an orphan
+   2 Warning: Page (1, 303) is an orphan

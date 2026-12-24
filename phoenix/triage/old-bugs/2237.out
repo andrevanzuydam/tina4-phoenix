@@ -1,0 +1,31 @@
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 17
+-At block line: 2, col: 3
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 17
+-At block line: 2, col: 3
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 17
+-At block line: 2, col: 3
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 17
+-At block line: 2, col: 3

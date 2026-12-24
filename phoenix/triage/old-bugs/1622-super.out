@@ -1,0 +1,44 @@
+== 3 super
+-- 1 A: set term ^; create procedure p1 returns (result varchar(100)) as begin result = 'old'; suspend; end^ set term ;^
+-- 2 A: set term ^; create procedure p2 returns (result varchar(100)) as begin select result from p1 into :result; suspend; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: select result from p2;
+     RESULT                          old
+-- 5 B: commit;
+-- 6 A: set term ^; alter procedure p1 returns (result varchar(100)) as begin result = 'new'; suspend; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: select result from p2;
+     RESULT                          new
+== 4 super
+-- 1 A: set term ^; create procedure p1 returns (result varchar(100)) as begin result = 'old'; suspend; end^ set term ;^
+-- 2 A: set term ^; create procedure p2 returns (result varchar(100)) as begin select result from p1 into :result; suspend; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: select result from p2;
+     RESULT                          old
+-- 5 B: commit;
+-- 6 A: set term ^; alter procedure p1 returns (result varchar(100)) as begin result = 'new'; suspend; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: select result from p2;
+     RESULT                          new
+== 5 super
+-- 1 A: set term ^; create procedure p1 returns (result varchar(100)) as begin result = 'old'; suspend; end^ set term ;^
+-- 2 A: set term ^; create procedure p2 returns (result varchar(100)) as begin select result from p1 into :result; suspend; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: select result from p2;
+     RESULT                          old
+-- 5 B: commit;
+-- 6 A: set term ^; alter procedure p1 returns (result varchar(100)) as begin result = 'new'; suspend; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: select result from p2;
+     RESULT                          new
+== master super
+-- 1 A: set term ^; create procedure p1 returns (result varchar(100)) as begin result = 'old'; suspend; end^ set term ;^
+-- 2 A: set term ^; create procedure p2 returns (result varchar(100)) as begin select result from p1 into :result; suspend; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: select result from p2;
+     RESULT                          old
+-- 5 B: commit;
+-- 6 A: set term ^; alter procedure p1 returns (result varchar(100)) as begin result = 'new'; suspend; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: select result from p2;
+     RESULT                          new

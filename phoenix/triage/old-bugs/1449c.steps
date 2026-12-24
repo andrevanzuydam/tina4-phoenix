@@ -1,0 +1,16 @@
+# issue 1449 on master: does A's open transaction still hold the table after B drops it?
+# Expected (no bug): B's COMMIT fails with "object TABLE "T2" is in use" while A's insert is uncommitted
+# (as on 3.0, 4.0 and 5.0). If B's DROP goes through, A's later SELECT and COMMIT show what that costs.
+B set autoddl off;
+A create table t2 (i integer);
+A commit;
+A insert into t2 values (4);
+A select count(*) as a_rows from t2;
+B set transaction no wait;
+B drop table t2;
+B commit;
+B select count(*) as t2_left from rdb$relations where rdb$relation_name = 'T2';
+A select count(*) as a_rows_after from t2;
+A insert into t2 values (5);
+A commit;
+A select count(*) as t2_left_for_a from rdb$relations where rdb$relation_name = 'T2';

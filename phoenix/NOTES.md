@@ -203,3 +203,12 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - **Measured:** `cast(? as varchar(20) format 'YYYY')` describes its parameter as `VARCHAR(20)` on master; a timestamp value then fails with string truncation.
 - **Found:** in a statement with named parameters, typing a parameter early is unsafe: a later use of the same name merges with it (`ParameterNode::setParameterType`, `hasOldDesc`). `DsqlCompilerScratch::FLAG_NAMED_PARAMS` tells, and positional and named can't mix.
 - **Ours:** `phoenix-qa-runs/full-lock.sh` serialises full suites between agents; a `pkill -f <script>` also matches the lock wrapper's own command line and releases the lock (2026-12-09, lost the place in the queue once).
+
+## 2026-12-24 - old issues, batch 2
+
+- **Ours:** `qa/two-conn.sh` runs two isql sessions on one database in a fixed order, embedded in Classic (two processes) or through a SuperServer, on the Docker images and on a local engine (`MASTER=`); a session that doesn't answer within `WAIT` seconds is reported as WAITING. Kills its processes by pid: `pkill -f` missed the server under amd64 emulation and kept the container alive.
+- **Measured:** isql with AUTODDL ON runs DDL in its own WAIT transaction, so `set transaction no wait; drop table t;` waits anyway. Use `set autoddl off` and a separate COMMIT to test lock behaviour; the DROP's real work (and the "in use" error) comes at COMMIT.
+- **Measured (regression):** since `cbc687dbe7` DROP TABLE doesn't free the table's pages; see `triage/regressions/drop-page-leak/`.
+- **Read in docs/tests:** on 6.0 a DROP TABLE commits while other attachments use the table; that's the metacache's design (firebird-qa `tests/functional/metacache/test_3dc55fb5.py`).
+- **Ours:** engines built at `cbc687dbe7` and its parent load `@rpath/lib/libtommath.dylib`; the Python driver can't resolve it, so firebird-qa can't run against them, and `install_name_tool -add_rpath` has no room. isql works.
+- **Measured:** the `firebirdsql/firebird:3` and `:5` tags are the same images as 3.0.14 and 5.0.4.

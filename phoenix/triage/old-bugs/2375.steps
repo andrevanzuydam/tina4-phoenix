@@ -1,0 +1,15 @@
+# issue 2375 (CORE-6464): a sequence recreated in one attachment, used through a cached procedure in another.
+# Expected: B's procedure returns the new sequence's value (2). Bug: it uses the old id, an error or a wrong value.
+# Prediction: stale on 3.0-5.0, unknown on master.
+A create sequence g;
+A alter sequence g restart with 1;
+A set term ^; create procedure sp returns (v bigint) as begin v = gen_id(g, 0); suspend; end^ set term ;^
+A commit;
+B select v from sp;
+B commit;
+A recreate sequence g;
+A commit;
+A alter sequence g restart with 2;
+A commit;
+B select v from sp;
+B select gen_id(g, 0) as direct from rdb$database;

@@ -1,0 +1,27 @@
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-TABLE V
+-there are 1 dependencies
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-TABLE V
+-there are 1 dependencies
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-TABLE V
+-there are 1 dependencies
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-TABLE "PUBLIC"."V"
+-there are 1 dependencies

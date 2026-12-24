@@ -1,0 +1,10 @@
+# runner self-test: B must wait on A's uncommitted row lock, and answer once A commits
+A create table t (id int primary key, v int);
+A commit;
+A insert into t values (1, 1);
+A commit;
+A update t set v = 2 where id = 1;
+B set transaction wait; 
+B update t set v = 3 where id = 1;
+A commit;
+B select v from t;

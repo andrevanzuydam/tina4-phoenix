@@ -1,0 +1,11 @@
+# issue 2598 (CORE-2167): reading a table another attachment created and didn't commit.
+# Expected (as reported): B gets "table unknown". Sean Leyne and robocop call the deadlock expected.
+# Prediction: lock conflict / deadlock on 3.0-5.0, both modes; master unknown (the new cache).
+A set autoddl off;
+B set autoddl off;
+A create table gpt3 (id smallint not null);
+B commit;
+B set transaction no wait read committed;
+B select * from gpt3;
+B rollback;
+A rollback;

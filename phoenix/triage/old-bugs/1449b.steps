@@ -1,0 +1,13 @@
+# issue 1449, without isql's automatic DDL transaction: B's DROP and its COMMIT as separate steps.
+# Expected (no bug): with NO WAIT, the DROP or the COMMIT fails at once with "object TABLE "T2" is in use";
+# with LOCK TIMEOUT 2, after about 2 s. Either way B never waits for A's transaction to end.
+# Prediction: the wait is at B's COMMIT (DROP's real work runs at commit), and it ignores NO WAIT.
+B set autoddl off;
+A create table t2 (i integer);
+A commit;
+A insert into t2 values (4);
+B set transaction no wait;
+B drop table t2;
+B commit;
+B select count(*) as t2_left from rdb$relations where rdb$relation_name = 'T2';
+A commit;

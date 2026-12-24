@@ -1,0 +1,153 @@
+== 3 classic
+-- 1 A: create table t (i integer);
+-- 2 A: insert into t values (3);
+-- 3 A: commit;
+-- 4 B: commit;
+-- 5 A: insert into t values (4);
+-- 6 B: drop table t;
+     WAITING after 5s
+-- 7 A: commit;
+-- 8 B: commit;
+-- 9 B: select count(*) as tables_named_t from rdb$relations where rdb$relation_name = 'T';
+     TABLES_NAMED_T                  0
+-- 10 A: create table t2 (i integer);
+-- 11 A: commit;
+-- 12 A: insert into t2 values (4);
+-- 13 B: set transaction no wait;
+     Rolling back work.
+-- 14 B: drop table t2;
+     WAITING after 5s
+-- 15 B: rollback;
+     WAITING after 5s
+-- 16 B: set transaction wait lock timeout 2;
+     WAITING after 5s
+-- 17 B: drop table t2;
+     WAITING after 5s
+-- 18 B: rollback;
+     WAITING after 5s
+-- 19 A: commit;
+     (B answered meanwhile:)
+     Rolling back work.
+     Statement failed, SQLSTATE = 42S02
+     unsuccessful metadata update
+     -DROP TABLE T2 failed
+     -SQL error code = -607
+     -Invalid command
+     -Table T2 does not exist
+== 4 classic
+-- 1 A: create table t (i integer);
+-- 2 A: insert into t values (3);
+-- 3 A: commit;
+-- 4 B: commit;
+-- 5 A: insert into t values (4);
+-- 6 B: drop table t;
+     WAITING after 5s
+-- 7 A: commit;
+-- 8 B: commit;
+-- 9 B: select count(*) as tables_named_t from rdb$relations where rdb$relation_name = 'T';
+     TABLES_NAMED_T                  0
+-- 10 A: create table t2 (i integer);
+-- 11 A: commit;
+-- 12 A: insert into t2 values (4);
+-- 13 B: set transaction no wait;
+     Rolling back work.
+-- 14 B: drop table t2;
+     WAITING after 5s
+-- 15 B: rollback;
+     WAITING after 5s
+-- 16 B: set transaction wait lock timeout 2;
+     WAITING after 5s
+-- 17 B: drop table t2;
+     WAITING after 5s
+-- 18 B: rollback;
+     WAITING after 5s
+-- 19 A: commit;
+     (B answered meanwhile:)
+     Rolling back work.
+     Statement failed, SQLSTATE = 42S02
+     unsuccessful metadata update
+     -DROP TABLE T2 failed
+     -SQL error code = -607
+     -Invalid command
+     -Table T2 does not exist
+== 5 classic
+-- 1 A: create table t (i integer);
+-- 2 A: insert into t values (3);
+-- 3 A: commit;
+-- 4 B: commit;
+-- 5 A: insert into t values (4);
+-- 6 B: drop table t;
+     WAITING after 5s
+-- 7 A: commit;
+-- 8 B: commit;
+-- 9 B: select count(*) as tables_named_t from rdb$relations where rdb$relation_name = 'T';
+     TABLES_NAMED_T                  0
+-- 10 A: create table t2 (i integer);
+-- 11 A: commit;
+-- 12 A: insert into t2 values (4);
+-- 13 B: set transaction no wait;
+     Rolling back work.
+-- 14 B: drop table t2;
+     WAITING after 5s
+-- 15 B: rollback;
+     WAITING after 5s
+-- 16 B: set transaction wait lock timeout 2;
+     WAITING after 5s
+-- 17 B: drop table t2;
+     WAITING after 5s
+-- 18 B: rollback;
+     WAITING after 5s
+-- 19 A: commit;
+     (B answered meanwhile:)
+     Rolling back work.
+     Statement failed, SQLSTATE = 42S02
+     unsuccessful metadata update
+     -DROP TABLE T2 failed
+     -SQL error code = -607
+     -Invalid command
+     -Table T2 does not exist
+== master classic
+/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.Nb2OZjwypG/inner.sh: line 28: declare: -A: invalid option
+declare: usage: declare [-afFirtx] [-p] [name[=value] ...]
+-- 1 A: create table t (i integer);
+-- 2 A: insert into t values (3);
+-- 3 A: commit;
+-- 4 B: commit;
+-- 5 A: insert into t values (4);
+-- 6 B: drop table t;
+-- 7 A: commit;
+-- 8 B: commit;
+-- 9 B: select count(*) as tables_named_t from rdb$relations where rdb$relation_name = 'T';
+     TABLES_NAMED_T                  0
+     (A answered meanwhile:)
+     7 done
+-- 10 A: create table t2 (i integer);
+-- 11 A: commit;
+-- 12 A: insert into t2 values (4);
+-- 13 B: set transaction no wait;
+     (A answered meanwhile:)
+                            step11 done
+-- 14 B: drop table t2;
+     (A answered meanwhile:)
+                            step12 done
+-- 15 B: rollback;
+     15 done
+-- 16 B: set transaction wait lock timeout 2;
+     Rolling back work.
+-- 17 B: drop table t2;
+     Statement failed, SQLSTATE = 42S02
+     unsuccessful metadata update
+     -DROP TABLE "PUBLIC"."T2" failed
+     -SQL error code = -607
+     -Invalid command
+     -Table "PUBLIC"."T2" does not exist
+-- 18 B: rollback;
+-- 19 A: commit;
+     (B answered meanwhile:)
+                    step16 done
+     Statement failed, SQLSTATE = 42S02
+     unsuccessful metadata update
+     -DROP TABLE "PUBLIC"."T2" failed
+     -SQL error code = -607
+     -Invalid command
+     -Table "PUBLIC"."T2" does not exist

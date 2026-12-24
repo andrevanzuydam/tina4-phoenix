@@ -1,0 +1,62 @@
+== 3 classic
+-- 1 A: set autoddl off;
+-- 2 B: set autoddl off;
+-- 3 A: create table gpt3 (id smallint not null);
+-- 4 B: commit;
+-- 5 B: set transaction no wait read committed;
+     Rolling back work.
+-- 6 B: select * from gpt3;
+     Statement failed, SQLSTATE = 40001
+     deadlock
+     -read conflicts with concurrent update
+     -concurrent transaction number is 6
+-- 7 B: rollback;
+-- 8 A: rollback;
+== 4 classic
+-- 1 A: set autoddl off;
+-- 2 B: set autoddl off;
+-- 3 A: create table gpt3 (id smallint not null);
+-- 4 B: commit;
+-- 5 B: set transaction no wait read committed;
+     Rolling back work.
+-- 6 B: select * from gpt3;
+     Statement failed, SQLSTATE = 42S02
+     Dynamic SQL Error
+     -SQL error code = -204
+     -Table unknown
+     -GPT3
+     -At line 1, column 15
+-- 7 B: rollback;
+-- 8 A: rollback;
+== 5 classic
+-- 1 A: set autoddl off;
+-- 2 B: set autoddl off;
+-- 3 A: create table gpt3 (id smallint not null);
+-- 4 B: commit;
+-- 5 B: set transaction no wait read committed;
+     Rolling back work.
+-- 6 B: select * from gpt3;
+     Statement failed, SQLSTATE = 42S02
+     Dynamic SQL Error
+     -SQL error code = -204
+     -Table unknown
+     -GPT3
+     -At line 1, column 15
+-- 7 B: rollback;
+-- 8 A: rollback;
+== master classic
+-- 1 A: set autoddl off;
+-- 2 B: set autoddl off;
+-- 3 A: create table gpt3 (id smallint not null);
+-- 4 B: commit;
+-- 5 B: set transaction no wait read committed;
+     Rolling back work.
+-- 6 B: select * from gpt3;
+     Statement failed, SQLSTATE = 42S02
+     Dynamic SQL Error
+     -SQL error code = -204
+     -Table unknown
+     -"GPT3"
+     -At line 1, column 15
+-- 7 B: rollback;
+-- 8 A: rollback;

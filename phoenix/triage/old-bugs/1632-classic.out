@@ -1,0 +1,56 @@
+== 3 classic
+-- 1 A: create table t (id int, v varchar(10));
+-- 2 A: set term ^; create trigger tbi for t before insert as begin new.v = 'old'; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: insert into t (id) values (1);
+-- 5 B: commit;
+-- 6 A: set term ^; create or alter trigger tbi for t before insert as begin new.v = 'new'; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: insert into t (id) values (2);
+-- 9 B: select id, v from t order by id;
+     ID                              1
+     V                               old
+     ID                              2
+     V                               new
+== 4 classic
+-- 1 A: create table t (id int, v varchar(10));
+-- 2 A: set term ^; create trigger tbi for t before insert as begin new.v = 'old'; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: insert into t (id) values (1);
+-- 5 B: commit;
+-- 6 A: set term ^; create or alter trigger tbi for t before insert as begin new.v = 'new'; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: insert into t (id) values (2);
+-- 9 B: select id, v from t order by id;
+     ID                              1
+     V                               old
+     ID                              2
+     V                               new
+== 5 classic
+-- 1 A: create table t (id int, v varchar(10));
+-- 2 A: set term ^; create trigger tbi for t before insert as begin new.v = 'old'; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: insert into t (id) values (1);
+-- 5 B: commit;
+-- 6 A: set term ^; create or alter trigger tbi for t before insert as begin new.v = 'new'; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: insert into t (id) values (2);
+-- 9 B: select id, v from t order by id;
+     ID                              1
+     V                               old
+     ID                              2
+     V                               new
+== master classic
+-- 1 A: create table t (id int, v varchar(10));
+-- 2 A: set term ^; create trigger tbi for t before insert as begin new.v = 'old'; end^ set term ;^
+-- 3 A: commit;
+-- 4 B: insert into t (id) values (1);
+-- 5 B: commit;
+-- 6 A: set term ^; create or alter trigger tbi for t before insert as begin new.v = 'new'; end^ set term ;^
+-- 7 A: commit;
+-- 8 B: insert into t (id) values (2);
+-- 9 B: select id, v from t order by id;
+     ID                              1
+     V                               old
+     ID                              2
+     V                               new

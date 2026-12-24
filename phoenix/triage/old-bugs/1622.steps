@@ -1,0 +1,12 @@
+# issue 1622 (CORE-1197), the later comment: P1 changed in one attachment, P2 (which calls P1) run in another.
+# Expected (no bug): the last SELECT returns RESULT = new without recompiling P2, in Classic and Super.
+# Bug as reported: P2 keeps returning old until it is recompiled.
+# Prediction: new on all four (the one-connection case already gave new).
+A set term ^; create procedure p1 returns (result varchar(100)) as begin result = 'old'; suspend; end^ set term ;^
+A set term ^; create procedure p2 returns (result varchar(100)) as begin select result from p1 into :result; suspend; end^ set term ;^
+A commit;
+B select result from p2;
+B commit;
+A set term ^; alter procedure p1 returns (result varchar(100)) as begin result = 'new'; suspend; end^ set term ;^
+A commit;
+B select result from p2;

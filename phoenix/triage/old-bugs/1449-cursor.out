@@ -1,0 +1,15 @@
+######## a5-m
+A read 100 rows, last id 99
+B: lock conflict on no wait transaction | -unsuccessful metadata update | -object TABLE "T" is in use
+A read 19900 more rows, total 20000 last id 19999
+A rows with wrong data: 0
+A: COMMIT ok
+gfix -v -full: no errors
+######## a6-m
+A read 100 rows, last id 99
+B: DROP TABLE committed
+A read 19900 more rows, total 20000 last id 19999
+A rows with wrong data: 0
+A: COMMIT ok
+gfix -v -full: Summary of validation errors
+	Number of database page warnings	: 6

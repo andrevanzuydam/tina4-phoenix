@@ -1,0 +1,84 @@
+== 3 super
+-- 1 A: create sequence g;
+-- 2 A: alter sequence g restart with 1;
+-- 3 A: set term ^; create procedure sp returns (v bigint) as begin v = gen_id(g, 0); suspend; end^ set term ;^
+-- 4 A: commit;
+-- 5 B: select v from sp;
+     V                               1
+-- 6 B: commit;
+-- 7 A: recreate sequence g;
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -cannot delete
+     -GENERATOR G
+     -there are 1 dependencies
+-- 8 A: commit;
+-- 9 A: alter sequence g restart with 2;
+-- 10 A: commit;
+-- 11 B: select v from sp;
+     V                               2
+-- 12 B: select gen_id(g, 0) as direct from rdb$database;
+     DIRECT                          2
+== 4 super
+-- 1 A: create sequence g;
+-- 2 A: alter sequence g restart with 1;
+-- 3 A: set term ^; create procedure sp returns (v bigint) as begin v = gen_id(g, 0); suspend; end^ set term ;^
+-- 4 A: commit;
+-- 5 B: select v from sp;
+     V                               0
+-- 6 B: commit;
+-- 7 A: recreate sequence g;
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -cannot delete
+     -GENERATOR G
+     -there are 1 dependencies
+-- 8 A: commit;
+-- 9 A: alter sequence g restart with 2;
+-- 10 A: commit;
+-- 11 B: select v from sp;
+     V                               1
+-- 12 B: select gen_id(g, 0) as direct from rdb$database;
+     DIRECT                          1
+== 5 super
+-- 1 A: create sequence g;
+-- 2 A: alter sequence g restart with 1;
+-- 3 A: set term ^; create procedure sp returns (v bigint) as begin v = gen_id(g, 0); suspend; end^ set term ;^
+-- 4 A: commit;
+-- 5 B: select v from sp;
+     V                               0
+-- 6 B: commit;
+-- 7 A: recreate sequence g;
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -cannot delete
+     -GENERATOR G
+     -there are 1 dependencies
+-- 8 A: commit;
+-- 9 A: alter sequence g restart with 2;
+-- 10 A: commit;
+-- 11 B: select v from sp;
+     V                               1
+-- 12 B: select gen_id(g, 0) as direct from rdb$database;
+     DIRECT                          1
+== master super
+-- 1 A: create sequence g;
+-- 2 A: alter sequence g restart with 1;
+-- 3 A: set term ^; create procedure sp returns (v bigint) as begin v = gen_id(g, 0); suspend; end^ set term ;^
+-- 4 A: commit;
+-- 5 B: select v from sp;
+     V                               0
+-- 6 B: commit;
+-- 7 A: recreate sequence g;
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -cannot delete
+     -GENERATOR "PUBLIC"."G"
+     -there are 1 dependencies
+-- 8 A: commit;
+-- 9 A: alter sequence g restart with 2;
+-- 10 A: commit;
+-- 11 B: select v from sp;
+     V                               1
+-- 12 B: select gen_id(g, 0) as direct from rdb$database;
+     DIRECT                          1

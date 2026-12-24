@@ -1,0 +1,13 @@
+# issue 1632 (CORE-1208): a trigger altered in one attachment, seen by another without reconnecting.
+# Expected (no bug): the last SELECT shows row 2 with V = new, in Classic and Super.
+# Bug as reported (Classic only): row 2 still gets V = old until B reconnects.
+# Prediction: new on all, Classic too (CORE-1289 is said to be fixed in 2.1).
+A create table t (id int, v varchar(10));
+A set term ^; create trigger tbi for t before insert as begin new.v = 'old'; end^ set term ;^
+A commit;
+B insert into t (id) values (1);
+B commit;
+A set term ^; create or alter trigger tbi for t before insert as begin new.v = 'new'; end^ set term ;^
+A commit;
+B insert into t (id) values (2);
+B select id, v from t order by id;

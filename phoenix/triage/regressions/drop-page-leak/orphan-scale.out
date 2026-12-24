@@ -1,0 +1,12 @@
+a5-m rows 20000 x drops 1: 0 orphan pages, file 389 pages
+a5-m rows 20000 x drops 3: 0 orphan pages, file 389 pages
+a5-m rows 20000 x drops 10: 0 orphan pages, file 389 pages
+drop-5a65d481da rows 20000 x drops 1: 0 orphan pages, file 465 pages
+drop-5a65d481da rows 20000 x drops 3: 0 orphan pages, file 465 pages
+drop-5a65d481da rows 20000 x drops 10: 0 orphan pages, file 465 pages
+drop-cbc687dbe7 rows 20000 x drops 1: 2 orphan pages, file 465 pages
+drop-cbc687dbe7 rows 20000 x drops 3: 2 orphan pages, file 796 pages
+drop-cbc687dbe7 rows 20000 x drops 10: 2 orphan pages, file 1843 pages
+a6-m rows 20000 x drops 1: 4 orphan pages, file 465 pages
+a6-m rows 20000 x drops 3: 308 orphan pages, file 796 pages
+a6-m rows 20000 x drops 10: 1394 orphan pages, file 1907 pages

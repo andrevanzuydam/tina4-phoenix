@@ -1,0 +1,15 @@
+######## drop-5a65d481da
+     -object TABLE "PUBLIC"."T2" is in use
+     A_ROWS_AFTER                    1
+     T2_LEFT_FOR_A                   1
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+TRIGGERS                        0
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+######## drop-cbc687dbe7
+     -Table unknown
+     -Table unknown
+     T2_LEFT_FOR_A                   0
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+TRIGGERS                        0
+F01                             2

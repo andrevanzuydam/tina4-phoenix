@@ -1,0 +1,44 @@
+== 5 super
+-- 1 B: set autoddl off;
+-- 2 A: create table t2 (i integer);
+-- 3 A: commit;
+-- 4 A: insert into t2 values (4);
+-- 5 B: set transaction no wait;
+     Rolling back work.
+-- 6 B: drop table t2;
+-- 7 B: commit;
+     Statement failed, SQLSTATE = 40001
+     lock conflict on no wait transaction
+     -unsuccessful metadata update
+     -object TABLE "T2" is in use
+-- 8 B: select count(*) as t2_left from rdb$relations where rdb$relation_name = 'T2';
+     T2_LEFT                         0
+-- 9 A: commit;
+== 3 super
+-- 1 B: set autoddl off;
+-- 2 A: create table t2 (i integer);
+-- 3 A: commit;
+-- 4 A: insert into t2 values (4);
+-- 5 B: set transaction no wait;
+     Rolling back work.
+-- 6 B: drop table t2;
+-- 7 B: commit;
+     Statement failed, SQLSTATE = 40001
+     lock conflict on no wait transaction
+     -unsuccessful metadata update
+     -object TABLE "T2" is in use
+-- 8 B: select count(*) as t2_left from rdb$relations where rdb$relation_name = 'T2';
+     T2_LEFT                         0
+-- 9 A: commit;
+== master super
+-- 1 B: set autoddl off;
+-- 2 A: create table t2 (i integer);
+-- 3 A: commit;
+-- 4 A: insert into t2 values (4);
+-- 5 B: set transaction no wait;
+     Rolling back work.
+-- 6 B: drop table t2;
+-- 7 B: commit;
+-- 8 B: select count(*) as t2_left from rdb$relations where rdb$relation_name = 'T2';
+     T2_LEFT                         0
+-- 9 A: commit;

@@ -1,0 +1,67 @@
+== 3 super
+-- 1 A: set autoddl off;
+-- 2 A: create table new_table7 (id smallint not null);
+-- 3 A: commit;
+-- 4 A: insert into new_table7 (id) values (0);
+-- 5 A: commit;
+-- 6 A: alter table new_table7 add field1 char(1) not null;
+-- 7 A: alter table new_table7 drop id;
+-- 8 A: select * from new_table7;
+     Statement failed, SQLSTATE = HY000
+     request synchronization error
+-- 9 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field FIELD1 of table NEW_TABLE7 NOT NULL because there are NULLs present
+-- 10 A: select 'alive' as client from rdb$database;
+     CLIENT                          alive
+== 4 super
+-- 1 A: set autoddl off;
+-- 2 A: create table new_table7 (id smallint not null);
+-- 3 A: commit;
+-- 4 A: insert into new_table7 (id) values (0);
+-- 5 A: commit;
+-- 6 A: alter table new_table7 add field1 char(1) not null;
+-- 7 A: alter table new_table7 drop id;
+-- 8 A: select * from new_table7;
+     Statement failed, SQLSTATE = HY000
+     request synchronization error
+-- 9 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field FIELD1 of table NEW_TABLE7 NOT NULL because there are NULLs present
+-- 10 A: select 'alive' as client from rdb$database;
+     CLIENT                          alive
+== 5 super
+-- 1 A: set autoddl off;
+-- 2 A: create table new_table7 (id smallint not null);
+-- 3 A: commit;
+-- 4 A: insert into new_table7 (id) values (0);
+-- 5 A: commit;
+-- 6 A: alter table new_table7 add field1 char(1) not null;
+-- 7 A: alter table new_table7 drop id;
+-- 8 A: select * from new_table7;
+     Statement failed, SQLSTATE = HY000
+     request synchronization error
+-- 9 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field FIELD1 of table NEW_TABLE7 NOT NULL because there are NULLs present
+-- 10 A: select 'alive' as client from rdb$database;
+     CLIENT                          alive
+== master super
+-- 1 A: set autoddl off;
+-- 2 A: create table new_table7 (id smallint not null);
+-- 3 A: commit;
+-- 4 A: insert into new_table7 (id) values (0);
+-- 5 A: commit;
+-- 6 A: alter table new_table7 add field1 char(1) not null;
+-- 7 A: alter table new_table7 drop id;
+-- 8 A: select * from new_table7;
+     FIELD1                              
+-- 9 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field "FIELD1" of table "PUBLIC"."NEW_TABLE7" NOT NULL because there are NULLs present
+-- 10 A: select 'alive' as client from rdb$database;
+     CLIENT                          alive

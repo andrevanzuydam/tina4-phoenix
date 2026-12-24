@@ -1,0 +1,43 @@
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "INTEG_2" on table "T2"
+-Problematic key value is ("I" = 2)
+
+I                               2
+
+I                               3
+
+
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "INTEG_2" on table "T2"
+-Problematic key value is ("I" = 2)
+
+I                               2
+
+I                               3
+
+
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "INTEG_2" on table "T2"
+-Problematic key value is ("I" = 2)
+
+I                               2
+
+I                               3
+
+
+== master (UA-T6.0.0.2610 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "INTEG_2" on table "PUBLIC"."T2"
+-Problematic key value is ("I" = 2)
+
+I                               2
+
+I                               3
+
+

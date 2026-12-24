@@ -1,0 +1,13 @@
+# issue 2561 (CORE-2130): DDL then SELECT in one transaction, through the remote protocol (Super mode).
+# Expected: no crash; the SELECT gives an error or rows. Bug: isql (fbclient) crashes on the fetch.
+# Prediction: an error, no crash, on all four.
+A set autoddl off;
+A create table new_table7 (id smallint not null);
+A commit;
+A insert into new_table7 (id) values (0);
+A commit;
+A alter table new_table7 add field1 char(1) not null;
+A alter table new_table7 drop id;
+A select * from new_table7;
+A commit;
+A select 'alive' as client from rdb$database;
