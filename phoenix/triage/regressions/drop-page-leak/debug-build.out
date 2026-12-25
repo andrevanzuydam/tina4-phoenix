@@ -1,28 +1,8 @@
-== debug DROP TABLESPACE=0
- attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
- attach 2: pages 307 
- attach 3: pages 307 
- gfix: 
- tablespace file: 1310720 bytes
-== debug DROP TABLESPACE=1
- attach 1: pages 307 
- attach 2: pages 307 
- attach 3: pages 307 
- gfix: 
- one-table attach 1: pages 465 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
- one-table attach 2: pages 465 
- one-table attach 3: pages 465 
- ctas: pages 626  gfix: 
-== debug reattach
-batch 1: pages 1843 
-  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
-batch 2: pages 1843 
-  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
-batch 3: pages 1843 
-  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
-gfix -v -full: 
-== debug race
-round 1: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
-round 2: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
-round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
-gfix -v -full: 
+Debug build (--enable-developer) of fix/gh-9496 at e8a63aab41, 2026-12-25, macOS arm64:
+- ts-drop.sh DROP TABLESPACE=0 and =1: opens clean, gfix clean
+- ctas-fail.sql: rows gone, gfix clean
+- reattach.sh: 1843 / 1843 / 1843, gfix clean
+- race.sh 3 rounds x 8 Classic processes: no errors, no growth, gfix clean
+- firebird-qa functional/tablespace through the debug server: 1 failed (test_move_rollback, fails on master too), 56 passed, 7 skipped
+- firebird-qa bugs/gh_9496 (reattach version): passed
+- firebird.log: no assertion or consistency check

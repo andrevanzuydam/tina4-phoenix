@@ -43,8 +43,14 @@ All embedded on macOS arm64 unless stated. Scripts are in [drop-page-leak](https
 - **A table in a tablespace, dropped, with and without `DROP TABLESPACE` before the next open** (`ts-drop.sh`): opens and gfix are clean, as on master.
 - **firebird-qa `functional/tablespace`:** the same single failure as master (`test_move_rollback`).
 - **8 Classic processes opening the database at once**, 5 rounds (`race.sh`): no errors, no growth, gfix clean.
-- **firebird-qa:** `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer. The full suite, master against this change: RESULTS.
-- **Debug build:** RESULTS.
+- **firebird-qa:** `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer. The full suite through SuperServer, master `370a178c83` against this change: 84 and 83 failures of 3233, none only with this change. The one only on master, `core_5637`, passes alone on both.
+- **Debug build:** every case above, plus firebird-qa `functional/tablespace` and `gh_9496` through a debug server. Same results, and no assertion.
+
+## Open points, from code review, not reproduced
+
+- **Databases written by current 6.0 snapshots.** These can hold RDB$PAGES rows, markers included, for tables whose pages the old `DPM_delete_relation()` already freed (the second bug). This change frees those pages again. It affects unreleased databases only.
+- **A moved table.** If a table is moved into a tablespace and back to the main file before the first drop marker qualifies, the old and new rows for the main file could mix. A table moved and moved back, then two reattaches and a new table filled, kept all its rows on master and with this change, and both leave the same 154 orphan pages ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/triage/regressions/drop-page-leak/ts-move.sh)).
+- **A stale or short pointer page list** in a Classic process's cache. The rescan in `get_pointer_page()` runs after the rows are erased.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

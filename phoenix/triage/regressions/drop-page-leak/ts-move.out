@@ -1,0 +1,14 @@
+== base-9496
+ attach 1: CNT 20000
+ attach 2: CNT 20000
+ attach 3: CNT 20000
+ attach 4: CNT 20000
+ refill: CNT 20000;CNT 20000
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== fix-9496
+ attach 1: CNT 20000
+ attach 2: CNT 20000
+ attach 3: CNT 20000
+ attach 4: CNT 20000
+ refill: CNT 20000;CNT 20000
+ gfix: Summary of validation errors Number of database page warnings : 154 
