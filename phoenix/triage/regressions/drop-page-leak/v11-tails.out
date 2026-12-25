@@ -1,0 +1,8 @@
+== tails
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
+== stale tails
+ after a new table: U_ROWS 61;U_BAD 0;U_BAD_BIG 0
+ gfix: Summary of validation errors Number of database page warnings : 34 
+== stale tails on v10 (should match)
