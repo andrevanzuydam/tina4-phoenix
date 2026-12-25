@@ -1,0 +1,24 @@
+== fix-9496, drop rollback
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: TS 1 
+drop rolled back
+ after the drop and a sweep: TS 1 
+== fix-9496, drop commit
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: TS 1 
+drop committed
+ after the drop and a sweep: TS 0 
+== fix-9496-v19, drop rollback
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+drop rolled back
+ after the drop and a sweep: TS 1 
+== fix-9496-v19, drop commit
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+drop committed
+ after the drop and a sweep: TS 0 
