@@ -1,0 +1,52 @@
+== DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ gfix: 
+== DROP TABLESPACE=1
+ attach 1: pages 307 
+ gfix: 
+ ctas: pages 626  gfix: 
+== crash ctas
+ fix-9496 attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;CONSTANT MON$PAGES ;PAGES 626 
+ after a new table: U_ROWS 20000;U_BAD 0;SRC_ROWS 20001
+ gfix: Summary of validation errors Number of database page warnings : 162 
+== stale rows
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== stale data pages
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 2 
+== stale tails
+ after a new table: U_ROWS 61;U_BAD 0;U_BAD_BIG 0
+ gfix: Summary of validation errors Number of database page warnings : 34 
+== tails
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
+== big
+ cycle 1: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ cycle 2: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ gfix: 
+== move
+ refill: CNT 20000;CNT 20000
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== move twice
+ read: T_ROWS 20000;T_NOT_UPDATED 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== move rollback
+ read: T_ROWS 20000;T_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 3 
+== reattach
+batch 1: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 2: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 3: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+gfix -v -full: 
+== race
+round 1: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 2: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 4: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 5: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+gfix -v -full: 
