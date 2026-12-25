@@ -3307,7 +3307,15 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 	// Every Classic process and every sweep worker scans the markers too, and a move holds
 	// the relation lock while it writes them (ProtectRelations): decide and release under
 	// the relation lock, taken without waiting
-	AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
+	// The markers are about the table's own pages, not an attachment's instance of a
+	// temporary table: its lock key must not ask for one (the relation may be dropped)
+	Lock* const relLock = [tdbb, relation]()
+	{
+		AutoSetRestoreFlag<ULONG> dbPageSpace(&tdbb->tdbb_flags, TDBB_use_db_page_space, true);
+		return relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true);
+	}();
+
+	AutoLock lock(tdbb, relLock);
 	if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
 	{
 		// Somebody else is at it, or will be later
