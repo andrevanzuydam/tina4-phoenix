@@ -65,6 +65,7 @@
 #include "../jrd/replication/Publisher.h"
 #include "../common/StatusArg.h"
 #include "../jrd/ini.h"
+#include "../jrd/Tablespace.h"
 
 DATABASE DB = FILENAME "ODS.RDB";
 
@@ -1159,10 +1160,8 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	// DPM_delete_relation_pages() resets relPages, page space id included
 	const auto pageSpaceId = relPages->getPageSpaceId();
 
-	if (relPages->hasData())
-		DPM_delete_relation_pages(tdbb, relation, relPages);
-
-	// Next, cancel out stuff from RDB$PAGES
+	// First cancel out stuff from RDB$PAGES and write it: if we crash before
+	// the pages are released, they are lost to the database, never freed twice
 
 	const auto attachment = tdbb->getAttachment();
 
@@ -1178,6 +1177,12 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	END_FOR
 
 	CCH_flush(tdbb, FLUSH_ALL, 0);
+
+	if (relPages->hasData())
+	{
+		DPM_delete_relation_pages(tdbb, relation, relPages);
+		CCH_flush(tdbb, FLUSH_ALL, 0);
+	}
 }
 
 
@@ -2385,6 +2390,29 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 }
 
 
+static bool find_drop_marker(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+{
+	// Is a marker directing to drop the relation's pages still in RDB$PAGES?
+
+	const auto attachment = tdbb->getAttachment();
+	bool found = false;
+
+	static const CachedRequestId id;
+	AutoCacheRequest request(tdbb, id);
+
+	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+		WITH X.RDB$RELATION_ID EQ relationId
+		 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+		 AND (X.RDB$PAGE_TYPE EQ MRK_drop OR X.RDB$PAGE_TYPE EQ MRK_rollback)
+	{
+		found = true;
+	}
+	END_FOR
+
+	return found;
+}
+
+
 void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 {
 /**************************************
@@ -2482,13 +2510,25 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 	while (deleteList.hasData())
 	{
 		const auto pageSpaceId = deleteList.pop();
+
+		// Every Classic process and every sweep worker scans the markers too: free the
+		// pages under the relation lock, and only if the marker is still there
+
+		AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
+		if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
+			continue;
+
+		if (!find_drop_marker(tdbb, relation->getId(), pageSpaceId))
+			continue;
+
 		const auto relPages = relation->getPages(pageSpaceId);
 
 		// The relation was looked up with NOSCAN: its pages may not be known in this
 		// attachment yet, and DPM_delete_relation() frees only the known ones
-		if (!relPages->hasData())
+		if (!relPages->hasData() || !relPages->hasIndices())
 			DPM_scan_pages(tdbb, relation, relPages, false);
 
+		Tablespace::lock(tdbb, pageSpaceId);
 		DPM_delete_relation(tdbb, relation, relPages);
 	}
 }
