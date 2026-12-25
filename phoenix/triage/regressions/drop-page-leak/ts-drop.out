@@ -1,0 +1,33 @@
+== base-9496 DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+ tablespace file: 1310720 bytes
+== base-9496 DROP TABLESPACE=1
+ attach 1: pages 307 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+== fix-9496 DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+ tablespace file: 1310720 bytes
+== fix-9496 DROP TABLESPACE=1
+ attach 1: Tablespace TABLESPACE (id=)u not found
+ attach 2: Tablespace TABLESPACE (id=)u not found
+ attach 3: Tablespace TABLESPACE (id=)u not found
+ gfix: Tablespace TABLESPACE (id=)u not found 
+== v3 DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+ tablespace file: 1310720 bytes
+== v3 DROP TABLESPACE=1
+ attach 1: pages 307 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 

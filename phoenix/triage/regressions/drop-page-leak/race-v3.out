@@ -1,0 +1,6 @@
+round 1: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 2: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 4: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 5: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+gfix -v -full: 

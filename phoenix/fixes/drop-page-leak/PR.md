@@ -1,11 +1,11 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`e1441c52bf`, one commit) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`304d9dfa91`, three commits; squashed to one commit on a fresh branch before posting) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
 
 ---
 
-Since the shared metadata cache, a dropped table's pages are meant to be freed later, at a database open once every transaction that saw the drop has ended. The RDB$PAGES rows go then, but the pages don't. So no later table reuses them, and `gfix -v -full` reports them as orphans.
+Since the shared metadata cache, a dropped table's pages are freed later, at a database open, once every transaction that saw the drop has ended. The RDB$PAGES rows go then, but the pages don't. So no later table reuses them, and `gfix -v -full` reports them as orphans.
 
 Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch runs in a new attachment, with two read-only attachments in between. Database size in pages after each batch:
 
@@ -17,19 +17,33 @@ Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch ru
 
 **Cause.** Two things in `dpm.epp`, and the first one hid the second:
 - `DPM_scan_marker()` looks the relation up with `NOSCAN`. In a new attachment its `RelationPages` are still empty, so `DPM_delete_relation()` skips `DPM_delete_relation_pages()` and only erases the RDB$PAGES rows.
-- `DPM_delete_relation()` erases the rows by `relPages->getPageSpaceId()`, read after `DPM_delete_relation_pages()` has reset `relPages`, page space id included. So when the pages are known, they're freed but the rows stay.
+- `DPM_delete_relation()` erases the rows by `relPages->getPageSpaceId()`, read after `DPM_delete_relation_pages()` has reset `relPages`, page space id included. So when the pages are known, they're freed and the rows stay.
 
 **Fix.**
-- `DPM_scan_marker()` reads the pointer and index root pages from RDB$PAGES before deleting. It calls `DPM_scan_pages()` with a new `scanMarkers = false` argument, so the markers aren't handled a second time.
-- `DPM_delete_relation()` takes the page space id before the pages are freed.
+- `DPM_scan_marker()` reads the pointer and index root pages from RDB$PAGES before deleting. It calls `DPM_scan_pages()` with a new `scanMarkers = false` argument, so the markers aren't handled again.
+- `DPM_delete_relation()` takes the page space id first.
 
-Both are needed. With only the first change, the rows stay, and the next database open frees the same pages again. By then they belong to another table, and the attach fails with a corrupt pointer page.
+Both are needed. With only the first one, the rows stay. The next database open then frees the same pages again, by which time they belong to another table, and the attach fails on a corrupt pointer page (measured).
+
+Freeing pages at this point is new, so the marker path now has to free them only once:
+- **Under the relation lock.** Every Classic process and every sweep worker scans the markers. So the pages are freed under the relation lock (no wait), and only if the exact marker that qualified is still in RDB$PAGES. A table that reused the relation id since then isn't touched.
+- **Rows first.** `DPM_delete_relation()` erases and writes the RDB$PAGES rows before releasing the pages. A crash in between loses the pages instead of freeing them twice.
+- **A dropped tablespace.** If the tablespace was dropped after the table, its pages went with it, and only the rows are erased. Without this check, every database open failed with "Tablespace not found" (measured).
+
+The race is read in code, not reproduced: 5 rounds of 8 Classic processes opening the database at once found nothing, with or without the lock.
+
+Databases written by current 6.0 snapshots can hold RDB$PAGES rows of tables whose pages were already freed. These come from the second bug, in a SuperServer that knew the pages. This change would free those pages a second time. That only affects unreleased 6.0 databases, and I haven't measured it.
 
 ## Testing
 
-- **#9496 measurement:** the table above ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/triage/regressions/drop-page-leak/reattach.sh)), embedded, macOS arm64.
-- **A `CREATE TABLE ... AS SELECT ... WITH DATA` that fails while filling** ([script](https://github.com/andrevanzuydam/tina4-phoenix/blob/phoenix/phoenix/triage/regressions/drop-page-leak/ctas-fail.sql)). This is the other caller that deletes known pages. With this change its RDB$PAGES rows go at once, where master keeps them until the transaction ends. gfix is clean on both.
-- **firebird-qa:** `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4. The full suite, master against this change, both through SuperServer: RESULTS.
+All embedded on macOS arm64 unless stated. Scripts are in [drop-page-leak](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/regressions/drop-page-leak).
+- **#9496:** the table above (`reattach.sh`).
+- **One dropped table, three attachments:** the rows go at the second open, gfix is clean.
+- **A `CREATE TABLE ... AS SELECT ... WITH DATA` that fails while filling** (`ctas-fail.sql`), the other caller that deletes known pages: its RDB$PAGES rows go at once, gfix is clean.
+- **A table in a tablespace, dropped, with and without `DROP TABLESPACE` before the next open** (`ts-drop.sh`): opens and gfix are clean. Master is clean too.
+- **8 Classic processes opening the database at once**, 5 rounds (`race.sh`): no errors, no growth, gfix clean.
+- **firebird-qa:** `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer. The full suite, master against this change: RESULTS.
+- **Debug build:** RESULTS.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 
