@@ -3237,6 +3237,39 @@ static void add_drop_marker(HalfStaticArray<DropMarker, 4>& list, ULONG pageSpac
 }
 
 
+bool DPM_moved_out(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, TraNumber transaction)
+{
+/**************************************
+ *
+ *	D P M _ m o v e d _ o u t
+ *
+ **************************************
+ *
+ * Functional description
+ *	Has this transaction moved the relation out of the page space? Its commit marker
+ *	there says so.
+ *
+ **************************************/
+	const auto attachment = tdbb->getAttachment();
+	bool found = false;
+
+	static const CachedRequestId id;
+	AutoCacheRequest request(tdbb, id);
+
+	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+		WITH X.RDB$RELATION_ID EQ relationId
+		 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+		 AND X.RDB$PAGE_TYPE EQ MRK_commit
+	{
+		if (transactionFromMarker(X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER) == transaction)
+			found = true;
+	}
+	END_FOR
+
+	return found;
+}
+
+
 void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 {
 /**************************************
@@ -3261,6 +3294,23 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 		return;
 
 	fb_assert(dbb->dbb_tip_cache);
+
+	// Scans inside other work (page fetches, TIP and generator lookups, transaction start)
+	// leave the markers alone: deciding one may need a transaction of its own, and writing
+	// one could overwrite what a move in progress has just written to it
+	if (!release)
+		return;
+
+	// Every Classic process and every sweep worker scans the markers too, and a move holds
+	// the relation lock while it writes them (ProtectRelations): decide and release under
+	// the relation lock, taken without waiting
+	AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
+	if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
+	{
+		// Somebody else is at it, or will be later
+		fb_utils::init_status(tdbb->tdbb_status_vector);
+		return;
+	}
 
 	HalfStaticArray<DropMarker, 4> deleteList;
 
@@ -3356,9 +3406,6 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 	}
 	END_FOR
 
-	if (!release)
-		return;
-
 	// A page space is released once all the relation's markers there qualify: an old copy
 	// isn't tied to one of them, and an older marker may guard a copy a newer one doesn't
 	HalfStaticArray<ULONG, 4> spaces;
@@ -3370,17 +3417,6 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 
 	for (const auto pageSpaceId : spaces)
 	{
-		// Every Classic process and every sweep worker scans the markers too: free the
-		// pages under the relation lock, and only if the markers are still the same
-
-		AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
-		if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
-		{
-			// Somebody else is at it, or will be later
-			fb_utils::init_status(tdbb->tdbb_status_vector);
-			continue;
-		}
-
 		HalfStaticArray<DropMarker, 4> group;
 		bool ownRows = false;
 
