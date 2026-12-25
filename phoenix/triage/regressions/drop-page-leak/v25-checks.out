@@ -1,0 +1,247 @@
+== ./reattach.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+batch 1: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 2: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 3: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+gfix -v -full: 
+== ./big.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ cycle 1: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ cycle 2: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ after: CONSTANT MON$PAGES 
+PAGES 6067 
+ gfix: 
+== ./tails.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
+== ./race.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 5 8
+round 1: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 2: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 4: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 5: after cycles pages 1907 ; 8 parallel opens, 0 error lines; now pages 1907 
+gfix -v -full: 
+== ./crash-ctas.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+./crash-ctas.sh: line 11: 82259 Abort trap: 6           FB9496_CRASH=1 $CR/bin/isql -q $DB -i $(dirname $0)/ctas-fail.sql > $S/crash.out 2>&1
+ crash run exit code 134
+ fix-9496-v25 attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 258 1 ;CONSTANT MON$PAGES ;PAGES 626 
+ fix-9496-v25 attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;CONSTANT MON$PAGES ;PAGES 626 
+ after a new table: U_ROWS 20000;U_BAD 0;SRC_ROWS 20001
+ gfix: Summary of validation errors Number of database page warnings : 162 
+== ./stale-v1.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ stalemaker frees, keeps the rows, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ fix-9496-v25 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v25 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== ./stale-data.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ stalemaker2 frees the data pages only, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ fix-9496-v25 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v25 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 2 
+== ./stale-tails.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ stalemaker3 frees the tails only, u reuses them: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 ;U_ROWS 61;U_BAD 0;U_BAD_BIG 0
+ fix-9496-v25 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v25 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 61;U_BAD 0;U_BAD_BIG 0
+ gfix: Summary of validation errors Number of database page warnings : 34 
+== ./stale.sh /Users/mac/projects/phoenix-engines/base-9496 3488 /Users/mac/projects/phoenix-engines/fix-9496-v25
+holding
+ master, after two sweeps: 
+ fix-9496-v25 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v25 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== ./sweep.sh /Users/mac/projects/phoenix-engines/base-9496 3488 /Users/mac/projects/phoenix-engines/fix-9496-v25
+holding
+ after two sweeps: 
+ fix-9496-v25 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v25 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== ./stale-move.sh /Users/mac/projects/phoenix-engines/base-9496 3488 /Users/mac/projects/phoenix-engines/fix-9496-v25
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v25 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ fix-9496-v25 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ after a new table: T_ROWS 20000;U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 155 
+== ./ts-drop.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 ;rows 128 258 1 
+ attach 2: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 ;rows 128 258 1 
+ attach 3: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 ;rows 128 258 1 
+ gfix: 
+ tablespace file: 1310720 bytes
+== ./ts-drop.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 1
+ attach 1: pages 307 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+== ./ts-cycles.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ batch 1: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ batch 2: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ batch 3: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== ./ts-missing.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ file missing, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 ;ROWS 129 258 1 
+ file missing, attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 ;ROWS 129 258 1 
+ file missing, sweep: I/O error during "open" operation for file "/private/tmp/claude-501/s/708443145185/scratchpad/tsmiss-fix-9496-v25/ts.dat rc 0
+ file missing, after the sweep: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 ;ROWS 129 258 1 
+ file back, attach: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 ;ROWS 129 258 1 
+ after a sweep: ROWS 128 4 1 ;ROWS 128 6 1 
+ a new table of the same size in the tablespace: file 160 pages
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== ./ts-drop-race.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492 rollback
+drop tablespace executed, not committed
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+drop rolled back
+ after the drop, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+ after the drop, attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+ after a sweep: TS 1 
+ gfix: 
+== ./ts-drop-race.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492 commit
+drop tablespace executed, not committed
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+drop committed
+ after the drop, attach 1: TS 0 
+ after the drop, attach 2: TS 0 
+ after a sweep: TS 0 
+ gfix: 
+== ./ts-drop-race-classic.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 rollback
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+drop rolled back
+ after the drop and a sweep: TS 1 
+== ./ts-drop-race-classic.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 commit
+drop tablespace executed, not committed
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 128 258 1 ;TS 1 
+drop committed
+ after the drop and a sweep: TS 0 
+== ./ts-gbak.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+   [restore-ts] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496-v25/ts_exist.dat" already exists
+   [restore-ts] gbak:Exiting before completion due to errors
+   [restore-orig] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496-v25/ts_exist.dat" already exists
+   [restore-orig] gbak:Exiting before completion due to errors
+   [restore-rel] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496-v25/sub/ts_rel.dat" already exists
+   [restore-rel] gbak:Exiting before completion due to errors
+   [ctl]  COUNT ===================== 100 
+   [pages] RDB$RELATION_ID RDB$PAGE_TYPE RDB$TABLESPACE_ID RDB$PAGE_NUMBER 
+   [pages] =============== ============= ================= =============== 
+   [pages]             129             4                 3               3 
+   [pages]             129             6                 3               4 
+   [pages]             130             4                 4               3 
+   [pages]             130             6                 4               4 
+   [pages] RDB$TABLESPACE_ID RDB$TABLESPACE_NAME                                             
+   [pages] ================= =============================================================== 
+   [pages]                 1 PRIMARY                                                         
+   [pages]                 3 TSA                                                             
+   [pages]                 4 TSB                                                             
+   gbak2 rc=0
+== ./validate-open.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+ gfix -v -full -n, database open: bad parameters on attach or create database -secondary server attachments cannot validate databases 
+== ./ts-move.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ attach 1: CNT 20000;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 456;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 8;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 308;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 3;CONSTANT ROWS;RDB$PAGE_TYPE 257;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 23;CONSTANT ROWS;RDB$PAGE_TYPE 258;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 15;CONSTANT ROWS;RDB$PAGE_TYPE 259;RDB$PAGE_SEQUENCE 299;RDB$PAGE_NUMBER 298;CONSTANT ROWS;RDB$PAGE_TYPE 260;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 20;CONSTANT ROWS;RDB$PAGE_TYPE 260;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 20
+ attach 2: CNT 20000;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 456;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 8;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 308;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 3;CONSTANT ROWS;RDB$PAGE_TYPE 257;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 23;CONSTANT ROWS;RDB$PAGE_TYPE 258;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 15
+ attach 3: CNT 20000;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 456;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 8;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 308;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 3;CONSTANT ROWS;RDB$PAGE_TYPE 257;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 23;CONSTANT ROWS;RDB$PAGE_TYPE 258;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 15
+ attach 4: CNT 20000;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 456;CONSTANT ROWS;RDB$PAGE_TYPE 4;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 8;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 308;CONSTANT ROWS;RDB$PAGE_TYPE 6;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 3;CONSTANT ROWS;RDB$PAGE_TYPE 257;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 23;CONSTANT ROWS;RDB$PAGE_TYPE 258;RDB$PAGE_SEQUENCE 0;RDB$PAGE_NUMBER 15
+ refill: CNT 20000;CNT 20000
+ gfix: 
+== ./move-twice.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ moved out and updated, three opens: ROWS 4 2 8 ;ROWS 6 2 3 
+ moved back, two opens: ROWS 4 1 304 ;ROWS 4 2 8 ;ROWS 6 1 298 ;ROWS 6 2 3 ;ROWS 257 2 41 
+ read: T_ROWS 20000;T_NOT_UPDATED 0
+ gfix: 
+== ./move-rollback.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ rolled back move 1, two opens: ROWS 4 2 1 ;ROWS 6 2 1 ;CONSTANT MON$PAGES ;PAGES 465 
+ rolled back move 2, two opens: ROWS 4 2 1 ;ROWS 6 2 1 ;CONSTANT MON$PAGES ;PAGES 465 
+ read: T_ROWS 20000;T_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== ./move-back.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+holding a transaction
+ moved out, swept: ROWS 4 1 298 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 2 3 ;ROWS 257 1 24 
+ moved back: ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 308 ;ROWS 6 2 3 ;ROWS 256 2 31 ;ROWS 258 1 31 ;ROWS 259 1 298 ;ROWS 260 1 24 
+ attach 1: ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 308 ;ROWS 6 2 3 ;ROWS 257 2 37 ;ROWS 259 1 298 ;ROWS 260 1 24 
+ attach 2: ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 308 ;ROWS 6 2 3 ;ROWS 257 2 37 
+ after a new table: T_ROWS 20000;T_BAD 0
+== ./move-release.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ moved out, swept: ROWS 4 2 1 ;ROWS 6 2 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: Summary of validation errors Number of database page warnings : 1 
+ moved back, swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+== ./move-bounce.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+holding a transaction
+ held: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 258 1 1 ;ROWS 259 1 2 ;ROWS 259 2 1 ;ROWS 260 1 3 ;ROWS 260 2 2 ;CONSTANT MON$PAGES ;PAGES 953 
+   read: T_ROWS 20000;T_BAD 0
+ released, swept: ROWS 4 2 1 ;ROWS 6 2 1 ;CONSTANT MON$PAGES ;PAGES 953 
+   read: T_ROWS 20000;T_BAD 0
+ after a new table in the main file: CONSTANT MON$PAGES 
+ after a new table in the main file: PAGES 953 
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== ./move-retry.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ two rolled-back moves: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== ./move-retry.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ two rolled-back moves: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== ./move-retry-race.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+second move executed, not committed
+ sweep during the second move: 
+ rows during the second move: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 256 1 2 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+second move rolled back
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== ./move-same-tra.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ rolled back: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 258 2 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== ./stale-move-back.sh /Users/mac/projects/phoenix-engines/base-9496 3488 /Users/mac/projects/phoenix-engines/fix-9496-v25
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v25 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ fix-9496-v25 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ moved back: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 128 257 2 1 ;ROWS 128 259 1 1 ;ROWS 128 260 1 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ swept: ROWS 128 4 1 1 ;ROWS 128 6 1 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ after a new table: T_ROWS 20000;U_ROWS 20000;U_BAD 0
+ gfix: 
+ consistency checks: 0
+== ./stale-move-self.sh /Users/mac/projects/phoenix-engines/base-9496 3488 /Users/mac/projects/phoenix-engines/fix-9496-v25
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v25 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v25 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ moved back: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 128 257 2 1 ;ROWS 128 259 1 1 ;ROWS 128 260 1 1 
+ swept: ROWS 128 4 1 1 ;ROWS 128 6 1 1 
+ after a new table: T_ROWS 20000;T_BAD 0
+ gfix: 
+ consistency checks: 0
+== ./move-same-tra-ss.sh /Users/mac/projects/phoenix-engines/fix-9496-v25 3492
+ rolled back, swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read in the running server: T_ROWS 40000;T_BAD 0
+   read after a restart: T_ROWS 40000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== ./move-same-tra-crash.sh /Users/mac/projects/phoenix-engines/fix-9496-v25
+ killed after the two moves: 0 errors
+ next open: ROWS 4 1 1 ;ROWS 6 1 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== consistency checks in logs: /Users/mac/projects/phoenix-engines/fix-9496-v25/firebird.log:0 /Users/mac/projects/phoenix-engines/base-9496/firebird.log:0 
+== DONE

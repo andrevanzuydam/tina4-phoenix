@@ -1,0 +1,12 @@
+== base-9496
+ rolled back, swept: ROWS 4 1 2 ;ROWS 4 2 1 ;ROWS 6 1 2 ;ROWS 6 2 1 
+   read in the running server: T_ROWS 40000;T_BAD 0
+   read after a restart: T_ROWS 40000;T_BAD 0
+   gfix: Summary of validation errors Number of database page warnings : 154 
+   consistency checks: 0
+== fix-9496-v22
+ rolled back, swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read in the running server: T_ROWS 40000;T_BAD 0
+   read after a restart: T_ROWS 40000;T_BAD 0
+   gfix: 
+   consistency checks: 0

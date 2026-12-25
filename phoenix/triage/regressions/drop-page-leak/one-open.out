@@ -1,0 +1,16 @@
+== base-9496
+ after the drop: PAGES 465
+ one open: DROPPED_ROWS 3;PAGES 465
+ a new table: PAGES 626
+== fix-9496
+ after the drop: PAGES 465
+ one open: DROPPED_ROWS 3;PAGES 465
+ a new table: PAGES 465
+== fix-9496-v25
+ after the drop: PAGES 465
+ one open: DROPPED_ROWS 4;PAGES 465
+ a new table: PAGES 465
+== fix-9496-v26
+ after the drop: PAGES 465
+ one open: DROPPED_ROWS 4;PAGES 465
+ a new table: PAGES 465

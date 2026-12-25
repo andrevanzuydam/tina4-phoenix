@@ -1,0 +1,26 @@
+== base-9496
+ killed after the two moves: 0 errors
+ next open: ROWS 4 1 1 ;ROWS 6 1 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== fix-9496-v24
+ killed after the two moves: 0 errors
+ next open: ROWS 4 2 1 ;ROWS 6 2 1 ;ROWS 258 2 1 ;ROWS 259 1 1 ;ROWS 260 1 1 
+ swept: 
+   read: 
+   gfix: Summary of validation errors Number of index page errors : 1 Number of pointer page errors : 1 Number of database page warnings : 1 
+   consistency checks: 1
+== fix-9496-v25
+ killed after the two moves: 0 errors
+ next open: ROWS 4 1 1 ;ROWS 6 1 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+ rolled back: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 258 2 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0

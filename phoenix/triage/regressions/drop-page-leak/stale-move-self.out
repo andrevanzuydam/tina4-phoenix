@@ -1,0 +1,18 @@
+== fix-9496-v22
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v22 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v22 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ moved back: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 128 257 2 1 ;ROWS 128 259 1 1 ;ROWS 128 260 1 1 
+ swept: ROWS 128 4 1 1 ;ROWS 128 6 1 1 
+ after a new table: T_ROWS 20000;T_BAD 0
+ gfix: 
+ consistency checks: 0
+== fix-9496-v24
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v24 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496-v24 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ moved back: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 128 257 2 1 ;ROWS 128 259 1 1 ;ROWS 128 260 1 1 
+ swept: ROWS 128 4 1 1 ;ROWS 128 6 1 1 
+ after a new table: T_ROWS 20000;T_BAD 0
+ gfix: 
+ consistency checks: 0

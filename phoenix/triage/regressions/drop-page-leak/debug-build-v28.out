@@ -1,0 +1,19 @@
+== ./reattach.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496
+batch 1: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 2: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 3: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+gfix -v -full: 
+== ./big.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496
+ cycle 1: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ cycle 2: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ after: CONSTANT MON$PAGES 
+PAGES 6067 
+ gfix: 
+== ./tails.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
+== ./race.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496 5 8

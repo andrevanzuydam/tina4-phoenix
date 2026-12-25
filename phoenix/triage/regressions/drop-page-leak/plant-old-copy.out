@@ -1,0 +1,10 @@
+== plant-9496, cross-check on
+ moved, planted: ROWS 4 1 0 304 ;ROWS 4 2 0 3 ;ROWS 6 1 0 298 ;ROWS 6 2 0 4 ;ROWS 257 2 0 20 
+ swept: ROWS 4 1 0 304 ;ROWS 6 1 0 298 
+   read: T_ROWS 20000;T_BAD 0
+   consistency checks: 0
+== plant-9496, cross-check off
+ moved, planted: ROWS 4 1 0 304 ;ROWS 4 2 0 3 ;ROWS 6 1 0 298 ;ROWS 6 2 0 4 ;ROWS 257 2 0 20 
+ swept: ROWS 4 1 0 304 ;ROWS 6 1 0 298 
+   read: database file appears corrupt (/private/tmp/claude-501/s/708443145185/scratchpad/plant-plant-9496-nocross/test.fdb)
+   consistency checks: 0

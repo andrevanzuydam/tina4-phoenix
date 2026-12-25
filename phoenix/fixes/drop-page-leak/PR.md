@@ -1,11 +1,11 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`ab19be2703`; squashed before posting into two commits on a fresh branch: the static `MetaName` fix, then the release) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`6c846a94e5`; squashed before posting into three commits on a fresh branch: the static `MetaName` fix, the release of dropped tables, the release of moved tables' old copies) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
 
 ---
 
-Since the shared metadata cache, a dropped table's pages are freed later, at a database open or a sweep, once every transaction that saw the drop has ended. The RDB$PAGES rows go then, but the pages don't. So no later table reuses them, and `gfix -v -full` reports them as orphans.
+Since the shared metadata cache, a dropped table's pages are never freed: the RDB$PAGES rows go at the next database open or sweep, but the pages stay, no later table reuses them, and `gfix -v -full` reports them as orphans. `ALTER TABLE ... SET TABLESPACE` leaks the same way: the table's old copy is never freed. This PR frees both. For the moved table it needs two new RDB$PAGES row types. That's an on-disk change, so it's spelled out below.
 
 Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch runs in a new attachment, with two read-only attachments in between. Database size in pages after each batch:
 
@@ -14,6 +14,8 @@ Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch ru
 | master `370a178c83` | 1843 | 3443 | 4979 | 3788 orphan pages |
 | with this change | 1843 | 1843 | 1843 | clean |
 | 5.0.4 | 389 | 389 | 389 | clean |
+
+## Dropped tables
 
 **Cause.** Two things in `dpm.epp`, and the first one hid the second:
 - `DPM_scan_marker()` looks the relation up with `NOSCAN`. In a new attachment its `RelationPages` are still empty, so `DPM_delete_relation()` skips `DPM_delete_relation_pages()` and only erases the RDB$PAGES rows.
@@ -27,19 +29,36 @@ Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch ru
 
   If the check fails, only the rows go.
 - **Rows, pages, markers.** It erases and writes the page rows first, then releases, then erases the markers. A crash in between loses the pages instead of releasing them twice. The relation id stays taken until the release is done.
-- **One drop handled once.** `DPM_scan_marker()` handles a drop under the relation lock (no wait) and only if that exact marker is still there. Every Classic process and every sweep worker scans the markers.
-- **Only full scans release.** Pages are released only at database open and sweep, not from the scans inside TIP or generator page lookups, and not from validation.
+- **Only release scans decide.** Markers are decided and pages released only by the full scans at database open and at sweep, under the relation lock (taken without waiting). The scans inside other work (page fetches, TIP and generator lookups, transaction start) and validation leave the markers alone.
 - **Tablespaces.**
   - Pages in a user tablespace are released only under the sweep's transaction, which holds the tablespace until it ends; at database open such a marker waits.
   - If the tablespace was dropped, only the rows go.
   - If it can't be opened, or a DROP TABLESPACE of it is still pending (in this process the cached tablespace says so, another process holds its lock in EX), the marker waits for a later sweep.
-- **Left as master, on purpose.** A table that still exists (a `SET TABLESPACE` marker) keeps its pages; only the marker goes.
 
-**One more bug on the way.** `Tablespace::getName()` returned a function-static `MetaName("PRIMARY")`. A `MetaName` points into the dictionary of the database it was made in, so after that database closed, the name pointed into freed memory. In a server with more databases, the main file's tablespace object then answered to the name of a user tablespace (measured: a table of `TSA` got page space 1, and firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists` failed with "missing pointer page in DPM_data_pages"). It's a separate commit: `getName()` returns the name by value.
+## Moved tables
+
+**Cause.** `SET TABLESPACE` (`DPM_copy_data()`) leaves the old copy behind under the same markers as DROP TABLE: MRK_commit on the old page space, MRK_rollback on the new one. `TipCache::traState()` checks a committed marker against "does the object still exist?", to catch a dead transaction that's reported as committed. A moved table still exists, so every move's MRK_commit is taken as rolled back and erased, and the old copy stays for good.
+
+A second problem shows up once the old copy can be freed. A table moved back into a page space before its old copy there is released leaves the pointer and root rows of two copies in one page space. RDB$PAGES has no column that says which copy a row belongs to, and `DPM_scan_pages()` keeps whichever row it reads last. On master, three moves out and back left pointer rows of three copies in the main file and 761 orphan pages. No other system table could hold this: RDB$RELATIONS only says where the table lives now, and RDB$TABLESPACES knows nothing about tables.
+
+**Fix.**
+- **The presence check asks the right question.** For a marker of a committed transaction, it asks whether RDB$RELATIONS puts the table in the marker's page space, not only whether the table exists. The rows are read in a read committed transaction of its own, because the system transaction would also see an ALTER or DROP that may still roll back. Without an answer the marker waits.
+- **Two new RDB$PAGES row types:**
+  - `MRK_old_copy` (259) is an earlier copy of a moved table. RDB$PAGE_SEQUENCE holds its index root page, and RDB$PAGE_NUMBER its first pointer page. The pointer pages are chained by `ppg_next`, so those two numbers find all of it.
+  - `MRK_copy_drop` (260) frees the old copies of its page space once the oldest active transaction has passed its number.
+- **A move retires a leftover copy first.** Before writing its own rows into a page space, a move turns the markers there into `MRK_copy_drop` and replaces a leftover copy's pointer and root rows with one `MRK_old_copy` row. So the pointer and root rows of a page space always belong to one copy. MRK_commit, MRK_drop and MRK_rollback release those rows, and `MRK_copy_drop` releases only old copies.
+- **A page space is released once all of the table's markers there qualify.** The markers are checked again under the relation lock. An old copy is freed only if none of its pages is among the live table's pages in that page space: validation frees an unreleased copy as orphan pages, and the table may have taken them since.
+- **One refusal.** `SET TABLESPACE` refuses to move a table back into the page space that the same transaction moved it out of, with a new error, `isc_dyn_ts_move_back`. The committed copy is still there, and no rollback, undone or dead, could sort out two copies in one page space. Moving on to another tablespace works as before, and so does the move back after a commit.
+
+**On-disk change.** RDB$TABLESPACE_ID is new in ODS 14, which isn't released yet, so RDB$PAGES is still changing in this cycle. An engine without this change can't open a database that holds the new rows. Measured with master: the attach fails, and the engine then hangs while shutting the database down (`unwindAttach` -> `JRD_shutdown_database` -> `CCH_flush`). Only Firebird 6 snapshots meet such databases.
+
+## One more bug on the way
+
+`Tablespace::getName()` returned a function-static `MetaName("PRIMARY")`. A `MetaName` points into the dictionary of the database it was made in, so after that database closed, the name pointed into freed memory. In a server with more databases, the main file's tablespace object then answered to the name of a user tablespace (measured: a table of `TSA` got page space 1, and firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists` failed with "missing pointer page in DPM_data_pages"). It's a separate commit: `getName()` returns the name by value.
 
 ## Testing
 
-All on macOS arm64, embedded unless it says server. Scripts and outputs are in [drop-page-leak](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/regressions/drop-page-leak).
+All on macOS arm64, embedded unless it says server. Scripts and outputs are in [drop-page-leak](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/regressions/drop-page-leak); every check run is in `v25-checks.out`.
 
 | Case | master | with this change |
 |---|---|---|
@@ -53,23 +72,27 @@ All on macOS arm64, embedded unless it says server. Scripts and outputs are in [
 | #9496 in a tablespace, three batches with a sweep each (`ts-cycles.sh`) | 1587 / 3123 / 4659 tablespace pages | 1587 / 1587 / 1587 |
 | Tablespace file missing at the next opens, then back, then a sweep (`ts-missing.sh`) | opens fine, leaks | opens fine, released at the sweep |
 | A sweep during an uncommitted DROP TABLESPACE, SuperServer and Classic, rolled back and committed (`ts-drop-race.sh`, `ts-drop-race-classic.sh`) | rows erased during the drop | marker waits; released after a rollback, rows gone after a commit |
-| Tables in tablespaces, with and without `DROP TABLESPACE` before the next open (`ts-drop.sh`) | clean | clean |
-| Moves out and back, rolled back (`ts-move.sh`, `move-twice.sh`, `move-rollback.sh`, `move-back.sh`) | same leak | same leak, data right |
+| A table moved out with two sweeps, then back with two more (`move-release.sh`) | old rows stay, 148 orphan pages | only the live copy's rows, gfix clean |
+| Moved out and back three times under an older transaction, the last move rolled back (`move-bounce.sh`, server) | pointer rows of three copies, 761 orphan pages, the next table grows the file | every old copy freed, the next table fits, no growth |
+| A move rolled back, a second move uncommitted while a sweep runs, then rolled back (`move-retry-race.sh`, server) | 20000 rows, leaks | 20000 rows, aborted copies freed, clean |
+| Two moves in one transaction, rolled back, and killed before it ends (`move-same-tra.sh`, `move-same-tra-crash.sh`, `move-same-tra-ss.sh`) | data right, leaks | the move back is refused; data right, clean |
+| Moves rolled back, moves back under a held transaction (`ts-move.sh`, `move-twice.sh`, `move-rollback.sh`, `move-back.sh`) | data right, leaks | data right, copies freed |
+| An old-copy row naming the live table's own pages (`plant-old-copy.sh`, test build) | - | nothing freed; without the cross-check the table is corrupt |
 
-Release state written by earlier builds, then opened by this change:
+Release state written by earlier builds or by master, then opened by this change:
 
-| State (made with a test build) | the version before the check | with this change |
+| State | the version before | with this change |
 |---|---|---|
-| Pages freed and reused, rows kept (`stale-v1.sh`) | attach hangs | rows erased, new table whole |
-| Only the data pages freed and reused (`stale-data.sh`) | "database file appears corrupt" | new table whole |
-| Only the big-record and blob tails freed and reused (`stale-tails.sh`) | "database file appears corrupt" | new table whole |
+| Pages freed and reused, rows kept (`stale-v1.sh`, test build) | attach hangs | rows erased, new table whole |
+| Only the data pages freed and reused (`stale-data.sh`, test build) | "database file appears corrupt" | new table whole |
+| Only the big-record and blob tails freed and reused (`stale-tails.sh`, test build) | "database file appears corrupt" | new table whole |
+| Master freed a moved table's old pages and kept the rows; the table moves back (`stale-move-back.sh`, `stale-move-self.sh`) | - | the rows go, no page of another table or of the new copy is freed |
 
 - **firebird-qa:**
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
-  - `functional/tablespace` gives the same single failure as master, `test_gbak_ts_file_already_exists` included.
-  - The full suite through SuperServer, master `370a178c83` against this change: 84 and 82 failures, none only with this change. `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
-- **Debug build:** every case above, plus `functional/tablespace` and `gh_9496` through a debug server. Same results, and no assertion.
-- **Reviews:** fourteen rounds of independent code review. Each finding got a test that failed first, then a change.
+  - The full suite through SuperServer, master `370a178c83` against this change: FULL_SUITE_RESULT. `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
+- **Debug build:** every case above through a debug build: DEBUG_RESULT.
+- **Reviews:** REVIEW_RESULT. Each finding got a test that failed first, then a change.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

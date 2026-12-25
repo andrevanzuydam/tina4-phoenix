@@ -1,0 +1,27 @@
+== base-9496
+second move executed, not committed
+ sweep during the second move: 
+ rows during the second move: ROWS 4 1 1 ;ROWS 4 2 2 ;ROWS 6 1 1 ;ROWS 6 2 2 ;ROWS 256 1 1 ;ROWS 258 2 1 
+second move rolled back
+ swept: ROWS 4 1 1 ;ROWS 4 2 2 ;ROWS 6 1 1 ;ROWS 6 2 2 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0
+== fix-9496-v22
+second move executed, not committed
+ sweep during the second move: 
+ rows during the second move: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 256 1 1 ;ROWS 257 1 1 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+second move rolled back
+ swept: 
+   read: Error reading data from the connection.;Error writing data to the connection.;Error writing data to the connection.
+   gfix: Unable to complete network request to host "localhost". -Failed to establish a connection. 
+   consistency checks: 1
+== fix-9496-v24
+second move executed, not committed
+ sweep during the second move: 
+ rows during the second move: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 256 1 1 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+second move rolled back
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0

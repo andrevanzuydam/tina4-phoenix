@@ -1,0 +1,11 @@
+gfix -v -full: Summary of validation errors Number of database page warnings : 1 
+  log: Warning: Page (2, 1) is an orphan
+  log: Validation finished: 0 errors, 1 warnings, 1 fixed
+a new table in the tablespace:
+  
+                  COUNT 
+  ===================== 
+                      0 
+  
+  Statement failed, SQLSTATE = XX001
+gfix -v -full again: Summary of validation errors Number of database page errors : 1 Number of database page warnings : 4 

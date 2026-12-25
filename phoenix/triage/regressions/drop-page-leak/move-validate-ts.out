@@ -1,0 +1,24 @@
+== base-9496
+ moved to the main file: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 
+ gfix: Summary of validation errors Number of database page warnings : 4 
+ moved back: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 
+ swept: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: Summary of validation errors Number of database page errors : 1 Number of database page warnings : 4 
+   consistency checks: 0
+== fix-9496-v22
+ moved to the main file: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 ;ROWS 257 2 21 ;ROWS 258 2 14 
+ gfix: Summary of validation errors Number of database page warnings : 4 
+ moved back: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 ;ROWS 257 2 21 
+ swept: ROWS 4 1 304 ;ROWS 6 1 298 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: Summary of validation errors Number of database page errors : 1 Number of database page warnings : 4 
+   consistency checks: 0
+== fix-9496-v24
+ moved to the main file: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 ;ROWS 257 2 24 
+ gfix: Summary of validation errors Number of database page warnings : 4 
+ moved back: ROWS 4 1 304 ;ROWS 4 2 5 ;ROWS 6 1 298 ;ROWS 6 2 6 ;ROWS 257 2 24 
+ swept: ROWS 4 1 304 ;ROWS 6 1 298 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: Summary of validation errors Number of database page errors : 1 Number of database page warnings : 4 
+   consistency checks: 0

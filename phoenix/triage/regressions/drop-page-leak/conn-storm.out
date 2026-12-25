@@ -1,0 +1,10 @@
+== fix-9496-v25
+holding a transaction
+ markers: M 257 1 
+ writer statements failed: 0, lock conflicts: 0
+ rows:  COUNT ===================== 401 
+== fix-9496-v27
+holding a transaction
+ markers: M 257 1 
+ writer statements failed: 0, lock conflicts: 0
+ rows:  COUNT ===================== 401 
