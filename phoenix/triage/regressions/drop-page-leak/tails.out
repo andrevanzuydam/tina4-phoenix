@@ -1,0 +1,8 @@
+== base-9496
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 11955 
+ gfix: Summary of validation errors Number of database page warnings : 9905 
+== fix-9496-v10
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
