@@ -66,6 +66,7 @@
 #include "../jrd/replication/Publisher.h"
 #include "../common/StatusArg.h"
 #include "../jrd/ini.h"
+#include "../jrd/Tablespace.h"
 
 DATABASE DB = FILENAME "ODS.RDB";
 
@@ -84,9 +85,10 @@ inline constexpr SSHORT MRK_rollback = 258;		// Table to be dropped after transa
 
 static void set_marker(thread_db*, MetaId, ULONG, SSHORT, TraNumber);
 static void erase_pages(thread_db*, MetaId, ULONG, bool);
-static bool page_in_use(thread_db*, ULONG, ULONG);
-static bool check_tail(thread_db*, MetaId, ULONG, const rhdf*, USHORT);
+static bool page_in_use(thread_db*, ULONG, ULONG, ULONG);
+static bool check_tail(thread_db*, MetaId, ULONG, ULONG, const rhdf*, USHORT);
 static bool check_pages(thread_db*, MetaId, RelationPages*);
+static bool find_tablespace(thread_db*, ULONG);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
 static void delete_tail(thread_db*, rhdf*, const ULONG, USHORT);
@@ -1204,31 +1206,22 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	// DPM_delete_relation_pages() resets relPages, page space id included
 	const auto pageSpaceId = relPages->getPageSpaceId();
 
-	if (pageSpaceId == DB_PAGE_SPACE)
-	{
-		// Read the pages from RDB$PAGES, so every pointer page is known before its row
-		// goes, and release them only if they are still the relation's own
-		DPM_scan_pages(tdbb, relation, relPages, false);
+	// Read the pages from RDB$PAGES, so every pointer page is known before its row goes,
+	// and release them only if they are still the relation's own
+	DPM_scan_pages(tdbb, relation, relPages, false);
 
-		if (relPages->hasData())
+	if (relPages->hasData())
+	{
+		if (!check_pages(tdbb, relation->getId(), relPages))
 		{
-			if (!check_pages(tdbb, relation->getId(), relPages))
-			{
-				erase_pages(tdbb, relation->getId(), pageSpaceId, true);
-				relPages->reset(tdbb);
-				return;
-			}
-
-			// Erase and write the page rows first, the markers last: a crash in between
-			// loses the pages instead of letting a marker scan release them again
-			erase_pages(tdbb, relation->getId(), pageSpaceId, false);
-			DPM_delete_relation_pages(tdbb, relation, relPages);
+			erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+			relPages->reset(tdbb);
+			return;
 		}
-	}
-	else if (relPages->hasData())
-	{
-		// A marker scan never releases the pages of a tablespace, so the order of
-		// release and erase doesn't matter here
+
+		// Erase and write the page rows first, the markers last: a crash in between
+		// loses the pages instead of letting a marker scan release them again
+		erase_pages(tdbb, relation->getId(), pageSpaceId, false);
 		DPM_delete_relation_pages(tdbb, relation, relPages);
 	}
 
@@ -2491,19 +2484,18 @@ static void erase_marker(thread_db* tdbb, MetaId relationId, const DropMarker& m
 }
 
 
-static bool page_in_use(thread_db* tdbb, ULONG lastPage, ULONG pageNumber)
+static bool page_in_use(thread_db* tdbb, ULONG pageSpaceId, ULONG lastPage, ULONG pageNumber)
 {
-	// Is the page of the main database file allocated in its page inventory page?
+	// Is the page allocated in its page inventory page?
 
-	const auto dbb = tdbb->getDatabase();
-	const PageManager& pageMgr = dbb->dbb_page_manager;
-	const auto pageSpace = pageMgr.findPageSpace(DB_PAGE_SPACE);
+	const PageManager& pageMgr = tdbb->getDatabase()->dbb_page_manager;
+	const auto pageSpace = pageMgr.findPageSpace(pageSpaceId);
 
-	if (!pageNumber || pageNumber > lastPage)
+	if (!pageSpace || !pageNumber || pageNumber > lastPage)
 		return false;
 
 	const ULONG sequence = pageNumber / pageMgr.pagesPerPIP;
-	WIN window(DB_PAGE_SPACE, sequence ? sequence * pageMgr.pagesPerPIP - 1 : pageSpace->pipFirst);
+	WIN window(pageSpaceId, sequence ? sequence * pageMgr.pagesPerPIP - 1 : pageSpace->pipFirst);
 	const auto pip = (page_inv_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_pages);
 
 	const ULONG bit = pageNumber % pageMgr.pagesPerPIP;
@@ -2514,7 +2506,8 @@ static bool page_in_use(thread_db* tdbb, ULONG lastPage, ULONG pageNumber)
 }
 
 
-static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG lastPage, const rhdf* header, USHORT length)
+static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, ULONG lastPage,
+	const rhdf* header, USHORT length)
 {
 	// Are the pages delete_tail() would release for this big record or blob still
 	// allocated and still its own? Walks them the way delete_tail() does.
@@ -2527,10 +2520,10 @@ static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG lastPage, const
 
 		for (ULONG steps = 0; flags & rhd_incomplete; steps++)
 		{
-			if (steps > maxSteps || !page_in_use(tdbb, lastPage, pageNumber))
+			if (steps > maxSteps || !page_in_use(tdbb, pageSpaceId, lastPage, pageNumber))
 				return false;
 
-			WIN window(DB_PAGE_SPACE, pageNumber);
+			WIN window(pageSpaceId, pageNumber);
 			const auto dpage = (data_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
 
 			const bool own = dpage->dpg_header.pag_type == pag_data &&
@@ -2565,10 +2558,10 @@ static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG lastPage, const
 
 	auto ownBlobPage = [&](ULONG pageNumber, bool pointers, HalfStaticArray<ULONG, 64>* listed)
 	{
-		if (!page_in_use(tdbb, lastPage, pageNumber))
+		if (!page_in_use(tdbb, pageSpaceId, lastPage, pageNumber))
 			return false;
 
-		WIN window(DB_PAGE_SPACE, pageNumber);
+		WIN window(pageSpaceId, pageNumber);
 		const auto bpage = (blob_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
 
 		bool own = bpage->blp_header.pag_type == pag_blob &&
@@ -2619,6 +2612,27 @@ static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG lastPage, const
 }
 
 
+static bool find_tablespace(thread_db* tdbb, ULONG pageSpaceId)
+{
+	// Is the tablespace still in RDB$TABLESPACES?
+
+	const auto attachment = tdbb->getAttachment();
+	bool found = false;
+
+	static const CachedRequestId id;
+	AutoCacheRequest request(tdbb, id);
+
+	FOR(REQUEST_HANDLE request) X IN RDB$TABLESPACES
+		WITH X.RDB$TABLESPACE_ID EQ pageSpaceId
+	{
+		found = true;
+	}
+	END_FOR
+
+	return found;
+}
+
+
 static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPages)
 {
 	// Are the pages from RDB$PAGES - pointer, data and index root pages - still the
@@ -2628,7 +2642,13 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 	const auto pages = relPages->getPointerPages();
 	const ULONG count = pages->getCount();
 	const auto rootPage = relPages->getIndexRootPage();
-	const ULONG lastPage = (ULONG) PAG_last_page(tdbb);
+	const ULONG pageSpaceId = relPages->getPageSpaceId();
+	const auto pageSpace = tdbb->getDatabase()->dbb_page_manager.findPageSpace(pageSpaceId);
+
+	if (!pageSpace)
+		return false;
+
+	const ULONG lastPage = pageSpace->lastUsedPage();
 
 	if (!count || !rootPage)
 		return false;
@@ -2637,7 +2657,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 	{
 		const auto pageNumber = relPages->getPointerPage(pages, sequence);
 
-		if (!pageNumber || !page_in_use(tdbb, lastPage, pageNumber.value().getPageNum()))
+		if (!pageNumber || !page_in_use(tdbb, pageSpaceId, lastPage, pageNumber.value().getPageNum()))
 			return false;
 
 		WIN window(pageNumber.value());
@@ -2671,10 +2691,10 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 
 		for (const auto dataPage : dataPages)
 		{
-			if (!page_in_use(tdbb, lastPage, dataPage))
+			if (!page_in_use(tdbb, pageSpaceId, lastPage, dataPage))
 				return false;
 
-			WIN dataWindow(DB_PAGE_SPACE, dataPage);
+			WIN dataWindow(pageSpaceId, dataPage);
 			const auto dpage = (data_page*) CCH_FETCH(tdbb, &dataWindow, LCK_read, pag_undefined);
 			bool ownData = dpage->dpg_header.pag_type == pag_data &&
 				dpage->dpg_relation == relationId;
@@ -2692,7 +2712,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 						const auto header = (const rhdf*) ((const UCHAR*) dpage + line->dpg_offset);
 
 						if (header->rhdf_flags & rhd_large)
-							ownData = check_tail(tdbb, relationId, lastPage, header, line->dpg_length);
+							ownData = check_tail(tdbb, relationId, pageSpaceId, lastPage, header, line->dpg_length);
 					}
 				}
 			}
@@ -2704,7 +2724,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 		}
 	}
 
-	if (!page_in_use(tdbb, lastPage, rootPage.value().getPageNum()))
+	if (!page_in_use(tdbb, pageSpaceId, lastPage, rootPage.value().getPageNum()))
 		return false;
 
 	WIN window(rootPage.value());
@@ -2855,12 +2875,17 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			continue;
 		}
 
-		// A tablespace can be dropped together with its pages after the table: for a
-		// table in a tablespace only erase the RDB$PAGES rows, as before
+		// A tablespace can be dropped together with its pages after the table: then only
+		// the rows go. Otherwise make sure its page space is open.
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
-			erase_pages(tdbb, relation->getId(), pageSpaceId, true);
-			continue;
+			if (!find_tablespace(tdbb, pageSpaceId))
+			{
+				erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+				continue;
+			}
+
+			Tablespace::lock(tdbb, pageSpaceId);
 		}
 
 		// The relation was looked up with NOSCAN, and what is cached may be stale:
