@@ -65,7 +65,6 @@
 #include "../jrd/replication/Publisher.h"
 #include "../common/StatusArg.h"
 #include "../jrd/ini.h"
-#include "../jrd/Tablespace.h"
 
 DATABASE DB = FILENAME "ODS.RDB";
 
@@ -2560,17 +2559,12 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		if (!find_drop_marker(tdbb, relation->getId(), marker))
 			continue;
 
-		// The pages of a dropped tablespace are gone with it
+		// A tablespace can be dropped together with its pages after the table: for a
+		// table in a tablespace only erase the RDB$PAGES rows, as before
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
-			MetaName tsName;
-			PathName tsFile;
-
-			if (!MET_tablespace(tdbb, pageSpaceId, tsName, tsFile))
-			{
-				erase_pages(tdbb, relation->getId(), pageSpaceId);
-				continue;
-			}
+			erase_pages(tdbb, relation->getId(), pageSpaceId);
+			continue;
 		}
 
 		const auto relPages = relation->getPages(pageSpaceId);
@@ -2580,7 +2574,6 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		if (!relPages->hasData() || !relPages->hasIndices())
 			DPM_scan_pages(tdbb, relation, relPages, false);
 
-		Tablespace::lock(tdbb, pageSpaceId);
 		DPM_delete_relation(tdbb, relation, relPages);
 	}
 }
