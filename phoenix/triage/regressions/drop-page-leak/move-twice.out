@@ -1,0 +1,10 @@
+== base-9496
+ moved out and updated, three opens: ROWS 4 1 298 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 2 3 
+ moved back, two opens: ROWS 4 1 298 ;ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 1 308 ;ROWS 6 2 3 
+ read: T_ROWS 20000;T_NOT_UPDATED 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== fix-9496
+ moved out and updated, three opens: ROWS 4 1 298 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 2 3 
+ moved back, two opens: ROWS 4 1 298 ;ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 1 308 ;ROWS 6 2 3 
+ read: T_ROWS 20000;T_NOT_UPDATED 0
+ gfix: Summary of validation errors Number of database page warnings : 154 

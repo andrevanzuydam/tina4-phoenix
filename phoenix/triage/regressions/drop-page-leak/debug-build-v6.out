@@ -1,0 +1,46 @@
+== DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+ tablespace file: 1310720 bytes
+== DROP TABLESPACE=1
+ attach 1: pages 307 
+ attach 2: pages 307 
+ attach 3: pages 307 
+ gfix: 
+== stale rows
+ stalemaker frees, keeps the rows, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ dbg-fix-9496 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ dbg-fix-9496 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== big
+ cycle 1: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ cycle 2: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ after: CONSTANT MON$PAGES 
+PAGES 6067 
+ gfix: 
+== move
+ refill: CNT 20000;CNT 20000
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== reattach
+batch 1: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 2: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+batch 3: pages 1843 
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+gfix -v -full: 
+== race
+round 1: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 2: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+gfix -v -full: 
+configured /Users/mac/projects/phoenix-engines/dbg-fix-9496 for port 3491
+== move-back (server)
+ attach 1: ROWS 4 1 298 ;ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 1 308 ;ROWS 6 2 3 
+ attach 2: ROWS 4 1 298 ;ROWS 4 1 456 ;ROWS 4 2 8 ;ROWS 6 1 299 ;ROWS 6 1 308 ;ROWS 6 2 3 
+ after a new table: T_ROWS 20000;T_BAD 0
+tablespace folder: ======== 1 failed, 56 passed, 7 skipped, 2 warnings in 85.49s (0:01:25) ========
+gh_9496: ======================== 1 passed, 2 warnings in 4.01s =========================
