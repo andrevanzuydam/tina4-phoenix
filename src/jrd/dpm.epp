@@ -1185,15 +1185,11 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	// DPM_delete_relation_pages() resets relPages, page space id included
 	const auto pageSpaceId = relPages->getPageSpaceId();
 
-	// First cancel out stuff from RDB$PAGES and write it: if we crash before
-	// the pages are released, they are lost to the database, never freed twice
-	erase_pages(tdbb, relation->getId(), pageSpaceId);
-
 	if (relPages->hasData())
-	{
 		DPM_delete_relation_pages(tdbb, relation, relPages);
-		CCH_flush(tdbb, FLUSH_ALL, 0);
-	}
+
+	// Next, cancel out stuff from RDB$PAGES
+	erase_pages(tdbb, relation->getId(), pageSpaceId);
 }
 
 
@@ -2677,10 +2673,17 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		relPages->reset(tdbb, pageSpaceId);
 		DPM_scan_pages(tdbb, relation, relPages, false);
 
-		if (check_pages(tdbb, relation->getId(), relPages))
-			DPM_delete_relation(tdbb, relation, relPages);
-		else
-			erase_pages(tdbb, relation->getId(), pageSpaceId);
+		const bool ownPages = check_pages(tdbb, relation->getId(), relPages);
+
+		// Erase and write the rows first: if we crash before the pages are released,
+		// they are lost to the database, never freed twice
+		erase_pages(tdbb, relation->getId(), pageSpaceId);
+
+		if (ownPages)
+		{
+			DPM_delete_relation_pages(tdbb, relation, relPages);
+			CCH_flush(tdbb, FLUSH_ALL, 0);
+		}
 	}
 }
 
