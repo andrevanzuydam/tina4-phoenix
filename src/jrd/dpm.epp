@@ -3304,21 +3304,34 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 	if (!release)
 		return;
 
-	// Every Classic process and every sweep worker scans the markers too, and a move holds
-	// the relation lock while it writes them (ProtectRelations): decide and release under
-	// the relation lock, taken without waiting
+	// Decide and release under two locks, both taken without waiting:
+	// - EX on a key of the relation's lock that only marker scans use: every Classic
+	//   process and every sweep worker scans the markers too;
+	// - SW on the relation lock itself: a move holds it in PR or PW while it writes the
+	//   markers (ProtectRelations), while writers, which hold it in SW, don't stop us.
 	// The markers are about the table's own pages, not an attachment's instance of a
-	// temporary table: its lock key must not ask for one (the relation may be dropped)
-	Lock* const relLock = [tdbb, relation]()
+	// temporary table: the lock key must not ask for one (the relation may be dropped).
+	auto relationLock = [tdbb, relation](bool markerKey)
 	{
 		AutoSetRestoreFlag<ULONG> dbPageSpace(&tdbb->tdbb_flags, TDBB_use_db_page_space, true);
-		return relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true);
-	}();
+		const auto lock = relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true);
 
-	AutoLock lock(tdbb, relLock);
-	if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
+		if (markerKey)
+		{
+			// No attachment or transaction instance has this number
+			const RelationPages::InstanceId markerInstance = MAX_UINT64;
+			memcpy(lock->getKeyPtr() + sizeof(ULONG), &markerInstance, sizeof(markerInstance));
+		}
+
+		return lock;
+	};
+
+	AutoLock scanLock(tdbb, relationLock(true));
+	AutoLock lock(tdbb, relationLock(false));
+
+	if (!LCK_lock(tdbb, scanLock, LCK_EX, LCK_NO_WAIT) || !LCK_lock(tdbb, lock, LCK_SW, LCK_NO_WAIT))
 	{
-		// Somebody else is at it, or will be later
+		// Somebody else is at it, or a move is in progress: later
 		fb_utils::init_status(tdbb->tdbb_status_vector);
 		return;
 	}
