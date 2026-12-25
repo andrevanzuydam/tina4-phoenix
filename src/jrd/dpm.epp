@@ -1156,6 +1156,9 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
  **************************************/
 	fb_assert(!(relation->rel_flags & REL_ltt_created));
 
+	// DPM_delete_relation_pages() resets relPages, page space id included
+	const auto pageSpaceId = relPages->getPageSpaceId();
+
 	if (relPages->hasData())
 		DPM_delete_relation_pages(tdbb, relation, relPages);
 
@@ -1168,7 +1171,7 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 
 	FOR(REQUEST_HANDLE handle) X IN RDB$PAGES WITH
 		X.RDB$RELATION_ID EQ relation->getId()
-		AND X.RDB$TABLESPACE_ID EQ relPages->getPageSpaceId()
+		AND X.RDB$TABLESPACE_ID EQ pageSpaceId
 	{
 		ERASE X;
 	}
@@ -2304,7 +2307,8 @@ void DPM_scan_pages(thread_db* tdbb, SCHAR pagType)
 }
 
 
-void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages* relPages)
+void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages* relPages,
+	bool scanMarkers)
 {
 /**************************************
  *
@@ -2376,7 +2380,7 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 	if (const auto count = ppList.getCount())
 		relPages->resetPointerPages(count, ppList.begin());
 
-	if (foundMarker)
+	if (foundMarker && scanMarkers)
 		DPM_scan_marker(tdbb, relation->getId());
 }
 
@@ -2479,6 +2483,12 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 	{
 		const auto pageSpaceId = deleteList.pop();
 		const auto relPages = relation->getPages(pageSpaceId);
+
+		// The relation was looked up with NOSCAN: its pages may not be known in this
+		// attachment yet, and DPM_delete_relation() frees only the known ones
+		if (!relPages->hasData())
+			DPM_scan_pages(tdbb, relation, relPages, false);
+
 		DPM_delete_relation(tdbb, relation, relPages);
 	}
 }
