@@ -1,0 +1,6 @@
+./crash-ctas.sh: line 11: 26585 Abort trap: 6           FB9496_CRASH=1 $CR/bin/isql -q $DB -i $(dirname $0)/ctas-fail.sql > $S/crash.out 2>&1
+ crash run exit code 134
+ fix-9496-v12 attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 258 1 ;CONSTANT MON$PAGES ;PAGES 626 
+ fix-9496-v12 attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;CONSTANT MON$PAGES ;PAGES 626 
+ after a new table: U_ROWS 20000;U_BAD 0;SRC_ROWS 20001
+ gfix: Summary of validation errors Number of database page warnings : 162 
