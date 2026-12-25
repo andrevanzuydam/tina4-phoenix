@@ -2875,17 +2875,33 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			continue;
 		}
 
-		// A tablespace can be dropped together with its pages after the table: then only
-		// the rows go. Otherwise make sure its page space is open.
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
+			// The pages of a tablespace are released only under a user transaction (sweep),
+			// which holds the tablespace until it ends: at database open the marker waits
+			const auto transaction = tdbb->getTransaction();
+
+			if (!transaction || transaction == attachment->getSysTransaction())
+				continue;
+
+			// A tablespace can be dropped together with its pages after the table: then
+			// only the rows go
 			if (!find_tablespace(tdbb, pageSpaceId))
 			{
 				erase_pages(tdbb, relation->getId(), pageSpaceId, true);
 				continue;
 			}
 
-			Tablespace::lock(tdbb, pageSpaceId);
+			// If the tablespace can't be opened now, leave the marker for a later sweep
+			try
+			{
+				Tablespace::lock(tdbb, pageSpaceId);
+			}
+			catch (const Exception&)
+			{
+				fb_utils::init_status(tdbb->tdbb_status_vector);
+				continue;
+			}
 		}
 
 		// The relation was looked up with NOSCAN, and what is cached may be stale:
