@@ -64,7 +64,7 @@ Three more, all on master and not in this PR (issues drafted):
 
 ## Testing
 
-All on macOS arm64, embedded unless it says server. Scripts and outputs are in [drop-page-leak](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/regressions/drop-page-leak); every check run is in `v25-checks.out`.
+All on macOS arm64, embedded unless it says server. Scripts and outputs are in [drop-page-leak](https://github.com/andrevanzuydam/tina4-phoenix/tree/phoenix/phoenix/triage/regressions/drop-page-leak); the last check run is in `v31-checks.out`, the debug build's in `debug-build-v31.out`.
 
 | Case | master | with this change |
 |---|---|---|
@@ -100,8 +100,8 @@ Release state written by earlier builds or by master, then opened by this change
 
 - **firebird-qa:**
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
-  - The full suite through SuperServer, master `370a178c83` against this change: FULL_SUITE_RESULT. `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
-- **Debug build:** every case above through a debug build: DEBUG_RESULT.
+  - The full suite through SuperServer, master `370a178c83` against this change: 84 and 83 failures, none only with this change (`core_5637` fails only on master). `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
+- **Debug build:** every case above through a debug build: the same results, and no assertion.
 - **Reviews:** fourteen rounds on the release of dropped tables, five on the moved tables and the locks; the last one found no defects. Each finding got a test that failed first, then a change.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
