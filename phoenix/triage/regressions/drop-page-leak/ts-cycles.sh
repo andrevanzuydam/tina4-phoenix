@@ -1,6 +1,6 @@
 #!/bin/bash
 # #9496 in a tablespace: three batches of 10 create/fill/drop cycles of a table in tablespace TS,
-# each in a new attachment, two read-only attachments between. Size of the tablespace file. Embedded.
+# each in a new attachment, two read-only attachments and a sweep between. Size of the tablespace file. Embedded.
 #   ts-cycles.sh <engine root>
 R=$1; S=/private/tmp/claude-501/s/708443145185/scratchpad/tscyc-$(basename $R); rm -rf $S; mkdir -p $S; DB=$S/test.fdb; TS=$S/ts.dat
 export FIREBIRD=$R ISC_USER=SYSDBA ISC_PASSWORD=masterkey
@@ -24,6 +24,7 @@ SQL
 for b in 1 2 3; do
   { echo "select count(*) from keep;"; for c in $(seq 1 10); do printf "%s\n" "$cycle"; done; } | $R/bin/isql -q $DB > /dev/null 2>&1 || echo " batch $b: isql exit $?"
   for n in 1 2; do echo "select 1 from rdb\$database;" | $R/bin/isql -q $DB > /dev/null 2>&1; done
+  $R/bin/gfix -sweep $DB 2>&1 | grep -iE "rror" | head -2        # tablespace pages are released by a sweep
   echo " batch $b: tablespace file $(( $(stat -f %z $TS) / 8192 )) pages, main file $(echo "set list on; select mon\$pages p from mon\$database;" | $R/bin/isql -q $DB | grep -oE '[0-9]+') pages, RDB\$PAGES rows of dropped tables $(echo "set list on; select count(*) c from rdb\$pages where rdb\$relation_id >= 128;" | $R/bin/isql -q $DB | grep -oE '[0-9]+')"
 done
 echo " gfix: $(timeout 300 $R/bin/gfix -v -full $DB 2>&1 | tr -s ' \t\n' ' ' | cut -c1-160)"

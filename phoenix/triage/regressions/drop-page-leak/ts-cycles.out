@@ -1,13 +1,9 @@
-== base-9496
+== ts-cycles base-9496
  batch 1: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
  batch 2: tablespace file 3123 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
  batch 3: tablespace file 4659 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
  gfix: Summary of validation errors Number of database page warnings : 3 
-== fix-9496
- batch 1: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
- batch 2: tablespace file 3123 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
- batch 3: tablespace file 4659 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
- gfix: Summary of validation errors Number of database page warnings : 3 
+== ts-cycles fix-9496-v15
  batch 1: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
  batch 2: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
  batch 3: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2

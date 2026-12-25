@@ -1,0 +1,18 @@
+== base-9496
+ file missing, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 
+ file missing, attach 2: ROWS 128 4 1 ;ROWS 128 6 1 
+ file missing, sweep: I/O error during "open" operation for file "/private/tmp/claude-501/s/708443145185/scratchpad/tsmiss-base-9496/ts.dat" - rc 0
+ file missing, after the sweep: ROWS 128 4 1 ;ROWS 128 6 1 
+ file back, attach: ROWS 128 4 1 ;ROWS 128 6 1 
+ after a sweep: ROWS 128 4 1 ;ROWS 128 6 1 
+ a new table of the same size in the tablespace: file 326 pages
+ gfix: Summary of validation errors Number of database page warnings : 155 
+== fix-9496-v15
+ file missing, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 
+ file missing, attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 
+ file missing, sweep: I/O error during "open" operation for file "/private/tmp/claude-501/s/708443145185/scratchpad/tsmiss-fix-9496-v15/ts.dat rc 0
+ file missing, after the sweep: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 
+ file back, attach: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 
+ after a sweep: ROWS 128 4 1 ;ROWS 128 6 1 
+ a new table of the same size in the tablespace: file 160 pages
+ gfix: Summary of validation errors Number of database page warnings : 1 
