@@ -2878,10 +2878,15 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
 			// A tablespace can be dropped together with its pages after the table: then
-			// only the rows go
+			// only the rows go. While the drop isn't committed yet it may still roll back,
+			// so the marker waits.
 			if (!find_tablespace(tdbb, pageSpaceId))
 			{
-				erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+				const auto tableSpace = dbb->dbb_tablespaces.get(pageSpaceId);
+
+				if (!tableSpace || !tableSpace->isBeingDropped())
+					erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+
 				continue;
 			}
 
@@ -2892,10 +2897,15 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			if (!transaction || transaction == attachment->getSysTransaction())
 				continue;
 
-			// If the tablespace can't be opened now, leave the marker for a later sweep
+			// If the tablespace can't be opened now, or another transaction is dropping it,
+			// leave the marker for a later sweep. The reference taken by lock() comes before
+			// the check: a drop marked after it fails with "object in use".
 			try
 			{
 				Tablespace::lock(tdbb, pageSpaceId);
+
+				if (Tablespace::lookup(tdbb, pageSpaceId)->isBeingDropped())
+					continue;
 			}
 			catch (const Exception&)
 			{
