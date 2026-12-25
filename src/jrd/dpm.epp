@@ -82,6 +82,9 @@ inline constexpr SSHORT MRK_drop = 257;			// Table to be dropped when OAT >= nex
 inline constexpr SSHORT MRK_rollback = 258;		// Table to be dropped after transaction rollback
 
 static void set_marker(thread_db*, MetaId, ULONG, SSHORT, TraNumber);
+static void erase_pages(thread_db*, MetaId, ULONG, bool);
+static bool page_in_use(thread_db*, ULONG);
+static bool check_pages(thread_db*, MetaId, RelationPages*);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
 static void delete_tail(thread_db*, rhdf*, const ULONG, USHORT);
@@ -109,20 +112,28 @@ namespace
 		return lock.release();
 	}
 
-	inline int transactionState(thread_db* tdbb, TraNumber markedTran, Cached::Relation* rel, bool creating)
+	// A marker found to direct dropping the relation's pages in a page space
+	struct DropMarker
 	{
-		auto checkPresence = [tdbb, rel]()->bool
-		{
-			auto* jrel = rel->getVersioned(tdbb, MAX_TRA_NUMBER, CacheFlag::AUTOCREATE | CacheFlag::MINISCAN);
-			return jrel != nullptr;
-		};
-
-		return TipCache::traState(tdbb, markedTran, checkPresence, creating);
-	}
+		ULONG pageSpaceId;
+		SSHORT type;
+		ULONG sequence;
+		ULONG number;
+	};
 
 	inline bool relationExists(thread_db* tdbb, Cached::Relation* rel)
 	{
 		return rel->getVersioned(tdbb, MAX_TRA_NUMBER, CacheFlag::AUTOCREATE | CacheFlag::MINISCAN) != nullptr;
+	}
+
+	inline int transactionState(thread_db* tdbb, TraNumber markedTran, Cached::Relation* rel, bool creating)
+	{
+		auto checkPresence = [tdbb, rel]()->bool
+		{
+			return relationExists(tdbb, rel);
+		};
+
+		return TipCache::traState(tdbb, markedTran, checkPresence, creating);
 	}
 
 	inline ULONG seqPart(TraNumber transaction)
@@ -193,6 +204,10 @@ namespace
 		}
 	}
 }
+
+static void erase_marker(thread_db*, MetaId, const DropMarker&);
+static bool find_drop_marker(thread_db*, MetaId, const DropMarker&);
+static void add_drop_marker(HalfStaticArray<DropMarker, 4>&, ULONG, SSHORT, ULONG, ULONG);
 
 
 PAG DPM_allocate(thread_db* tdbb, WIN* window)
@@ -1147,9 +1162,10 @@ void DPM_delete( thread_db* tdbb, record_param* rpb, ULONG prior_page)
 }
 
 
-static void erase_pages(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+static void erase_pages(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, bool markers)
 {
-	// Erase the RDB$PAGES rows of the relation in the given page space and write them
+	// Erase the RDB$PAGES rows of the relation in the given page space, its markers
+	// too or not, and write them
 
 	const auto attachment = tdbb->getAttachment();
 
@@ -1160,7 +1176,8 @@ static void erase_pages(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
 		X.RDB$RELATION_ID EQ relationId
 		AND X.RDB$TABLESPACE_ID EQ pageSpaceId
 	{
-		ERASE X;
+		if (markers || X.RDB$PAGE_TYPE <= MAX_UCHAR)
+			ERASE X;
 	}
 	END_FOR
 
@@ -1189,7 +1206,7 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 		DPM_delete_relation_pages(tdbb, relation, relPages);
 
 	// Next, cancel out stuff from RDB$PAGES
-	erase_pages(tdbb, relation->getId(), pageSpaceId);
+	erase_pages(tdbb, relation->getId(), pageSpaceId, true);
 }
 
 
@@ -2314,8 +2331,9 @@ void DPM_scan_pages(thread_db* tdbb, SCHAR pagType)
 	if (const auto count = genSeqList.getCount())
 		dbb->copyKnownPages(pag_ids, count, genSeqList.begin());
 
+	// Only a full scan (database open, sweep, validation) releases pages
 	for (const auto relationId : markList)
-		DPM_scan_marker(tdbb, relationId);
+		DPM_scan_marker(tdbb, relationId, !pagType);
 }
 
 
@@ -2397,18 +2415,6 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 }
 
 
-namespace
-{
-	// A marker found to direct dropping the relation's pages in a page space
-	struct DropMarker
-	{
-		ULONG pageSpaceId;
-		SSHORT type;
-		ULONG sequence;
-		ULONG number;
-	};
-}
-
 static bool find_drop_marker(thread_db* tdbb, MetaId relationId, const DropMarker& marker)
 {
 	// Is this very marker still in RDB$PAGES?
@@ -2483,8 +2489,9 @@ static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
 
 static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPages)
 {
-	// Are the pages from RDB$PAGES still the relation's own? Pages already released,
-	// and perhaps reused since, must not be released again
+	// Are the pages from RDB$PAGES - pointer, data and index root pages - still the
+	// relation's own? Pages already released, and perhaps reused since, must not be
+	// released again
 
 	const auto pages = relPages->getPointerPages();
 	const ULONG count = pages->getCount();
@@ -2507,10 +2514,35 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 			ppage->ppg_relation == relationId && ppage->ppg_sequence == sequence &&
 			((sequence + 1 < count) == !(ppage->ppg_header.pag_flags & ppg_eof));
 
+		HalfStaticArray<ULONG, 256> dataPages;
+		if (own)
+		{
+			for (USHORT i = 0; i < ppage->ppg_count; i++)
+			{
+				if (ppage->ppg_page[i])
+					dataPages.add(ppage->ppg_page[i]);
+			}
+		}
+
 		CCH_RELEASE(tdbb, &window);
 
 		if (!own)
 			return false;
+
+		for (const auto dataPage : dataPages)
+		{
+			if (!page_in_use(tdbb, dataPage))
+				return false;
+
+			WIN dataWindow(DB_PAGE_SPACE, dataPage);
+			const auto dpage = (data_page*) CCH_FETCH(tdbb, &dataWindow, LCK_read, pag_undefined);
+			const bool ownData = dpage->dpg_header.pag_type == pag_data &&
+				dpage->dpg_relation == relationId;
+			CCH_RELEASE(tdbb, &dataWindow);
+
+			if (!ownData)
+				return false;
+		}
 	}
 
 	if (!page_in_use(tdbb, rootPage.value().getPageNum()))
@@ -2538,7 +2570,7 @@ static void add_drop_marker(HalfStaticArray<DropMarker, 4>& list, ULONG pageSpac
 }
 
 
-void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
+void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 {
 /**************************************
  *
@@ -2547,7 +2579,8 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
  **************************************
  *
  * Functional description
- *	Scan marker for particular relation.
+ *	Scan marker for particular relation. Release the pages of a dropped relation
+ *	only if asked to: from a full scan of RDB$PAGES, not from inside other work.
  *
  **************************************/
 	const auto dbb = tdbb->getDatabase();
@@ -2637,6 +2670,9 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		const auto marker = deleteList.pop();
 		const auto pageSpaceId = marker.pageSpaceId;
 
+		if (!release)
+			continue;
+
 		// Every Classic process and every sweep worker scans the markers too: free the
 		// pages under the relation lock, and only if this marker is still there
 
@@ -2663,7 +2699,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		// table in a tablespace only erase the RDB$PAGES rows, as before
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
-			erase_pages(tdbb, relation->getId(), pageSpaceId);
+			erase_pages(tdbb, relation->getId(), pageSpaceId, true);
 			continue;
 		}
 
@@ -2673,17 +2709,20 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		relPages->reset(tdbb, pageSpaceId);
 		DPM_scan_pages(tdbb, relation, relPages, false);
 
-		const bool ownPages = check_pages(tdbb, relation->getId(), relPages);
-
-		// Erase and write the rows first: if we crash before the pages are released,
-		// they are lost to the database, never freed twice
-		erase_pages(tdbb, relation->getId(), pageSpaceId);
-
-		if (ownPages)
+		if (!check_pages(tdbb, relation->getId(), relPages))
 		{
-			DPM_delete_relation_pages(tdbb, relation, relPages);
-			CCH_flush(tdbb, FLUSH_ALL, 0);
+			erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+			relPages->reset(tdbb);
+			continue;
 		}
+
+		// Erase and write the page rows first: if we crash before the pages are released,
+		// they are lost to the database, never freed twice. The marker goes last, so the
+		// relation id can't be reused while the pages are being released.
+		erase_pages(tdbb, relation->getId(), pageSpaceId, false);
+		DPM_delete_relation_pages(tdbb, relation, relPages);
+		CCH_flush(tdbb, FLUSH_ALL, 0);
+		erase_marker(tdbb, relation->getId(), marker);
 	}
 }
 
