@@ -2637,7 +2637,8 @@ static bool find_tablespace(thread_db* tdbb, ULONG pageSpaceId)
 static bool drop_pending(thread_db* tdbb, ULONG pageSpaceId)
 {
 	// Is a DROP TABLESPACE of it still pending? In this process the cached tablespace
-	// says so; a drop in another process holds the tablespace lock in EX until it ends
+	// says so; another process holds the tablespace lock in EX until its transaction
+	// ends - as it does for an uncommitted CREATE or ALTER, whose markers wait too
 
 	const auto dbb = tdbb->getDatabase();
 
