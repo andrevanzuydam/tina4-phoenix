@@ -2695,8 +2695,8 @@ static std::optional<bool> lives_in(thread_db* tdbb, MetaId relationId, ULONG pa
 	// Does RDB$RELATIONS put the table in this page space? Only committed rows count: the
 	// system transaction would also see an ALTER or DROP that may still roll back, so the
 	// rows are read in a read committed transaction of their own. Without the table's row
-	// (a committed DROP TABLE has erased it) only the cached relation can tell: yes. If the
-	// rows can't be read, there is no answer.
+	// (a committed DROP TABLE has erased it) the table lives nowhere. If the rows can't be
+	// read, there is no answer.
 
 	const auto attachment = tdbb->getAttachment();
 
@@ -2729,7 +2729,7 @@ static std::optional<bool> lives_in(thread_db* tdbb, MetaId relationId, ULONG pa
 			END_FOR
 		}
 
-		bool here = true;
+		bool here = false;
 
 		if (found && pageSpaceId == DB_PAGE_SPACE)
 			here = (tableSpace == PRIMARY_TABLESPACE_NAME);
@@ -2748,7 +2748,10 @@ static std::optional<bool> lives_in(thread_db* tdbb, MetaId relationId, ULONG pa
 			END_FOR
 		}
 
-		TRA_commit(tdbb, transaction, false);
+		// TRA_commit() releases the transaction even when it fails half way
+		const auto committing = transaction;
+		transaction = nullptr;
+		TRA_commit(tdbb, committing, false);
 		return here;
 	}
 	catch (const Exception&)
@@ -3433,11 +3436,13 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			}
 		}
 
-		if (!markers_match(tdbb, relation->getId(), pageSpaceId, group))
-			continue;
-
+		// Existence first: a DROP committed after the markers were checked adds a marker
+		// of its own, which the check then finds
 		if (!relationExists(tdbb, relation))
 			ownRows = true;
+
+		if (!markers_match(tdbb, relation->getId(), pageSpaceId, group))
+			continue;
 
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
