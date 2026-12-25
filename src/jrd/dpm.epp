@@ -37,6 +37,7 @@
 #include "firebird.h"
 #include <stdio.h>
 #include <string.h>
+#include <optional>
 #include "../jrd/jrd.h"
 #include "../jrd/ods.h"
 #include "../jrd/req.h"
@@ -65,7 +66,6 @@
 #include "../jrd/replication/Publisher.h"
 #include "../common/StatusArg.h"
 #include "../jrd/ini.h"
-#include <optional>
 
 DATABASE DB = FILENAME "ODS.RDB";
 
@@ -84,8 +84,8 @@ inline constexpr SSHORT MRK_rollback = 258;		// Table to be dropped after transa
 
 static void set_marker(thread_db*, MetaId, ULONG, SSHORT, TraNumber);
 static void erase_pages(thread_db*, MetaId, ULONG, bool);
-static bool page_in_use(thread_db*, ULONG);
-static bool check_tail(thread_db*, MetaId, const rhdf*, USHORT);
+static bool page_in_use(thread_db*, ULONG, ULONG);
+static bool check_tail(thread_db*, MetaId, ULONG, const rhdf*, USHORT);
 static bool check_pages(thread_db*, MetaId, RelationPages*);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
@@ -1205,9 +1205,19 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	const auto pageSpaceId = relPages->getPageSpaceId();
 
 	if (relPages->hasData())
-		DPM_delete_relation_pages(tdbb, relation, relPages);
+	{
+		// Know every pointer page before its row goes: get_pointer_page() couldn't
+		// find a missing one in RDB$PAGES afterwards
+		DPM_scan_pages(tdbb, relation, relPages, false);
 
-	// Next, cancel out stuff from RDB$PAGES
+		// Erase and write the page rows first, the markers last: a crash in between
+		// loses the pages instead of letting a marker scan release them again
+		erase_pages(tdbb, relation->getId(), pageSpaceId, false);
+		DPM_delete_relation_pages(tdbb, relation, relPages);
+		CCH_flush(tdbb, FLUSH_ALL, 0);
+	}
+
+	// Next, cancel out the rest from RDB$PAGES
 	erase_pages(tdbb, relation->getId(), pageSpaceId, true);
 }
 
@@ -2257,7 +2267,7 @@ ULONG DPM_pointer_pages(thread_db* tdbb, jrd_rel* relation)
 }
 
 
-void DPM_scan_pages(thread_db* tdbb, SCHAR pagType)
+void DPM_scan_pages(thread_db* tdbb, SCHAR pagType, bool release)
 {
 /**************************************
  *
@@ -2333,9 +2343,9 @@ void DPM_scan_pages(thread_db* tdbb, SCHAR pagType)
 	if (const auto count = genSeqList.getCount())
 		dbb->copyKnownPages(pag_ids, count, genSeqList.begin());
 
-	// Only a full scan (database open, sweep, validation) releases pages
+	// Only a full scan at database open or sweep releases pages
 	for (const auto relationId : markList)
-		DPM_scan_marker(tdbb, relationId, !pagType);
+		DPM_scan_marker(tdbb, relationId, release && !pagType);
 }
 
 
@@ -2466,7 +2476,7 @@ static void erase_marker(thread_db* tdbb, MetaId relationId, const DropMarker& m
 }
 
 
-static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
+static bool page_in_use(thread_db* tdbb, ULONG lastPage, ULONG pageNumber)
 {
 	// Is the page of the main database file allocated in its page inventory page?
 
@@ -2474,7 +2484,7 @@ static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
 	const PageManager& pageMgr = dbb->dbb_page_manager;
 	const auto pageSpace = pageMgr.findPageSpace(DB_PAGE_SPACE);
 
-	if (!pageNumber || pageNumber > (ULONG) PAG_last_page(tdbb))
+	if (!pageNumber || pageNumber > lastPage)
 		return false;
 
 	const ULONG sequence = pageNumber / pageMgr.pagesPerPIP;
@@ -2489,7 +2499,7 @@ static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
 }
 
 
-static bool check_tail(thread_db* tdbb, MetaId relationId, const rhdf* header, USHORT length)
+static bool check_tail(thread_db* tdbb, MetaId relationId, ULONG lastPage, const rhdf* header, USHORT length)
 {
 	// Are the pages delete_tail() would release for this big record or blob still
 	// allocated and still its own? Walks them the way delete_tail() does.
@@ -2498,11 +2508,11 @@ static bool check_tail(thread_db* tdbb, MetaId relationId, const rhdf* header, U
 	{
 		USHORT flags = header->rhdf_flags;
 		ULONG pageNumber = header->rhdf_f_page;
-		const ULONG maxSteps = (ULONG) PAG_last_page(tdbb);
+		const ULONG maxSteps = lastPage;
 
 		for (ULONG steps = 0; flags & rhd_incomplete; steps++)
 		{
-			if (steps > maxSteps || !page_in_use(tdbb, pageNumber))
+			if (steps > maxSteps || !page_in_use(tdbb, lastPage, pageNumber))
 				return false;
 
 			WIN window(DB_PAGE_SPACE, pageNumber);
@@ -2540,7 +2550,7 @@ static bool check_tail(thread_db* tdbb, MetaId relationId, const rhdf* header, U
 
 	auto ownBlobPage = [&](ULONG pageNumber, bool pointers, HalfStaticArray<ULONG, 64>* listed)
 	{
-		if (!page_in_use(tdbb, pageNumber))
+		if (!page_in_use(tdbb, lastPage, pageNumber))
 			return false;
 
 		WIN window(DB_PAGE_SPACE, pageNumber);
@@ -2603,6 +2613,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 	const auto pages = relPages->getPointerPages();
 	const ULONG count = pages->getCount();
 	const auto rootPage = relPages->getIndexRootPage();
+	const ULONG lastPage = (ULONG) PAG_last_page(tdbb);
 
 	if (!count || !rootPage)
 		return false;
@@ -2611,7 +2622,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 	{
 		const auto pageNumber = relPages->getPointerPage(pages, sequence);
 
-		if (!pageNumber || !page_in_use(tdbb, pageNumber.value().getPageNum()))
+		if (!pageNumber || !page_in_use(tdbb, lastPage, pageNumber.value().getPageNum()))
 			return false;
 
 		WIN window(pageNumber.value());
@@ -2645,7 +2656,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 
 		for (const auto dataPage : dataPages)
 		{
-			if (!page_in_use(tdbb, dataPage))
+			if (!page_in_use(tdbb, lastPage, dataPage))
 				return false;
 
 			WIN dataWindow(DB_PAGE_SPACE, dataPage);
@@ -2666,7 +2677,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 						const auto header = (const rhdf*) ((const UCHAR*) dpage + line->dpg_offset);
 
 						if (header->rhdf_flags & rhd_large)
-							ownData = check_tail(tdbb, relationId, header, line->dpg_length);
+							ownData = check_tail(tdbb, relationId, lastPage, header, line->dpg_length);
 					}
 				}
 			}
@@ -2678,7 +2689,7 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 		}
 	}
 
-	if (!page_in_use(tdbb, rootPage.value().getPageNum()))
+	if (!page_in_use(tdbb, lastPage, rootPage.value().getPageNum()))
 		return false;
 
 	WIN window(rootPage.value());
@@ -2713,7 +2724,8 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
  *
  * Functional description
  *	Scan marker for particular relation. Release the pages of a dropped relation
- *	only if asked to: from a full scan of RDB$PAGES, not from inside other work.
+ *	only if asked to: from a full scan of RDB$PAGES at database open or sweep, not
+ *	from inside other work or validation.
  *
  **************************************/
 	const auto dbb = tdbb->getDatabase();
@@ -2849,13 +2861,9 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			continue;
 		}
 
-		// Erase and write the page rows first: if we crash before the pages are released,
-		// they are lost to the database, never freed twice. The marker goes last, so the
-		// relation id can't be reused while the pages are being released.
-		erase_pages(tdbb, relation->getId(), pageSpaceId, false);
-		DPM_delete_relation_pages(tdbb, relation, relPages);
-		CCH_flush(tdbb, FLUSH_ALL, 0);
-		erase_marker(tdbb, relation->getId(), marker);
+		// The markers go last, so the relation id can't be reused while the pages
+		// are being released
+		DPM_delete_relation(tdbb, relation, relPages);
 	}
 }
 

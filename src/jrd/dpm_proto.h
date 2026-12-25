@@ -78,7 +78,7 @@ void	DPM_pages(Jrd::thread_db*, MetaId, int, ULONG, const Jrd::PageNumber&);
 SLONG	DPM_prefetch_bitmap(Jrd::thread_db*, Jrd::jrd_rel*, Jrd::PageBitmap*, SLONG);
 #endif
 ULONG	DPM_pointer_pages(Jrd::thread_db*, Jrd::jrd_rel*);
-void	DPM_scan_pages(Jrd::thread_db*, SCHAR pagType = 0);
+void	DPM_scan_pages(Jrd::thread_db*, SCHAR pagType = 0, bool release = true);
 void	DPM_scan_pages(Jrd::thread_db*, Jrd::RelationPermanent*, Jrd::RelationPages*,
 	bool scanMarkers = true);
 void	DPM_store(Jrd::thread_db*, Jrd::record_param*, Jrd::PageStack&, const Jrd::RecordStorageType type);
