@@ -83,6 +83,20 @@ inline constexpr SSHORT MRK_commit = 256;		// Table to go into pag_drop after tr
 inline constexpr SSHORT MRK_drop = 257;			// Table to be dropped when OAT >= next transaction at mark-set time
 inline constexpr SSHORT MRK_rollback = 258;		// Table to be dropped after transaction rollback
 
+// ALTER TABLE SET TABLESPACE leaves the table's old copy in the page space it moved from.
+// RDB$PAGES has no column saying which copy a row belongs to, so when the table is moved
+// back into a page space that still holds an earlier copy, that copy's rows are replaced
+// by one MRK_old_copy row - its pointer pages are chained, so the first one and the index
+// root page find all of it - and the markers there become MRK_copy_drop. The pointer and
+// root rows of a page space then always belong to one copy, and the markers say which:
+// MRK_commit, MRK_drop and MRK_rollback release those rows, MRK_copy_drop only the
+// MRK_old_copy rows. An engine that doesn't know these two types stops on them with
+// msg 257, bad record in RDB$PAGES.
+inline constexpr SSHORT MRK_old_copy = 259;		// Earlier copy of a moved table: RDB$PAGE_SEQUENCE is its
+												// index root page, RDB$PAGE_NUMBER its first pointer page
+inline constexpr SSHORT MRK_copy_drop = 260;	// Earlier copies in the page space to be dropped when
+												// OAT >= the transaction
+
 static void set_marker(thread_db*, MetaId, ULONG, SSHORT, TraNumber);
 static void erase_pages(thread_db*, MetaId, ULONG, bool);
 static bool page_in_use(thread_db*, ULONG, ULONG, ULONG);
@@ -90,6 +104,9 @@ static bool check_tail(thread_db*, MetaId, ULONG, ULONG, const rhdf*, USHORT);
 static bool check_pages(thread_db*, MetaId, RelationPages*);
 static bool find_tablespace(thread_db*, ULONG);
 static bool drop_pending(thread_db*, ULONG);
+static void retire_copy(thread_db*, MetaId, ULONG);
+static bool lives_in(thread_db*, MetaId, ULONG);
+static void free_old_copies(thread_db*, RelationPermanent*, ULONG);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
 static void delete_tail(thread_db*, rhdf*, const ULONG, USHORT);
@@ -131,11 +148,16 @@ namespace
 		return rel->getVersioned(tdbb, MAX_TRA_NUMBER, CacheFlag::AUTOCREATE | CacheFlag::MINISCAN) != nullptr;
 	}
 
-	inline int transactionState(thread_db* tdbb, TraNumber markedTran, Cached::Relation* rel, bool creating)
+	inline int transactionState(thread_db* tdbb, TraNumber markedTran, Cached::Relation* rel,
+		ULONG pageSpaceId, bool creating)
 	{
-		auto checkPresence = [tdbb, rel]()->bool
+		// A transaction too old for the TIP cache may be reported as committed: what it
+		// did must still show. A table it created, or moved into the marker's page space,
+		// lives there; a table it dropped, or moved out of there, doesn't. A table merely
+		// existing would make every move out look rolled back.
+		auto checkPresence = [tdbb, rel, pageSpaceId]()->bool
 		{
-			return relationExists(tdbb, rel);
+			return relationExists(tdbb, rel) && lives_in(tdbb, rel->getId(), pageSpaceId);
 		};
 
 		return TipCache::traState(tdbb, markedTran, checkPresence, creating);
@@ -211,7 +233,7 @@ namespace
 }
 
 static void erase_marker(thread_db*, MetaId, const DropMarker&);
-static bool find_drop_marker(thread_db*, MetaId, const DropMarker&);
+static bool markers_match(thread_db*, MetaId, ULONG, const HalfStaticArray<DropMarker, 4>&);
 static void add_drop_marker(HalfStaticArray<DropMarker, 4>&, ULONG, SSHORT, ULONG, ULONG);
 
 
@@ -2334,10 +2356,14 @@ void DPM_scan_pages(thread_db* tdbb, SCHAR pagType, bool release)
 		case MRK_commit:
 		case MRK_drop:
 		case MRK_rollback:
+		case MRK_copy_drop:
 			if (!dbb->dbb_tip_cache)
 				dbb->dbb_flags |= DBB_rescan_pages;
-			else
+			else if (!markList.exist(X.RDB$RELATION_ID))
 				markList.push(X.RDB$RELATION_ID);
+			break;
+
+		case MRK_old_copy:
 			break;
 
 		default:
@@ -2416,10 +2442,14 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 			case MRK_commit:
 			case MRK_drop:
 			case MRK_rollback:
+			case MRK_copy_drop:
 				if (!dbb->dbb_tip_cache)
 					dbb->dbb_flags |= DBB_rescan_pages;
 				else
 					foundMarker = true;
+				break;
+
+			case MRK_old_copy:
 				break;
 
 			default:
@@ -2436,28 +2466,44 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 }
 
 
-static bool find_drop_marker(thread_db* tdbb, MetaId relationId, const DropMarker& marker)
+static bool markers_match(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId,
+	const HalfStaticArray<DropMarker, 4>& group)
 {
-	// Is this very marker still in RDB$PAGES?
+	// Are these markers, and no others, the relation's markers in the page space?
 
 	const auto attachment = tdbb->getAttachment();
-	bool found = false;
+	FB_SIZE_T count = 0;
+	bool match = true;
 
 	static const CachedRequestId id;
 	AutoCacheRequest request(tdbb, id);
 
 	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
 		WITH X.RDB$RELATION_ID EQ relationId
-		 AND X.RDB$TABLESPACE_ID EQ marker.pageSpaceId
-		 AND X.RDB$PAGE_TYPE EQ marker.type
-		 AND X.RDB$PAGE_SEQUENCE EQ marker.sequence
-		 AND X.RDB$PAGE_NUMBER EQ marker.number
+		 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+		 AND X.RDB$PAGE_TYPE GT MAX_UCHAR
+		 AND X.RDB$PAGE_TYPE NE MRK_old_copy
 	{
-		found = true;
+		count++;
+		bool found = false;
+
+		for (const auto& marker : group)
+		{
+			if (marker.type == X.RDB$PAGE_TYPE &&
+				marker.sequence == static_cast<ULONG>(X.RDB$PAGE_SEQUENCE) &&
+				marker.number == static_cast<ULONG>(X.RDB$PAGE_NUMBER))
+			{
+				found = true;
+				break;
+			}
+		}
+
+		if (!found)
+			match = false;
 	}
 	END_FOR
 
-	return found;
+	return match && count == group.getCount();
 }
 
 
@@ -2634,6 +2680,51 @@ static bool find_tablespace(thread_db* tdbb, ULONG pageSpaceId)
 }
 
 
+static bool lives_in(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+{
+	// Does RDB$RELATIONS put the table in this page space? Without its row there - a DROP
+	// TABLE not committed yet has erased it - only the cached relation can tell: yes.
+
+	const auto attachment = tdbb->getAttachment();
+	MetaName tableSpace;
+	bool found = false;
+
+	{
+		static const CachedRequestId id;
+		AutoCacheRequest request(tdbb, id);
+
+		FOR(REQUEST_HANDLE request) X IN RDB$RELATIONS
+			WITH X.RDB$RELATION_ID EQ relationId
+		{
+			found = true;
+			tableSpace = X.RDB$TABLESPACE_NAME.NULL ?
+				MetaName(PRIMARY_TABLESPACE_NAME) : MetaName(X.RDB$TABLESPACE_NAME);
+		}
+		END_FOR
+	}
+
+	if (!found)
+		return true;
+
+	if (pageSpaceId == DB_PAGE_SPACE)
+		return tableSpace == PRIMARY_TABLESPACE_NAME;
+
+	bool here = false;
+
+	static const CachedRequestId id;
+	AutoCacheRequest request(tdbb, id);
+
+	FOR(REQUEST_HANDLE request) X IN RDB$TABLESPACES
+		WITH X.RDB$TABLESPACE_ID EQ pageSpaceId
+	{
+		here = (tableSpace == MetaName(X.RDB$TABLESPACE_NAME));
+	}
+	END_FOR
+
+	return here;
+}
+
+
 static bool drop_pending(thread_db* tdbb, ULONG pageSpaceId)
 {
 	// Is a DROP TABLESPACE of it still pending? In this process the cached tablespace
@@ -2662,6 +2753,232 @@ static bool drop_pending(thread_db* tdbb, ULONG pageSpaceId)
 
 	LCK_release(tdbb, &probe);
 	return false;
+}
+
+
+static void retire_copy(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+{
+	// The table is being moved into a page space that may still hold an earlier copy of
+	// it, not released yet because older transactions may read it. Its pointer and root
+	// rows would mix with those of the new copy, and nothing could tell them apart: put
+	// one MRK_old_copy row in their place, and make the markers there MRK_copy_drop,
+	// which release only old copies. A crash in between loses pages, not data.
+
+	const auto attachment = tdbb->getAttachment();
+	bool markers = false;
+
+	{	// The markers first: from now on they leave the pointer and root rows alone
+		static const CachedRequestId id;
+		AutoCacheRequest request(tdbb, id);
+
+		FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+			WITH X.RDB$RELATION_ID EQ relationId
+			 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+			 AND X.RDB$PAGE_TYPE GT MAX_UCHAR
+			 AND X.RDB$PAGE_TYPE NE MRK_old_copy
+		{
+			markers = true;
+
+			if (X.RDB$PAGE_TYPE != MRK_copy_drop)
+			{
+				MODIFY X USING
+				{
+					// MRK_drop keeps its transaction, the others wait for the next one
+					if (X.RDB$PAGE_TYPE != MRK_drop)
+					{
+						const auto traNum = TransactionNumber::next(tdbb);
+						X.RDB$PAGE_SEQUENCE = seqPart(traNum);
+						X.RDB$PAGE_NUMBER = numPart(traNum);
+					}
+
+					X.RDB$PAGE_TYPE = MRK_copy_drop;
+				}
+				END_MODIFY
+			}
+		}
+		END_FOR
+	}
+
+	std::optional<ULONG> rootPage, firstPage;
+	bool rows = false;
+
+	{
+		static const CachedRequestId id;
+		AutoCacheRequest request(tdbb, id);
+
+		FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+			WITH X.RDB$RELATION_ID EQ relationId
+			 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+			 AND X.RDB$PAGE_TYPE LE MAX_UCHAR
+		{
+			rows = true;
+
+			if (X.RDB$PAGE_TYPE == pag_root)
+				rootPage = X.RDB$PAGE_NUMBER;
+			else if (X.RDB$PAGE_TYPE == pag_pointer && X.RDB$PAGE_SEQUENCE == 0)
+				firstPage = X.RDB$PAGE_NUMBER;
+		}
+		END_FOR
+	}
+
+	if (!rows)
+	{
+		CCH_flush(tdbb, FLUSH_ALL, 0);
+		return;
+	}
+
+	if (rootPage && firstPage)
+	{
+		const ULONG root = rootPage.value();
+		const ULONG first = firstPage.value();
+		bool known = false;
+
+		static const CachedRequestId id;
+		AutoCacheRequest request(tdbb, id);
+
+		FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+			WITH X.RDB$RELATION_ID EQ relationId
+			 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+			 AND X.RDB$PAGE_TYPE EQ MRK_old_copy
+			 AND X.RDB$PAGE_SEQUENCE EQ root
+			 AND X.RDB$PAGE_NUMBER EQ first
+		{
+			known = true;
+		}
+		END_FOR
+
+		if (!known)
+		{
+			DPM_pages(tdbb, relationId, MRK_old_copy, root, PageNumber(pageSpaceId, first));
+		}
+
+		// An old copy left without a marker, by a crash, still needs one to go
+		if (!markers)
+		{
+			const auto traNum = TransactionNumber::next(tdbb);
+			DPM_pages(tdbb, relationId, MRK_copy_drop, seqPart(traNum),
+				PageNumber(pageSpaceId, numPart(traNum)));
+		}
+	}
+
+	// erase_pages() writes the rows out
+	erase_pages(tdbb, relationId, pageSpaceId, false);
+}
+
+
+static bool old_copy_pages(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, ULONG firstPage,
+	HalfStaticArray<ULONG, 16>& pointerPages)
+{
+	// Follow the chain of an old copy's pointer pages, as long as they are its own
+
+	const auto pageSpace = tdbb->getDatabase()->dbb_page_manager.findPageSpace(pageSpaceId);
+
+	if (!pageSpace)
+		return false;
+
+	const ULONG lastPage = pageSpace->lastUsedPage();
+	ULONG pageNumber = firstPage;
+
+	for (ULONG sequence = 0; sequence <= lastPage; sequence++)
+	{
+		if (!page_in_use(tdbb, pageSpaceId, lastPage, pageNumber))
+			return false;
+
+		WIN window(pageSpaceId, pageNumber);
+		const auto ppage = (pointer_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
+
+		const bool own = ppage->ppg_header.pag_type == pag_pointer &&
+			ppage->ppg_relation == relationId && ppage->ppg_sequence == sequence;
+		const bool eof = ppage->ppg_header.pag_flags & ppg_eof;
+		const ULONG next = ppage->ppg_next;
+
+		CCH_RELEASE(tdbb, &window);
+
+		if (!own)
+			return false;
+
+		pointerPages.add(pageNumber);
+
+		if (eof)
+			return true;
+
+		if (!next)
+			return false;
+
+		pageNumber = next;
+	}
+
+	return false;
+}
+
+
+static void free_old_copies(thread_db* tdbb, RelationPermanent* relation, ULONG pageSpaceId)
+{
+	// Release the old copies of a moved table in the page space. Each row is erased and
+	// written before its pages go: a crash loses them instead of releasing them twice.
+
+	const auto attachment = tdbb->getAttachment();
+	const MetaId relationId = relation->getId();
+
+	struct OldCopy
+	{
+		ULONG rootPage;
+		ULONG firstPage;
+	};
+
+	HalfStaticArray<OldCopy, 4> copies;
+
+	{
+		static const CachedRequestId id;
+		AutoCacheRequest request(tdbb, id);
+
+		FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+			WITH X.RDB$RELATION_ID EQ relationId
+			 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+			 AND X.RDB$PAGE_TYPE EQ MRK_old_copy
+		{
+			copies.add({static_cast<ULONG>(X.RDB$PAGE_SEQUENCE), static_cast<ULONG>(X.RDB$PAGE_NUMBER)});
+		}
+		END_FOR
+	}
+
+	for (const auto& copy : copies)
+	{
+		HalfStaticArray<ULONG, 16> pointerPages;
+		const bool found = old_copy_pages(tdbb, relationId, pageSpaceId, copy.firstPage, pointerPages);
+
+		auto& pool = *tdbb->getDefaultPool();
+		AutoPtr<RelationPages> relPages(FB_NEW_POOL(pool) RelationPages(pool, pageSpaceId));
+
+		bool own = false;
+		if (found)
+		{
+			relPages->resetPointerPages(pointerPages.getCount(), pointerPages.begin());
+			relPages->setIndexRootPage(copy.rootPage);
+			own = check_pages(tdbb, relationId, relPages);
+		}
+
+		{
+			static const CachedRequestId id;
+			AutoCacheRequest request(tdbb, id);
+
+			FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+				WITH X.RDB$RELATION_ID EQ relationId
+				 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+				 AND X.RDB$PAGE_TYPE EQ MRK_old_copy
+				 AND X.RDB$PAGE_SEQUENCE EQ copy.rootPage
+				 AND X.RDB$PAGE_NUMBER EQ copy.firstPage
+			{
+				ERASE X;
+			}
+			END_FOR
+
+			CCH_flush(tdbb, FLUSH_ALL, 0);
+		}
+
+		if (own)
+			DPM_delete_relation_pages(tdbb, relation, relPages);
+	}
 }
 
 
@@ -2771,12 +3088,6 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 static void add_drop_marker(HalfStaticArray<DropMarker, 4>& list, ULONG pageSpaceId,
 	SSHORT type, ULONG sequence, ULONG number)
 {
-	for (const auto& marker : list)
-	{
-		if (marker.pageSpaceId == pageSpaceId)
-			return;
-	}
-
 	list.add({pageSpaceId, type, sequence, number});
 }
 
@@ -2808,6 +3119,14 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 
 	HalfStaticArray<DropMarker, 4> deleteList;
 
+	// Page spaces with a marker that doesn't qualify yet: nothing there is released
+	HalfStaticArray<ULONG, 4> pendingSpaces;
+	auto pending = [&pendingSpaces](ULONG pageSpaceId)
+	{
+		if (!pendingSpaces.exist(pageSpaceId))
+			pendingSpaces.add(pageSpaceId);
+	};
+
 	static const CachedRequestId id;
 	AutoCacheRequest request(tdbb, id);
 
@@ -2819,7 +3138,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 		{
 		case MRK_commit:
 			switch (transactionState(tdbb, transactionFromMarker(X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER),
-									 relation, false))
+									 relation, X.RDB$TABLESPACE_ID, false))
 			{
 			case tra_dead:
 				ERASE X;
@@ -2833,14 +3152,20 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 					X.RDB$PAGE_NUMBER = numPart(traNum);
 				}
 				END_MODIFY
+				pending(X.RDB$TABLESPACE_ID);
+				break;
+			default:
+				pending(X.RDB$TABLESPACE_ID);
 				break;
 			}
 			break;
 
 		case MRK_drop:
+		case MRK_copy_drop:
 			if (!dbb->dbb_tip_cache)
 			{
 				dbb->dbb_flags |= DBB_rescan_pages;
+				pending(X.RDB$TABLESPACE_ID);
 				break;
 			}
 			if (tdbb->getDatabase()->dbb_oldest_active >=
@@ -2849,17 +3174,20 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 				add_drop_marker(deleteList, X.RDB$TABLESPACE_ID, X.RDB$PAGE_TYPE,
 					X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER);
 			}
+			else
+				pending(X.RDB$TABLESPACE_ID);
 			break;
 
 		case MRK_rollback:
 			if (!dbb->dbb_tip_cache)
 			{
 				dbb->dbb_flags |= DBB_rescan_pages;
+				pending(X.RDB$TABLESPACE_ID);
 				break;
 			}
 
 			switch (transactionState(tdbb, transactionFromMarker(X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER),
-									 relation, true))
+									 relation, X.RDB$TABLESPACE_ID, true))
 			{
 			case tra_dead:
 				add_drop_marker(deleteList, X.RDB$TABLESPACE_ID, X.RDB$PAGE_TYPE,
@@ -2868,7 +3196,13 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			case tra_committed:
 				ERASE X;
 				break;
+			default:
+				pending(X.RDB$TABLESPACE_ID);
+				break;
 			}
+			break;
+
+		case MRK_old_copy:
 			break;
 
 		default:
@@ -2877,16 +3211,22 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 	}
 	END_FOR
 
-	while (deleteList.hasData())
+	if (!release)
+		return;
+
+	// A page space is released once all the relation's markers there qualify: an old copy
+	// isn't tied to one of them, and an older marker may guard a copy a newer one doesn't
+	HalfStaticArray<ULONG, 4> spaces;
+	for (const auto& marker : deleteList)
 	{
-		const auto marker = deleteList.pop();
-		const auto pageSpaceId = marker.pageSpaceId;
+		if (!pendingSpaces.exist(marker.pageSpaceId) && !spaces.exist(marker.pageSpaceId))
+			spaces.add(marker.pageSpaceId);
+	}
 
-		if (!release)
-			continue;
-
+	for (const auto pageSpaceId : spaces)
+	{
 		// Every Classic process and every sweep worker scans the markers too: free the
-		// pages under the relation lock, and only if this marker is still there
+		// pages under the relation lock, and only if the markers are still the same
 
 		AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
 		if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
@@ -2896,22 +3236,33 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			continue;
 		}
 
-		if (!find_drop_marker(tdbb, relation->getId(), marker))
+		HalfStaticArray<DropMarker, 4> group;
+		bool ownRows = false;
+
+		for (const auto& marker : deleteList)
+		{
+			if (marker.pageSpaceId == pageSpaceId)
+			{
+				group.add(marker);
+
+				// MRK_copy_drop guards only old copies: the pointer and root rows here
+				// are then the table's own, moved back into this page space
+				if (marker.type != MRK_copy_drop)
+					ownRows = true;
+			}
+		}
+
+		if (!markers_match(tdbb, relation->getId(), pageSpaceId, group))
 			continue;
 
-		// A table moved to another page space still exists, and this page space may
-		// already hold the pages of a later move back: only the marker goes
-		if (relationExists(tdbb, relation))
-		{
-			erase_marker(tdbb, relation->getId(), marker);
-			continue;
-		}
+		if (!relationExists(tdbb, relation))
+			ownRows = true;
 
 		if (PageSpace::isTablespace(pageSpaceId))
 		{
 			// A tablespace can be dropped together with its pages after the table: then
 			// only the rows go. While the drop isn't committed yet it may still roll back,
-			// so the marker waits.
+			// so the markers wait.
 			if (!find_tablespace(tdbb, pageSpaceId))
 			{
 				if (!drop_pending(tdbb, pageSpaceId))
@@ -2921,7 +3272,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			}
 
 			// The pages of a tablespace are released only under a user transaction (sweep),
-			// which holds the tablespace until it ends: at database open the marker waits
+			// which holds the tablespace until it ends: at database open the markers wait
 			const auto transaction = tdbb->getTransaction();
 
 			if (!transaction || transaction == attachment->getSysTransaction() ||
@@ -2931,7 +3282,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			}
 
 			// If the tablespace can't be opened now, or another transaction is dropping it,
-			// leave the marker for a later sweep. The reference taken by lock() comes before
+			// leave the markers for a later sweep. The reference taken by lock() comes before
 			// the check: a drop marked after it fails with "object in use".
 			try
 			{
@@ -2947,10 +3298,22 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			}
 		}
 
+		// Old copies first: DPM_delete_relation() erases every row in the page space
+		free_old_copies(tdbb, relation, pageSpaceId);
+
+		if (!ownRows)
+		{
+			for (const auto& marker : group)
+				erase_marker(tdbb, relation->getId(), marker);
+
+			continue;
+		}
+
 		// The relation was looked up with NOSCAN, and what is cached may be stale:
 		// DPM_delete_relation() reads its pages from RDB$PAGES again and releases them
 		// only if they are still its own. The markers go last, so the relation id
-		// can't be reused while the pages are being released.
+		// can't be reused while the pages are being released. A live table doesn't
+		// use this page space any more: its pages there are an old copy.
 		const auto relPages = relation->getPages(pageSpaceId);
 		relPages->reset(tdbb, pageSpaceId);
 		DPM_delete_relation(tdbb, relation, relPages);
@@ -5126,6 +5489,9 @@ void DPM_copy_data(thread_db* tdbb, RelationPermanent* relation, RelationPages* 
 	newPages->rel_pri_data_space = orgPages->rel_pri_data_space;
 	fb_assert(orgPages->rel_sec_data_space < ppCount);
 	newPages->rel_sec_data_space = orgPages->rel_sec_data_space;
+
+	// An earlier copy of the table may still be in the page space: give it its own row first
+	retire_copy(tdbb, relation->getId(), newPages->getPageSpaceId());
 
 	// Add pages RDB$PAGES for the new relation
 
