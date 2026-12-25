@@ -1204,17 +1204,32 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 	// DPM_delete_relation_pages() resets relPages, page space id included
 	const auto pageSpaceId = relPages->getPageSpaceId();
 
-	if (relPages->hasData())
+	if (pageSpaceId == DB_PAGE_SPACE)
 	{
-		// Know every pointer page before its row goes: get_pointer_page() couldn't
-		// find a missing one in RDB$PAGES afterwards
+		// Read the pages from RDB$PAGES, so every pointer page is known before its row
+		// goes, and release them only if they are still the relation's own
 		DPM_scan_pages(tdbb, relation, relPages, false);
 
-		// Erase and write the page rows first, the markers last: a crash in between
-		// loses the pages instead of letting a marker scan release them again
-		erase_pages(tdbb, relation->getId(), pageSpaceId, false);
+		if (relPages->hasData())
+		{
+			if (!check_pages(tdbb, relation->getId(), relPages))
+			{
+				erase_pages(tdbb, relation->getId(), pageSpaceId, true);
+				relPages->reset(tdbb);
+				return;
+			}
+
+			// Erase and write the page rows first, the markers last: a crash in between
+			// loses the pages instead of letting a marker scan release them again
+			erase_pages(tdbb, relation->getId(), pageSpaceId, false);
+			DPM_delete_relation_pages(tdbb, relation, relPages);
+		}
+	}
+	else if (relPages->hasData())
+	{
+		// A marker scan never releases the pages of a tablespace, so the order of
+		// release and erase doesn't matter here
 		DPM_delete_relation_pages(tdbb, relation, relPages);
-		CCH_flush(tdbb, FLUSH_ALL, 0);
 	}
 
 	// Next, cancel out the rest from RDB$PAGES
@@ -2848,21 +2863,12 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			continue;
 		}
 
-		// The relation was looked up with NOSCAN, and what is cached may be stale: read
-		// its pages from RDB$PAGES again, and release them only if they are still its own
+		// The relation was looked up with NOSCAN, and what is cached may be stale:
+		// DPM_delete_relation() reads its pages from RDB$PAGES again and releases them
+		// only if they are still its own. The markers go last, so the relation id
+		// can't be reused while the pages are being released.
 		const auto relPages = relation->getPages(pageSpaceId);
 		relPages->reset(tdbb, pageSpaceId);
-		DPM_scan_pages(tdbb, relation, relPages, false);
-
-		if (!check_pages(tdbb, relation->getId(), relPages))
-		{
-			erase_pages(tdbb, relation->getId(), pageSpaceId, true);
-			relPages->reset(tdbb);
-			continue;
-		}
-
-		// The markers go last, so the relation id can't be reused while the pages
-		// are being released
 		DPM_delete_relation(tdbb, relation, relPages);
 	}
 }
