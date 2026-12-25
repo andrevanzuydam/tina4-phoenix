@@ -219,3 +219,11 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - **Markers are processed** at database open (`jrd.cpp` after the TIP cache), at sweep (and by every sweep worker) and in validation. Inside one attachment a dropped table's pages are never freed: by design.
 - **Measured trap:** reading RDB$TABLESPACES from the marker scan at database open (`MET_tablespace()` or a plain FOR) made another tablespace's new table lose its pointer page in firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists`. Cause unknown. The fix leaves tablespace pages alone.
 - **Our process slips:** rebuilding into an engine folder while its full suite ran voided the run - always build to a new OUT folder. An incremental slot build leaves a stale `security6.fdb`; copy a matching one before `qa.sh setup`.
+
+## 2026-12-25 (later) - issue 9496: tablespaces, and two more bugs on the way
+
+- **Static MetaName (measured, fixed in the 9496 branch):** `Tablespace::getName()` kept `static const MetaName primaryName`. A MetaName points into the dictionary of the database it was made in (`MetaName::get`, `dbb_dic`), so the static dangled after that database closed, and `Cache::get(name)` matched the main file's object to a user tablespace's name. Symptom: "missing pointer page in DPM_data_pages" in `test_gbak_ts_file_already_exists` once our marker scan read RDB$TABLESPACES at open. Never keep a MetaName static.
+- **CREATE TABLE ... TABLESPACE crash (measured, master, separate issue drafted in triage/regressions/ts-create-segv):** after the database is reopened, the first CREATE TABLE in an existing tablespace dies in `PAG_allocate_pages()`; reading any table of the tablespace first avoids it. Embedded and SuperServer.
+- **Marker-scan reads use the system transaction:** it sees uncommitted erases, in this process and (through the TIP) in others. A vanished RDB$TABLESPACES row may be a DROP TABLESPACE that rolls back; the tablespace lock (EX while pending) tells, across processes.
+- **Tablespace pages are released only under the sweep's transaction** (lockTablespace holds them); at database open the marker waits.
+- **core_2668 is flaky on master too** (5 runs on base: 2 passed, 1 failed, 2 hung in SHUT_database waiting on an EXECUTE STATEMENT attachment): deselect it in full runs and run it alone.

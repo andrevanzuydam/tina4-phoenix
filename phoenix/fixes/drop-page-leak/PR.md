@@ -1,11 +1,11 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`6e577cadcc`, eleven commits; squashed to one commit on a fresh branch before posting) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`ab19be2703`; squashed before posting into two commits on a fresh branch: the static `MetaName` fix, then the release) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
 
 ---
 
-Since the shared metadata cache, a dropped table's pages are freed later, at a database open or sweep, once every transaction that saw the drop has ended. The RDB$PAGES rows go then, but the pages don't. So no later table reuses them, and `gfix -v -full` reports them as orphans.
+Since the shared metadata cache, a dropped table's pages are freed later, at a database open or a sweep, once every transaction that saw the drop has ended. The RDB$PAGES rows go then, but the pages don't. So no later table reuses them, and `gfix -v -full` reports them as orphans.
 
 Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch runs in a new attachment, with two read-only attachments in between. Database size in pages after each batch:
 
@@ -29,9 +29,13 @@ Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch ru
 - **Rows, pages, markers.** It erases and writes the page rows first, then releases, then erases the markers. A crash in between loses the pages instead of releasing them twice. The relation id stays taken until the release is done.
 - **One drop handled once.** `DPM_scan_marker()` handles a drop under the relation lock (no wait) and only if that exact marker is still there. Every Classic process and every sweep worker scans the markers.
 - **Only full scans release.** Pages are released only at database open and sweep, not from the scans inside TIP or generator page lookups, and not from validation.
-- **Left as master, on purpose.**
-  - A table that still exists (a `SET TABLESPACE` marker) keeps its pages; only the marker goes.
-  - For a table in a user tablespace, only the rows go. The tablespace may have been dropped with its pages since, and telling that apart means reading RDB$TABLESPACES at database open. Two ways of doing that broke a later table in another tablespace (firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists`, "missing pointer page in DPM_data_pages").
+- **Tablespaces.**
+  - Pages in a user tablespace are released only under the sweep's transaction, which holds the tablespace until it ends; at database open such a marker waits.
+  - If the tablespace was dropped, only the rows go.
+  - If it can't be opened, or a DROP TABLESPACE of it is still pending (in this process the cached tablespace says so, another process holds its lock in EX), the marker waits for a later sweep.
+- **Left as master, on purpose.** A table that still exists (a `SET TABLESPACE` marker) keeps its pages; only the marker goes.
+
+**One more bug on the way.** `Tablespace::getName()` returned a function-static `MetaName("PRIMARY")`. A `MetaName` points into the dictionary of the database it was made in, so after that database closed, the name pointed into freed memory. In a server with more databases, the main file's tablespace object then answered to the name of a user tablespace (measured: a table of `TSA` got page space 1, and firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists` failed with "missing pointer page in DPM_data_pages"). It's a separate commit: `getName()` returns the name by value.
 
 ## Testing
 
@@ -46,7 +50,10 @@ All on macOS arm64, embedded unless it says server. Scripts and outputs are in [
 | 8 Classic processes opening at once, 5 rounds (`race.sh`) | - | no errors, no growth, clean |
 | A failed `CREATE TABLE ... AS SELECT ... WITH DATA` (`ctas-fail.sql`) | clean | clean |
 | The same, crashed between the row erase and the release (`crash-ctas.sh`, test build) | - | 162 pages leak, no other harm |
-| Tables in tablespaces, with and without `DROP TABLESPACE` (`ts-drop.sh`) | clean | clean |
+| #9496 in a tablespace, three batches with a sweep each (`ts-cycles.sh`) | 1587 / 3123 / 4659 tablespace pages | 1587 / 1587 / 1587 |
+| Tablespace file missing at the next opens, then back, then a sweep (`ts-missing.sh`) | opens fine, leaks | opens fine, released at the sweep |
+| A sweep during an uncommitted DROP TABLESPACE, SuperServer and Classic, rolled back and committed (`ts-drop-race.sh`, `ts-drop-race-classic.sh`) | rows erased during the drop | marker waits; released after a rollback, rows gone after a commit |
+| Tables in tablespaces, with and without `DROP TABLESPACE` before the next open (`ts-drop.sh`) | clean | clean |
 | Moves out and back, rolled back (`ts-move.sh`, `move-twice.sh`, `move-rollback.sh`, `move-back.sh`) | same leak | same leak, data right |
 
 Release state written by earlier builds, then opened by this change:
@@ -59,10 +66,10 @@ Release state written by earlier builds, then opened by this change:
 
 - **firebird-qa:**
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
-  - `functional/tablespace` gives the same single failure as master.
-  - The full suite through SuperServer, master `370a178c83` against this change: 84 and 83 failures of 3233, none only with this change. The one only on master, `core_5637`, passes alone on both.
+  - `functional/tablespace` gives the same single failure as master, `test_gbak_ts_file_already_exists` included.
+  - The full suite through SuperServer, master `370a178c83` against this change: RESULTS.
 - **Debug build:** every case above, plus `functional/tablespace` and `gh_9496` through a debug server. Same results, and no assertion.
-- **Reviews:** ten rounds of independent code review. Each finding got a test that failed first, then a change.
+- **Reviews:** fourteen rounds of independent code review. Each finding got a test that failed first, then a change.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

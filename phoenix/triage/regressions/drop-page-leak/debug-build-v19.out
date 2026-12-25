@@ -1,0 +1,70 @@
+== classic race rollback
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after the drop and a sweep: TS 1 
+== classic race commit
+ sweep in another process during the drop: 
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after the drop and a sweep: TS 0 
+== ts-cycles
+ batch 1: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ batch 2: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ batch 3: tablespace file 1587 pages, main file 307 pages, RDB$PAGES rows of dropped tables 2
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== ts-missing
+ file missing, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 257 1 
+ after a sweep: ROWS 128 4 1 ;ROWS 128 6 1 
+ a new table of the same size in the tablespace: file 160 pages
+ gfix: Summary of validation errors Number of database page warnings : 1 
+== DROP TABLESPACE=0
+ attach 1: pages 307 ;rows 128 4 1 ;rows 128 6 1 ;rows 128 257 1 
+ gfix: 
+== DROP TABLESPACE=1
+ attach 1: pages 307 
+ gfix: 
+== crash ctas
+ after a new table: U_ROWS 20000;U_BAD 0;SRC_ROWS 20001
+ gfix: Summary of validation errors Number of database page warnings : 162 
+== stale rows
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== stale data pages
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 2 
+== stale tails
+ after a new table: U_ROWS 61;U_BAD 0;U_BAD_BIG 0
+ gfix: Summary of validation errors Number of database page warnings : 34 
+== tails
+ cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
+ cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
+ gfix: 
+== big
+ cycle 1: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ cycle 2: PP 4 ;CONSTANT MON$PAGES ;PAGES 6067 
+ gfix: 
+== move twice
+ read: T_ROWS 20000;T_NOT_UPDATED 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== move rollback
+ read: T_ROWS 20000;T_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 3 
+== reattach
+  two attachments later: 0 RDB$PAGES rows of dropped tables, pages 1843 
+gfix -v -full: 
+== race
+round 3: after cycles pages 1843 ; 8 parallel opens, 0 error lines; now pages 1843 
+gfix -v -full: 
+configured /Users/mac/projects/phoenix-engines/dbg-fix-9496 for port 3491
+== sweep
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== race rollback
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after a sweep: TS 1 
+== race commit
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after a sweep: TS 0 
+tablespace folder: ======== 1 failed, 56 passed, 7 skipped, 2 warnings in 71.19s (0:01:11) ========
+gh_9496: ======================== 1 passed, 2 warnings in 3.32s =========================
