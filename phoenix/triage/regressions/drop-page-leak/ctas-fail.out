@@ -1,0 +1,16 @@
+== base-9496
+Statement failed, SQLSTATE = 22012
+-Integer divide by zero. The code attempted to divide an integer value by an integer divisor of zero.
+rows 129 4 1 
+rows 129 6 1 
+ attach 1: pages 626 
+ attach 2: pages 626 
+ attach 3: pages 626 
+ gfix: 
+== fix-9496
+Statement failed, SQLSTATE = 22012
+-Integer divide by zero. The code attempted to divide an integer value by an integer divisor of zero.
+ attach 1: pages 626 
+ attach 2: pages 626 
+ attach 3: pages 626 
+ gfix: 
