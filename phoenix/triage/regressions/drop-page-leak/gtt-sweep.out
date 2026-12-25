@@ -1,0 +1,18 @@
+== base-9496
+ markers: M 130 257 
+ sweep:  rc 0
+ open, use:  COUNT ===================== 1 
+ rows left: 
+ consistency checks: 0
+== fix-9496
+ markers: M 130 257 
+ sweep:  rc 0
+ open, use:  COUNT ===================== 1 
+ rows left: 
+ consistency checks: 0
+== fix-9496-v28
+ markers: M 130 258 ;M 130 257 
+ sweep:  rc 0
+ open, use:  COUNT ===================== 1 
+ rows left: 
+ consistency checks: 0

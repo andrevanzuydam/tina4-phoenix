@@ -14,6 +14,3 @@ PAGES 6067
  gfix: 
 == ./tails.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496
  cycle 1: CONSTANT MON$PAGES ;PAGES 6131 
- cycle 2: CONSTANT MON$PAGES ;PAGES 6131 
- gfix: 
-== ./race.sh /Users/mac/projects/phoenix-engines/dbg-fix-9496 5 8

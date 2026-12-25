@@ -1,0 +1,17 @@
+== base-9496
+ sweeps that finished: 8 of 8; loop: 0 error lines
+ server answers: 1
+ consistency checks: 0
+== fix-9496-v28
+ sweeps that finished: 0 of 8; loop: 6 error lines
+ server answers: 0
+ consistency checks: 0
+== fix-9496-v29
+ sweeps that finished: 8 of 8; loop: 0 error lines
+ server answers: 1
+ consistency checks: 0
+ markers: M 130 258 ;M 130 257 
+ sweep:  rc 0
+ open, use:  COUNT ===================== 1 
+ rows left: 
+ consistency checks: 0

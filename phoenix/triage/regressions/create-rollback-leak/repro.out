@@ -1,0 +1,20 @@
+== a5-m (5.0)
+ after three sweeps: 
+ after the database closed and opened: 
+== base-9496 (master)
+ after three sweeps: ROWS 128 4 ;ROWS 128 6 ;ROWS 128 258 
+ after the database closed and opened: 
+configured /Users/mac/projects/phoenix-engines/drop-5a65d481da for port 3494
+firebird pid 51733 on 3494 (/Users/mac/projects/phoenix-engines/drop-5a65d481da)
+== drop-5a65d481da
+ after three sweeps: 
+ after the database closed and opened: 
+stopped
+configured /Users/mac/projects/phoenix-engines/drop-cbc687dbe7 for port 3494
+firebird pid 52477 on 3494 (/Users/mac/projects/phoenix-engines/drop-cbc687dbe7)
+== drop-cbc687dbe7
+ after three sweeps: 
+ after the database closed and opened: 
+stopped
+ after three sweeps: ROWS 128 4 ;ROWS 128 6 ;ROWS 128 258 
+ after the database closed and opened: 

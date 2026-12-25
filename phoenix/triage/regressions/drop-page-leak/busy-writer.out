@@ -1,0 +1,18 @@
+writer holding an insert
+ swept with the writer open: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 257 1 1 ;ROWS 258 1 1 
+   read:  COUNT ===================== 20000 
+   consistency checks: 0
+== fix-9496-v29 (above)
+== fix-9496-v30
+writer holding an insert
+ swept with the writer open: ROWS 4 2 1 ;ROWS 6 2 1 
+   read:  COUNT ===================== 20000 
+   consistency checks: 0
+second move executed, not committed
+ sweep during the second move: 
+ rows during the second move: ROWS 4 1 1 ;ROWS 4 2 1 ;ROWS 6 1 1 ;ROWS 6 2 1 ;ROWS 256 1 2 ;ROWS 258 2 1 ;ROWS 259 2 1 ;ROWS 260 2 1 
+second move rolled back
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0

@@ -1,0 +1,43 @@
+== base-9496 commit
+ moves: 0 errors
+ swept: ROWS 128 4 1 2 ;ROWS 128 4 2 1 ;ROWS 128 6 1 2 ;ROWS 128 6 2 1 
+   read: T_ROWS 20000
+   gfix: Summary of validation errors Number of database page warnings : 154 
+   consistency checks: 0
+== base-9496 rollback
+ moves: 0 errors
+ swept: 
+   read: -Table unknown
+   gfix: 
+   consistency checks: 0
+== base-9496 kill
+ moves: 0 errors
+ swept: 
+   read: -Table unknown
+   gfix: Summary of validation errors Number of index page warnings : 2 
+   consistency checks: 0
+== fix-9496-v31 commit
+ moves: 0 errors
+ swept: ROWS 128 4 1 1 ;ROWS 128 6 1 1 
+   read: T_ROWS 20000
+   gfix: 
+   consistency checks: 0
+== fix-9496-v31 rollback
+ moves: 0 errors
+ swept: 
+   read: -Table unknown
+   gfix: 
+   consistency checks: 0
+== fix-9496-v31 kill
+ moves: 0 errors
+ swept: 
+   read: -Table unknown
+   gfix: 
+   consistency checks: 0
+== fix-9496-v31: committed table, still refused
+ killed after the two moves: 0 errors
+ next open: ROWS 4 1 1 ;ROWS 6 1 1 
+ swept: ROWS 4 1 1 ;ROWS 6 1 1 
+   read: T_ROWS 20000;T_BAD 0
+   gfix: 
+   consistency checks: 0

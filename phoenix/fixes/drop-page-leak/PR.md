@@ -1,7 +1,7 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`6c846a94e5`; squashed before posting into three commits on a fresh branch: the static `MetaName` fix, the release of dropped tables, the release of moved tables' old copies) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`2e043a6ebf`; squashed before posting into three commits on a fresh branch: the static `MetaName` fix, the release of dropped tables, the release of moved tables' old copies) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
 
 ---
 
@@ -29,7 +29,8 @@ Three batches of 10 create/fill/drop cycles (the script in #9496). Each batch ru
 
   If the check fails, only the rows go.
 - **Rows, pages, markers.** It erases and writes the page rows first, then releases, then erases the markers. A crash in between loses the pages instead of releasing them twice. The relation id stays taken until the release is done.
-- **Only release scans decide.** Markers are decided and pages released only by the full scans at database open and at sweep, under the relation lock (taken without waiting). The scans inside other work (page fetches, TIP and generator lookups, transaction start) and validation leave the markers alone.
+- **Only release scans decide.** Markers are decided and pages released only by the full scans at database open and at sweep. The scans inside other work (page fetches, TIP and generator lookups, transaction start) and validation leave the markers alone.
+- **Two locks, both without waiting.** EX on a key of the relation's lock that only marker scans use, so two Classic processes or sweep workers never decide the same markers. SW on the relation lock itself, which a move's PR or PW excludes and writers, holding SW, don't. A busy table still gets its markers decided. A temporary table's lock is built for the table, not for an attachment's instance, which a dropped one no longer has.
 - **Tablespaces.**
   - Pages in a user tablespace are released only under the sweep's transaction, which holds the tablespace until it ends; at database open such a marker waits.
   - If the tablespace was dropped, only the rows go.
@@ -48,13 +49,18 @@ A second problem shows up once the old copy can be freed. A table moved back int
   - `MRK_copy_drop` (260) frees the old copies of its page space once the oldest active transaction has passed its number.
 - **A move retires a leftover copy first.** Before writing its own rows into a page space, a move turns the markers there into `MRK_copy_drop` and replaces a leftover copy's pointer and root rows with one `MRK_old_copy` row. So the pointer and root rows of a page space always belong to one copy. MRK_commit, MRK_drop and MRK_rollback release those rows, and `MRK_copy_drop` releases only old copies.
 - **A page space is released once all of the table's markers there qualify.** The markers are checked again under the relation lock. An old copy is freed only if none of its pages is among the live table's pages in that page space: validation frees an unreleased copy as orphan pages, and the table may have taken them since.
-- **One refusal.** `SET TABLESPACE` refuses to move a table back into the page space that the same transaction moved it out of, with a new error, `isc_dyn_ts_move_back`. The committed copy is still there, and no rollback, undone or dead, could sort out two copies in one page space. Moving on to another tablespace works as before, and so does the move back after a commit.
+- **One refusal.** `SET TABLESPACE` refuses to move a table that existed before the transaction back into the page space the same transaction moved it out of, with a new error, `isc_dyn_ts_move_back`. The committed copy is still there, and no rollback, undone or dead, could sort out two copies in one page space; other Classic processes still read the committed copy from their own cache. A table created in the same transaction has no committed copy, so it can go back (firebird-qa `test_create_table_ts_alter_table_drop_ts` does that with autoddl off). Moving on to another tablespace works as before, and so does the move back after a commit.
 
 **On-disk change.** RDB$TABLESPACE_ID is new in ODS 14, which isn't released yet, so RDB$PAGES is still changing in this cycle. An engine without this change can't open a database that holds the new rows. Measured with master: the attach fails, and the engine then hangs while shutting the database down (`unwindAttach` -> `JRD_shutdown_database` -> `CCH_flush`). Only Firebird 6 snapshots meet such databases.
 
-## One more bug on the way
+## Found on the way
 
 `Tablespace::getName()` returned a function-static `MetaName("PRIMARY")`. A `MetaName` points into the dictionary of the database it was made in, so after that database closed, the name pointed into freed memory. In a server with more databases, the main file's tablespace object then answered to the name of a user tablespace (measured: a table of `TSA` got page space 1, and firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists` failed with "missing pointer page in DPM_data_pages"). It's a separate commit: `getName()` returns the name by value.
+
+Three more, all on master and not in this PR (issues drafted):
+- `gfix -v -full` on a database with a tablespace frees the tablespace's page inventory page as an orphan; the tablespace is corrupt from the next allocation.
+- A rolled-back CREATE TABLE isn't released while a SuperServer database stays open (5.0 and the metacache merge release it at once).
+- In debug builds, a failed `CREATE GLOBAL TEMPORARY TABLE ... AS SELECT ... ON COMMIT PRESERVE ROWS` aborts on `fb_assert(!(relation->rel_flags & REL_ltt_created))`, a DSQL flag tested against the engine's relation flags.
 
 ## Testing
 
@@ -76,8 +82,12 @@ All on macOS arm64, embedded unless it says server. Scripts and outputs are in [
 | Moved out and back three times under an older transaction, the last move rolled back (`move-bounce.sh`, server) | pointer rows of three copies, 761 orphan pages, the next table grows the file | every old copy freed, the next table fits, no growth |
 | A move rolled back, a second move uncommitted while a sweep runs, then rolled back (`move-retry-race.sh`, server) | 20000 rows, leaks | 20000 rows, aborted copies freed, clean |
 | Two moves in one transaction, rolled back, and killed before it ends (`move-same-tra.sh`, `move-same-tra-crash.sh`, `move-same-tra-ss.sh`) | data right, leaks | the move back is refused; data right, clean |
+| A table created, moved out and back in one transaction, then committed, rolled back, or killed (`move-created-tra.sh`) | commit leaks 154 pages and keeps two copies' rows | clean in all three |
 | Moves rolled back, moves back under a held transaction (`ts-move.sh`, `move-twice.sh`, `move-rollback.sh`, `move-back.sh`) | data right, leaks | data right, copies freed |
 | An old-copy row naming the live table's own pages (`plant-old-copy.sh`, test build) | - | nothing freed; without the cross-check the table is corrupt |
+| A moved table with a writer's insert open during three sweeps (`busy-writer.sh`, server) | old copy stays | old copy released, the writer unaffected |
+| Global temporary tables created and dropped in a loop during sweeps, as firebird-qa `core_2879` (`gtt-sweep-race.sh`, server) | 8 of 8 sweeps | 8 of 8 sweeps, server up |
+| 240 Classic connections opening the database while a NO WAIT writer inserts (`conn-storm.sh`) | - | no lock conflict |
 
 Release state written by earlier builds or by master, then opened by this change:
 
@@ -92,7 +102,7 @@ Release state written by earlier builds or by master, then opened by this change
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
   - The full suite through SuperServer, master `370a178c83` against this change: FULL_SUITE_RESULT. `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
 - **Debug build:** every case above through a debug build: DEBUG_RESULT.
-- **Reviews:** REVIEW_RESULT. Each finding got a test that failed first, then a change.
+- **Reviews:** fourteen rounds on the release of dropped tables, five on the moved tables and the locks; the last one found no defects. Each finding got a test that failed first, then a change.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

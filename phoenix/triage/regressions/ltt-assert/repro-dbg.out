@@ -1,0 +1,2 @@
+ isql exit code: 134
+	Assertion (!(relation->rel_flags & REL_ltt_created)) failure: /Users/mac/projects/phoenix-slots/dbg-9496/temp/Debug/jrd/dpm.cpp 2193
