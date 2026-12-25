@@ -3249,12 +3249,13 @@ bool DPM_moved_out(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, TraNum
  **************************************
  *
  * Functional description
- *	Has this transaction moved the relation out of the page space? Its commit marker
- *	there says so.
+ *	Has this transaction moved the relation's committed copy out of the page space?
+ *	Its commit marker there says it moved the relation out; a rollback marker of the
+ *	same transaction there means it created the relation, so no committed copy exists.
  *
  **************************************/
 	const auto attachment = tdbb->getAttachment();
-	bool found = false;
+	bool movedOut = false, created = false;
 
 	static const CachedRequestId id;
 	AutoCacheRequest request(tdbb, id);
@@ -3262,14 +3263,20 @@ bool DPM_moved_out(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId, TraNum
 	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
 		WITH X.RDB$RELATION_ID EQ relationId
 		 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
-		 AND X.RDB$PAGE_TYPE EQ MRK_commit
+		 AND X.RDB$PAGE_TYPE GE MRK_commit
+		 AND X.RDB$PAGE_TYPE LE MRK_rollback
 	{
 		if (transactionFromMarker(X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER) == transaction)
-			found = true;
+		{
+			if (X.RDB$PAGE_TYPE == MRK_commit)
+				movedOut = true;
+			else if (X.RDB$PAGE_TYPE == MRK_rollback)
+				created = true;
+		}
 	}
 	END_FOR
 
-	return found;
+	return movedOut && !created;
 }
 
 
