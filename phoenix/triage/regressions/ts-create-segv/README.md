@@ -17,3 +17,4 @@ create table t (id int) tablespace ts;
 - Theory (not traced yet): CREATE TABLE allocates the first pointer page in the tablespace's page space before anything has opened it in this database instance, so `findPageSpace()` gives null.
 - Not checked yet: SuperServer after a server restart, Classic.
 - Script: `../drop-page-leak/ts-cycles.sh` notes the workaround.
+- Also in SuperServer (measured 2026-12-25, base `370a178c83`): after the database was closed and opened again, `create table u (...) tablespace ts` killed the server, `PAG_allocate_pages()` <- `DPM_create_relation_pages()` <- `CreateRelationNode::execute()` (crash reports firebird-2026-12-25-141148.ips on base, -141246.ips on the fix build).

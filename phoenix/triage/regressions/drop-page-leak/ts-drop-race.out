@@ -1,0 +1,18 @@
+== v18, drop rollback
+drop tablespace executed, not committed
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+drop rolled back
+ after the drop, attach 1: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after the drop, attach 2: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+ after a sweep: TS 1 
+ gfix: 
+== v18, drop commit
+drop tablespace executed, not committed
+ sweep during the uncommitted drop:  rc 0
+ rows during the drop: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;TS 1 
+drop committed
+ after the drop, attach 1: TS 0 
+ after the drop, attach 2: TS 0 
+ after a sweep: TS 0 
+ gfix: 
