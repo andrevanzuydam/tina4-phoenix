@@ -89,6 +89,7 @@ static bool page_in_use(thread_db*, ULONG, ULONG, ULONG);
 static bool check_tail(thread_db*, MetaId, ULONG, ULONG, const rhdf*, USHORT);
 static bool check_pages(thread_db*, MetaId, RelationPages*);
 static bool find_tablespace(thread_db*, ULONG);
+static bool drop_pending(thread_db*, ULONG);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
 static void delete_tail(thread_db*, rhdf*, const ULONG, USHORT);
@@ -2633,6 +2634,36 @@ static bool find_tablespace(thread_db* tdbb, ULONG pageSpaceId)
 }
 
 
+static bool drop_pending(thread_db* tdbb, ULONG pageSpaceId)
+{
+	// Is a DROP TABLESPACE of it still pending? In this process the cached tablespace
+	// says so; a drop in another process holds the tablespace lock in EX until it ends
+
+	const auto dbb = tdbb->getDatabase();
+
+	{	// remove() takes this guard too, so the cached object can't go away meanwhile
+		Tablespace::Cache::LockGuard guard(dbb->dbb_tablespaces, FB_FUNCTION);
+
+		const auto tableSpace = dbb->dbb_tablespaces.get(pageSpaceId);
+
+		if (tableSpace && tableSpace->isBeingDropped())
+			return true;
+	}
+
+	Lock probe(tdbb, sizeof(ULONG), LCK_tablespace);
+	probe.setKey(pageSpaceId);
+
+	if (!LCK_lock(tdbb, &probe, LCK_SR, LCK_NO_WAIT))
+	{
+		fb_utils::init_status(tdbb->tdbb_status_vector);
+		return true;
+	}
+
+	LCK_release(tdbb, &probe);
+	return false;
+}
+
+
 static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPages)
 {
 	// Are the pages from RDB$PAGES - pointer, data and index root pages - still the
@@ -2882,9 +2913,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			// so the marker waits.
 			if (!find_tablespace(tdbb, pageSpaceId))
 			{
-				const auto tableSpace = dbb->dbb_tablespaces.get(pageSpaceId);
-
-				if (!tableSpace || !tableSpace->isBeingDropped())
+				if (!drop_pending(tdbb, pageSpaceId))
 					erase_pages(tdbb, relation->getId(), pageSpaceId, true);
 
 				continue;
@@ -2894,8 +2923,11 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId, bool release)
 			// which holds the tablespace until it ends: at database open the marker waits
 			const auto transaction = tdbb->getTransaction();
 
-			if (!transaction || transaction == attachment->getSysTransaction())
+			if (!transaction || transaction == attachment->getSysTransaction() ||
+				drop_pending(tdbb, pageSpaceId))
+			{
 				continue;
+			}
 
 			// If the tablespace can't be opened now, or another transaction is dropping it,
 			// leave the marker for a later sweep. The reference taken by lock() comes before
