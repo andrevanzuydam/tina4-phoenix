@@ -120,6 +120,11 @@ namespace
 		return TipCache::traState(tdbb, markedTran, checkPresence, creating);
 	}
 
+	inline bool relationExists(thread_db* tdbb, Cached::Relation* rel)
+	{
+		return rel->getVersioned(tdbb, MAX_TRA_NUMBER, CacheFlag::AUTOCREATE | CacheFlag::MINISCAN) != nullptr;
+	}
+
 	inline ULONG seqPart(TraNumber transaction)
 	{
 		return transaction >> 32;
@@ -2433,6 +2438,97 @@ static bool find_drop_marker(thread_db* tdbb, MetaId relationId, const DropMarke
 }
 
 
+static void erase_marker(thread_db* tdbb, MetaId relationId, const DropMarker& marker)
+{
+	// Erase this very marker and write it
+
+	const auto attachment = tdbb->getAttachment();
+
+	static const CachedRequestId id;
+	AutoCacheRequest request(tdbb, id);
+
+	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
+		WITH X.RDB$RELATION_ID EQ relationId
+		 AND X.RDB$TABLESPACE_ID EQ marker.pageSpaceId
+		 AND X.RDB$PAGE_TYPE EQ marker.type
+		 AND X.RDB$PAGE_SEQUENCE EQ marker.sequence
+		 AND X.RDB$PAGE_NUMBER EQ marker.number
+	{
+		ERASE X;
+	}
+	END_FOR
+
+	CCH_flush(tdbb, FLUSH_ALL, 0);
+}
+
+
+static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
+{
+	// Is the page of the main database file allocated in its page inventory page?
+
+	const auto dbb = tdbb->getDatabase();
+	const PageManager& pageMgr = dbb->dbb_page_manager;
+	const auto pageSpace = pageMgr.findPageSpace(DB_PAGE_SPACE);
+
+	if (!pageNumber || pageNumber > (ULONG) PAG_last_page(tdbb))
+		return false;
+
+	const ULONG sequence = pageNumber / pageMgr.pagesPerPIP;
+	WIN window(DB_PAGE_SPACE, sequence ? sequence * pageMgr.pagesPerPIP - 1 : pageSpace->pipFirst);
+	const auto pip = (page_inv_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_pages);
+
+	const ULONG bit = pageNumber % pageMgr.pagesPerPIP;
+	const bool inUse = !(pip->pip_bits[bit >> 3] & (1 << (bit & 7)));
+
+	CCH_RELEASE(tdbb, &window);
+	return inUse;
+}
+
+
+static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPages)
+{
+	// Are the pages from RDB$PAGES still the relation's own? Pages already released,
+	// and perhaps reused since, must not be released again
+
+	const auto pages = relPages->getPointerPages();
+	const ULONG count = pages->getCount();
+	const auto rootPage = relPages->getIndexRootPage();
+
+	if (!count || !rootPage)
+		return false;
+
+	for (ULONG sequence = 0; sequence < count; sequence++)
+	{
+		const auto pageNumber = relPages->getPointerPage(pages, sequence);
+
+		if (!pageNumber || !page_in_use(tdbb, pageNumber.value().getPageNum()))
+			return false;
+
+		WIN window(pageNumber.value());
+		const auto ppage = (pointer_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
+
+		const bool own = ppage->ppg_header.pag_type == pag_pointer &&
+			ppage->ppg_relation == relationId && ppage->ppg_sequence == sequence &&
+			((sequence + 1 < count) == !(ppage->ppg_header.pag_flags & ppg_eof));
+
+		CCH_RELEASE(tdbb, &window);
+
+		if (!own)
+			return false;
+	}
+
+	if (!page_in_use(tdbb, rootPage.value().getPageNum()))
+		return false;
+
+	WIN window(rootPage.value());
+	const auto root = (index_root_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
+	const bool own = root->irt_header.pag_type == pag_root && root->irt_relation == relationId;
+	CCH_RELEASE(tdbb, &window);
+
+	return own;
+}
+
+
 static void add_drop_marker(HalfStaticArray<DropMarker, 4>& list, ULONG pageSpaceId,
 	SSHORT type, ULONG sequence, ULONG number)
 {
@@ -2559,6 +2655,14 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 		if (!find_drop_marker(tdbb, relation->getId(), marker))
 			continue;
 
+		// A table moved to another page space still exists, and this page space may
+		// already hold the pages of a later move back: only the marker goes
+		if (relationExists(tdbb, relation))
+		{
+			erase_marker(tdbb, relation->getId(), marker);
+			continue;
+		}
+
 		// A tablespace can be dropped together with its pages after the table: for a
 		// table in a tablespace only erase the RDB$PAGES rows, as before
 		if (PageSpace::isTablespace(pageSpaceId))
@@ -2567,14 +2671,16 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 			continue;
 		}
 
+		// The relation was looked up with NOSCAN, and what is cached may be stale: read
+		// its pages from RDB$PAGES again, and release them only if they are still its own
 		const auto relPages = relation->getPages(pageSpaceId);
+		relPages->reset(tdbb, pageSpaceId);
+		DPM_scan_pages(tdbb, relation, relPages, false);
 
-		// The relation was looked up with NOSCAN: its pages may not be known in this
-		// attachment yet, and DPM_delete_relation() frees only the known ones
-		if (!relPages->hasData() || !relPages->hasIndices())
-			DPM_scan_pages(tdbb, relation, relPages, false);
-
-		DPM_delete_relation(tdbb, relation, relPages);
+		if (check_pages(tdbb, relation->getId(), relPages))
+			DPM_delete_relation(tdbb, relation, relPages);
+		else
+			erase_pages(tdbb, relation->getId(), pageSpaceId);
 	}
 }
 
