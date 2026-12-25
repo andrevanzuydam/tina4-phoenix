@@ -1143,6 +1143,27 @@ void DPM_delete( thread_db* tdbb, record_param* rpb, ULONG prior_page)
 }
 
 
+static void erase_pages(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+{
+	// Erase the RDB$PAGES rows of the relation in the given page space and write them
+
+	const auto attachment = tdbb->getAttachment();
+
+	static const CachedRequestId requestCacheId;
+	AutoCacheRequest handle(tdbb, requestCacheId);
+
+	FOR(REQUEST_HANDLE handle) X IN RDB$PAGES WITH
+		X.RDB$RELATION_ID EQ relationId
+		AND X.RDB$TABLESPACE_ID EQ pageSpaceId
+	{
+		ERASE X;
+	}
+	END_FOR
+
+	CCH_flush(tdbb, FLUSH_ALL, 0);
+}
+
+
 void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationPages* relPages)
 {
 /**************************************
@@ -1162,21 +1183,7 @@ void DPM_delete_relation(thread_db* tdbb, RelationPermanent* relation, RelationP
 
 	// First cancel out stuff from RDB$PAGES and write it: if we crash before
 	// the pages are released, they are lost to the database, never freed twice
-
-	const auto attachment = tdbb->getAttachment();
-
-	static const CachedRequestId requestCacheId;
-	AutoCacheRequest handle(tdbb, requestCacheId);
-
-	FOR(REQUEST_HANDLE handle) X IN RDB$PAGES WITH
-		X.RDB$RELATION_ID EQ relation->getId()
-		AND X.RDB$TABLESPACE_ID EQ pageSpaceId
-	{
-		ERASE X;
-	}
-	END_FOR
-
-	CCH_flush(tdbb, FLUSH_ALL, 0);
+	erase_pages(tdbb, relation->getId(), pageSpaceId);
 
 	if (relPages->hasData())
 	{
@@ -2390,9 +2397,21 @@ void DPM_scan_pages(thread_db* tdbb, RelationPermanent* relation, RelationPages*
 }
 
 
-static bool find_drop_marker(thread_db* tdbb, MetaId relationId, ULONG pageSpaceId)
+namespace
 {
-	// Is a marker directing to drop the relation's pages still in RDB$PAGES?
+	// A marker found to direct dropping the relation's pages in a page space
+	struct DropMarker
+	{
+		ULONG pageSpaceId;
+		SSHORT type;
+		ULONG sequence;
+		ULONG number;
+	};
+}
+
+static bool find_drop_marker(thread_db* tdbb, MetaId relationId, const DropMarker& marker)
+{
+	// Is this very marker still in RDB$PAGES?
 
 	const auto attachment = tdbb->getAttachment();
 	bool found = false;
@@ -2402,14 +2421,29 @@ static bool find_drop_marker(thread_db* tdbb, MetaId relationId, ULONG pageSpace
 
 	FOR(REQUEST_HANDLE request) X IN RDB$PAGES
 		WITH X.RDB$RELATION_ID EQ relationId
-		 AND X.RDB$TABLESPACE_ID EQ pageSpaceId
-		 AND (X.RDB$PAGE_TYPE EQ MRK_drop OR X.RDB$PAGE_TYPE EQ MRK_rollback)
+		 AND X.RDB$TABLESPACE_ID EQ marker.pageSpaceId
+		 AND X.RDB$PAGE_TYPE EQ marker.type
+		 AND X.RDB$PAGE_SEQUENCE EQ marker.sequence
+		 AND X.RDB$PAGE_NUMBER EQ marker.number
 	{
 		found = true;
 	}
 	END_FOR
 
 	return found;
+}
+
+
+static void add_drop_marker(HalfStaticArray<DropMarker, 4>& list, ULONG pageSpaceId,
+	SSHORT type, ULONG sequence, ULONG number)
+{
+	for (const auto& marker : list)
+	{
+		if (marker.pageSpaceId == pageSpaceId)
+			return;
+	}
+
+	list.add({pageSpaceId, type, sequence, number});
 }
 
 
@@ -2436,7 +2470,7 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 
 	fb_assert(dbb->dbb_tip_cache);
 
-	HalfStaticArray<ULONG, 4> deleteList;
+	HalfStaticArray<DropMarker, 4> deleteList;
 
 	static const CachedRequestId id;
 	AutoCacheRequest request(tdbb, id);
@@ -2476,8 +2510,8 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 			if (tdbb->getDatabase()->dbb_oldest_active >=
 				transactionFromMarker(X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER))
 			{
-				if (!deleteList.exist(X.RDB$TABLESPACE_ID))
-					deleteList.add(X.RDB$TABLESPACE_ID);
+				add_drop_marker(deleteList, X.RDB$TABLESPACE_ID, X.RDB$PAGE_TYPE,
+					X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER);
 			}
 			break;
 
@@ -2492,8 +2526,8 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 									 relation, true))
 			{
 			case tra_dead:
-				if (!deleteList.exist(X.RDB$TABLESPACE_ID))
-					deleteList.add(X.RDB$TABLESPACE_ID);
+				add_drop_marker(deleteList, X.RDB$TABLESPACE_ID, X.RDB$PAGE_TYPE,
+					X.RDB$PAGE_SEQUENCE, X.RDB$PAGE_NUMBER);
 				break;
 			case tra_committed:
 				ERASE X;
@@ -2509,17 +2543,35 @@ void DPM_scan_marker(thread_db* tdbb, MetaId relationId)
 
 	while (deleteList.hasData())
 	{
-		const auto pageSpaceId = deleteList.pop();
+		const auto marker = deleteList.pop();
+		const auto pageSpaceId = marker.pageSpaceId;
 
 		// Every Classic process and every sweep worker scans the markers too: free the
-		// pages under the relation lock, and only if the marker is still there
+		// pages under the relation lock, and only if this marker is still there
 
 		AutoLock lock(tdbb, relation->createLock(tdbb, *tdbb->getDefaultPool(), LCK_relation, true));
 		if (!LCK_lock(tdbb, lock, LCK_EX, LCK_NO_WAIT))
+		{
+			// Somebody else is at it, or will be later
+			fb_utils::init_status(tdbb->tdbb_status_vector);
+			continue;
+		}
+
+		if (!find_drop_marker(tdbb, relation->getId(), marker))
 			continue;
 
-		if (!find_drop_marker(tdbb, relation->getId(), pageSpaceId))
-			continue;
+		// The pages of a dropped tablespace are gone with it
+		if (PageSpace::isTablespace(pageSpaceId))
+		{
+			MetaName tsName;
+			PathName tsFile;
+
+			if (!MET_tablespace(tdbb, pageSpaceId, tsName, tsFile))
+			{
+				erase_pages(tdbb, relation->getId(), pageSpaceId);
+				continue;
+			}
+		}
 
 		const auto relPages = relation->getPages(pageSpaceId);
 
