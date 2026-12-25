@@ -67,7 +67,7 @@ Release state written by earlier builds, then opened by this change:
 - **firebird-qa:**
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
   - `functional/tablespace` gives the same single failure as master, `test_gbak_ts_file_already_exists` included.
-  - The full suite through SuperServer, master `370a178c83` against this change: RESULTS.
+  - The full suite through SuperServer, master `370a178c83` against this change: 84 and 82 failures, none only with this change. `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
 - **Debug build:** every case above, plus `functional/tablespace` and `gh_9496` through a debug server. Same results, and no assertion.
 - **Reviews:** fourteen rounds of independent code review. Each finding got a test that failed first, then a change.
 
