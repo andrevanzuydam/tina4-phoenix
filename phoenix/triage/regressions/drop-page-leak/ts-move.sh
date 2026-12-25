@@ -20,9 +20,10 @@ commit;
 alter table t set tablespace primary;
 commit;
 SQL
-for n in 1 2 3 4; do echo " attach $n: $(timeout 60 $R/bin/isql -q $DB <<'SQL' 2>&1 | grep -E 'CNT|rror|onsist|corrupt' | tr -s ' ' | paste -sd';' -
+for n in 1 2 3 4; do echo " attach $n: $(timeout 60 $R/bin/isql -q $DB <<'SQL' 2>&1 | grep -E 'CNT|rror|onsist|corrupt|ROWS|RDB.PAGE|CONSTANT' | tr -s ' ' | paste -sd';' -
 set list on;
 select count(*) cnt from t;
+select 'ROWS', rdb$page_type, rdb$tablespace_id, rdb$page_sequence, rdb$page_number from rdb$pages where rdb$relation_id = 128 order by 2, 3;
 SQL
 )"; done
 echo " refill: $(timeout 120 $R/bin/isql -q $DB <<'SQL' 2>&1 | grep -E 'CNT|rror|onsist|corrupt|wrong' | tr -s ' ' | paste -sd';' -

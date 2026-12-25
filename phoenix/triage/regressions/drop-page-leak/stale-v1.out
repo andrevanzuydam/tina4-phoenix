@@ -1,0 +1,18 @@
+== base-9496
+ stalemaker frees, keeps the rows, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ base-9496 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ base-9496 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== fix-9496
+ stalemaker frees, keeps the rows, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ fix-9496 attach 1: 
+ fix-9496 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 
+== fix-9496-v6
+ stalemaker frees, keeps the rows, u reuses the pages: ROWS 128 4 1 ;ROWS 128 6 1 ;ROWS 128 257 1 ;ROWS 129 4 1 ;ROWS 129 6 1 ;ROWS 129 258 1 
+ fix-9496-v6 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496-v6 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: 

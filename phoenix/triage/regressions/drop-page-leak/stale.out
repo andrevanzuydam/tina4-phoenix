@@ -1,0 +1,14 @@
+== opened with base-9496
+holding
+ master, after two sweeps: 
+ base-9496 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ base-9496 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 154 
+== opened with fix-9496
+holding
+ master, after two sweeps: 
+ fix-9496 attach 1: ROWS 129 4 1 ;ROWS 129 6 1 
+ fix-9496 attach 2: ROWS 129 4 1 ;ROWS 129 6 1 
+ after a new table: U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 154 

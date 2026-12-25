@@ -1,0 +1,12 @@
+== opened with base-9496
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ base-9496 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ base-9496 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ after a new table: T_ROWS 20000;U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 155 
+== opened with fix-9496
+ master after the move and sweeps: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 
+ fix-9496 attach 1: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ fix-9496 attach 2: ROWS 128 4 1 1 ;ROWS 128 4 2 1 ;ROWS 128 6 1 1 ;ROWS 128 6 2 1 ;ROWS 129 4 1 1 ;ROWS 129 6 1 1 
+ after a new table: T_ROWS 20000;U_ROWS 20000;U_BAD 0
+ gfix: Summary of validation errors Number of database page warnings : 155 
