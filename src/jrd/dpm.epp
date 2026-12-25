@@ -84,6 +84,7 @@ inline constexpr SSHORT MRK_rollback = 258;		// Table to be dropped after transa
 static void set_marker(thread_db*, MetaId, ULONG, SSHORT, TraNumber);
 static void erase_pages(thread_db*, MetaId, ULONG, bool);
 static bool page_in_use(thread_db*, ULONG);
+static bool check_tail(thread_db*, MetaId, const rhdf*, USHORT);
 static bool check_pages(thread_db*, MetaId, RelationPages*);
 static void check_swept(thread_db*, record_param*);
 static USHORT compress(thread_db*, data_page*);
@@ -2487,6 +2488,104 @@ static bool page_in_use(thread_db* tdbb, ULONG pageNumber)
 }
 
 
+static bool check_tail(thread_db* tdbb, MetaId relationId, const rhdf* header, USHORT length)
+{
+	// Are the pages delete_tail() would release for this big record or blob still
+	// allocated and still its own? Walks them the way delete_tail() does.
+
+	if (!(header->rhdf_flags & rhd_blob))
+	{
+		USHORT flags = header->rhdf_flags;
+		ULONG pageNumber = header->rhdf_f_page;
+
+		while (flags & rhd_incomplete)
+		{
+			if (!page_in_use(tdbb, pageNumber))
+				return false;
+
+			WIN window(DB_PAGE_SPACE, pageNumber);
+			const auto dpage = (data_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
+
+			const bool own = dpage->dpg_header.pag_type == pag_data &&
+				dpage->dpg_relation == relationId &&
+				(dpage->dpg_header.pag_flags & dpg_orphan) &&
+				(dpage->dpg_header.pag_flags & dpg_full) &&
+				dpage->dpg_count == 1;
+
+			if (own)
+			{
+				const auto fragment = (const rhdf*) ((const UCHAR*) dpage + dpage->dpg_rpt[0].dpg_offset);
+				flags = fragment->rhdf_flags;
+				pageNumber = fragment->rhdf_f_page;
+			}
+
+			CCH_RELEASE(tdbb, &window);
+
+			if (!own)
+				return false;
+		}
+
+		return true;
+	}
+
+	const auto blob = (const blh*) header;
+	const ULONG* page1 = blob->blh_page;
+	const ULONG* const end1 = page1 + (length - BLH_SIZE) / sizeof(ULONG);
+	std::optional<ULONG> leadPage;
+
+	auto ownBlobPage = [&](ULONG pageNumber, bool pointers, HalfStaticArray<ULONG, 64>* listed)
+	{
+		if (!page_in_use(tdbb, pageNumber))
+			return false;
+
+		WIN window(DB_PAGE_SPACE, pageNumber);
+		const auto bpage = (blob_page*) CCH_FETCH(tdbb, &window, LCK_read, pag_undefined);
+
+		bool own = bpage->blp_header.pag_type == pag_blob &&
+			!(bpage->blp_header.pag_flags & blp_pointers) == !pointers &&
+			(!leadPage || bpage->blp_lead_page == leadPage.value());
+
+		if (own)
+		{
+			leadPage = bpage->blp_lead_page;
+
+			if (listed)
+			{
+				const ULONG* page2 = bpage->blp_page;
+				const ULONG* const end2 = page2 + bpage->blp_length / sizeof(ULONG);
+
+				while (page2 < end2)
+					listed->add(*page2++);
+			}
+		}
+
+		CCH_RELEASE(tdbb, &window);
+		return own;
+	};
+
+	for (; page1 < end1; page1++)
+	{
+		if (blob->blh_level == 2)
+		{
+			HalfStaticArray<ULONG, 64> listed;
+
+			if (!ownBlobPage(*page1, true, &listed))
+				return false;
+
+			for (const auto page2 : listed)
+			{
+				if (!ownBlobPage(page2, false, nullptr))
+					return false;
+			}
+		}
+		else if (!ownBlobPage(*page1, false, nullptr))
+			return false;
+	}
+
+	return true;
+}
+
+
 static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPages)
 {
 	// Are the pages from RDB$PAGES - pointer, data and index root pages - still the
@@ -2514,13 +2613,20 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 			ppage->ppg_relation == relationId && ppage->ppg_sequence == sequence &&
 			((sequence + 1 < count) == !(ppage->ppg_header.pag_flags & ppg_eof));
 
-		HalfStaticArray<ULONG, 256> dataPages;
+		HalfStaticArray<ULONG, 256> dataPages, largePages;
 		if (own)
 		{
+			const UCHAR* flags = (UCHAR*) (ppage->ppg_page + tdbb->getDatabase()->dbb_dp_per_pp);
+
 			for (USHORT i = 0; i < ppage->ppg_count; i++)
 			{
 				if (ppage->ppg_page[i])
+				{
 					dataPages.add(ppage->ppg_page[i]);
+
+					if (PPG_DP_BIT_TEST(flags, i, ppg_dp_large))
+						largePages.add(ppage->ppg_page[i]);
+				}
 			}
 		}
 
@@ -2536,8 +2642,27 @@ static bool check_pages(thread_db* tdbb, MetaId relationId, RelationPages* relPa
 
 			WIN dataWindow(DB_PAGE_SPACE, dataPage);
 			const auto dpage = (data_page*) CCH_FETCH(tdbb, &dataWindow, LCK_read, pag_undefined);
-			const bool ownData = dpage->dpg_header.pag_type == pag_data &&
+			bool ownData = dpage->dpg_header.pag_type == pag_data &&
 				dpage->dpg_relation == relationId;
+
+			// The tails of big records and blobs are released with the data page
+			if (ownData && largePages.exist(dataPage))
+			{
+				const auto* line = dpage->dpg_rpt;
+				const auto* const endLine = line + dpage->dpg_count;
+
+				for (; ownData && line < endLine; line++)
+				{
+					if (line->dpg_length)
+					{
+						const auto header = (const rhdf*) ((const UCHAR*) dpage + line->dpg_offset);
+
+						if (header->rhdf_flags & rhd_large)
+							ownData = check_tail(tdbb, relationId, header, line->dpg_length);
+					}
+				}
+			}
+
 			CCH_RELEASE(tdbb, &dataWindow);
 
 			if (!ownData)
