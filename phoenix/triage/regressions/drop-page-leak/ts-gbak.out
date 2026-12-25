@@ -1,0 +1,32 @@
+== base-9496
+   [restore-ts] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-base-9496/ts_exist.dat" already exists
+   [restore-ts] gbak:Exiting before completion due to errors
+   [restore-orig] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-base-9496/ts_exist.dat" already exists
+   [restore-orig] gbak:Exiting before completion due to errors
+   [restore-rel] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-base-9496/sub/ts_rel.dat" already exists
+   [restore-rel] gbak:Exiting before completion due to errors
+   [ctl]  COUNT ===================== 100 
+   [pages]             129             4                 3               3 
+   [pages]             129             6                 3               4 
+   [pages]             130             4                 4               3 
+   [pages]             130             6                 4               4 
+   [pages]                 1 PRIMARY                                                         
+   [pages]                 3 TSA                                                             
+   [pages]                 4 TSB                                                             
+   gbak2 rc=0
+== fix-9496
+   [restore-ts] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496/ts_exist.dat" already exists
+   [restore-ts] gbak:Exiting before completion due to errors
+   [restore-orig] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496/ts_exist.dat" already exists
+   [restore-orig] gbak:Exiting before completion due to errors
+   [restore-rel] gbak: ERROR:Tablespace file "/private/tmp/claude-501/s/708443145185/scratchpad/tsg-fix-9496/sub/ts_rel.dat" already exists
+   [restore-rel] gbak:Exiting before completion due to errors
+   [ctl]  COUNT ===================== 100 
+   [pages]             129             4                 3               3 
+   [pages]             129             6                 3               4 
+   [pages]             130             4                 4               3 
+   [pages]             130             6                 4               4 
+   [pages]                 1 PRIMARY                                                         
+   [pages]                 3 TSA                                                             
+   [pages]                 4 TSB                                                             
+   gbak2 rc=0

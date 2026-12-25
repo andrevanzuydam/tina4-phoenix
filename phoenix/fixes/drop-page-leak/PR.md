@@ -1,7 +1,7 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
-**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`304d9dfa91`, three commits; squashed to one commit on a fresh branch before posting) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496` (`e8a63aab41`, four commits; squashed to one commit on a fresh branch before posting) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
 
 ---
 
@@ -28,7 +28,7 @@ Both are needed. With only the first one, the rows stay. The next database open 
 Freeing pages at this point is new, so the marker path now has to free them only once:
 - **Under the relation lock.** Every Classic process and every sweep worker scans the markers. So the pages are freed under the relation lock (no wait), and only if the exact marker that qualified is still in RDB$PAGES. A table that reused the relation id since then isn't touched.
 - **Rows first.** `DPM_delete_relation()` erases and writes the RDB$PAGES rows before releasing the pages. A crash in between loses the pages instead of freeing them twice.
-- **A dropped tablespace.** If the tablespace was dropped after the table, its pages went with it, and only the rows are erased. Without this check, every database open failed with "Tablespace not found" (measured).
+- **Tablespaces are left alone.** For a table in a user tablespace, only the rows are erased, as master does today. The tablespace may have been dropped with its pages since. Telling a dropped one from a live one meant reading RDB$TABLESPACES during this scan, at database open. Two ways of doing that (`MET_tablespace()` and a plain `FOR` on RDB$TABLESPACES) both left the next table, in another tablespace, without its pointer page. firebird-qa's `functional/tablespace/test_gbak_ts_file_already_exists` then fails with "missing pointer page in DPM_data_pages" (measured, every run). I don't know why yet, so the leak stays for tables in tablespaces.
 
 The race is read in code, not reproduced: 5 rounds of 8 Classic processes opening the database at once found nothing, with or without the lock.
 
@@ -40,7 +40,8 @@ All embedded on macOS arm64 unless stated. Scripts are in [drop-page-leak](https
 - **#9496:** the table above (`reattach.sh`).
 - **One dropped table, three attachments:** the rows go at the second open, gfix is clean.
 - **A `CREATE TABLE ... AS SELECT ... WITH DATA` that fails while filling** (`ctas-fail.sql`), the other caller that deletes known pages: its RDB$PAGES rows go at once, gfix is clean.
-- **A table in a tablespace, dropped, with and without `DROP TABLESPACE` before the next open** (`ts-drop.sh`): opens and gfix are clean. Master is clean too.
+- **A table in a tablespace, dropped, with and without `DROP TABLESPACE` before the next open** (`ts-drop.sh`): opens and gfix are clean, as on master.
+- **firebird-qa `functional/tablespace`:** the same single failure as master (`test_move_rollback`).
 - **8 Classic processes opening the database at once**, 5 rounds (`race.sh`): no errors, no growth, gfix clean.
 - **firebird-qa:** `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer. The full suite, master against this change: RESULTS.
 - **Debug build:** RESULTS.

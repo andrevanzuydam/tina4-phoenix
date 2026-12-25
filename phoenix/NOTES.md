@@ -212,3 +212,10 @@ Andre asked for one logical solution per root cause rather than one fix per tick
 - **Read in docs/tests:** on 6.0 a DROP TABLE commits while other attachments use the table; that's the metacache's design (firebird-qa `tests/functional/metacache/test_3dc55fb5.py`).
 - **Ours:** engines built at `cbc687dbe7` and its parent load `@rpath/lib/libtommath.dylib`; the Python driver can't resolve it, so firebird-qa can't run against them, and `install_name_tool -add_rpath` has no room. isql works.
 - **Measured:** the `firebirdsql/firebird:3` and `:5` tags are the same images as 3.0.14 and 5.0.4.
+
+## 2026-12-25 - issue 9496 fix (DROP TABLE page leak)
+
+- **Cause (read in source, measured):** `DPM_scan_marker()` gets the relation with `NOSCAN`, so a new attachment's `RelationPages` are empty and `DPM_delete_relation()` frees nothing. It also read the page space id for its ERASE after `DPM_delete_relation_pages()` -> `RelationPages::reset()` had set it to `INVALID_PAGE_SPACE`. The second bug was hidden by the first: fixing only the first gave a corrupt pointer page at the next open (pages freed, rows kept, freed again).
+- **Markers are processed** at database open (`jrd.cpp` after the TIP cache), at sweep (and by every sweep worker) and in validation. Inside one attachment a dropped table's pages are never freed: by design.
+- **Measured trap:** reading RDB$TABLESPACES from the marker scan at database open (`MET_tablespace()` or a plain FOR) made another tablespace's new table lose its pointer page in firebird-qa `functional/tablespace/test_gbak_ts_file_already_exists`. Cause unknown. The fix leaves tablespace pages alone.
+- **Our process slips:** rebuilding into an engine folder while its full suite ran voided the run - always build to a new OUT folder. An incremental slot build leaves a stale `security6.fdb`; copy a matching one before `qa.sh setup`.
