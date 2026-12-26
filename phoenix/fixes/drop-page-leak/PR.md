@@ -1,4 +1,4 @@
-# PR draft - NOT posted (waits for Andre)
+# PR - posted 2026-12-26 as FirebirdSQL/firebird#9510
 
 **Title:** Fix #9496 - DROP TABLE doesn't free the table's pages
 **From:** `andrevanzuydam/tina4-phoenix:fix/gh-9496-pr` (`becfa06a3e`, three commits: the static `MetaName` fix `ab5ca8ff78`, the release of dropped tables `e1c26944c9`, the release of moved tables' old copies `becfa06a3e`; the same tree as the tested `fix/gh-9496` at `2e043a6ebf`) **into** `FirebirdSQL/firebird:master` (`370a178c83`)
@@ -100,7 +100,7 @@ Release state written by earlier builds or by master, then opened by this change
 
 - **firebird-qa:**
   - `tests/bugs/gh_9496_test.py` (FirebirdSQL/firebird-qa#75, updated to reattach between the batches) fails on master ("grew by 1600 pages") and passes with this change and on 5.0.4, through SuperServer.
-  - `tests/bugs/gh_9496_move_test.py` (new, to go into the same qa PR) moves a table of 20000 rows into a tablespace, opens the database twice, then fills a new table of the same size in the main file: on master the main file grows by 161 pages, with this change it doesn't grow.
+  - `tests/bugs/gh_9496_move_test.py` (new, in the same qa PR) moves a table of 20000 rows into a tablespace, opens the database twice, then fills a new table of the same size in the main file: on master the main file grows by 161 pages, with this change it doesn't grow.
   - The full suite through SuperServer, master `370a178c83` against this change: 84 and 83 failures, none only with this change (`core_5637` fails only on master). `core_2668` was left out of the run with this change: it hangs or fails now and then on master too (2 of 5 runs alone passed on master, 5 of 5 with this change).
 - **Debug build:** every case above through a debug build: the same results, and no assertion.
 - **Reviews:** fourteen rounds on the release of dropped tables, five on the moved tables and the locks; the last one found no defects. Each finding got a test that failed first, then a change.
