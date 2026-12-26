@@ -1,4 +1,4 @@
-# Comment on #9496 - draft, NOT posted (waits for Andre)
+# Comment on #9496 - posted 2026-12-26: https://github.com/FirebirdSQL/firebird/issues/9496#issuecomment-8089533418
 
 Opens with Andre's own paragraph (OPENING.md, verbatim), then the link to the PR.
 
