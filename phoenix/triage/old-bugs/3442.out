@@ -1,0 +1,11 @@
+-- issue 3442: isql -i with a CREATE DATABASE script. Expected (written first): the 'Use CONNECT or CREATE DATABASE' line is still printed on every version.
+== master isql -input (no -q)
+Use CONNECT or CREATE DATABASE to specify a database
+rc=0
+== 5
+Use CONNECT or CREATE DATABASE to specify a database
+rc=0
+== 3
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Use CONNECT or CREATE DATABASE to specify a database
+rc=0

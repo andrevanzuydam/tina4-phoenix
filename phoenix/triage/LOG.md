@@ -601,8 +601,16 @@ The issues left "not checked" or "fix candidate" in earlier batches, oldest firs
 | [#3153](https://github.com/FirebirdSQL/firebird/issues/3153) "cannot delete TABLE V" for a view | 2009 | **Still there on all four.** `0411da9f59` only added the message ("doesn't fix it yet"); the view check in `delete_relation()` still uses `isc_table_name`. | Brief [view-delete-message](../fixes/view-delete-message.md), small fix |
 | [#3173](https://github.com/FirebirdSQL/firebird/issues/3173) NUMERIC(10,0) takes 19 digits | 2009 | As predicted on all four: accepted. Known design limit. | Leave |
 | [#3257](https://github.com/FirebirdSQL/firebird/issues/3257) Cross join ignores a user plan | 2010 | **Still there on all four**: both PLAN orders give `JOIN (R NATURAL, RF NATURAL)`. | Optimizer; leave unless asked |
+| [#3273](https://github.com/FirebirdSQL/firebird/issues/3273) ORDER BY / MAX with an index very slow | 2010 | Not run: a plan choice on the reporter's data; the reporter wrote in 2012 that 2.5.2 solved it. Screened 2026-12-27. | Leave (reporter says solved) |
+| [#3307](https://github.com/FirebirdSQL/firebird/issues/3307) Domain CHECK gives "arithmetic overflow" on a UTF8 connection | 2010 | **Doesn't reproduce** on 3.0.14, 4.0.7, 5.0.4, master (measured, [3307.sql](old-bugs/3307.sql)): a validation error for 31, 32 and 60 characters. dyemanov wrote in 2010 it isn't in 2.5 and 3.0. Fixing commit not looked for. | Close candidate (maintainer's own word) |
+| [#3327](https://github.com/FirebirdSQL/firebird/issues/3327) CREATE OR ALTER PROCEDURE sometimes "not found" | 2010 | Not run: no test case, "seems random". | Leave |
+| [#3361](https://github.com/FirebirdSQL/firebird/issues/3361) DROP TABLE "in use" after a JDBC updatable result set | 2010 | Not run: a statement handle the driver keeps (rrokytskyy, dyemanov); the 2024 comment is the same symptom through JDBC. | Leave (driver side) |
+| [#3376](https://github.com/FirebirdSQL/firebird/issues/3376) Access violation in GetValue through IBPP | 2010 | Not run: no details; dyemanov asked for a test case in 2010. | Leave |
+| [#3388](https://github.com/FirebirdSQL/firebird/issues/3388) "invalid BLOB ID" on a select | 2010 | Not run: the reporter changed RDB$FIELDS charsets by hand after loading the data (hvlad found temporary blob ids); the database link is dead. | Leave (system tables edited by hand) |
+| [#3429](https://github.com/FirebirdSQL/firebird/issues/3429) LIKE on UNICODE_FSS: "Cannot transliterate" | 2010 | **Doesn't reproduce** on 3.0.14, 4.0.7, 5.0.4, master (measured, [3429.sql](old-bugs/3429.sql)): LIKE and STARTING WITH both find both rows. Reported on 2.1.3; fixing commit not looked for. | Leave |
+| [#3442](https://github.com/FirebirdSQL/firebird/issues/3442) isql prints "Use CONNECT or CREATE DATABASE" for a script | 2010 | **Still printed** on 3.0.14, 5.0.4, master without `-q` (measured, [3442.out](old-bugs/3442.out)); hvlad's answer was `-quiet`. | Leave (wording wish) |
 
-Not run (need Windows, a crash under load or a GUI): 1974, 2005, 2108, 2166, 2194, 2208, 2215, 2228, 2230, 2265, 2301, 2339, 2378, 2411, 2482, 2523, 2603. Next batch starts after 3257.
+Not run (need Windows, a crash under load or a GUI): 1974, 2005, 2108, 2166, 2194, 2208, 2215, 2228, 2230, 2265, 2301, 2339, 2378, 2411, 2482, 2523, 2603. Next batch starts after 3442 (3386 and 3440 have our own fixes: isql-help-set, PR 9418).
 
 ## New-issue screen
 
