@@ -1,0 +1,7 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+     43715 Segmentation fault: 11  | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1
+== 5
+IN_TX                           -1
+AFTER_COMMIT                    6
+Rolling back work.
+NEW_ATTACHMENT                  6

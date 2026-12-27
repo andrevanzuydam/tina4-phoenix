@@ -1,0 +1,28 @@
+##### s3-psql-then-udr.sql
+IN_TX                           6
+AFTER_COMMIT                    6
+Rolling back work.
+NEW_ATTACHMENT                  6
+##### ../../issues/9443/cases/o-two-alters-standalone-noauto.sql
+STANDALONE_IN_TX                6
+STANDALONE_AFTER                6
+##### ../../issues/9443/cases/n-two-headers-noauto.sql
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### ../failed-alter-rollback/t1-failed-alter.sql
+AFTER_FIRST                     20
+Statement failed, SQLSTATE = 42S22
+unsuccessful metadata update
+IN_TX                           18
+AFTER_COMMIT                    18
+Rolling back work.
+NEW_ATTACHMENT                  20
+-- 11 B: select f(1, 2, 3) as b_three from rdb$database;
+     B_THREE                         6
+-- 12 B: select f(1, 2) as b_two from rdb$database;
+     Statement failed, SQLSTATE = 07001
+     Parameter mismatch for function "PUBLIC"."F"
+     -Parameter Z has no default value and was not specified or was specified with DEFAULT
+-- 13 B: select rdb$argument_name from rdb$function_arguments where rdb$function_name = 'F' order by rdb$argument_position;

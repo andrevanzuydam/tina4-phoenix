@@ -1,0 +1,17 @@
+##### drop-5a65d481da
+IN_TX                           -1
+Statement failed, SQLSTATE = HY000
+UDR plugin entry point not found
+Statement failed, SQLSTATE = HY000
+UDR plugin entry point not found
+Rolling back work.
+NEW_ATTACHMENT                  -1
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."F"
+STANDALONE_AFTER                6
+##### drop-cbc687dbe7
+     84982 Segmentation fault: 11  | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."F"
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."F"

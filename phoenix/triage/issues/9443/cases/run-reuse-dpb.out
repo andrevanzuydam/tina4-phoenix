@@ -1,0 +1,59 @@
+##### u1-core4155
+SUM_ARGS                        1443
+Rolling back work.
+NEW_ATT                         6
+##### g-drop
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### g2-drop-proc
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+##### m-drop-call-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+AFTER_ROLLBACK                  18
+R                               18
+##### p-drop-recreate
+P_RECREATED                     19
+R                               19
+P_SEL                           19
+##### p2-drop-recreate-same-tx-noauto
+P2_SAME_TX                      19
+P2_AFTER                        19
+##### r2-trigger-fails-noauto
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 56
+R2_IN_TX                        18
+R                               18
+R2_AFTER_COMMIT                 18
+##### r3-drop-call-create-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+R3_NEW_IN_TX                    19
+R3_AFTER_COMMIT                 19
+R                               19
+##### r5-trigger-calls-then-fails-noauto
+Statement failed, SQLSTATE = 2F000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 75
+R5_IN_TX                        18
+R5_AFTER_COMMIT                 18
+##### d-body
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+##### b-proc
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+##### c-sel
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
