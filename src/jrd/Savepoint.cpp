@@ -26,6 +26,7 @@
 #include "../jrd/dfw_proto.h"
 #include "../jrd/dpm_proto.h"
 #include "../jrd/idx_proto.h"
+#include "../jrd/met.h"
 #include "../jrd/vio_proto.h"
 #include "../jrd/LocalTemporaryTable.h"
 #include "../jrd/Relation.h"
@@ -425,6 +426,24 @@ void Savepoint::createLttAction(LttUndoItem::UndoType type, const QualifiedName&
 }
 
 
+void Savepoint::addNewFormat(MetaId relationId)
+{
+	// A cache scan made the relation's new record format (RelationNode::makeVersion) under this
+	// savepoint. If the savepoint is undone, the format goes with it, and the relation has to make it again.
+
+	for (const NewFormatItem* item = m_newFormats; item; item = item->next)
+	{
+		if (item->relationId == relationId)
+			return;
+	}
+
+	const auto item = FB_NEW_POOL(*m_transaction->tra_pool) NewFormatItem;
+	item->relationId = relationId;
+	item->next = m_newFormats;
+	m_newFormats = item;
+}
+
+
 void Savepoint::cleanupTempData()
 {
 	// Find all temporary tables with DELETE ROWS action
@@ -538,6 +557,19 @@ Savepoint* Savepoint::rollback(thread_db* tdbb, Savepoint* prior, bool preserveL
 					METD_drop_relation(m_transaction, item->name);
 					break;
 			}
+
+			delete item;
+		}
+
+		// The new record formats made under this savepoint are undone with it:
+		// have the relations make them again at their next scan (at the latest, at commit)
+		while (m_newFormats)
+		{
+			const auto item = m_newFormats;
+			m_newFormats = item->next;
+
+			if (const auto relation = MetadataCache::getPerm<Cached::Relation>(tdbb, item->relationId, 0))
+				relation->redoVersion(tdbb);
 
 			delete item;
 		}
@@ -707,6 +739,18 @@ Savepoint* Savepoint::rollforward(thread_db* tdbb, Savepoint* prior)
 				m_lttActions = item->next;
 				delete item;
 			}
+		}
+
+		// The new record formats made under this savepoint now belong to the parent savepoint
+		while (m_newFormats)
+		{
+			const auto item = m_newFormats;
+			m_newFormats = item->next;
+
+			if (m_next)
+				m_next->addNewFormat(item->relationId);
+
+			delete item;
 		}
 
 		tdbb->setTransaction(old_tran);

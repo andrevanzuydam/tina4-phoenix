@@ -533,6 +533,17 @@ public:
 		}
 	}
 
+	// The version upgrade done by the last scan was undone (its savepoint was rolled back):
+	// make the next scan do it again
+	void redoVersion()
+	{
+		Firebird::MutexLockGuard guard(mtx, FB_FUNCTION);
+
+		cacheFlags.fetch_or(CacheFlag::DB_VERSION, atomics::memory_order_release);
+		if (state == READY)
+			state = RELOAD;
+	}
+
 	bool isReady()
 	{
 		return (state == READY) || ((thd == Thread::getCurrentThreadId()) && (state == SCANNING));
@@ -955,6 +966,18 @@ public:
 	static int getObjectType()
 	{
 		return Versioned::objectType();
+	}
+
+	// The new format of the version created by the current transaction was undone with a savepoint
+	void redoVersion(thread_db* tdbb)
+	{
+		HazardPtr<ListEntry<Versioned>> entry(list);
+
+		if (entry && !(entry->getFlags() & CacheFlag::COMMITTED) &&
+			!entry->isBusy(TransactionNumber::current(tdbb)))
+		{
+			entry->redoVersion();
+		}
 	}
 
 	void newVersion(thread_db* tdbb)
