@@ -1755,6 +1755,8 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 		}
 		else
 		{
+			MetadataCache::oldVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID, CacheFlag::OLD_ALTER);
+
 			MODIFY FUN
 				FUN.RDB$FUNCTION_TYPE.NULL = TRUE;
 				FUN.RDB$FUNCTION_BLR.NULL = TRUE;
@@ -1764,7 +1766,7 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				FUN.RDB$ENTRYPOINT.NULL = TRUE;
 			END_MODIFY
 
-			// The function loses its body: give it a version that will be read again
+			// New cache version, so the commit publishes the function without its body
 			MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID);
 		}
 	}
@@ -1783,6 +1785,8 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 		}
 		else
 		{
+			MetadataCache::oldVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID, CacheFlag::OLD_ALTER);
+
 			MODIFY PRC
 				PRC.RDB$PROCEDURE_TYPE.NULL = TRUE;
 				PRC.RDB$PROCEDURE_BLR.NULL = TRUE;
@@ -1791,7 +1795,7 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				PRC.RDB$ENTRYPOINT.NULL = TRUE;
 			END_MODIFY
 
-			// The procedure loses its body: give it a version that will be read again
+			// New cache version, so the commit publishes the procedure without its body
 			MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID);
 		}
 	}
