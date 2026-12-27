@@ -437,8 +437,7 @@ void Savepoint::addNewFormat(MetaId relationId)
 			return;
 	}
 
-	const auto item = FB_NEW_POOL(*m_transaction->tra_pool) NewFormatItem;
-	item->relationId = relationId;
+	const auto item = FB_NEW_POOL(*m_transaction->tra_pool) NewFormatItem(relationId);
 	item->next = m_newFormats;
 	m_newFormats = item;
 }
@@ -568,7 +567,8 @@ Savepoint* Savepoint::rollback(thread_db* tdbb, Savepoint* prior, bool preserveL
 			const auto item = m_newFormats;
 			m_newFormats = item->next;
 
-			if (const auto relation = MetadataCache::getPerm<Cached::Relation>(tdbb, item->relationId, 0))
+			// NOSCAN: only the cache entry is needed, never a scan in the middle of undo
+			if (const auto relation = MetadataCache::getPerm<Cached::Relation>(tdbb, item->relationId, CacheFlag::NOSCAN))
 				relation->redoVersion(tdbb);
 
 			delete item;
@@ -741,16 +741,38 @@ Savepoint* Savepoint::rollforward(thread_db* tdbb, Savepoint* prior)
 			}
 		}
 
-		// The new record formats made under this savepoint now belong to the parent savepoint
+		// The new record formats made under this savepoint now belong to the parent savepoint.
+		// The transaction-level savepoint is undone only with the whole transaction, which drops
+		// the new versions anyway, so it keeps none (as the scan doesn't record any under it).
 		while (m_newFormats)
 		{
 			const auto item = m_newFormats;
 			m_newFormats = item->next;
 
-			if (m_next)
-				m_next->addNewFormat(item->relationId);
+			bool moved = false;
 
-			delete item;
+			if (m_next && !m_next->isRoot())
+			{
+				moved = true;
+
+				for (const NewFormatItem* parentItem = m_next->m_newFormats; parentItem; parentItem = parentItem->next)
+				{
+					if (parentItem->relationId == item->relationId)
+					{
+						moved = false;
+						break;
+					}
+				}
+
+				if (moved)
+				{
+					item->next = m_next->m_newFormats;
+					m_next->m_newFormats = item;
+				}
+			}
+
+			if (!moved)
+				delete item;
 		}
 
 		tdbb->setTransaction(old_tran);

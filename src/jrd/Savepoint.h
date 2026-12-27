@@ -127,8 +127,14 @@ namespace Jrd
 
 	// A relation whose new record format was made under a savepoint
 
-	struct NewFormatItem
+	class NewFormatItem
 	{
+	public:
+		explicit NewFormatItem(MetaId aRelationId)
+			: relationId(aRelationId),
+			  next(nullptr)
+		{}
+
 		MetaId relationId;
 		NewFormatItem* next;
 	};
