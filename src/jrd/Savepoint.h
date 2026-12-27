@@ -274,6 +274,7 @@ namespace Jrd
 		void createLttAction(LttUndoItem::UndoType type, const QualifiedName& name,
 			LocalTemporaryTable* original = nullptr);
 		void addNewFormat(MetaId relationId);
+		bool hasNewFormat(MetaId relationId) const;
 
 		void cleanupTempData();
 		void discardTempFrameActions(const jrd_rel* relation, FB_UINT64 tempInstanceId);

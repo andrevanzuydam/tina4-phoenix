@@ -431,15 +431,24 @@ void Savepoint::addNewFormat(MetaId relationId)
 	// A cache scan made the relation's new record format (RelationNode::makeVersion) under this
 	// savepoint. If the savepoint is undone, the format goes with it, and the relation has to make it again.
 
-	for (const NewFormatItem* item = m_newFormats; item; item = item->next)
-	{
-		if (item->relationId == relationId)
-			return;
-	}
+	if (hasNewFormat(relationId))
+		return;
 
 	const auto item = FB_NEW_POOL(*m_transaction->tra_pool) NewFormatItem(relationId);
 	item->next = m_newFormats;
 	m_newFormats = item;
+}
+
+
+bool Savepoint::hasNewFormat(MetaId relationId) const
+{
+	for (const NewFormatItem* item = m_newFormats; item; item = item->next)
+	{
+		if (item->relationId == relationId)
+			return true;
+	}
+
+	return false;
 }
 
 
@@ -560,16 +569,24 @@ Savepoint* Savepoint::rollback(thread_db* tdbb, Savepoint* prior, bool preserveL
 			delete item;
 		}
 
-		// The new record formats made under this savepoint are undone with it:
-		// have the relations make them again at their next scan (at the latest, at commit)
+		// The new record formats made under this savepoint are undone with it: have the relations
+		// make them again at their next scan, or at commit if the relation's commit work survived.
+		// Nothing here may throw: this runs from ~AutoSavePoint too.
 		while (m_newFormats)
 		{
 			const auto item = m_newFormats;
 			m_newFormats = item->next;
 
-			// NOSCAN: only the cache entry is needed, never a scan in the middle of undo
-			if (const auto relation = MetadataCache::getPerm<Cached::Relation>(tdbb, item->relationId, CacheFlag::NOSCAN))
-				relation->redoVersion(tdbb);
+			try
+			{
+				// NOSCAN: only the cache entry is needed, never a scan in the middle of undo
+				if (const auto relation = MetadataCache::getPerm<Cached::Relation>(tdbb, item->relationId, CacheFlag::NOSCAN))
+					relation->redoVersion(tdbb);
+			}
+			catch (...)
+			{
+				// The format stays as the undo left it
+			}
 
 			delete item;
 		}
@@ -751,24 +768,11 @@ Savepoint* Savepoint::rollforward(thread_db* tdbb, Savepoint* prior)
 
 			bool moved = false;
 
-			if (m_next && !m_next->isRoot())
+			if (m_next && !m_next->isRoot() && !m_next->hasNewFormat(item->relationId))
 			{
+				item->next = m_next->m_newFormats;
+				m_next->m_newFormats = item;
 				moved = true;
-
-				for (const NewFormatItem* parentItem = m_next->m_newFormats; parentItem; parentItem = parentItem->next)
-				{
-					if (parentItem->relationId == item->relationId)
-					{
-						moved = false;
-						break;
-					}
-				}
-
-				if (moved)
-				{
-					item->next = m_next->m_newFormats;
-					m_next->m_newFormats = item;
-				}
 			}
 
 			if (!moved)

@@ -963,7 +963,8 @@ public:
 		return Versioned::objectType();
 	}
 
-	// The new format of the version created by the current transaction was undone with a savepoint.
+	// The new format of the version created by the current transaction was undone with a savepoint
+	// (relations only: they are the objects whose scan makes a new format, see jrd_rel::scan).
 	// Called during undo: must not throw.
 	void redoVersion(thread_db* tdbb) noexcept
 	{
