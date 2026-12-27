@@ -1,0 +1,1 @@
+6861 DIFFERENT - hangs at COMMIT in REVOKE RDB$ADMIN FROM "BOSS" on master 2626 and 2561, embedded and through SuperServer, even with plain DSQL; the December pass was wrong.

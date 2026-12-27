@@ -4,7 +4,7 @@
 # transaction, isql finishes, server alive, no BOSS left.
 # Here embedded (no server): a private FIREBIRD root in a temp dir with UserManager = Srp, Legacy_UserManager and a
 # copy of security6.fdb; engine root not written. Runs AlexPeshkoff's DSQL form, then the reporter's EXECUTE STATEMENT form.
-# Expected: both runs finish under the 60 s timeout (rc 0, not 124), and SEC$USERS has no BOSS afterwards.
+# Expected: both runs finish under the 60 s timeout (rc 0, not 137 = killed by the timeout), and SEC$USERS has no BOSS afterwards.
 set -u; R="${1:?engine root}"; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 F=$W/fb; mkdir -p $F; for x in plugins intl firebird.msg tzdata plugins.conf fbtrace.conf; do ln -s "$R/$x" $F/$x; done
 cp "$R/security6.fdb" $F/
@@ -29,7 +29,7 @@ drop user boss using plugin Legacy_UserManager;
 commit;
 select count(*) boss_left from sec$users where sec$user_name = 'BOSS';
 SQL
-} | timeout 60 "$R/bin/isql" -q -user SYSDBA 2>&1; echo "isql rc=$?"
+} | timeout -s KILL 60 "$R/bin/isql" -q -user SYSDBA 2>&1; echo "isql rc=$?"
 echo "== run 2: EXECUTE STATEMENT drop (reporter's script)"
 { echo "create database '$W/t2.fdb' user SYSDBA;"; mk; cat <<'SQL'
 set term ^;
@@ -60,4 +60,4 @@ set term ;^
 commit;
 select count(*) boss_left from sec$users where sec$user_name = 'BOSS';
 SQL
-} | timeout 60 "$R/bin/isql" -q -user SYSDBA 2>&1; echo "isql rc=$?"
+} | timeout -s KILL 60 "$R/bin/isql" -q -user SYSDBA 2>&1; echo "isql rc=$?"

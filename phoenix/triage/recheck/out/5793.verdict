@@ -1,1 +1,1 @@
-5793 CAN'T RUN - the bug and our check are through the remote protocol and no server is allowed; embedded only (not the recorded test), rows of 10, 20 and 40 VARCHAR(4000) columns fetch with every value 4000 characters, no error.
+5793 SAME - through SuperServer (port 3297, 2026-12-27): rows of 10, 20 and 40 VARCHAR(4000) columns (up to 160,000 characters) fetch whole, no error.

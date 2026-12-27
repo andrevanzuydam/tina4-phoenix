@@ -1,0 +1,14 @@
+== en_US.UTF-8, 'sp ace é/bk é.fbk'
+gbak -b -se rc=0
+gbak -c -se rc=0
+
+X                               42
+
+
+== C locale, 'Data Expert/Backup.fbk' (reporter's ASCII shape)
+gbak -b -se rc=0
+gbak -c -se rc=0
+
+X                               42
+
+

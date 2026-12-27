@@ -1,0 +1,22 @@
+-- tree /Users/mac/projects/phoenix-slots/m at 1e3faa8d16 2026-12-26
+ba516f68a8 in HEAD: yes
+78510edbf2 in HEAD: no (upstream/B3_0_Release)
+-1U comparisons: 0
+536:	SINT64 bytes;
+546:		if ((bytes = os_utils::pread(file->fil_desc, address, length, 0)) == length)
+548:		if (bytes < 0 && !SYSCALL_INTERRUPTED(errno))
+560:		if (bytes == 0)
+770:	SINT64 bytes;
+787:		if ((bytes = os_utils::pread(file->fil_desc, page, size, LSEEK_OFFSET_CAST offset)) == size)
+794:		if (bytes < 0 && !SYSCALL_INTERRUPTED(errno))
+822:	SINT64 bytes;
+839:		if ((bytes = os_utils::pwrite(file->fil_desc, page, size, LSEEK_OFFSET_CAST offset)) == size)
+845:		if (bytes < 0 && !SYSCALL_INTERRUPTED(errno))
+1103:	io.aio_nbytes = nbytes;
+1135:	io.aio_nbytes = nbytes;
+1236:		const ssize_t bytes = read(desc, header, RAW_HEADER_SIZE);
+1237:		if (bytes == RAW_HEADER_SIZE)
+1240:		if (bytes == -1 && !SYSCALL_INTERRUPTED(errno))
+1299:		const ssize_t bytes = write(desc, header, RAW_HEADER_SIZE);
+1301:		if (bytes == RAW_HEADER_SIZE)
+1304:		if (bytes == -1 && SYSCALL_INTERRUPTED(errno))

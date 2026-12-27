@@ -1,0 +1,12 @@
+
+U                               BOSS
+P                               Legacy_UserManager
+A                               <true>
+
+U                               BOSS
+P                               Srp
+A                               <true>
+
+
+Rolling back work.
+isql rc=137

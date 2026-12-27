@@ -1,0 +1,1 @@
+8692 DIFFERENT - embedded, with WHEN ANY ... EXCEPTION in sp_test and ON EXTERNAL (DB_NAME path) in sp_caller, master still prints "335544842 : <Missing arg #1 - possibly status vector overflow>"; each half alone is clean.

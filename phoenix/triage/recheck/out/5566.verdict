@@ -1,0 +1,1 @@
+5566 SAME - under es_ES.UTF-8 and es_AR.UTF-8 DOUBLE 100.2340000000000, FLOAT 100.23400, NUMERIC 100.2340, all with a dot; the round-trip cast gives 100234.

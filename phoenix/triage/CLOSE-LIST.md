@@ -1,6 +1,6 @@
 # Issues to close - for Andre's review (2026-12-27)
 
-Nothing here is posted. Every issue below was open on 2026-12-27. The evidence is in [LOG.md](LOG.md) and the scripts it links.
+Nothing here is posted. Every issue below was open on 2026-12-27, and every one was rerun that day on master `1e3faa8d16` ([recheck](recheck/README.md)); three needed a server and weren't (5696, 6441, 9251). The evidence is in [LOG.md](LOG.md) and the scripts it links.
 
 ## A. Ready to close - a maintainer's own words or a named fixing commit
 
@@ -71,7 +71,6 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | [#6543](https://github.com/FirebirdSQL/firebird/issues/6543) | No dependency check on UDR parameter names | 2020 | Fixed - renaming GEN_ROWS's output N is refused, "cannot delete PARAMETER ... there are 1 dependencies", same as PSQL. |
 | [#6685](https://github.com/FirebirdSQL/firebird/issues/6685) | SIMILAR TO looping | 2020 | Fixed - the report's query returns at once (re2 since 4.0; QA test exists). |
 | [#6863](https://github.com/FirebirdSQL/firebird/issues/6863) | Compound index scans every row for `f2 = NULL` | 2021 | Fixed - 1,000,000 rows: `field1 = 'X' and field2 = null` takes 12 fetches on the compound index, as the single-column one does. |
-| [#6861](https://github.com/FirebirdSQL/firebird/issues/6861) | Dropping two admin users of one name hangs | 2021 | Fixed - on SuperServer `36fcb9c344` BOSS (Srp, admin) and BOSS (Legacy_UserManager, admin) drop in one transaction, isql finishes, server alive, no BO… |
 | [#6946](https://github.com/FirebirdSQL/firebird/issues/6946) | Wrong error after a failed ALTER TABLE ADD | 2021 | Fixed - after the failed `add y int not null` and rollback, the INSERT reports the TEST_PK violation, and a valid INSERT works, no reconnect. |
 | [#6962](https://github.com/FirebirdSQL/firebird/issues/6962) | View column size of concatenated literals | 2021 | Fixed - `'ab '||' ab '||' abcd'` is VARCHAR(12) in NONE and UTF8 databases. |
 | [#7214](https://github.com/FirebirdSQL/firebird/issues/7214) | Uncommented line in fbSampleKeyHolder.conf | 2022 | Fixed - `examples/dbcrypt/fbSampleKeyHolder.conf` line 10 reads `# by the chain of sample key holders.` |
@@ -82,7 +81,6 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | [#8031](https://github.com/FirebirdSQL/firebird/issues/8031) | ALTER DOMAIN wider, expression index on it | 2024 | Fixed - after `varchar(5)` -> `varchar(20)`, `update region set name = name || '67890'` works and the expression index finds the row, in the same and… |
 | [#8132](https://github.com/FirebirdSQL/firebird/issues/8132) | LIKE with a boolean under RIGHT JOIN | 2024 | Fixed - the WHERE now keeps the row the select list says is true (1). mrotteveel: LIKE on booleans is questionable SQL anyway. |
 | [#8471](https://github.com/FirebirdSQL/firebird/issues/8471) | RECREATE VIEW after backup/restore | 2025 | Fixed - on master the restored database recreates the view and selects from it. |
-| [#8692](https://github.com/FirebirdSQL/firebird/issues/8692) | "Missing arg #1" from an exception inside EXECUTE STATEMENT | 2025 | Fixed - master prints the exception chain cleanly (exception, message, both procedure lines). |
 
 ## C. Only partly settled - not ready
 
@@ -106,6 +104,8 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | Issue | Why |
 |---|---|
 | [#5434](https://github.com/FirebirdSQL/firebird/issues/5434) | Still a bug: casts of text with more digits than 32 bits hold still fail when the rounded value fits; only the report's zero-padded examples work. Fix candidate. |
+| [#6861](https://github.com/FirebirdSQL/firebird/issues/6861) | Still a bug: dropping both BOSS users in one transaction hangs at COMMIT on master, even through plain DSQL (SuperServer, measured on 2626 and 2561); our December pass was wrong. Fix candidate. |
+| [#8692](https://github.com/FirebirdSQL/firebird/issues/8692) | Still a bug: the report's full case still prints "Missing arg #1" on master and 5.0.4; our old test left out the ON EXTERNAL half. Fix candidate. |
 
 ## Already done
 

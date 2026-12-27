@@ -1,0 +1,1 @@
+8031 SAME - after VARCHAR(5) -> VARCHAR(20), the UPDATE changes 2 rows with no error and IXAE_REGION__NAME finds the rows in the same and a new connection, also a 20-char value.

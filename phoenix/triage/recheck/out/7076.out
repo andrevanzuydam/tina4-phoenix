@@ -1,0 +1,6 @@
+-- /Users/mac/projects/phoenix-slots/m/gen/Release/firebird/include/firebird/IdlFbInterfaces.h
+2170: 		static CLOOP_CONSTEXPR unsigned char CURRENT_VERSION = IBatch::VERSION1;
+-- /Users/mac/projects/phoenix-slots/m/src/include/firebird/IdlFbInterfaces.h
+2170: 		static CLOOP_CONSTEXPR unsigned char CURRENT_VERSION = IBatch::VERSION1;
+-- doc mentions:
+doc/Using_OO_API.md:560:  (IBatch::CURRENT_VERSION) followed by the set of wide clumplets: 1-byte tag, 4-byte length, length-byte value.

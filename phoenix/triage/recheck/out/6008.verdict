@@ -1,0 +1,1 @@
+6008 SAME - col || 0 = 'asd0' is NATURAL and returns 1 with ITIDX1 and ITIDX2 present and with only ITIDX2; col||'0' and col||'00' use their own index.

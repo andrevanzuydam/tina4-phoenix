@@ -1,0 +1,1 @@
+5696 CAN'T RUN - SuperServer-only regression (restore through a server while action_trace_start runs over service_mgr); needs a running server, not run embedded.

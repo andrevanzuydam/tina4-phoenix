@@ -1,0 +1,4 @@
+## 5793 on UA-T6.0.0.2626 Firebird 6.0 Initial (through the server on port 3297)
+-- 10 columns, row width 40000 chars: errors: 0, values: 20, values of 4000 chars: 20 (expected 20)
+-- 20 columns, row width 80000 chars: errors: 0, values: 40, values of 4000 chars: 40 (expected 40)
+-- 40 columns, row width 160000 chars: errors: 0, values: 80, values of 4000 chars: 80 (expected 80)

@@ -1,0 +1,1 @@
+6443 SAME - ba516f68a8 is in master HEAD 1e3faa8d16 (78510edbf2 is the B3_0_Release copy); unix.cpp declares SINT64 bytes and checks bytes < 0 at the pread/pwrite calls, no -1U left.

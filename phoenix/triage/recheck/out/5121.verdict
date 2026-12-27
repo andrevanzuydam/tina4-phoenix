@@ -1,0 +1,1 @@
+5121 SAME - the HASH plan (with and without index t_x) and the reporter's forced JOIN (S NATURAL, T INDEX (T_X)) plan all raise "Multiple source records cannot match the same target during MERGE"; rows unchanged.

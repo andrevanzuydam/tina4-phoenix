@@ -10,3 +10,58 @@ A                               <true>
 
 
 Rolling back work.
+./src/6861.sh: line 32: 55142 Done                    { echo "create database '$W/t1.fdb' user SYSDBA;"; mk; cat  <<'SQL'
+set autoddl off;
+drop user boss using plugin Srp;
+drop user boss using plugin Legacy_UserManager;
+commit;
+select count(*) boss_left from sec$users where sec$user_name = 'BOSS';
+SQL
+ }
+     55145 Killed: 9               | timeout -s KILL 60 "$R/bin/isql" -q -user SYSDBA 2>&1
+isql rc=137
+== run 2: EXECUTE STATEMENT drop (reporter's script)
+
+U                               BOSS
+P                               Legacy_UserManager
+A                               <true>
+
+U                               BOSS
+P                               Srp
+A                               <true>
+
+
+Rolling back work.
+./src/6861.sh: line 63: 63833 Done                    { echo "create database '$W/t2.fdb' user SYSDBA;"; mk; cat  <<'SQL'
+set term ^;
+execute block as
+    declare stt varchar(4096) character set utf8;
+    declare usr_name varchar(64) character set utf8;
+    declare sec_plugin varchar(64) character set utf8;
+    declare c_users cursor for
+    ( select '"' || trim(s.sec$user_name) || '"' as sec$user_name, s.sec$plugin from sec$users s where upper(s.sec$user_name) <> 'SYSDBA' );
+begin
+  open c_users;
+  while (1=1) do
+  begin
+    fetch c_users into usr_name, sec_plugin;
+    if (row_count = 0) then leave;
+    begin
+        stt = 'revoke all on all from '|| usr_name;
+        execute statement (:stt);
+        when any do begin end
+    end
+    stt = 'drop user '|| usr_name || ' using plugin ' || sec_plugin;
+    execute statement (:stt);
+  end
+  close c_users;
+end
+^
+set term ;^
+commit;
+select count(*) boss_left from sec$users where sec$user_name = 'BOSS';
+SQL
+ }
+     63834 Killed: 9               | timeout -s KILL 60 "$R/bin/isql" -q -user SYSDBA 2>&1
+isql rc=137
+./src/6861.sh $R  0.02s user 0.04s system 0% cpu 2:00.38 total

@@ -1,0 +1,1 @@
+7076 SAME - IdlFbInterfaces.h:2170 (installed and source) defines IBatch::CURRENT_VERSION = IBatch::VERSION1; doc/Using_OO_API.md:560 uses it.

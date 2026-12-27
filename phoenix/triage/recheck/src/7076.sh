@@ -8,4 +8,4 @@ for H in "$R/include/firebird/IdlFbInterfaces.h" "$S/src/include/firebird/IdlFbI
   echo "-- $H"
   awk '/^\tclass IBatch : /{f=1} f&&/CURRENT_VERSION/{print NR": "$0; exit}' "$H"
 done
-echo "-- doc mentions: $(grep -c 'IBatch::CURRENT_VERSION' $S/doc/Using_OO_API.html 2>/dev/null || grep -rl 'IBatch::CURRENT_VERSION' $S/doc | head -3)"
+echo "-- doc mentions:"; grep -rn 'IBatch::CURRENT_VERSION' "$S/doc" | sed "s#$S/##" | head -3

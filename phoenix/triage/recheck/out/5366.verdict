@@ -1,0 +1,1 @@
+5366 SAME - the reporter's three CREATE OR ALTER USER succeed; a first, middle and last name of 32 x 'è' is stored (char_length 32, octet_length 64); 33 characters is refused "expected length 32, actual 33".

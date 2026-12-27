@@ -1,0 +1,1 @@
+5626 SAME - block 1 "*** null ***", blocks 2 and 3 "Invalid value detected: 33"; no -32536 in any exception (only in the reporter's own 33000-65536 select).

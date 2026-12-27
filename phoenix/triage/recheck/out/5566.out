@@ -1,0 +1,22 @@
+== LANG=LC_ALL=es_ES.UTF-8
+
+C_DOUBLE                        100.2340000000000
+C_FLOAT                         100.23400
+C_NUMERIC                       100.2340
+
+
+
+ROUNDTRIP                       100234.0000000000
+
+
+== LANG=LC_ALL=es_AR.UTF-8
+
+C_DOUBLE                        100.2340000000000
+C_FLOAT                         100.23400
+C_NUMERIC                       100.2340
+
+
+
+ROUNDTRIP                       100234.0000000000
+
+

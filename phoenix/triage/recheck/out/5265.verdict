@@ -1,0 +1,1 @@
+5265 SAME - after ALTER PACKAGE (body flag 1 -> 0), DROP TABLE tbl_test fails "cannot delete TABLE PUBLIC.TBL_TEST, there are 1 dependencies"; the table stays.
