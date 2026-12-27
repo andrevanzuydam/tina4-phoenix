@@ -1,0 +1,47 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42000
+Statement failed, SQLSTATE = 42S22
+Statement failed, SQLSTATE = 42S22
+Statement failed, SQLSTATE = 23000
+Statement failed, SQLSTATE = 42000
+Statement failed, SQLSTATE = 22006
+Statement failed, SQLSTATE = 23000
+Statement failed, SQLSTATE = 23000
+T                               A
+RDB$FORMAT                      2
+T                               B
+RDB$FORMAT                      1
+T                               C
+RDB$FORMAT                      1
+T                               D
+RDB$FORMAT                      1
+T                               E
+RDB$FORMAT                      1
+T                               F
+RDB$FORMAT                      1
+T                               G
+RDB$FORMAT                      2
+T                               A
+FORMATS                         2
+T                               B
+FORMATS                         1
+T                               C
+FORMATS                         1
+T                               D
+FORMATS                         1
+T                               E
+FORMATS                         1
+T                               F
+FORMATS                         1
+T                               G
+FORMATS                         2
+Statement failed, SQLSTATE = 22001
+Statement failed, SQLSTATE = 22001
+Statement failed, SQLSTATE = 22001
+Statement failed, SQLSTATE = 22001
+A                               2
+B                               1
+C                               1
+D                               2
+F                               2
+G                               3
