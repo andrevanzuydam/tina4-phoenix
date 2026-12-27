@@ -30,6 +30,7 @@
 #define JRD_CACHEVECTOR_H
 
 #include <stdio.h>
+#include <type_traits>
 
 #include "../common/ThreadStart.h"
 #include "../common/StatusArg.h"
@@ -46,6 +47,7 @@ namespace Jrd {
 class thread_db;
 class Lock;
 class MetadataCache;
+class RoutinePermanent;
 enum lck_t : UCHAR;
 
 class ObjectBase
@@ -975,9 +977,13 @@ public:
 
 		case MODIFIED:
 		{
-			// The current transaction's own version. If an earlier statement already gave it
-			// a mini scan, what that scan read (parameters, external engine) may have changed
-			// since, and a reload rereads only the body: start a new version, as for a ready one.
+			// The current transaction's own version. A routine's DDL asks for a new version once
+			// per statement; if the version already had its mini scan, what that scan read
+			// (parameters, external engine) may be stale, and a routine's reload rereads only
+			// its BLR: start a new version, as for a ready one.
+			if constexpr (!std::is_same_v<P, RoutinePermanent>)
+				break;
+
 			HazardPtr<ListEntry<Versioned>> entry(list);
 			if (!entry || !entry->reloadPending())
 				break;
