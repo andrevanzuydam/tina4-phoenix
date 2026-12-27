@@ -1,0 +1,74 @@
+=== 8b4093cd07^ (ca35a1748f) 06:03:04
+== master (UA-T6.0.0.1871 Firebird 6.0 Initial)
+NATURAL_ROWS                    1
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."T_C"))
+INDEX_ROWS                      0
+=== 8b4093cd07 (8b4093cd07) 06:05:32
+== master (UA-T6.0.0.1871 Firebird 6.0 Initial)
+NATURAL_ROWS                    1
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."T_C"))
+INDEX_ROWS                      0
+=== done 06:08:02
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 8b4093cd07 06:08:40 Fixed rebuild indexes on alter field. ODS changed, full rebuild requir
+=== bisect restarted 06:09:03
+[c58767bfd9fe3bfca2026b33fa8623b31ac1504f] Some cleanup and minor adjustments based on reviews
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step c58767bfd9 06:09:03 Some cleanup and minor adjustments based on reviews
+    INDEX_ROWS=1
+Bisecting: 233 revisions left to test after this (roughly 8 steps)
+[a4fa0b91ceb85235621c7f747b05d5f8e8cc03d7] Fix #9079 - Wrong cursor ID for the second query in the procedure during profiling
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step a4fa0b91ce 06:11:36 Fix #9079 - Wrong cursor ID for the second query in the procedure duri
+    INDEX_ROWS=1
+Bisecting: 116 revisions left to test after this (roughly 7 steps)
+[bb280120e9a181bafa900dba3f331324167a6167] Use generator instead field in rdb$database to generate relation ID
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step bb280120e9 06:14:13 Use generator instead field in rdb$database to generate relation ID
+    INDEX_ROWS=0
+Bisecting: 57 revisions left to test after this (roughly 6 steps)
+[88945730acee80e05d96c354e361e5a212fa2ee0] Merge pull request #9049 from notesoft/prepare-for-CMake-Clang-ThreadStart-h
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 88945730ac 06:16:46 Merge pull request #9049 from notesoft/prepare-for-CMake-Clang-ThreadS
+    INDEX_ROWS=0
+Bisecting: 28 revisions left to test after this (roughly 5 steps)
+[56c1952d785ba90d0c97cf69d9ae11b795180cde] increment build number
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 56c1952d78 06:19:14 increment build number
+    INDEX_ROWS=1
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[499ad34e9b69b98128ec3687a2f3ed88914e5903] Fixed rebuild of expression & conditional indices when field used in expression/condition changed
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 499ad34e9b 06:21:42 Fixed rebuild of expression & conditional indices when field used in e
+    INDEX_ROWS=1
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[e5d9838b2d58e7edf1129aad7e47e0800f1e073a] increment build number
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step e5d9838b2d 06:23:42 increment build number
+    INDEX_ROWS=0
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[5c722ec5c3ef22fa14f48fcd736c33264a635c4a] Fixed bug #9060 : Inline blobs (protocol 19): stale blob content returned on same-transaction re-read after blob id reuse
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 5c722ec5c3 06:26:14 Fixed bug #9060 : Inline blobs (protocol 19): stale blob content retur
+    INDEX_ROWS=0
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[c35f429138d2deea81b9a7bebb8956cc92db9192] increment build number
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step c35f429138 06:27:37 increment build number
+    INDEX_ROWS=0
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[456441b543b62418449b59ee47b9866a3811c84e] Remove std::allocator_traits specialization for Firebird::PoolAllocator as it's against the standard
+running '/Users/mac/projects/phoenix-slots/bisect-9484-step.sh'
+--- step 456441b543 06:29:39 Remove std::allocator_traits specialization for Firebird::PoolAllocato
+    INDEX_ROWS=0
+499ad34e9b69b98128ec3687a2f3ed88914e5903 is the first 'fixed' commit
+commit 499ad34e9b69b98128ec3687a2f3ed88914e5903
+Author: AlexPeshkoff <alexander.peshkoff@gmail.com>
+Date:   Wed Jun 17 20:16:19 2026 +0300
+
+    Fixed rebuild of expression & conditional indices when field used in expression/condition changed
+
+ src/dsql/DdlNodes.epp | 312 ++++++++++++++++++++++++++------------------------
+ src/dsql/DdlNodes.h   |   1 -
+ 2 files changed, 161 insertions(+), 152 deletions(-)
+bisect found first 'fixed' commit

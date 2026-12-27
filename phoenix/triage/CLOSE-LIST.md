@@ -97,7 +97,7 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | [#6441](https://github.com/FirebirdSQL/firebird/issues/6441), [#5457](https://github.com/FirebirdSQL/firebird/issues/5457), [#5576](https://github.com/FirebirdSQL/firebird/issues/5576) | Not reproduced, but rebuilt from a description (5457) or a load test (6441), or the symptom just can't come up any more (5576) |
 | [#2309](https://github.com/FirebirdSQL/firebird/issues/2309) | Bug 1 fixed in source; bug 2 is a comment in the code |
 | [#5252](https://github.com/FirebirdSQL/firebird/issues/5252) | The deadlock is gone (the COMMIT says "cannot update read-only view"), but the report's script still stops: after the failed COMMIT, CREATE TRIGGER in the same transaction gets "Procedure unknown SP_DUMMY" though that transaction created it (measured 2026-12-27). Look at that first |
-| [#9484](https://github.com/FirebirdSQL/firebird/issues/9484) | Green on master, red on 5.0.4; bisect for the fixing commit running |
+| [#9484](https://github.com/FirebirdSQL/firebird/issues/9484) | Fixed on master by `499ad34e9b` (bisected), not on 5.0: a backport question, not a close; comment drafted |
 
 ## Taken off the list by the recheck
 
