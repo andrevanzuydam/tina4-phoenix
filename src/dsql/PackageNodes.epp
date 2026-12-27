@@ -1742,8 +1742,9 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 			Arg::Gds(isc_dyn_package_not_found) << name.toQuotedString());
 	}
 
-	// New cache versions of the routines that lose their body; a failure takes them back,
-	// as in CreateAlterFunctionNode::execute()
+	// Cache versions this statement adds for the routines that lose their body. A failure takes
+	// them back, as in CreateAlterFunctionNode::execute(); a version an earlier statement of the
+	// transaction made stays.
 	HalfStaticArray<Cached::Function*, 16> newFunctions;
 	HalfStaticArray<Cached::Procedure*, 16> newProcedures;
 
@@ -1762,7 +1763,8 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 			}
 			else
 			{
-				MetadataCache::oldVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID, CacheFlag::OLD_ALTER);
+				const auto routine = MetadataCache::oldVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID, CacheFlag::OLD_ALTER);
+				const bool newEntry = !routine || routine->isAvailable(tdbb) != Cached::Function::MODIFIED;
 
 				MODIFY FUN
 					FUN.RDB$FUNCTION_TYPE.NULL = TRUE;
@@ -1774,7 +1776,10 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				END_MODIFY
 
 				// New cache version, so the commit publishes the function without its body
-				newFunctions.add(MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID));
+				const auto permanent = MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID);
+
+				if (newEntry)
+					newFunctions.add(permanent);
 			}
 		}
 		END_FOR
@@ -1792,7 +1797,8 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 			}
 			else
 			{
-				MetadataCache::oldVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID, CacheFlag::OLD_ALTER);
+				const auto routine = MetadataCache::oldVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID, CacheFlag::OLD_ALTER);
+				const bool newEntry = !routine || routine->isAvailable(tdbb) != Cached::Procedure::MODIFIED;
 
 				MODIFY PRC
 					PRC.RDB$PROCEDURE_TYPE.NULL = TRUE;
@@ -1803,7 +1809,10 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				END_MODIFY
 
 				// New cache version, so the commit publishes the procedure without its body
-				newProcedures.add(MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID));
+				const auto permanent = MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID);
+
+				if (newEntry)
+					newProcedures.add(permanent);
 			}
 		}
 		END_FOR
