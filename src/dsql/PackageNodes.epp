@@ -1763,6 +1763,9 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				FUN.RDB$ENGINE_NAME.NULL = TRUE;
 				FUN.RDB$ENTRYPOINT.NULL = TRUE;
 			END_MODIFY
+
+			// The function loses its body: give it a version that will be read again
+			MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID);
 		}
 	}
 	END_FOR
@@ -1787,6 +1790,9 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 				PRC.RDB$ENGINE_NAME.NULL = TRUE;
 				PRC.RDB$ENTRYPOINT.NULL = TRUE;
 			END_MODIFY
+
+			// The procedure loses its body: give it a version that will be read again
+			MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID);
 		}
 	}
 	END_FOR
