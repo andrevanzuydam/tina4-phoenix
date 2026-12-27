@@ -1,7 +1,7 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #ISSUE - After DROP PACKAGE BODY the dropped functions and procedures still run
-**From:** `andrevanzuydam/tina4-phoenix:fix/drop-package-body-cache` (`8cd9f28e31`; the tree equals `51eca0776b`, squashed into one commit named for the issue once it has a number) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
+**Builds on #CACHEPR, which has to go in first.** **From:** `andrevanzuydam/tina4-phoenix:fix/drop-package-body-cache` (`8cd9f28e31`; the tree equals `51eca0776b`, squashed into one commit named for the issue once it has a number) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
 
 ---
 
@@ -27,7 +27,7 @@ After DROP PACKAGE BODY and COMMIT, a package's functions and procedures keep ru
 | A new attachment after the drop (`g3-drop-reconnect.sql`) | unimplemented package | unimplemented package | unimplemented package |
 
 - **firebird-qa:** `tests/functional/package/drop_body_routines_test.py` (new, FirebirdSQL/firebird-qa#QAPR) fails on master and passes with this change, through SuperServer.
-- **Full suite** through SuperServer, master `1e3faa8d16` against this change: FULLSUITE.
+- **Full suite** through SuperServer, master `1e3faa8d16` against this change: on its own, `core_4155` failed (RECREATE PACKAGE BODY with a UDR routine gave "unimplemented package"), which traced to the cache keeping a mini-scanned routine version across DDL statements, a bug of its own on master (two ALTER FUNCTIONs in one transaction keep the first parameter list; an ALTER to UDR crashes), fixed in #CACHEPR. On top of that fix: no test fails only with the changes; 85 fail on master, 83 with them (`core_3323` timing, `core_4359` a leftover user).
 - **Debug build:** every case above: the same results, no assertion.
 - **Reviews:** four independent rounds. The first found the missing `oldVersion` call (measured, fixed). Rounds 2-4 were about a DROP PACKAGE BODY that fails, e.g. in an AFTER trigger: I tried taking the routines' new versions back in a catch, as `CreateAlterFunctionNode::execute` does, and backed it out, because `CacheElement::rollback` removes every uncommitted version of the transaction. It lost an earlier statement's change (measured: RECREATE PACKAGE BODY, then the failed drop, and every attachment ran the old body). This PR leaves the failure path as master has it. One narrow case remains, with #9443's change applied too: a trigger that calls the routine and then fails leaves the body-less version for the rest of that transaction (measured; the COMMIT gives the right body). Master does the same with the package's own version today ("newVersion: package ... is used by transaction" for another attachment until the transaction ends). ALTER FUNCTION's catch has the rollback problem on master; that's a separate issue, with its own fix to come. A packaged routine with an external engine whose plugin is missing may now fail the drop, as ALTER FUNCTION already can (not tested here).
 

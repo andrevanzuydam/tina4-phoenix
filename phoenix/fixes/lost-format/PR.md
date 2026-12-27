@@ -31,6 +31,7 @@ A table changed with ALTER COLUMN TYPE gets its new record format when a stateme
 
 - **firebird-qa:** `tests/functional/table/alter/test_format_after_failed_ddl.py` (new, FirebirdSQL/firebird-qa#QAPR) fails on master ("Format 3 missing", then a hang until the timeout) and passes with this change, through SuperServer.
 - **Full suite** through SuperServer, master `1e3faa8d16` against this change (`2da91b6ca5`): no test fails only with the change; 85 fail on master and 83 with it, the two extra on master being `core_3323` (timing) and `core_4359` (a user left behind by an earlier test).
+- **CI:** the fork's CI on `2da91b6ca5`: all 23 jobs green (macOS arm64 was cancelled by the runner on the first attempt and passed on the rerun).
 - **Debug build:** every case above through a debug build: the same results, no assertion.
 - **Reviews:** three independent rounds. The first found that a scan during undo could throw inside `~AutoSavePoint` (the full suite then showed it: `core_1894` took the server down), the second that rescanning the same object loaded a view's triggers twice (measured: the trigger fired twice per insert). Both are fixed in this version; the third round found no defect.
 

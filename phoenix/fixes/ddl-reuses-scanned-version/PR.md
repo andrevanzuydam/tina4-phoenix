@@ -1,7 +1,7 @@
 # PR draft - NOT posted (waits for Andre)
 
 **Title:** Fix #ISSUE - A second ALTER FUNCTION in the same transaction keeps the first one's parameters, or crashes
-**From:** `andrevanzuydam/tina4-phoenix:fix/ddl-reuses-scanned-version` (`5db9faa42a`, two commits; squashed into one named for the issue once it has a number) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
+**From:** `andrevanzuydam/tina4-phoenix:fix/ddl-reuses-scanned-version` (`12140e10fd`, three commits; squashed into one named for the issue once it has a number) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
 
 ---
 
@@ -23,9 +23,9 @@ When a function or procedure is altered twice in one transaction, the cache keep
 | Two ALTER TABLE in one transaction, rows stored between them (`s4-two-alter-table.sql`) | - | format 3, all rows | the same |
 
 - **firebird-qa:** `tests/functional/metacache/two_alters_one_transaction_test.py` (new, FirebirdSQL/firebird-qa#QAPR) fails on master (the server goes down at the UDR step) and passes with this change.
-- **Full suite** through SuperServer, master `1e3faa8d16` against this change: FULLSUITE.
+- **Full suite** through SuperServer, master `1e3faa8d16` against this change with the DROP PACKAGE BODY fix (#DPBPR) on top, at `5db9faa42a` (the last commit only reshapes the code): no test fails only with the changes; 85 fail on master, 83 with them, the two extra on master being `core_3323` (timing) and `core_4359` (a user left behind by an earlier test). Every case above and the qa test rerun on the final tree: the same results.
 - **Debug build:** DEBUG.
-- **Reviews:** REVIEW.
+- **Reviews:** two independent rounds. The first found that relations ask for a new version per stored system row, so the change now covers only functions and procedures. The second found nothing worse than master; with the DROP PACKAGE BODY fix, a RECREATE PACKAGE BODY leaves one extra uncommitted version per routine until it is freed. Its style point is taken: the routine-only path is an `if constexpr` block. It also reads ALTER EXTERNAL FUNCTION as having had the same stale version, which the same change covers (read in source, not tested).
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 
