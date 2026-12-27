@@ -1,11 +1,11 @@
 # PR draft - NOT posted (waits for Andre)
 
-**Title:** Fix #ISSUE - A second ALTER FUNCTION in the same transaction keeps the first one's parameters, or crashes
-**From:** `andrevanzuydam/tina4-phoenix:fix/ddl-reuses-scanned-version` (`12140e10fd`, three commits; squashed into one named for the issue once it has a number) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
+**Title:** Fix #9519 - A second ALTER FUNCTION in the same transaction keeps the first one's parameters, or crashes
+**From:** `andrevanzuydam/tina4-phoenix:fix/ddl-reuses-scanned-version-pr` (`19811d2cef`, one commit, the same tree as the tested `fix/ddl-reuses-scanned-version` at `12140e10fd`) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
 
 ---
 
-When a function or procedure is altered twice in one transaction, the cache keeps what the first ALTER set: after COMMIT every attachment checks calls against the first parameter list while running the second body, and a PSQL routine altered into an external one crashes the process (#ISSUE). `CacheElement::newVersion()` reused the transaction's own version even after an earlier statement had given it its mini scan. This PR starts a new version over such a routine version, as `newVersion()` already does over a ready one.
+When a function or procedure is altered twice in one transaction, the cache keeps what the first ALTER set: after COMMIT every attachment checks calls against the first parameter list while running the second body, and a PSQL routine altered into an external one crashes the process (#9519). `CacheElement::newVersion()` reused the transaction's own version even after an earlier statement had given it its mini scan. This PR starts a new version over such a routine version, as `newVersion()` already does over a ready one.
 
 **Cause.** `CreateAlterFunctionNode::execute` (and the procedure one) asks `newVersion()` for the routine and gets it with `NOCOMMIT | MINISCAN`. The mini scan reads the parameters and the kind of body, and leaves the version in RELOAD state. A second ALTER in the same transaction finds that version MODIFIED, and `newVersion()` keeps it. The later reload (`Function::reload`, `jrd_prc::reload`) rereads only the BLR, so the parameter list and the choice between PSQL and an external engine stay as the first ALTER left them. With an external second ALTER, reload finds no BLR, the version stays half built, and the call crashes. It came with the metacache merge `cbc687dbe7`; its first parent gives the second definition, as 5.0 does.
 
