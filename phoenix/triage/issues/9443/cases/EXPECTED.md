@@ -57,3 +57,8 @@ the same as in the table (f: 2F000; h: 19, 19; i: 19; l: 18; l2: 2F000 then 18).
 | r1_never_loaded.py | routines never loaded in the shared cache; A drops the body, B calls before and after A's COMMIT (SuperServer) | 18, 18; then 2F000, 2F000 |
 | r2-trigger-fails-noauto | an AFTER DROP PACKAGE BODY trigger raises, so the drop fails; calls in the same transaction, COMMIT, call | 18, 18; then 18 |
 | r3-drop-call-create-noauto | drop body, call, new body 19, call, COMMIT, call function and procedure | 2F000, 19; then 19, 19 |
+| r5-trigger-calls-then-fails-noauto | the AFTER DROP PACKAGE BODY trigger calls pk_d.f_n() and then raises; call in the transaction, COMMIT, call | trigger error; 18; then 18 |
+| r6-busy-two-att.steps | A: failed drop whose trigger called the function, transaction open; B: RECREATE PACKAGE BODY 19, COMMIT, call; A commits, calls | B 19, A 19 |
+| r5 on a build with both fixes (9443 + DROP PACKAGE BODY) | same as above: trigger error; 18; then 18 (theory says: unimplemented in the transaction) |
+| r7-earlier-version-kept.steps | RECREATE PACKAGE BODY 20, then a DROP PACKAGE BODY that a trigger fails, COMMIT; A and B call (SuperServer) | 20, 20, 20 |
+| r8-earlier-ready-version-kept.steps | as r7 with a call after the RECREATE (fully scanned version) | 20 everywhere; review round 4 theory for v4: 18 |

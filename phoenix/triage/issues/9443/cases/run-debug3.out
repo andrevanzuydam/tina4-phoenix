@@ -46,3 +46,12 @@ Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
 R3_NEW_IN_TX                    19
 R3_AFTER_COMMIT                 19
 R                               19
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 75
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+R5_AFTER_COMMIT                 18

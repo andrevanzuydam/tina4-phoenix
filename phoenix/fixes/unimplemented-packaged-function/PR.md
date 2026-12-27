@@ -30,7 +30,7 @@ Inside one transaction master already sees its own uncommitted DDL, where 5.0 ke
 - **firebird-qa:** `tests/bugs/gh_9443_test.py` (new, FirebirdSQL/firebird-qa#QAPR) crashes the master server and passes with this change, through SuperServer.
 - **Full suite** through SuperServer, master `1e3faa8d16` against this change: FULLSUITE.
 - **Debug build:** every case above: the same results, no assertion.
-- **Review:** REVIEW.
+- **Review:** an independent round confirmed the cause and the fix and found no defect. Two of its questions became cases: a DROP PACKAGE BODY, call and ROLLBACK (no stale version left), and two header ALTERs in one transaction, which on master and with this change keep the first new signature ("wrong number of arguments") until a new attachment; that is a separate gap, not touched here.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

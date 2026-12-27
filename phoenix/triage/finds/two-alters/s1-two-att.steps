@@ -1,0 +1,15 @@
+# Expected (5.0 behaviour, written before running): B gets 6 for f(1, 2, 3) and "wrong number of arguments" for f(1, 2).
+# Theory for master: B gets the stale signature (x, y): f(1, 2, 3) refused; f(1, 2) runs the 3-parameter body.
+A set term ^; create function f(x integer) returns integer as begin return x; end^ set term ;^
+A commit;
+B commit;
+B select f(1) as b_first from rdb$database;
+B commit;
+A set autoddl off;
+A set term ^; alter function f(x integer, y integer) returns integer as begin return x + y; end^ set term ;^
+A set term ^; alter function f(x integer, y integer, z integer) returns integer as begin return x + y + coalesce(z, 100); end^ set term ;^
+A commit;
+B commit;
+B select f(1, 2, 3) as b_three from rdb$database;
+B select f(1, 2) as b_two from rdb$database;
+B select rdb$argument_name from rdb$function_arguments where rdb$function_name = 'F' order by rdb$argument_position;

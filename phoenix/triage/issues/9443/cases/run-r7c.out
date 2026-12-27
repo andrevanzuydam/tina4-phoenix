@@ -1,0 +1,54 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+C1                              20
+Statement failed, SQLSTATE = 23000
+unsuccessful metadata update
+-CREATE TABLE "PUBLIC"."T_BAD" failed
+-violation of PRIMARY or UNIQUE KEY constraint "RDB$INDEX_72" on table "SYSTEM"."RDB$RELATION_FIELDS"
+-Problematic key value is ("RDB$FIELD_NAME" = 'A', "RDB$SCHEMA_NAME" = 'PUBLIC', "RDB$PACKAGE_NAME" = NULL, "RDB$RELATION_NAME" = 'T_BAD')
+C2                              21
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-RECREATE PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 56
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 56
+C3                              21
+TRIM                            PK_D
+BLR_ROWS                        1
+Rolling back work.
+C3_NEW_ATTACHMENT               21
+== 5
+C1                              20
+Statement failed, SQLSTATE = 23000
+unsuccessful metadata update
+-CREATE TABLE T_BAD failed
+-violation of PRIMARY or UNIQUE KEY constraint "RDB$INDEX_15" on table "RDB$RELATION_FIELDS"
+-Problematic key value is ("RDB$FIELD_NAME" = 'A', "RDB$RELATION_NAME" = 'T_BAD')
+C2                              21
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-RECREATE PACKAGE BODY PK_D failed
+-exception 1
+-E_STOP
+-stop
+-At trigger 'T_STOP' line: 1, col: 56
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY PK_D failed
+-exception 1
+-E_STOP
+-stop
+-At trigger 'T_STOP' line: 1, col: 56
+C3                              21
+TRIM                            PK_D
+BLR_ROWS                        1
+Rolling back work.
+C3_NEW_ATTACHMENT               21

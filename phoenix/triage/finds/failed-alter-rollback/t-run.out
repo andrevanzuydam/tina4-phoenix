@@ -1,0 +1,28 @@
+##### t1-failed-alter
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+AFTER_FIRST                     20
+Statement failed, SQLSTATE = 42S22
+IN_TX                           18
+AFTER_COMMIT                    18
+Rolling back work.
+NEW_ATTACHMENT                  20
+== 5
+AFTER_FIRST                     18
+Statement failed, SQLSTATE = 42S22
+IN_TX                           18
+AFTER_COMMIT                    20
+Rolling back work.
+NEW_ATTACHMENT                  20
+##### t2-failed-alter-nocall
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42S22
+IN_TX                           18
+AFTER_COMMIT                    18
+Rolling back work.
+NEW_ATTACHMENT                  20
+== 5
+Statement failed, SQLSTATE = 42S22
+IN_TX                           18
+AFTER_COMMIT                    20
+Rolling back work.
+NEW_ATTACHMENT                  20

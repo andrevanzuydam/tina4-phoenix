@@ -1,0 +1,48 @@
+##### r5-trigger-calls-then-fails-noauto
+Statement failed, SQLSTATE = 2F000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 75
+R5_IN_TX                        18
+R5_AFTER_COMMIT                 18
+##### a-func
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### e-sig
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### k-param
+K_BEFORE                        2
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F" of the unimplemented package "PUBLIC"."PK_K"
+K_AFTER                         3
+##### g-drop
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### m-drop-call-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+AFTER_ROLLBACK                  18
+R                               18
+##### r3-drop-call-create-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+R3_NEW_IN_TX                    19
+R3_AFTER_COMMIT                 19
+R                               19
+##### l2-call-then-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+L2_AFTER_ROLLBACK               18
+-- 9 B: set term ^; recreate package body pk_d as begin function f_n returns integer as begin return 19; end end^ set term ;^
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -RECREATE PACKAGE BODY "PUBLIC"."PK_D" failed
+     -newVersion: package 5 is used by transaction 17
+-- 10 B: commit;
+-- 11 B: select pk_d.f_n() as b_new from rdb$database;
+     B_NEW                           18
+-- 12 A: commit;
+-- 13 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         18

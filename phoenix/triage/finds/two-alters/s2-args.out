@@ -1,0 +1,22 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+SAME_ATT                        <return>
+SAME_ATT                        X
+SAME_ATT                        Y
+SAME_ATT                        Z
+Rolling back work.
+NEW_ATT                         <return>
+NEW_ATT                         X
+NEW_ATT                         Y
+NEW_ATT                         Z
+CALL3                           6
+== 5
+SAME_ATT                        <return>
+SAME_ATT                        X
+SAME_ATT                        Y
+SAME_ATT                        Z
+Rolling back work.
+NEW_ATT                         <return>
+NEW_ATT                         X
+NEW_ATT                         Y
+NEW_ATT                         Z
+CALL3                           6

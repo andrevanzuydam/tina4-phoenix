@@ -1,0 +1,12 @@
+##### phoenix-slots/m/gen/Release/firebird
+     B_BEFORE                        18
+     A_BEFORE_DROP                   20
+     A_IN_TX                         20
+     A_AFTER                         20
+     B_AFTER                         20
+##### phoenix-engines/dpb-fix4
+     B_BEFORE                        18
+     A_BEFORE_DROP                   20
+     A_IN_TX                         18
+     A_AFTER                         18
+     B_AFTER                         18

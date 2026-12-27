@@ -1,0 +1,11 @@
+##### r7-earlier-version-kept v2-final
+     B_BEFORE                        18
+     A_IN_TX                         20
+     A_AFTER                         20
+     B_AFTER                         20
+##### r8-earlier-ready-version-kept v2-final
+     B_BEFORE                        18
+     A_BEFORE_DROP                   20
+     A_IN_TX                         20
+     A_AFTER                         20
+     B_AFTER                         20

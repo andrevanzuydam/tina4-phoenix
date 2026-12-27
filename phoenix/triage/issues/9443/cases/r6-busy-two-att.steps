@@ -1,0 +1,14 @@
+# Expected (written before running): B's CREATE OR ALTER PACKAGE BODY works and B gets 19, on master and with the fix
+A set term ^; create package pk_d as begin function f_n returns integer; end^ set term ;^
+A set term ^; create package body pk_d as begin function f_n returns integer as begin return 18; end end^ set term ;^
+A create exception e_stop 'stop';
+A set term ^; create trigger t_stop after drop package body as declare v integer; begin v = pk_d.f_n(); exception e_stop; end^ set term ;^
+A commit;
+A set autoddl off;
+A drop package body pk_d;
+B commit;
+B set term ^; recreate package body pk_d as begin function f_n returns integer as begin return 19; end end^ set term ;^
+B commit;
+B select pk_d.f_n() as b_new from rdb$database;
+A commit;
+A select pk_d.f_n() as a_after from rdb$database;

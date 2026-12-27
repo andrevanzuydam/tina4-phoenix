@@ -13,3 +13,11 @@ Cause: not traced yet. Theory (from the 9443 review): the second DDL reuses the 
 RELOAD entry without a rescan, so the parameters from the first ALTER stay.
 
 Next after the DROP PACKAGE BODY fix.
+
+## Update 2026-12-27 (measured, SuperServer, `two-alters/s1-two-att.steps`)
+
+Worse than a wrong error. After A's two ALTERs commit, attachment B (fresh transaction) refuses
+`f(1, 2, 3)` and runs `f(1, 2)` = 3: the new three-parameter body against the old two-parameter
+list. RDB$FUNCTION_ARGUMENTS is right (return, X, Y, Z; `two-alters/s2-args.sql`); only the cache is
+wrong. Read in source: the second ALTER's `newVersion()` finds the transaction's own entry in RELOAD
+(MODIFIED) and keeps it; `Function::reload()` re-reads the BLR but not the parameters.

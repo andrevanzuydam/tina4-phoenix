@@ -1,0 +1,18 @@
+# The trigger raises only when the transaction sets STOP, so the RECREATE (which drops the old body first) goes through.
+# Expected (written before running): the earlier RECREATE PACKAGE BODY (20) survives the failed DROP PACKAGE BODY: A gets 20 in its transaction and after COMMIT, B gets 20 after A commits.
+# Review round 3 theory for v3: the failed drop's rollback takes the earlier version too, so the change is never published (18).
+A set term ^; create package pk_d as begin function f_n returns integer; end^ set term ;^
+A set term ^; create package body pk_d as begin function f_n returns integer as begin return 18; end end^ set term ;^
+A create exception e_stop 'stop';
+A set term ^; create trigger t_stop after drop package body as begin if (rdb$get_context('USER_TRANSACTION', 'STOP') = '1') then exception e_stop; end^ set term ;^
+A commit;
+B select pk_d.f_n() as b_before from rdb$database;
+B commit;
+A set autoddl off;
+A set term ^; recreate package body pk_d as begin function f_n returns integer as begin return 20; end end^ set term ;^
+A select rdb$set_context('USER_TRANSACTION', 'STOP', '1') from rdb$database;
+A drop package body pk_d;
+A select pk_d.f_n() as a_in_tx from rdb$database;
+A commit;
+A select pk_d.f_n() as a_after from rdb$database;
+B select pk_d.f_n() as b_after from rdb$database;

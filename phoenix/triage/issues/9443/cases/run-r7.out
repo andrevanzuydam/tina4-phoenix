@@ -1,0 +1,36 @@
+##### phoenix-slots/m/gen/Release/firebird
+-- 10 A: select rdb$set_context('USER_TRANSACTION', 'STOP', '1') from rdb$database;
+-- 11 A: drop package body pk_d;
+     Statement failed, SQLSTATE = HY000
+     unsuccessful metadata update
+-- 12 A: select pk_d.f_n() as a_in_tx from rdb$database;
+     A_IN_TX                         20
+-- 13 A: commit;
+-- 14 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         20
+-- 15 B: select pk_d.f_n() as b_after from rdb$database;
+     B_AFTER                         20
+##### phoenix-engines/dpb-fix3
+-- 10 A: select rdb$set_context('USER_TRANSACTION', 'STOP', '1') from rdb$database;
+-- 11 A: drop package body pk_d;
+     Statement failed, SQLSTATE = HY000
+     unsuccessful metadata update
+-- 12 A: select pk_d.f_n() as a_in_tx from rdb$database;
+     A_IN_TX                         18
+-- 13 A: commit;
+-- 14 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         18
+-- 15 B: select pk_d.f_n() as b_after from rdb$database;
+     B_AFTER                         18
+##### phoenix-slots/m1215/gen/Release/firebird
+-- 10 A: select rdb$set_context('USER_TRANSACTION', 'STOP', '1') from rdb$database;
+-- 11 A: drop package body pk_d;
+     Statement failed, SQLSTATE = HY000
+     unsuccessful metadata update
+-- 12 A: select pk_d.f_n() as a_in_tx from rdb$database;
+     A_IN_TX                         20
+-- 13 A: commit;
+-- 14 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         20
+-- 15 B: select pk_d.f_n() as b_after from rdb$database;
+     B_AFTER                         20

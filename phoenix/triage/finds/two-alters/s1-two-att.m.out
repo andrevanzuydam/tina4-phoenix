@@ -1,0 +1,11 @@
+-- 11 B: select f(1, 2, 3) as b_three from rdb$database;
+     Statement failed, SQLSTATE = 07001
+     Parameter mismatch for function "PUBLIC"."F"
+     -wrong number of arguments on call
+-- 12 B: select f(1, 2) as b_two from rdb$database;
+     B_TWO                           3
+-- 13 B: select rdb$argument_name from rdb$function_arguments where rdb$function_name = 'F' order by rdb$argument_position;
+     RDB$ARGUMENT_NAME               <null>
+     RDB$ARGUMENT_NAME               X                                                                                                                                                                                                                                                           
+     RDB$ARGUMENT_NAME               Y                                                                                                                                                                                                                                                           
+     RDB$ARGUMENT_NAME               Z                                                                                                                                                                                                                                                           

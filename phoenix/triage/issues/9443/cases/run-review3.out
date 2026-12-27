@@ -1,0 +1,58 @@
+--- m
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 91
+R5_IN_TX                        18
+R5_AFTER_COMMIT                 18
+--- m1215
+Statement failed, SQLSTATE = 2F000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 75
+R5_IN_TX                        18
+R5_AFTER_COMMIT                 18
+##### m
+-- 7 A: drop package body pk_d;
+     Statement failed, SQLSTATE = HY000
+     unsuccessful metadata update
+     -DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+     -exception 1
+     -"PUBLIC"."E_STOP"
+     -stop
+     -At trigger "PUBLIC"."T_STOP" line: 1, col: 91
+-- 8 B: commit;
+-- 9 B: set term ^; recreate package body pk_d as begin function f_n returns integer as begin return 19; end end^ set term ;^
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -RECREATE PACKAGE BODY "PUBLIC"."PK_D" failed
+     -newVersion: package 5 is used by transaction 17
+-- 10 B: commit;
+-- 11 B: select pk_d.f_n() as b_new from rdb$database;
+     B_NEW                           18
+-- 12 A: commit;
+-- 13 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         18
+##### m1215
+-- 7 A: drop package body pk_d;
+     Statement failed, SQLSTATE = 2F000
+     unsuccessful metadata update
+     -DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+     -Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+     -At trigger "PUBLIC"."T_STOP" line: 1, col: 75
+-- 8 B: commit;
+-- 9 B: set term ^; recreate package body pk_d as begin function f_n returns integer as begin return 19; end end^ set term ;^
+     Statement failed, SQLSTATE = 42000
+     unsuccessful metadata update
+     -RECREATE PACKAGE BODY "PUBLIC"."PK_D" failed
+     -newVersion: function 8 is used by transaction 17
+-- 10 B: commit;
+-- 11 B: select pk_d.f_n() as b_new from rdb$database;
+     B_NEW                           18
+-- 12 A: commit;
+-- 13 A: select pk_d.f_n() as a_after from rdb$database;
+     A_AFTER                         18
