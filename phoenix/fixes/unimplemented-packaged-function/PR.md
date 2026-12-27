@@ -1,4 +1,4 @@
-# PR draft - NOT posted (waits for Andre)
+# PR - posted 2026-12-27 as FirebirdSQL/firebird#9530
 
 **Title:** Fix #9443 - Error when calling a function from a package after executing ALTER PACKAGE
 **From:** `andrevanzuydam/tina4-phoenix:fix/unimplemented-packaged-function` (`80bca0ec88`, one commit) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
@@ -27,7 +27,7 @@ Procedures don't crash here: `ProcedureScan` and EXECUTE PROCEDURE check `isImpl
 
 Inside one transaction master already sees its own uncommitted DDL, where 5.0 kept the old body until COMMIT. That difference comes with the 6.0 cache, not with this change.
 
-- **firebird-qa:** `tests/bugs/gh_9443_test.py` (new, FirebirdSQL/firebird-qa#QAPR) crashes the master server and passes with this change, through SuperServer.
+- **firebird-qa:** `tests/bugs/gh_9443_test.py` (new, FirebirdSQL/firebird-qa#77) crashes the master server and passes with this change, through SuperServer.
 - **Full suite** through SuperServer, master `1e3faa8d16` against this change (`80bca0ec88`): 85 fail on each. One fails only with the change, `core_5771`, which compares firebird.log before and after a restore and read a line half written; it passes three runs out of three on its own. `core_4359` fails only on master (a user left behind by an earlier test).
 - **Debug build:** every case above: the same results, no assertion.
 - **Review:** an independent round confirmed the cause and the fix and found no defect. Two of its questions became cases: a DROP PACKAGE BODY, call and ROLLBACK (no stale version left), and two header ALTERs in one transaction, which on master and with this change keep the first new signature ("wrong number of arguments") until a new attachment; that is a separate gap, not touched here.

@@ -365,3 +365,7 @@ Thank you, that's the one I missed. CORE-2672 (`789b069820`, 2009) is the commit
 Prepared with help from Claude (AI); I reviewed it.
 
 Posted 2026-12-20 on Andre's "post it": [comment](https://github.com/FirebirdSQL/firebird/issues/724#issuecomment-7886418395)
+
+## #9443 - posted 2026-12-27
+
+https://github.com/FirebirdSQL/firebird/issues/9443#issuecomment-8124297421 (PR #9530, qa#77). Text: fixes/unimplemented-packaged-function/COMMENT.md

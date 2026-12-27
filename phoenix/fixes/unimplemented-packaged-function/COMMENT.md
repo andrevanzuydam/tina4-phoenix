@@ -1,4 +1,4 @@
-# Comment draft for #9443 - NOT posted (waits for Andre)
+# Comment on #9443 - posted 2026-12-27
 
 ---
 
@@ -6,7 +6,7 @@ Thanks for the clear reproduction. It crashes on master `1e3faa8d16` and since t
 
 The header-only ALTER PACKAGE re-runs CREATE/ALTER FUNCTION in two passes. The function's new cache version gets its mini scan between them, while the old body is still in RDB$FUNCTIONS, so it waits for a reload. The second pass then clears the body, and `Function::reload()` kept answering "repeat" on a NULL BLR, so the half-built version was used and `UdfCallNode::pass2` read its missing output format.
 
-A fix is in #PRNUMBER: the reload finishes such a version as declared but not implemented, so the call raises the 5.0 error again. To try it before it's merged:
+A fix is in #9530: the reload finishes such a version as declared but not implemented, so the call raises the 5.0 error again. To try it before it's merged:
 
 ```
 git fetch https://github.com/andrevanzuydam/tina4-phoenix fix/unimplemented-packaged-function
