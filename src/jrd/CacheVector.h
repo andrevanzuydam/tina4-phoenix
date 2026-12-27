@@ -976,19 +976,17 @@ public:
 			break;
 
 		case MODIFIED:
-		{
 			// The current transaction's own version. A routine's DDL asks for a new version once
 			// per statement; if the version already had its mini scan, what that scan read
 			// (parameters, external engine) may be stale, and a routine's reload rereads only
 			// its BLR: start a new version, as for a ready one.
-			if constexpr (!std::is_same_v<P, RoutinePermanent>)
-				break;
-
-			HazardPtr<ListEntry<Versioned>> entry(list);
-			if (!entry || !entry->reloadPending())
-				break;
-		}
-			[[fallthrough]];
+			if constexpr (std::is_same_v<P, RoutinePermanent>)
+			{
+				HazardPtr<ListEntry<Versioned>> entry(list);
+				if (entry && entry->reloadPending())
+					storeObject(tdbb, nullptr, CacheFlag::TAG_FOR_UPDATE);
+			}
+			break;
 
 		case MISSING:
 		case READY:
