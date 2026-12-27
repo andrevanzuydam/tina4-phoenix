@@ -1,0 +1,31 @@
+##### s3-psql-then-udr.sql
+IN_TX                           6
+AFTER_COMMIT                    6
+Rolling back work.
+NEW_ATTACHMENT                  6
+##### o-two-alters-standalone-noauto.sql
+STANDALONE_IN_TX                6
+STANDALONE_AFTER                6
+##### n-two-headers-noauto.sql
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### s4-two-alter-table.sql
+RDB$FORMAT                      3
+ID                              1
+C1                              <null>
+C2                              <null>
+ID                              2
+C1                              20
+C2                              <null>
+ID                              3
+C1                              30
+C2                              x
+FORMATS                         3
+##### s5-two-alter-procedure.sql
+R                               6
+##### ../../issues/9443/cases/u1-core4155.sql
+SUM_ARGS                        1443
+Rolling back work.
+NEW_ATT                         6
