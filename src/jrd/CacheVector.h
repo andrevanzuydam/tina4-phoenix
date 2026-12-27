@@ -548,6 +548,11 @@ public:
 		return state == READY ? false : (thd == Thread::getCurrentThreadId()) && (state == SCANNING);
 	}
 
+	bool reloadPending() const
+	{
+		return state == RELOAD;
+	}
+
 	static bool upgradable(HazardPtr<ListEntry>& listEntry, const Versioned* from)
 	{
 		for (; listEntry; listEntry.set(listEntry->next))
@@ -969,7 +974,15 @@ public:
 			break;
 
 		case MODIFIED:
-			break;
+		{
+			// The current transaction's own version. If an earlier statement already gave it
+			// a mini scan, what that scan read (parameters, external engine) may have changed
+			// since, and a reload rereads only the body: start a new version, as for a ready one.
+			HazardPtr<ListEntry<Versioned>> entry(list);
+			if (!entry || !entry->reloadPending())
+				break;
+		}
+			[[fallthrough]];
 
 		case MISSING:
 		case READY:
