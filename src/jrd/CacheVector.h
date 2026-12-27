@@ -533,15 +533,10 @@ public:
 		}
 	}
 
-	// The version upgrade done by the last scan was undone (its savepoint was rolled back):
-	// make the next scan do it again
-	void redoVersion()
+	// The version upgrade of a not yet scanned entry was undone: its first scan will do it again
+	void tagVersionUpgrade()
 	{
-		Firebird::MutexLockGuard guard(mtx, FB_FUNCTION);
-
 		cacheFlags.fetch_or(CacheFlag::DB_VERSION, atomics::memory_order_release);
-		if (state == READY)
-			state = RELOAD;
 	}
 
 	bool isReady()
@@ -968,15 +963,34 @@ public:
 		return Versioned::objectType();
 	}
 
-	// The new format of the version created by the current transaction was undone with a savepoint
-	void redoVersion(thread_db* tdbb)
+	// The new format of the version created by the current transaction was undone with a savepoint.
+	// Called during undo: must not throw.
+	void redoVersion(thread_db* tdbb) noexcept
 	{
-		HazardPtr<ListEntry<Versioned>> entry(list);
-
-		if (entry && !(entry->getFlags() & CacheFlag::COMMITTED) &&
-			!entry->isBusy(TransactionNumber::current(tdbb)))
+		try
 		{
-			entry->redoVersion();
+			HazardPtr<ListEntry<Versioned>> entry(list);
+
+			if (!entry || (entry->getFlags() & CacheFlag::COMMITTED) ||
+				entry->isBusy(TransactionNumber::current(tdbb)))
+			{
+				return;
+			}
+
+			if (!entry->isReady())
+			{
+				// Not scanned yet - the first scan makes the format
+				entry->tagVersionUpgrade();
+				return;
+			}
+
+			// The object may be in use and a scan only adds to it: don't rescan it,
+			// put a fresh version on top, as newVersion() does over a ready one
+			storeObject(tdbb, nullptr, CacheFlag::TAG_FOR_UPDATE);
+		}
+		catch (...)
+		{
+			// Leave the version as it is: the format stays as the undo left it
 		}
 	}
 
