@@ -1,0 +1,65 @@
+##### a-func.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+##### b-proc.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure P_N of the unimplemented package PK_D
+##### c-sel.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure P_S of the unimplemented package PK_D
+##### d-body.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+##### e-sig.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+##### f-notx.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+##### g-drop.sql
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+BEFORE_ALTER                    18
+AFTER_DROP_BODY                 18
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+BEFORE_ALTER                    18
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D

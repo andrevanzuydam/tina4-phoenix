@@ -1,0 +1,34 @@
+##### m-drop-call-rollback-noauto
+--- m
+IN_TX                           18
+AFTER_ROLLBACK                  18
+R                               18
+--- s1
+IN_TX                           18
+AFTER_ROLLBACK                  18
+R                               18
+--- 5.0
+IN_TX                           18
+AFTER_ROLLBACK                  18
+R                               18
+##### n-two-headers-noauto
+--- m
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+--- s1
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+--- 5.0
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 45
+-function PK_D.F_N could not be matched
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D

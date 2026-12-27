@@ -1,0 +1,33 @@
+##### o-two-alters-standalone-noauto
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."F"
+-wrong number of arguments on call
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."F"
+-wrong number of arguments on call
+== 5
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 38
+-function F could not be matched
+STANDALONE_AFTER                6
+##### n2-two-headers-reconnect-noauto
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+Rolling back work.
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+== 5
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 45
+-function PK_D.F_N could not be matched
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+Rolling back work.
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D

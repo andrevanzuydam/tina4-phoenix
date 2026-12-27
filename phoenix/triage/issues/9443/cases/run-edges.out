@@ -1,0 +1,32 @@
+##### h-body-same-tx
+--- m
+H_SAME_TX                       19
+H_AFTER_COMMIT                  19
+--- s1
+H_SAME_TX                       19
+H_AFTER_COMMIT                  19
+##### i-body-nocommit
+--- m
+I_BEFORE_COMMIT                 19
+--- s1
+I_BEFORE_COMMIT                 19
+##### k-param
+--- m
+K_BEFORE                        2
+--- s1
+K_BEFORE                        2
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F" of the unimplemented package "PUBLIC"."PK_K"
+K_AFTER                         3
+##### l-rollback
+--- m
+--- s1
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### l2-call-then-rollback
+--- m
+--- s1
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"

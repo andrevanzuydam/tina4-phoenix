@@ -1,0 +1,49 @@
+##### a-func
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### e-sig
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### k-param
+K_BEFORE                        2
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F" of the unimplemented package "PUBLIC"."PK_K"
+K_AFTER                         3
+##### d-body
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+##### g-drop
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### g2-drop-proc
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+##### g3-drop-reconnect
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### m-drop-call-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+AFTER_ROLLBACK                  18
+R                               18
+##### p-drop-recreate
+P_RECREATED                     19
+R                               19
+P_SEL                           19
+##### p2-drop-recreate-same-tx-noauto
+P2_SAME_TX                      19
+P2_AFTER                        19
+##### l2-call-then-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+L2_AFTER_ROLLBACK               18
+##### n-two-headers-noauto
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call
+Statement failed, SQLSTATE = 07001
+Parameter mismatch for function "PUBLIC"."PK_D"."F_N"
+-wrong number of arguments on call

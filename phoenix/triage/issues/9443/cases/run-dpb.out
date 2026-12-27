@@ -1,0 +1,71 @@
+##### g-drop
+--- m
+AFTER_DROP_BODY                 18
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### g2-drop-proc
+--- m
+R                               18
+SEL                             18
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+##### g3-drop-reconnect
+--- m
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### m-drop-call-rollback-noauto
+--- m
+IN_TX                           18
+AFTER_ROLLBACK                  18
+R                               18
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+AFTER_ROLLBACK                  18
+R                               18
+##### p-drop-recreate
+--- m
+P_RECREATED                     19
+R                               19
+P_SEL                           19
+--- m1215
+P_RECREATED                     19
+R                               19
+P_SEL                           19
+##### p2-drop-recreate-same-tx-noauto
+--- m
+P2_SAME_TX                      19
+P2_AFTER                        19
+--- m1215
+P2_SAME_TX                      19
+P2_AFTER                        19
+##### d-body
+--- m
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+--- m1215
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+##### b-proc
+--- m
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+##### c-sel
+--- m
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"

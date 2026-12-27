@@ -1,0 +1,12 @@
+# Expected with the DROP PACKAGE BODY fix: B's last two calls give 2F000 unimplemented; master: theory 18 (shared stale version)
+A set term ^; create package pk_d as begin function f_n returns integer; procedure p_n returns (r integer); end^ set term ;^
+A set term ^; create package body pk_d as begin function f_n returns integer as begin return 18; end procedure p_n returns (r integer) as begin r = 18; end end^ set term ;^
+A commit;
+B commit;
+B select pk_d.f_n() as b_before from rdb$database;
+B execute procedure pk_d.p_n;
+B commit;
+A drop package body pk_d;
+A commit;
+B select pk_d.f_n() as b_after_drop from rdb$database;
+B execute procedure pk_d.p_n;

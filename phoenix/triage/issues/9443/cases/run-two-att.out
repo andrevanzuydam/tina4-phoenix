@@ -1,0 +1,26 @@
+##### m
+-- 5 B: select pk_d.f_n() as b_before from rdb$database;
+     B_BEFORE                        18
+-- 6 B: execute procedure pk_d.p_n;
+     R                               18
+-- 7 B: commit;
+-- 8 A: drop package body pk_d;
+-- 9 A: commit;
+-- 10 B: select pk_d.f_n() as b_after_drop from rdb$database;
+     B_AFTER_DROP                    18
+-- 11 B: execute procedure pk_d.p_n;
+     R                               18
+##### m1215
+-- 5 B: select pk_d.f_n() as b_before from rdb$database;
+     B_BEFORE                        18
+-- 6 B: execute procedure pk_d.p_n;
+     R                               18
+-- 7 B: commit;
+-- 8 A: drop package body pk_d;
+-- 9 A: commit;
+-- 10 B: select pk_d.f_n() as b_after_drop from rdb$database;
+     Statement failed, SQLSTATE = 2F000
+     Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+-- 11 B: execute procedure pk_d.p_n;
+     Statement failed, SQLSTATE = 2F000
+     Cannot execute procedure "P_N" of the unimplemented package "PK_D"

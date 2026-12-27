@@ -1,0 +1,37 @@
+##### a-func
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### b-proc
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_N" of the unimplemented package "PK_D"
+##### c-sel
+Statement failed, SQLSTATE = 2F000
+Cannot execute procedure "P_S" of the unimplemented package "PUBLIC"."PK_D"
+##### d-body
+F_AFTER_BODY                    19
+R                               19
+S_AFTER_BODY                    19
+##### e-sig
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### f-notx-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+##### h-body-same-tx-noauto
+H_SAME_TX                       19
+H_AFTER_COMMIT                  19
+##### i-body-nocommit-noauto
+I_BEFORE_COMMIT                 19
+##### k-param
+K_BEFORE                        2
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F" of the unimplemented package "PUBLIC"."PK_K"
+K_AFTER                         3
+##### l-rollback-noauto
+L_AFTER_ROLLBACK                18
+##### l2-call-then-rollback-noauto
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+L2_AFTER_ROLLBACK               18
+##### g-drop
+AFTER_DROP_BODY                 18
