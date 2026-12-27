@@ -1,0 +1,1 @@
+7754 SAME - in a new connection with autoddl off, after DROP INDEX DOC_INDEX the SELECT returns the row (count 1) and the INSERT in the same tx works; no 'no index ... with id 0'.

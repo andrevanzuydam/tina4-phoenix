@@ -1,0 +1,1 @@
+6543 SAME - renaming udrcpp_example!gen_rows output N to N_2 fails 'cannot delete PARAMETER "PUBLIC"."GEN_ROWS".N there are 1 dependencies', same as the PSQL control; the parent still returns 3 rows.

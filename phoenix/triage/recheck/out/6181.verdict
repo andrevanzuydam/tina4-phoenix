@@ -1,0 +1,1 @@
+6181 SAME - RDB$LEGACY_FLAG 1 after DECLARE EXTERNAL FUNCTION, 0 (module name null) after CREATE OR ALTER FUNCTION, and f6181(42) returns 42.

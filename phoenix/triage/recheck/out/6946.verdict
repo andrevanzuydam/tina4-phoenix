@@ -1,0 +1,1 @@
+6946 SAME - after the failed 'add y int not null' and rollback, INSERT (1,1) reports the TEST_PK violation and INSERT (2,2) works without reconnect (2 rows, no Y column).

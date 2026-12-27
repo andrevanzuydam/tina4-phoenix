@@ -1,0 +1,14 @@
+## 6685 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+MATCHED                         1
+
+
+Current memory = 20099248
+Delta memory = 177728
+Max memory = 20161920
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 319

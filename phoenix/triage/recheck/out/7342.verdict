@@ -1,0 +1,1 @@
+7342 MAINTAINER - hvlad confirmed it on 3.0 and said it is already fixed in v4 by a larger refactoring, not to be backported; nothing newer; the test needs the reporter's backup and UDF DLL, not run.

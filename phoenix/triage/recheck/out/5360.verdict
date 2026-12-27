@@ -1,0 +1,1 @@
+5360 SAME - the RPAD/LPAD statement returns 'hola-------' and ';;;;;hola' with no error.

@@ -1,0 +1,1 @@
+5434 DIFFERENT - the reporter's cast('25992.90000' as integer) gives 25993 and zero-padded inputs work, but any input whose digits without trailing zeros pass 32 bits still fails "numeric value is out of range": cast('1234567.1234' as decimal(9,2)), cast('25992.90001' as integer), cast('1.1234567891' as integer).

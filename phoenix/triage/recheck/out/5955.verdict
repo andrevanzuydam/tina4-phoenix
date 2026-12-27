@@ -1,0 +1,1 @@
+5955 SAME - UPDATE RDB$RELATIONS is refused ('UPDATE operation is not allowed for system table "SYSTEM"."RDB$RELATIONS"'), CRASH is an unknown table for both select distinct * and select * (5956), STEPONE stays, no crash.

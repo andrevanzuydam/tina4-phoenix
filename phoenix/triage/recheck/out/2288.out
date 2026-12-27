@@ -1,0 +1,27 @@
+## 2288 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 14
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 12
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 11
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Zero length identifiers are not allowed
+-At line 1, column 16
+Statement failed, SQLSTATE = 42S02
+unsuccessful metadata update
+-DROP TABLE "PUBLIC"."NOSUCH" failed
+-SQL error code = -607
+-Invalid command
+-Table "PUBLIC"."NOSUCH" does not exist

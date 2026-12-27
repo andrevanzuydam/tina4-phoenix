@@ -1,0 +1,10 @@
+## 1057 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 39000
+invalid request BLR at offset 23
+-function "PUBLIC"."I64NVL" is not defined
+-module name or entrypoint could not be found
+
+COALESCE_INT                    1
+COALESCE_BIGINT                 1
+
+

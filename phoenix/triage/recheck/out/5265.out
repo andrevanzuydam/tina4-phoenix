@@ -1,0 +1,39 @@
+## 5265 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+MSG                             Before ALTER package
+RDB$PACKAGE_NAME                PKG_TEST                                                                                                                                                                                                                                                    
+RDB$VALID_BODY_FLAG             1
+
+
+
+MSG                             After ALTER package
+RDB$PACKAGE_NAME                PKG_TEST                                                                                                                                                                                                                                                    
+RDB$VALID_BODY_FLAG             0
+
+
+drop table tbl_test;
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-TABLE "PUBLIC"."TBL_TEST"
+-there are 1 dependencies
+commit;
+set echo off;
+
+TBL_TEST_LEFT                   1
+
+
+PUBLIC.PKG_TEST                 
+Header source:
+begin
+    procedure sp_test(a type of column tbl_test.x);
+end
+
+Body source (invalid):
+begin
+    procedure sp_test (a type of column tbl_test.x) as
+        declare c int;
+    begin
+        select count(*) from tbl_test t where t.x = :a into c;
+    end
+end

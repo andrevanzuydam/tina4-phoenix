@@ -1,0 +1,9 @@
+## 2472 on UA-T6.0.0.2626 Firebird 6.0 Initial
+isql -x rc=0
+19:        TOTAL NUMERIC(38, 2) COMPUTED BY (NULL),
+33:        ALTER TOTAL TYPE NUMERIC(38, 2) COMPUTED BY ((select coalesce(sum(price), 0) from order_items where order_items.id_order = orders.id) * ((100 - discount) / 100));
+replay rc=0
+
+COMPUTED_TOTAL                  1
+
+

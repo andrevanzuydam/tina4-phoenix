@@ -1,0 +1,1 @@
+5650 SAME - under UTF8 the row and blob come back; under WIN1252 the SELECT fails "SQLSTATE = 22018 Cannot transliterate character between character sets".

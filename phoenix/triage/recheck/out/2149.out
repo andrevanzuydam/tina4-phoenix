@@ -1,0 +1,23 @@
+## 2149 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+           N 
+============ 
+           1 
+
+-- alter index t_v inactive, backup, restore
+gbak -b rc=0
+gbak: WARNING:there is no index "PUBLIC"."T_V" for table "PUBLIC"."T"
+gbak: WARNING:    index "PUBLIC"."T_V" cannot be used in the specified plan
+gbak -c rc=0
+Statement failed, SQLSTATE = 2F000
+invalid request BLR at offset 64
+-there is no index "PUBLIC"."T_V" for table "PUBLIC"."T"
+-Error while parsing procedure "PUBLIC"."P"'s BLR
+
+PROCS                           1
+
+
+
+TRIGS                           1
+
+

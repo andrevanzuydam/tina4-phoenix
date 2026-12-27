@@ -1,0 +1,135 @@
+## 5371 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+                COUNT 
+===================== 
+               246000 
+
+
+                COUNT 
+===================== 
+               246000 
+
+
+PLAN ("A" NATURAL)
+
+           BLOB_COUNT 
+===================== 
+               246000 
+
+Current memory = 22043856
+Delta memory = 31600
+Max memory = 36637760
+Elapsed time = 0.018 sec
+Cpu = 0.010 sec
+Buffers = 2048
+Reads = 1932
+Writes = 0
+Fetches = 253703
+
+PLAN ("A" NATURAL)
+
+        VARCHAR_COUNT 
+===================== 
+               246000 
+
+Current memory = 22075472
+Delta memory = 31616
+Max memory = 36637760
+Elapsed time = 0.020 sec
+Cpu = 0.020 sec
+Buffers = 2048
+Reads = 2302
+Writes = 0
+Fetches = 255214
+
+PLAN ("A" NATURAL)
+Current memory = 22167824
+Delta memory = 92352
+Max memory = 36637760
+Elapsed time = 0.391 sec
+Cpu = 0.170 sec
+Buffers = 2048
+Reads = 1951
+Writes = 0
+Fetches = 254477
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+LABEL                            
+================================ 
+above: recordid scan, blob table 
+
+Current memory = 22198976
+Delta memory = 31152
+Max memory = 36637760
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 9
+Writes = 0
+Fetches = 126
+
+PLAN ("A" NATURAL)
+Current memory = 22229040
+Delta memory = 30064
+Max memory = 36637760
+Elapsed time = 0.394 sec
+Cpu = 0.170 sec
+Buffers = 2048
+Reads = 2302
+Writes = 0
+Fetches = 255222
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+LABEL                               
+=================================== 
+above: recordid scan, varchar table 
+
+Current memory = 22258064
+Delta memory = 29024
+Max memory = 36637760
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 9
+Writes = 0
+Fetches = 24
+
+PLAN ("A" NATURAL)
+Current memory = 22289072
+Delta memory = 31008
+Max memory = 36637760
+Elapsed time = 1.854 sec
+Cpu = 0.500 sec
+Buffers = 2048
+Reads = 1934
+Writes = 0
+Fetches = 253722
+
+PLAN ("A" NATURAL)
+Current memory = 22289248
+Delta memory = 176
+Max memory = 36637760
+Elapsed time = 0.368 sec
+Cpu = 0.170 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 253691
+
+PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+
+LABEL                                  
+====================================== 
+above: recordid scan after blob select 
+
+Current memory = 22318272
+Delta memory = 29024
+Max memory = 36637760
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 24

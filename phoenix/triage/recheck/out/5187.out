@@ -1,0 +1,31 @@
+## 5187 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+BYTES_PER_CHAR                  3
+
+
+
+CL_10921                        10921
+OL_10921                        29123
+
+
+
+CL_10922                        10922
+OL_10922                        29126
+
+
+
+Statement failed, SQLSTATE = 54000
+arithmetic exception, numeric overflow, or string truncation
+-Implementation limit exceeded
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 8191, actual 10921
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 8191, actual 10922
+
+FIN                             done            
+
+

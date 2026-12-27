@@ -1,0 +1,1 @@
+5114 SAME - the reporter's unterminated text gets isql's own "Expected end of statement, encountered EOF"; with a ';' added after the comments (with or without blank lines) the engine says "Unexpected end of command - line 7, column 9", the start of RDB$DATABASE, not a comment.

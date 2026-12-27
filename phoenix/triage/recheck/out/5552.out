@@ -1,0 +1,17 @@
+## 5552 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Procedure: PUBLIC.SP_INS_PERSON
+Procedure text:
+=============================================================================
+declare variable new_id type of column person.id;
+begin
+  insert into person (id, name) values (:id, :name) returning id into :new_id;
+end
+=============================================================================
+Parameters:
+ID                                INPUT (TYPE OF COLUMN PUBLIC.PERSON.ID) INTEGER
+NAME                              INPUT (TYPE OF COLUMN PUBLIC.PERSON.NAME) VARCHAR(40) CHARACTER SET SYSTEM.UTF8
+
+STATUS           
+================ 
+isql still alive 
+

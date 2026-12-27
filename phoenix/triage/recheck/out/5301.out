@@ -1,0 +1,15 @@
+## 5301 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+RDB$VIEW_SOURCE                 6:965
+select 2 id from rdb$database where 1=1 -- and 2=2
+-- ... plus very clever comment after the last line of query
+-- but before semicolon, so it should be saved in our database.
+
+
+View: PUBLIC.V_BAR
+ID                              INTEGER Expression
+View Source:
+==== ======
+select 2 id from rdb$database where 1=1 -- and 2=2
+-- ... plus very clever comment after the last line of query
+-- but before semicolon, so it should be saved in our database.

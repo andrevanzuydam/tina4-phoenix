@@ -1,0 +1,1 @@
+5956 SAME - the UPDATE is refused ("UPDATE operation is not allowed for system table SYSTEM.RDB$RELATIONS"), SELECT * FROM CRASH gives Table unknown, isql keeps going.

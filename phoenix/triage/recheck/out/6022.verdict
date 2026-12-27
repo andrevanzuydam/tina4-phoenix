@@ -1,0 +1,1 @@
+6022 SAME - the issue's query, the plain flag variant, EXISTS and = ANY variants each return 1, 1, 0 with no BLR error.

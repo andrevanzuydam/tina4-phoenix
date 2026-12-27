@@ -1,0 +1,1 @@
+5106 SAME - RDB$COMPUTED_SOURCE is ((select first 1 u."Created" from "Users" u)) for CF_ON_TABLE and ((select 1 from rdb$database)) for SP.

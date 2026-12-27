@@ -1,0 +1,1 @@
+6110 SAME - no crash; after ALTER FUNCTION FUN2 the same connection gets 'Statement format outdated, need to be reprepared', after reconnect FUN1 reports 'expected length 26, actual 58'.

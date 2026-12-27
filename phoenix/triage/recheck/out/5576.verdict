@@ -1,0 +1,1 @@
+5576 SAME - an ALTER PROCEDURE P committed from a second attachment (ES ON EXTERNAL, autonomous) while the first is fetching from P raises no error; the fetch finishes (n=1, n=2) and a new SELECT gives the new body's 3.

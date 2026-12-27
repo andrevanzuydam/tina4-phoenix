@@ -1,0 +1,11 @@
+## 5106 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+FLD                             CF_ON_TABLE                                                                                                                                                                                                                                                 
+SRC                             2:3c5
+((select first 1 u."Created" from "Users" u))
+
+FLD                             SP                                                                                                                                                                                                                                                          
+SRC                             2:3c7
+((select 1 from rdb$database))
+
+

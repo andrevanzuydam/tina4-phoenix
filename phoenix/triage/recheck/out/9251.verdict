@@ -1,0 +1,1 @@
+9251 CAN'T RUN - needs a remote server and the IBatch C++ client or the firebird-qa Python test over TCP (no servers, no builds, no drivers here); not run; only checked that 2f04ebd6ab is an ancestor of 1e3faa8d16.

@@ -1,0 +1,1 @@
+6014 SAME - CREATE DATABASE ... -- and CONNECT ... -- and CONNECT ... /* */ all attach (a select runs after each), no 'Command error'.

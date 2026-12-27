@@ -1,0 +1,10 @@
+## 7214 source 1e3faa8d16
+-- /Users/mac/projects/phoenix-slots/m/examples/dbcrypt/fbSampleKeyHolder.conf
+10:# by the chain of sample key holders.
+uncommented non-blank lines: 0
+-- /Users/mac/projects/phoenix-slots/m/gen/Release/firebird/examples/dbcrypt/fbSampleKeyHolder.conf
+10:# by the chain of sample key holders.
+uncommented non-blank lines: 0
+-- /Users/mac/projects/phoenix-slots/m/gen/Release/firebird/plugins/fbSampleKeyHolder.conf
+10:# by the chain of sample key holders.
+uncommented non-blank lines: 0

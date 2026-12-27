@@ -1,0 +1,33 @@
+## 8692 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = HY000
+exception 1
+-"PUBLIC"."EXC_TEST"
+-### bar ###
+-At procedure "PUBLIC"."SP_TEST" line: 3, col: 5
+-At procedure "PUBLIC"."SP_CALLER" line: 3, col: 6
+Statement failed, SQLSTATE = 42000
+Execute statement error at isc_dsql_execute2 :
+335544517 : exception 1
+335544382 : "PUBLIC"."EXC_TEST"
+335544382 : ### bar ###
+335544842 : At procedure "PUBLIC"."SP_TEST" line: 3, col: 5
+335544842 : <Missing arg #1 - possibly status vector overflow>
+Statement : execute procedure sp_test
+Data source : Firebird::/private/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.XLSfF3p2Jm/t.fdb
+-At procedure "PUBLIC"."SP_CALLER" line: 3, col: 6
+Statement failed, SQLSTATE = 42000
+Execute statement error at isc_dsql_execute2 :
+335544517 : exception 1
+335544382 : "PUBLIC"."EXC_TEST"
+335544382 : ### bar ###
+335544842 : At procedure "PUBLIC"."SP_TEST" line: 3, col: 5
+Statement : execute procedure sp_test
+Data source : Firebird::/private/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.XLSfF3p2Jm/t.fdb
+-At procedure "PUBLIC"."SP_CALLER" line: 3, col: 6
+Statement failed, SQLSTATE = HY000
+exception 1
+-"PUBLIC"."EXC_TEST"
+-### bar ###
+-At procedure "PUBLIC"."SP_TEST" line: 3, col: 5
+-At procedure "PUBLIC"."SP_TEST" line: 6, col: 9
+-At procedure "PUBLIC"."SP_CALLER" line: 3, col: 6

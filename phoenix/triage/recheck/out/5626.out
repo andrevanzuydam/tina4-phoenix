@@ -1,0 +1,20 @@
+## 5626 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = HY000
+exception 1
+-"PUBLIC"."FOO"
+-Invalid value detected: *** null ***
+-At block line: 7, col: 13
+Statement failed, SQLSTATE = HY000
+exception 1
+-"PUBLIC"."FOO"
+-Invalid value detected: 33
+-At block line: 7, col: 13
+Statement failed, SQLSTATE = HY000
+exception 1
+-"PUBLIC"."FOO"
+-Invalid value detected: 33
+-At block line: 7, col: 13
+
+SUBTRACT                        -32536
+
+

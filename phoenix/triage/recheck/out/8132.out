@@ -1,0 +1,21 @@
+## 8132 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+          C1      C1 
+============ ======= 
+      <null> <false> 
+
+
+   BOOL 
+======= 
+<true>  
+
+
+          C1      C1 
+============ ======= 
+      <null> <false> 
+
+
+           ROWS_WHERE 
+===================== 
+                    1 
+

@@ -1,0 +1,1 @@
+6087 SAME - all four CREATE USER forms run, including USING PLUGIN Srp TAGS (key1 = 'val1') GRANT ADMIN ROLE, and FOO has admin <true>, plugin Srp, tag KEY1=val1.

@@ -1,0 +1,26 @@
+## 6543 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+      NUMBER 
+============ 
+           1 
+           2 
+           3 
+
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-PARAMETER "PUBLIC"."GEN_ROWS".N                                                              
+-there are 1 dependencies
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-cannot delete
+-PARAMETER "PUBLIC"."PSQL_ROWS".N                                                              
+-there are 1 dependencies
+
+OUT_PARAM_NOW                   N                                                                                                                                                                                                                                                           
+
+
+
+PARENT_ROWS_AFTER               3
+
+

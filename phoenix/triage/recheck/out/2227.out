@@ -1,0 +1,10 @@
+## 2227 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-RECREATE TABLE "PUBLIC"."TAB" failed
+-key size too big for index "PUBLIC"."CU"
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-RECREATE TABLE "PUBLIC"."TAB" failed
+-key size too big for index "PUBLIC"."CU"
+There is no table TAB in this database

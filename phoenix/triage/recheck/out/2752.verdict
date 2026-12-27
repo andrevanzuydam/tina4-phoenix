@@ -1,0 +1,1 @@
+2752 SAME - after the failed COMMIT ("attempted update of read-only column <unknown>") and ROLLBACK all four triggers have RDB$TRIGGER_INACTIVE 0 and UPDATE T1 SET F11 = 2 leaves F12 = 'F11 = 2', so T1_BU fires.

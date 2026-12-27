@@ -1,0 +1,31 @@
+## 8031 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Records affected: 2
+
+PLAN ("PUBLIC"."REGION" INDEX ("PUBLIC"."IXAE_REGION__NAME"))
+
+SAME_CONN            
+==================== 
+1234567890           
+
+
+PLAN ("PUBLIC"."REGION" INDEX ("PUBLIC"."IXAE_REGION__NAME"))
+
+SAME_CONN2           
+==================== 
+abcde67890           
+
+Rolling back work.
+
+PLAN ("PUBLIC"."REGION" INDEX ("PUBLIC"."IXAE_REGION__NAME"))
+
+NEW_CONN             
+==================== 
+1234567890           
+
+
+PLAN ("PUBLIC"."REGION" INDEX ("PUBLIC"."IXAE_REGION__NAME"))
+
+NEW_CONN_LONG        
+==================== 
+x2345678901234567890 
+

@@ -1,0 +1,21 @@
+## 6123 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "PK_TEXT_TOKENS" on table "PUBLIC"."TEXT_TOKENS"
+-Problematic key value is ("TEXT_TOKEN" = 'hello')
+
+EQ_OTHER_CASE                   1
+
+
+
+DISTINCT_CTX                    2
+D_TOK                           2
+
+
+
+VIA_PK_INDEX                    1
+
+
+
+STATE                           alive               
+
+

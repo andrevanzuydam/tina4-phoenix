@@ -1,0 +1,1 @@
+7214 SAME - line 10 reads '# by the chain of sample key holders.' in examples/dbcrypt (source 1e3faa8d16) and in the built examples and plugins copies; no uncommented lines.

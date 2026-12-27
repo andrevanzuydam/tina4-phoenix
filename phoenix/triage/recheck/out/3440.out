@@ -1,0 +1,14 @@
+## 3440 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+CONSTANT 
+======== 
+ok_3440  
+
+
+V                               TEST2_VIEW
+SRC                             select cast(null as integer) from rdb$database
+
+V                               TEST_VIEW
+SRC                             select cast(null as integer) from rdb$database
+
+

@@ -1,0 +1,1 @@
+6123 SAME - on macOS embedded, the reporter's UTF8 COLLATION UNICODE_CI database + test.sql run clean; 'HELLO' = 'Hello' matches, 'hello' hits the PK violation, DISTINCT and the PK index work, no crash.

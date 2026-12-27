@@ -1,0 +1,40 @@
+## 7333 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+CS     RDB$CHARACTER_SET_NAME                                          
+====== =============================================================== 
+NONE   NONE                                                            
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 15
+
+CS          RDB$CHARACTER_SET_NAME                                          
+=========== =============================================================== 
+UNICODE_FSS UNICODE_FSS                                                     
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 15
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 16
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 6
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 14
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 5, actual 15
+
+          ID V                                                  
+============ ================================================== 
+           1 12345                                              
+

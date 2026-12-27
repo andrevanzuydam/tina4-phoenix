@@ -1,0 +1,10 @@
+## 5114 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Unexpected end of command - line 14, column 9
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Unexpected end of command - line 7, column 9
+Expected end of statement, encountered EOF

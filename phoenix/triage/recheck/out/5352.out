@@ -1,0 +1,34 @@
+## 5352 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+TAG                             local before
+RESULT                          TEST INIT
+
+
+
+TAG                             second att, tx stays open
+RESULT                          TEST INIT
+ATT                             4
+
+
+
+TAG                             second att, same open tx
+RESULT                          TEST CHANGED
+ATT                             4
+
+
+
+TAG                             local, same tx as before
+RESULT                          TEST CHANGED
+
+
+
+TAG                             local, new tx
+RESULT                          TEST CHANGED
+
+
+Rolling back work.
+
+TAG                             new connection
+RESULT                          TEST CHANGED
+
+

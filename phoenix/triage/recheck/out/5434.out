@@ -1,0 +1,45 @@
+## 5434 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+A                               25993
+
+
+
+B                               25993
+
+
+
+C                               25992.90
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+P1                              1234567.12
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+P3_ZERO_PADDED                  25992.90
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+P5_10DIGITS                     0
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+P7_BIGINT_TARGET                1234567.12
+
+

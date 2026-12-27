@@ -1,0 +1,36 @@
+## 2243 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+NO_INDEX_EQ_MINUS_ZERO          1
+
+
+
+INDEX_EQ_MINUS_ZERO             1
+
+
+
+INDEX_EQ_PLUS_ZERO              1
+
+
+
+INDEX_GT_MINUS_ONE              1
+
+
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "INTEG_1" on table "PUBLIC"."U"
+-Problematic key value is ("PZ" = 0.000000000000000)
+
+ROWS_IN_UNIQUE                  1
+
+
+
+MINUS_STORED_FOUND_BY_PLUS      1
+
+
+
+MINUS_STORED_FOUND_BY_MINUS     1
+
+
+
+MINUS_STORED_BELOW_ONE          1
+
+

@@ -1,0 +1,33 @@
+## 6014 on UA-T6.0.0.2626 Firebird 6.0 Initial
+create database '/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.vCl1NBVk3q/t.fdb' user 'SYSDBA' password 'masterkey'
+;
+drop database;
+commit;
+create database '/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.vCl1NBVk3q/t.fdb' user 'SYSDBA' password 'masterkey' --
+;
+select 'after create --' as step from rdb$database;
+
+STEP                            after create --
+
+
+commit;
+connect '/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.vCl1NBVk3q/t.fdb' user 'SYSDBA' password 'masterkey' --
+;
+select 'after connect --' as step from rdb$database;
+
+STEP                            after connect --
+
+
+commit;
+connect '/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.vCl1NBVk3q/t.fdb' user 'SYSDBA' password 'masterkey' /* block comment */
+;
+select 'after connect /* */' as step from rdb$database;
+
+STEP                            after connect /* */
+
+
+commit;
+connect '/var/folders/ng/s__btvhd6q703hr6m9rl931h0000gn/T/tmp.vCl1NBVk3q/t.fdb' user 'SYSDBA' password 'masterkey'
+;
+drop database;
+commit;

@@ -1,0 +1,1 @@
+7681 MAINTAINER - dyemanov: duplicate of #1476 (plan change from the #6992 LEFT->INNER conversion), the wrong-result part was the reporter's own INSERT-SELECT; thread re-read, nothing after 2023-07-21; no test.

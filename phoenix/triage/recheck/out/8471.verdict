@@ -1,0 +1,1 @@
+8471 SAME - embedded gbak -b | gbak -rep rc=0/0, then RECREATE VIEW V_DATA on the restored database succeeds and selects X = 1 (CREATE OR ALTER too, X = 2).

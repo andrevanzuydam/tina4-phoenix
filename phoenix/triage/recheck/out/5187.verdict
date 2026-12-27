@@ -1,0 +1,1 @@
+5187 DIFFERENT - 'Malformed string' is gone (10,921 and 10,922 three-byte-char RPADs now both fail on fetch with the same 'expected length 8191, actual N', the reporter's expected result), but they do not 'all work': 20,000 gives 'Implementation limit exceeded'; only on a charset NONE connection do all three succeed.

@@ -1,0 +1,8 @@
+## 3307 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Rolling back work.
+Statement failed, SQLSTATE = 23000
+validation error for column "PUBLIC"."TEST"."ID", value "1234567890123456789012345678901"
+Statement failed, SQLSTATE = 23000
+validation error for column "PUBLIC"."TEST"."ID", value "12345678901234567890123456789012"
+Statement failed, SQLSTATE = 23000
+validation error for column "PUBLIC"."TEST"."ID", value "123456789012345678901234567890123456789012345678901234567890"

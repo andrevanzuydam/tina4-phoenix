@@ -1,0 +1,1 @@
+8969 SAME - in one uncommitted transaction MON$LOCAL_TEMPORARY_TABLES counts 1, SELECT * FROM T1 runs with no error, the INSERT works and T1 returns ID 1.

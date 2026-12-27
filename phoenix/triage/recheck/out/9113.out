@@ -1,0 +1,9 @@
+## 9113 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+TRG                             TRG_ALTER_TABLE_BEFORE
+RDB$TRIGGER_TYPE                16388
+
+TRG                             TRG_COMMIT
+RDB$TRIGGER_TYPE                8195
+
+

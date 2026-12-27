@@ -1,0 +1,1 @@
+5946 SAME - with autoddl off the commit and rollback give no I/O error or bugcheck, the PK and FK exist afterwards and the attachment keeps working.

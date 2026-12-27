@@ -1,0 +1,41 @@
+## 6962 on UA-T6.0.0.2626 Firebird 6.0 Initial
+-- database default character set NONE, set names UTF8
+View: PUBLIC.VW_TB3
+RENT                            VARCHAR(12) CHARACTER SET SYSTEM.UTF8 Expression
+View Source:
+==== ======
+select 'ab '||' ab '||' abcd' from RDB$DATABASE
+
+LEN                             48
+CHARS                           12
+
+
+
+INPUT message field count: 0
+
+PLAN ("PUBLIC"."VW_TB3" "SYSTEM"."RDB$DATABASE" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 48 charset: 4 SYSTEM.UTF8
+  :  name: RENT  alias: RENT
+  : table: VW_TB3  schema: PUBLIC  owner: SYSDBA
+-- database default character set UTF8, set names UTF8
+View: PUBLIC.VW_TB3
+RENT                            VARCHAR(12) CHARACTER SET SYSTEM.UTF8 Expression
+View Source:
+==== ======
+select 'ab '||' ab '||' abcd' from RDB$DATABASE
+
+LEN                             48
+CHARS                           12
+
+
+
+INPUT message field count: 0
+
+PLAN ("PUBLIC"."VW_TB3" "SYSTEM"."RDB$DATABASE" NATURAL)
+
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 48 charset: 4 SYSTEM.UTF8
+  :  name: RENT  alias: RENT
+  : table: VW_TB3  schema: PUBLIC  owner: SYSDBA

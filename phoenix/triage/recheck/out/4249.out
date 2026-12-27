@@ -1,0 +1,9 @@
+## 4249 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 54011
+unsuccessful metadata update
+-RECREATE TABLE "PUBLIC"."T" failed
+-too many keys defined for index "PUBLIC"."RDB$1"
+
+TAB                             T2
+
+

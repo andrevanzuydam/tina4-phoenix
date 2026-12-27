@@ -1,0 +1,40 @@
+## 8804 on UA-T6.0.0.2626 Firebird 6.0 Initial
+-- SYSDBA: create db, declare filter
+
+              FILTERS 
+===================== 
+                    1 
+
+-- U8804: who am I, plain DROP FILTER
+
+ME                                                              ROLE                                                            
+=============================================================== =============================================================== 
+U8804                                                           NONE                                                            
+
+Statement failed, SQLSTATE = 28000
+unsuccessful metadata update
+-DROP FILTER FILTER1 failed
+-no permission for DROP access to FILTER "FILTER1"
+-Effective user is U8804
+-- SYSDBA: count
+
+              FILTERS 
+===================== 
+                    1 
+
+-- U8804: PoC block
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER FUNCTION "PUBLIC"."NO_EXISTING_FUNC" failed
+-Function "PUBLIC"."NO_EXISTING_FUNC" not found
+Statement failed, SQLSTATE = 28000
+unsuccessful metadata update
+-DROP FILTER FILTER1 failed
+-no permission for DROP access to FILTER "FILTER1"
+-Effective user is U8804
+-- SYSDBA: count after PoC
+
+              FILTERS 
+===================== 
+                    1 
+

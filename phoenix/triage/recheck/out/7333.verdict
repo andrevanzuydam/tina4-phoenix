@@ -1,0 +1,1 @@
+7333 SAME - with connection charset UNICODE_FSS (and NONE) the 15-, 16-, 14- and 6-byte values and the 15-byte UPDATE into CHAR(5) UNICODE_FSS are all refused with string right truncation; only '12345' is stored.

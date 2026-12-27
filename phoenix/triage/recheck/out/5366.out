@@ -1,0 +1,37 @@
+create or alter user tmp$c0856 password '123' firstname '....:....1....:....2....:....3è';
+
+create or alter user tmp$c0856 password '123' firstname '....:....1....:....2....:....3∑';
+
+create or alter user tmp$c0856 password '123' firstname '....:....1....:....2....:....3.è';
+
+commit;
+select char_length(sec$first_name) cl, octet_length(sec$first_name) ol from sec$users where sec$user_name = upper('tmp$c0856');
+
+CL                              32
+OL                              33
+
+
+create or alter user tmp$c0856 password '123' firstname 'èèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèè' middlename 'èèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèè' lastname 'èèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèè';
+
+commit;
+select char_length(sec$first_name) cl_first, octet_length(sec$first_name) ol_first,
+       octet_length(sec$middle_name) ol_middle, octet_length(sec$last_name) ol_last,
+       sec$first_name = 'èèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèè' as same_text from sec$users where sec$user_name = upper('tmp$c0856');
+
+
+CL_FIRST                        32
+OL_FIRST                        64
+OL_MIDDLE                       64
+OL_LAST                         64
+SAME_TEXT                       <true>
+
+
+create or alter user tmp$c0856 password '123' firstname 'èèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèèè';
+
+Statement failed, SQLSTATE = 22001
+modify record error
+-arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 32, actual 33
+commit;
+set echo off;

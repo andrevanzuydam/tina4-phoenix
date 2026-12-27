@@ -1,0 +1,19 @@
+## 2084 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_IDENTIFIER"
+-At line 4, column 8
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_IDENTIFIER"
+-At line 1, column 23
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"ERR_TWO"
+-At line 1, column 77

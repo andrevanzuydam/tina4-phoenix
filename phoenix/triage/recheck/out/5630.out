@@ -1,0 +1,28 @@
+## 5630 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+REL                             T                                                                                                                                                                                                                                                           
+FLD                             OPENER_NETBIOS                                                                                                                                                                                                                                              
+SRC                             2:3cb
+( left(C, nullif(position(':' in C),0)-1) )
+
+REL                             T                                                                                                                                                                                                                                                           
+FLD                             OPENER_FB_USER                                                                                                                                                                                                                                              
+SRC                             2:3cd
+( substring(C from nullif(position(':' in C),0)+1) )
+
+REL                             TMC                                                                                                                                                                                                                                                         
+FLD                             CALC_SUM                                                                                                                                                                                                                                                    
+SRC                             2:3c5
+(a + id)
+
+REL                             TMC                                                                                                                                                                                                                                                         
+FLD                             CALC_UPPER                                                                                                                                                                                                                                                  
+SRC                             2:3c7
+(upper(b))
+
+REL                             TMC                                                                                                                                                                                                                                                         
+FLD                             CALC_CONCAT                                                                                                                                                                                                                                                 
+SRC                             2:3c9
+(b || ' / ' || coalesce(a, 0))
+
+

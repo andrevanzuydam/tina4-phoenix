@@ -1,0 +1,5 @@
+## 6109 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Nested aggregate and window functions are not allowed

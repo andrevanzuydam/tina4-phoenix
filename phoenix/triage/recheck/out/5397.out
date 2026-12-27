@@ -1,0 +1,29 @@
+## 5397 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+TAG                             first
+CONE                            kuktest
+
+
+
+TAG                             second
+CONE                            kuktest
+
+
+
+TAG                             second after update
+CONE                            kuk1
+CTWO                            kuk2
+
+
+
+TAG                             second final
+CONE                            hi
+CTWO                            kuk2
+
+
+
+TAG                             first final
+CONE                            hi
+CTWO                            kuk2
+
+

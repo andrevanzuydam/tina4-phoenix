@@ -1,0 +1,27 @@
+## 6110 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+FUN1                       FUN2   
+========================== ====== 
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 2, actual 24
+-At function "PUBLIC"."FUN2" line: 8, col: 3
+
+FUN1                       
+========================== 
+Statement failed, SQLSTATE = 07000
+Statement format outdated, need to be reprepared
+
+FUN1                       
+========================== 
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 26, actual 58
+-At function "PUBLIC"."FUN1" line: 4, col: 3
+
+STATUS 
+====== 
+alive  
+

@@ -1,0 +1,1 @@
+5301 SAME - RDB$VIEW_SOURCE and SHOW VIEW both keep the '-- and 2=2' line and the two trailing comment lines.

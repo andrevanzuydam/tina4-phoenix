@@ -33,13 +33,11 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | [#5106](https://github.com/FirebirdSQL/firebird/issues/5106) | Computed field source stored badly | 2015 | Fixed - both computed fields keep their full source. |
 | [#5301](https://github.com/FirebirdSQL/firebird/issues/5301) | Comments after a view's last line lost | 2015 | Fixed - the trailing comments are in RDB$VIEW_SOURCE. |
 | [#5240](https://github.com/FirebirdSQL/firebird/issues/5240) | Duplicates in RDB$FORMATS | 2015 | Fixed - the attached scripts, run three times with real type changes, leave formats 1 and 2 only. |
-| [#5187](https://github.com/FirebirdSQL/firebird/issues/5187) | 'Malformed string' for long UTF8 RPAD | 2015 | Fixed - 10,921, 10,922 and 20,000 three-byte characters all work (6.0's longer strings). |
-| [#5252](https://github.com/FirebirdSQL/firebird/issues/5252) | Deadlock on DDL with AUTODDL OFF | 2015 | Fixed - the COMMIT now gives the real reason, "cannot update read-only view", no deadlock. |
+| [#5187](https://github.com/FirebirdSQL/firebird/issues/5187) | 'Malformed string' for long UTF8 RPAD | 2015 | **Fixed as the reporter asked** - on a real UTF8 connection 10,921 and 10,922 three-byte characters now both fail the same way when fetched (\"string right truncation, expected length 8191\"), 20,000 gives \"Implementation limit exceeded\"; no \"Malformed string\". Corrected 2026-12-27: the old row said all three work, from a test whose connection was NONE ([recheck](recheck/out/5187.out)). |
 | [#5265](https://github.com/FirebirdSQL/firebird/issues/5265) | DROP TABLE while a package header references it | 2015 | Fixed - refused, also after ALTER PACKAGE drops the body. |
 | [#5121](https://github.com/FirebirdSQL/firebird/issues/5121) | MERGE result depends on the plan | 2015 | Fixed - both plans raise "Multiple source records cannot match the same target". |
 | [#5114](https://github.com/FirebirdSQL/firebird/issues/5114) | Error column inside a trailing comment | 2015 | Fixed - through the driver, "Unexpected end of command" now points at the last token (line 7, column 9), not into a comment. |
 | [#5487](https://github.com/FirebirdSQL/firebird/issues/5487) | Recursive CTE with an alias equal to the root part | 2016 | Fixed - the issue's query returns 1, 2, 3. |
-| [#5434](https://github.com/FirebirdSQL/firebird/issues/5434) | Cast of text with more than nine digits to integer | 2016 | Fixed - `cast('25992.90000' as integer)` gives 25993, and to DECIMAL(9,2) with 15 digits works. |
 | [#5360](https://github.com/FirebirdSQL/firebird/issues/5360) | LPAD and RPAD in one statement | 2016 | Fixed - no "block size exceeds implementation restriction" (6.0's longer strings). |
 | [#5630](https://github.com/FirebirdSQL/firebird/issues/5630) | Several COMPUTED columns in one CREATE TABLE | 2016 | Fixed - every RDB$COMPUTED_SOURCE is right, also several added in one ALTER TABLE. |
 | [#5626](https://github.com/FirebirdSQL/firebird/issues/5626) | Exception parameter after numeric overflow | 2016 | Fixed - the failed assignment leaves the old value (33), no -32536. |
@@ -100,7 +98,14 @@ By our own rule these aren't "fixed" until we name the commit. They're good to c
 | [#9056](https://github.com/FirebirdSQL/firebird/issues/9056) | Fixed upstream, then reopened for the XNET follow-up |
 | [#6441](https://github.com/FirebirdSQL/firebird/issues/6441), [#5457](https://github.com/FirebirdSQL/firebird/issues/5457), [#5576](https://github.com/FirebirdSQL/firebird/issues/5576) | Not reproduced, but rebuilt from a description (5457) or a load test (6441), or the symptom just can't come up any more (5576) |
 | [#2309](https://github.com/FirebirdSQL/firebird/issues/2309) | Bug 1 fixed in source; bug 2 is a comment in the code |
+| [#5252](https://github.com/FirebirdSQL/firebird/issues/5252) | The deadlock is gone (the COMMIT says "cannot update read-only view"), but the report's script still stops: after the failed COMMIT, CREATE TRIGGER in the same transaction gets "Procedure unknown SP_DUMMY" though that transaction created it (measured 2026-12-27). Look at that first |
 | [#9484](https://github.com/FirebirdSQL/firebird/issues/9484) | Green on master, red on 5.0.4; bisect for the fixing commit running |
+
+## Taken off the list by the recheck
+
+| Issue | Why |
+|---|---|
+| [#5434](https://github.com/FirebirdSQL/firebird/issues/5434) | Still a bug: casts of text with more digits than 32 bits hold still fail when the rounded value fits; only the report's zero-padded examples work. Fix candidate. |
 
 ## Already done
 

@@ -1,0 +1,60 @@
+## 5240 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42S22
+unsuccessful metadata update
+-CREATE PROCEDURE "PUBLIC"."P_BROKEN" failed
+-Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"NO_SUCH_COL"
+-At line 1, column 59
+Statement failed, SQLSTATE = 42S22
+unsuccessful metadata update
+-CREATE PROCEDURE "PUBLIC"."P_BROKEN" failed
+-Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"NO_SUCH_COL"
+-At line 1, column 59
+Statement failed, SQLSTATE = 42S22
+unsuccessful metadata update
+-CREATE PROCEDURE "PUBLIC"."P_BROKEN" failed
+-Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-"NO_SUCH_COL"
+-At line 1, column 59
+
+TAG                             A: after 3 rolled-back rounds
+RDB$FORMAT                      1
+CNT                             1
+
+
+
+TAG                             A: after a good alter
+RDB$FORMAT                      1
+CNT                             1
+
+TAG                             A: after a good alter
+RDB$FORMAT                      2
+CNT                             1
+
+
+Statement failed, SQLSTATE = 23000
+unsuccessful metadata update
+-CREATE INDEX "PUBLIC"."T2_D_UNQ" failed
+-attempt to store duplicate value (visible to active transactions) in unique index "PUBLIC"."T2_D_UNQ"
+-Problematic key value is ("D" = 7)
+
+TAG                             B: committed after failed DDL
+CUR_FORMAT                      1
+S_LEN_IN_RDB_FIELDS             20
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 15
+
+ROWS_T2                         2
+
+

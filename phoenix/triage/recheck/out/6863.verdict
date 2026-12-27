@@ -1,0 +1,1 @@
+6863 SAME - 1,000,000 rows: field1 = 'X' and field2 = null on TESTT_F1F2_NDX takes 17 fetches cold and 12 warm, the single-column index 12.

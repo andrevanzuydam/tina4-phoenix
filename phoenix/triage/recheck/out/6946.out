@@ -1,0 +1,22 @@
+## 6946 on UA-T6.0.0.2626 Firebird 6.0 Initial
+alter table test add y int not null;
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field "Y" of table "PUBLIC"."TEST" NOT NULL because there are NULLs present
+rollback;
+insert into test(id, x) values(1, 1);
+Statement failed, SQLSTATE = 23000
+violation of PRIMARY or UNIQUE KEY constraint "TEST_PK" on table "PUBLIC"."TEST"
+-Problematic key value is ("ID" = 1)
+commit;
+insert into test(id, x) values(2, 2);
+commit;
+set echo off;
+
+ROWS_IN_TEST                    2
+
+
+
+Y_COLUMNS                       0
+
+

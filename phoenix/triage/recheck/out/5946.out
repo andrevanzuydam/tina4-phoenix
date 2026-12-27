@@ -1,0 +1,22 @@
+## 5946 on UA-T6.0.0.2626 Firebird 6.0 Initial
+commit;
+rollback;
+set echo off;
+
+RDB$RELATION_NAME               TEST_CS__DETAIL                                                                                                                                                                                                                                             
+RDB$CONSTRAINT_TYPE             FOREIGN KEY
+
+RDB$RELATION_NAME               TEST_CS__DETAIL                                                                                                                                                                                                                                             
+RDB$CONSTRAINT_TYPE             NOT NULL   
+
+RDB$RELATION_NAME               TEST_CS__MASTER                                                                                                                                                                                                                                             
+RDB$CONSTRAINT_TYPE             NOT NULL   
+
+RDB$RELATION_NAME               TEST_CS__MASTER                                                                                                                                                                                                                                             
+RDB$CONSTRAINT_TYPE             PRIMARY KEY
+
+
+
+STATUS                          alive
+
+

@@ -1,0 +1,4 @@
+## 2984 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 28000
+ALTER TABLE "SYSTEM"."MON$STATEMENTS" failed
+-Cannot CREATE/ALTER/DROP TABLE in SYSTEM schema

@@ -1,0 +1,1 @@
+5397 SAME - after the second attachment adds CTWO and sets kuk1/kuk2, the first attachment's UPDATE cone='hi' leaves CTWO = 'kuk2' in both attachments.

@@ -1,0 +1,1 @@
+8950 SAME - after ALTER ... TYPE VARCHAR(50) on the four indexed boolean/date/time/int128 columns, all four textual INSERTs succeed and the index finds 'textual true'; 1fcefc66ac and 8b4093cd07 are ancestors of 1e3faa8d16.

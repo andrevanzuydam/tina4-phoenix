@@ -1,0 +1,17 @@
+## 6181 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+RDB$FUNCTION_NAME               F6181                                                                                                                                                                                                                                                       
+RDB$LEGACY_FLAG                 1
+RDB$MODULE_NAME                 ib_udf
+
+
+
+RDB$FUNCTION_NAME               F6181                                                                                                                                                                                                                                                       
+RDB$LEGACY_FLAG                 0
+RDB$MODULE_NAME                 <null>
+
+
+
+RESULT                          42
+
+

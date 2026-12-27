@@ -1,0 +1,1 @@
+6478 MAINTAINER - hvlad: a DATABASE trigger's type can't change so ALTER takes no ON CONNECT, 'alter trigger ... active as' works and the reporter confirmed (2020); thread re-read, nothing newer; no test.

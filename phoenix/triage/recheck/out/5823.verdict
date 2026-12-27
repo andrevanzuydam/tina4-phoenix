@@ -1,0 +1,1 @@
+5823 SAME - after adding SKUPINA (domain default 'ALL' not null) and the index, SKUPINA='ALL' finds all 5 rows both through TRASH_PARAM and by a natural scan (reporter's 5 rows; the log said 3).

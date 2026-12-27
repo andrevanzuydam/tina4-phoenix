@@ -1,0 +1,1 @@
+6732 SAME - user US runs SQL SECURITY DEFINER P with no error and RDB$USER_PRIVILEGES gets the grant to u3 (privilege L, object type 27) with grantor SYSDBA.

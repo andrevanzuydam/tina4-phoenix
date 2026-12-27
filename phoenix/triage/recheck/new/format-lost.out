@@ -1,0 +1,76 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 23000
+unsuccessful metadata update
+-CREATE INDEX "PUBLIC"."T_S" failed
+-attempt to store duplicate value (visible to active transactions) in unique index "PUBLIC"."T_S"
+-Problematic key value is ("S" = 'a')
+
+RDB$FORMAT                      1
+
+
+
+FIELD_LENGTH                    80
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 15
+
+ROWS_AFTER                      2
+
+
+
+ID                              1
+S                               a
+
+ID                              2
+S                               a
+
+
+
+ID                              1
+S_AFTER_RECONNECT               a
+
+ID                              2
+S_AFTER_RECONNECT               a
+
+
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+Statement failed, SQLSTATE = 23000
+attempt to store duplicate value (visible to active transactions) in unique index "T_S"
+-Problematic key value is ("S" = 'a')
+Rolling back work.
+
+RDB$FORMAT                      1
+
+
+
+FIELD_LENGTH                    40
+
+
+Statement failed, SQLSTATE = 22001
+arithmetic exception, numeric overflow, or string truncation
+-string right truncation
+-expected length 10, actual 15
+
+ROWS_AFTER                      2
+
+
+
+ID                              1
+S                               a
+
+ID                              2
+S                               a
+
+
+
+ID                              1
+S_AFTER_RECONNECT               a
+
+ID                              2
+S_AFTER_RECONNECT               a
+
+

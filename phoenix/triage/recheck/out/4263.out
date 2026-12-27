@@ -1,0 +1,17 @@
+## 4263 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+EQ_UNICODE_LOWER_C              0
+
+
+
+EQ_UNICODE_UPPER_C              1
+
+
+
+LIKE_UNICODE_LOWER_C            0
+
+
+
+EQ_CI_AI_LOWER_C                1
+
+

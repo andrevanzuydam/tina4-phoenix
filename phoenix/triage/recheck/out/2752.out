@@ -1,0 +1,22 @@
+## 2752 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column <unknown>
+
+TRG                             T1_BU
+INACTIVE                        0
+
+TRG                             T1_BU2
+INACTIVE                        0
+
+TRG                             V1_BU
+INACTIVE                        0
+
+TRG                             V2_BU
+INACTIVE                        0
+
+
+
+F11                             2
+F12                             F11 = 2
+
+

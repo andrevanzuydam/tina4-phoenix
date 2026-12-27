@@ -1,0 +1,13 @@
+## 1833 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+
+             TRIGGERS 
+===================== 
+                    0 
+
+
+          ID          F01 
+============ ============ 
+           1            2 
+

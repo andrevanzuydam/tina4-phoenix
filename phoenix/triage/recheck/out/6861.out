@@ -1,0 +1,12 @@
+== run 1: DSQL drop of both in one transaction (AlexPeshkoff's script)
+
+U                               BOSS
+P                               Legacy_UserManager
+A                               <true>
+
+U                               BOSS
+P                               Srp
+A                               <true>
+
+
+Rolling back work.

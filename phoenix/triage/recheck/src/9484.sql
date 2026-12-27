@@ -1,0 +1,13 @@
+set list on;
+create table t (id integer not null primary key, a integer, c computed by (a * 2));
+create index t_c on t computed by (c);
+commit;
+insert into t (id, a) values (1, 10);
+commit;
+alter table t alter c computed by (a * 3);
+commit;
+connect '/tmp/red.fdb' user SYSDBA;
+select count(*) as natural_rows from t where c + 0 = 30;
+set plan on;
+select count(*) as index_rows from t where c = 30;
+set plan off;

@@ -1,0 +1,26 @@
+-- source 1e3faa8d16
+1094:		// We won't allow random trash after the recognized string
+1095-		while (p < end)
+1096-		{
+1097-			if (*p != ' ' && *p != '\t' && *p != '\0')
+1098-			{
+770: *      MM:DD[:YY [HH:[Min:[SS.[Thou]]]]]
+771: *      DD.MM[:YY [HH:[Min:[SS.[Thou]]]]]
+-- runtime
+
+Statement failed, SQLSTATE = 22018
+conversion error from string "2000-03-04#x00"
+
+D_TRAILING_SPACES               2000-03-04
+
+
+
+Statement failed, SQLSTATE = 22018
+conversion error from string "2000-03-04 x"
+
+Statement failed, SQLSTATE = 22018
+conversion error from string "04.03:00"
+
+DD_MM_DOT_YY                    2000-03-04
+
+

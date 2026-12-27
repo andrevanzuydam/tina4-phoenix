@@ -1,0 +1,57 @@
+## 6008 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+PLAN ("PUBLIC"."TIDX" INDEX ("PUBLIC"."ITIDX1"))
+
+         R_A 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+         R_B 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+         R_C 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" INDEX ("PUBLIC"."ITIDX2"))
+
+         R_D 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+         R_E 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+         R_F 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+         R_G 
+============ 
+           1 
+
+
+PLAN ("PUBLIC"."TIDX" NATURAL)
+
+                CNT_G 
+===================== 
+                    1 
+

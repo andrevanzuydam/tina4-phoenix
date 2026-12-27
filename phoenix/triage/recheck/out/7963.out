@@ -1,0 +1,14 @@
+## 7963 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Valid options are:
+Command error: show
+CHECKs                   COMMENTs                 COLLATEs                 
+COLLATIONs               DOMAINs                  DB                       
+DATABASE                 DEPENdency               DEPENdencies             
+EXCEPtions               FILTERs                  FUNCtions                
+GENerators               GRANTs                   INDexes                  
+INDICES                  MAPpings                 PROCedures               
+PACKages                 PUBlications             ROLEs                    
+SYStem                   SEQuences                SECCLAsses               
+SCHEmas                  TABLEs                   TRIGgers                 
+TABLESPACEs              USERS                    VIEWs                    
+WIRE_STATistics          WIRE_STATS               

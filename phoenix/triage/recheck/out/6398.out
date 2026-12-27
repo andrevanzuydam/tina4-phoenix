@@ -1,0 +1,37 @@
+isql -x rc=0
+-- extract lines for TEST:
+17:CREATE TABLE PUBLIC.TEST (ID_OPERATION INTEGER NOT NULL,
+20:        DOCKIND BIGINT COMPUTED BY (NULL),
+21:        OPERTYPE INTEGER NOT NULL,
+24:/* Computed fields */
+26:ALTER TABLE PUBLIC.TEST
+27:        ALTER DOCKIND TYPE BIGINT COMPUTED BY (decode(doctype, -1, 1 - opertype, doctype));
+replay rc=0
+
+ID_OPERATION                    1
+DOCKIND                         -4
+
+ID_OPERATION                    2
+DOCKIND                         3
+
+
+
+RDB$FIELD_NAME                  ID_OPERATION                                                                                                                                                                                                                                                
+RDB$FIELD_POSITION              0
+
+RDB$FIELD_NAME                  NAME_OPERATION                                                                                                                                                                                                                                              
+RDB$FIELD_POSITION              1
+
+RDB$FIELD_NAME                  DOCTYPE                                                                                                                                                                                                                                                     
+RDB$FIELD_POSITION              2
+
+RDB$FIELD_NAME                  DOCKIND                                                                                                                                                                                                                                                     
+RDB$FIELD_POSITION              3
+
+RDB$FIELD_NAME                  OPERTYPE                                                                                                                                                                                                                                                    
+RDB$FIELD_POSITION              4
+
+RDB$FIELD_NAME                  OPERKIND                                                                                                                                                                                                                                                    
+RDB$FIELD_POSITION              5
+
+

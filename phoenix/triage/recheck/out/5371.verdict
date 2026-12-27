@@ -1,0 +1,1 @@
+5371 SAME - 246,000 rows embedded: count(*) 0.018 s with the blob, 0.020 s with VARCHAR; RECORDID scan 0.391 s vs 0.394 s, 0.368 s after first selecting the blob column.

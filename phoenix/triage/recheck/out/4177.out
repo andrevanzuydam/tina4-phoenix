@@ -1,0 +1,9 @@
+## 4177 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+CNAME                           TTT$FK
+CTYPE                           FOREIGN KEY
+
+CNAME                           INTEG_2
+CTYPE                           PRIMARY KEY
+
+

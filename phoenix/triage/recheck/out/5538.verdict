@@ -1,0 +1,1 @@
+5538 SAME - UPPER and LOWER of 'علی' in UTF8 return the same octets D8B9D984DB8C (also with COLLATE UNICODE); only the Latin part of a mixed string changes case.

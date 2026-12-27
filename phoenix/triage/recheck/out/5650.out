@@ -1,0 +1,20 @@
+## 5650 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+          ID         UTF8_BLOB 
+============ ================= 
+           1              80:0 
+==============================================================================
+UTF8_BLOB:  
+ᚠ
+==============================================================================
+
+
+          ID         UTF8_BLOB 
+============ ================= 
+Statement failed, SQLSTATE = 22018
+Cannot transliterate character between character sets
+
+MARKER       
+============ 
+after select 
+

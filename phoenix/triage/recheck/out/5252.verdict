@@ -1,0 +1,1 @@
+5252 SAME - no deadlock or read-conflict message anywhere; the failed COMMIT gives "cannot update read-only view PUBLIC.V_TEST", though CREATE TRIGGER in the still-open transaction now fails "Procedure unknown SP_DUMMY" and SHOW PROCEDURE SP_DUMMY says it is not there.

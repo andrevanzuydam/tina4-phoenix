@@ -1,0 +1,43 @@
+== 3.0.14
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column
+
+TRIGGERS                        0
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column
+== 4.0.7
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+
+TRIGGERS                        0
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+== 5.0.4
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+
+TRIGGERS                        0
+
+
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column TEST.F01
+== master (UA-T6.0.0.2575 Firebird 6.0 Initial)
+Statement failed, SQLSTATE = 42000
+attempted update of read-only column "PUBLIC"."TEST"."F01"
+
+TRIGGERS                        0
+
+
+
+ID                              1
+F01                             2

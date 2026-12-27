@@ -1,0 +1,56 @@
+## 6863 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+PLAN ("PUBLIC"."TESTT" INDEX ("PUBLIC"."TESTT_F1F2_NDX"))
+Current memory = 21734720
+Delta memory = 27888
+Max memory = 84392880
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 9
+Writes = 0
+Fetches = 17
+
+PLAN ("PUBLIC"."TESTT" INDEX ("PUBLIC"."TESTT_F2_NDX"))
+Current memory = 21765616
+Delta memory = 30896
+Max memory = 84392880
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 12
+
+PLAN ("PUBLIC"."TESTT" INDEX ("PUBLIC"."TESTT_F1F2_NDX"))
+Current memory = 21797280
+Delta memory = 31664
+Max memory = 84392880
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 12
+
+PLAN ("PUBLIC"."TESTT" INDEX ("PUBLIC"."TESTT_F2_NDX"))
+Current memory = 21797456
+Delta memory = 176
+Max memory = 84392880
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 0
+
+PLAN ("PUBLIC"."TESTT" INDEX ("PUBLIC"."TESTT_F1F2_NDX"))
+Current memory = 21797664
+Delta memory = 208
+Max memory = 84392880
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 0

@@ -1,0 +1,1 @@
+5882 SAME - CREATE PROCEDURE A(A RDB$FIELD_NAME), DROP and both COMMITs run with no error and the procedure is gone.

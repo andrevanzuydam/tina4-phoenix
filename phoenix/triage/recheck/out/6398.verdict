@@ -1,0 +1,1 @@
+6398 SAME - isql -x writes DOCKIND BIGINT COMPUTED BY (NULL) in CREATE TABLE and the expression in ALTER TABLE ... ALTER DOCKIND at the end; the replay runs rc=0 and DOCKIND evaluates (-4, 3) at position 3.

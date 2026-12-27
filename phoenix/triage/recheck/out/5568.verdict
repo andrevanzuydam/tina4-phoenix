@@ -1,0 +1,1 @@
+5568 SAME - on a charset NONE database lpad('', t_value, '-') returns -, --, --- with list on and off (described VARCHAR(65533) NONE), no message length error.

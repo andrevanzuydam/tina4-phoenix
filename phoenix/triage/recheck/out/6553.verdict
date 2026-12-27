@@ -1,0 +1,1 @@
+6553 SAME - otool -L over 46 Mach-O files in bin/, lib/ and plugins/: only isql links a terminal library (/usr/lib/libncurses.5.4.dylib); Linux not checked.

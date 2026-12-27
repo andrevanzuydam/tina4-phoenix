@@ -1,0 +1,23 @@
+## 5955 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 42000
+UPDATE operation is not allowed for system table "SYSTEM"."RDB$RELATIONS"
+Statement failed, SQLSTATE = 42S02
+Dynamic SQL Error
+-SQL error code = -204
+-Table unknown
+-"CRASH"
+-At line 1, column 24
+Statement failed, SQLSTATE = 42S02
+Dynamic SQL Error
+-SQL error code = -204
+-Table unknown
+-"CRASH"
+-At line 1, column 15
+
+STEPONE_ROWS_IN_RDB_RELATIONS   1
+
+
+
+ALIVE                           isql still alive
+
+

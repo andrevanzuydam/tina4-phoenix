@@ -1,0 +1,1 @@
+6737 SAME - cast(0e0 as varchar(5)) gives 0.00 and cast(1e0 as varchar(5)) 1.00 with no truncation error, cast(10e0 as char(20)) gives 10.00000000000000, still not the standard's 0E0 / 1.0E1.

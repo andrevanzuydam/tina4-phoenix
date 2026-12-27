@@ -1,0 +1,24 @@
+## 2709 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+CONSTANT   
+========== 
+alive_2709 
+
+
+C                               INTEG_1
+T                               NOT NULL
+R                               TEST_CS__MASTER
+
+C                               INTEG_2
+T                               PRIMARY KEY
+R                               TEST_CS__MASTER
+
+C                               INTEG_3
+T                               NOT NULL
+R                               TEST_CS__DETAIL
+
+C                               INTEG_4
+T                               FOREIGN KEY
+R                               TEST_CS__DETAIL
+
+

@@ -1,0 +1,1 @@
+5630 SAME - all three computed columns of one CREATE TABLE and both of Arioch's one-ALTER-TABLE columns keep their exact source text in RDB$COMPUTED_SOURCE.

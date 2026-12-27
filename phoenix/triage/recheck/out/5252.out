@@ -1,0 +1,67 @@
+## 5252 on UA-T6.0.0.2626 Firebird 6.0 Initial
+Statement failed, SQLSTATE = 2F000
+cannot update read-only view "PUBLIC"."V_TEST"
+-Error while parsing procedure "PUBLIC"."SP_UPDATE"'s BLR
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-CREATE TRIGGER "PUBLIC"."TEST1_BI" failed
+-Dynamic SQL Error
+-SQL error code = -204
+-Procedure unknown
+-"SP_DUMMY"
+Statement failed, SQLSTATE = 42000
+cannot update read-only view "PUBLIC"."V_TEST"
+
+RDB$PROCEDURE_NAME              TRANSITIONS                                                                                                                                                                                                                                                 
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              CANCEL_SESSION                                                                                                                                                                                                                                              
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              DISCARD                                                                                                                                                                                                                                                     
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              FINISH_SESSION                                                                                                                                                                                                                                              
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              FLUSH                                                                                                                                                                                                                                                       
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              PAUSE_SESSION                                                                                                                                                                                                                                               
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              RESUME_SESSION                                                                                                                                                                                                                                              
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              SET_FLUSH_INTERVAL                                                                                                                                                                                                                                          
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              CANCEL_BLOB                                                                                                                                                                                                                                                 
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              CLOSE_HANDLE                                                                                                                                                                                                                                                
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              EXPLAIN                                                                                                                                                                                                                                                     
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              PARSE_UNQUALIFIED_NAMES                                                                                                                                                                                                                                     
+RDB$PROCEDURE_SOURCE            <null>
+
+RDB$PROCEDURE_NAME              SP_UPDATE                                                                                                                                                                                                                                                   
+RDB$PROCEDURE_SOURCE            1a:1e6
+begin
+   update v_test set f01 = 1 where pid = 0;
+end
+
+RDB$PROCEDURE_NAME              SP_DUMMY                                                                                                                                                                                                                                                    
+RDB$PROCEDURE_SOURCE            1a:1e3
+declare c int;
+begin
+    select count(*) from rdb$types into c;
+end
+
+
+There is no stored procedure SP_DUMMY in this database
+Statement failed, SQLSTATE = 42000
+cannot update read-only view "PUBLIC"."V_TEST"

@@ -1,0 +1,24 @@
+## 1916 on UA-T6.0.0.2626 Firebird 6.0 Initial
+
+ROWS_IN_T                       2
+FOUND_BY_INDEX                  1
+
+
+
+ROWS_IN_T6                      1
+
+
+
+CODE_POINTS_LOADED              63454
+
+
+
+FOUND_BY_INDEX                  1
+
+
+
+PLAN ("PUBLIC"."SHEET" ORDER "PUBLIC"."SHEET_A")
+
+ORDERED_BY_INDEX                63454
+
+

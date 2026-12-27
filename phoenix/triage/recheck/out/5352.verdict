@@ -1,0 +1,1 @@
+5352 SAME - with a second attachment (ES ON EXTERNAL) holding its transaction open, after the autonomous commit of the child ALTER it, the local attachment (same and new tx) and a new connection all return TEST CHANGED.

@@ -1,0 +1,1 @@
+8804 SAME - embedded as U8804 (not through SuperServer as recorded): ALTER FUNCTION fails 'not found', then DROP FILTER is refused 'no permission for DROP access to FILTER', RDB$FILTERS count stays 1; 5.0 still unverified.
