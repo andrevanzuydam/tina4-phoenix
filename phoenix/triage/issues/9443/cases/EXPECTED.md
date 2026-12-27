@@ -49,3 +49,11 @@ the same as in the table (f: 2F000; h: 19, 19; i: 19; l: 18; l2: 2F000 then 18).
 | p-drop-recreate | drop body, commit, new body 19: 19, 19, 19 |
 | p2-drop-recreate-same-tx-noauto | drop and new body in one transaction: 19, then 19 |
 | d-body, b-proc, c-sel | as before (19s; 2F000) |
+
+## Review round 2 cases, DROP PACKAGE BODY (expected written before running, 2026-12-27)
+
+| case | what | expected |
+|---|---|---|
+| r1_never_loaded.py | routines never loaded in the shared cache; A drops the body, B calls before and after A's COMMIT (SuperServer) | 18, 18; then 2F000, 2F000 |
+| r2-trigger-fails-noauto | an AFTER DROP PACKAGE BODY trigger raises, so the drop fails; calls in the same transaction, COMMIT, call | 18, 18; then 18 |
+| r3-drop-call-create-noauto | drop body, call, new body 19, call, COMMIT, call function and procedure | 2F000, 19; then 19, 19 |

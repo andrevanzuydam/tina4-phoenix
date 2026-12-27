@@ -1,0 +1,45 @@
+##### r2-trigger-fails-noauto
+--- m
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 56
+R2_IN_TX                        18
+R                               18
+R2_AFTER_COMMIT                 18
+--- m1215
+Statement failed, SQLSTATE = HY000
+unsuccessful metadata update
+-DROP PACKAGE BODY "PUBLIC"."PK_D" failed
+-exception 1
+-"PUBLIC"."E_STOP"
+-stop
+-At trigger "PUBLIC"."T_STOP" line: 1, col: 56
+R2_IN_TX                        18
+R                               18
+R2_AFTER_COMMIT                 18
+##### r3-drop-call-create-noauto
+--- m
+R3_AFTER_DROP                   18
+R3_NEW_IN_TX                    19
+R3_AFTER_COMMIT                 19
+R                               19
+--- m1215
+Statement failed, SQLSTATE = 2F000
+Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+R3_NEW_IN_TX                    19
+R3_AFTER_COMMIT                 19
+R                               19
+##### r1 m9443
+B while A's drop is uncommitted: pk_d.f_n() 18
+B while A's drop is uncommitted: procedure 18
+B after A commits: pk_d.f_n() 18
+B after A commits: procedure 18
+##### r1 dpb-fix
+B while A's drop is uncommitted: pk_d.f_n() ERROR Dynamic SQL Error
+B while A's drop is uncommitted: procedure ERROR Dynamic SQL Error
+B after A commits: pk_d.f_n() ERROR Cannot execute function "F_N" of the unimplemented package "PUBLIC"."PK_D"
+B after A commits: procedure ERROR Cannot execute procedure "P_N" of the unimplemented package "PK_D"
