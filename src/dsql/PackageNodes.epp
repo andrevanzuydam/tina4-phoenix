@@ -1742,95 +1742,119 @@ void DropPackageBodyNode::execute(thread_db* tdbb, DsqlCompilerScratch* dsqlScra
 			Arg::Gds(isc_dyn_package_not_found) << name.toQuotedString());
 	}
 
-	requestHandle.reset(tdbb, drq_m_pkg_fun, DYN_REQUESTS);
+	// New cache versions of the routines that lose their body; a failure takes them back,
+	// as in CreateAlterFunctionNode::execute()
+	HalfStaticArray<Cached::Function*, 16> newFunctions;
+	HalfStaticArray<Cached::Procedure*, 16> newProcedures;
 
-	FOR (REQUEST_HANDLE requestHandle TRANSACTION_HANDLE transaction)
-		FUN IN RDB$FUNCTIONS
-		WITH FUN.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
-			 FUN.RDB$PACKAGE_NAME EQ name.object.c_str()
+	try
 	{
-		if (!FUN.RDB$PRIVATE_FLAG.NULL && FUN.RDB$PRIVATE_FLAG != 0)
-		{
-			dropItem<DropFunctionNode>(tdbb, dsqlScratch, QualifiedName(FUN.RDB$FUNCTION_NAME, name.schema, name.object));
-		}
-		else
-		{
-			MetadataCache::oldVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID, CacheFlag::OLD_ALTER);
+		requestHandle.reset(tdbb, drq_m_pkg_fun, DYN_REQUESTS);
 
-			MODIFY FUN
-				FUN.RDB$FUNCTION_TYPE.NULL = TRUE;
-				FUN.RDB$FUNCTION_BLR.NULL = TRUE;
-				FUN.RDB$DEBUG_INFO.NULL = TRUE;
-				FUN.RDB$MODULE_NAME.NULL = TRUE;
-				FUN.RDB$ENGINE_NAME.NULL = TRUE;
-				FUN.RDB$ENTRYPOINT.NULL = TRUE;
-			END_MODIFY
+		FOR (REQUEST_HANDLE requestHandle TRANSACTION_HANDLE transaction)
+			FUN IN RDB$FUNCTIONS
+			WITH FUN.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
+				 FUN.RDB$PACKAGE_NAME EQ name.object.c_str()
+		{
+			if (!FUN.RDB$PRIVATE_FLAG.NULL && FUN.RDB$PRIVATE_FLAG != 0)
+			{
+				dropItem<DropFunctionNode>(tdbb, dsqlScratch, QualifiedName(FUN.RDB$FUNCTION_NAME, name.schema, name.object));
+			}
+			else
+			{
+				MetadataCache::oldVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID, CacheFlag::OLD_ALTER);
 
-			// New cache version, so the commit publishes the function without its body
-			MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID);
+				MODIFY FUN
+					FUN.RDB$FUNCTION_TYPE.NULL = TRUE;
+					FUN.RDB$FUNCTION_BLR.NULL = TRUE;
+					FUN.RDB$DEBUG_INFO.NULL = TRUE;
+					FUN.RDB$MODULE_NAME.NULL = TRUE;
+					FUN.RDB$ENGINE_NAME.NULL = TRUE;
+					FUN.RDB$ENTRYPOINT.NULL = TRUE;
+				END_MODIFY
+
+				// New cache version, so the commit publishes the function without its body
+				newFunctions.add(MetadataCache::newVersion<Cached::Function>(tdbb, FUN.RDB$FUNCTION_ID));
+			}
 		}
+		END_FOR
+
+		requestHandle.reset(tdbb, drq_m_pkg_prc, DYN_REQUESTS);
+
+		FOR (REQUEST_HANDLE requestHandle TRANSACTION_HANDLE transaction)
+			PRC IN RDB$PROCEDURES
+			WITH PRC.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
+				 PRC.RDB$PACKAGE_NAME EQ name.object.c_str()
+		{
+			if (!PRC.RDB$PRIVATE_FLAG.NULL && PRC.RDB$PRIVATE_FLAG != 0)
+			{
+				dropItem<DropProcedureNode>(tdbb, dsqlScratch, QualifiedName(PRC.RDB$PROCEDURE_NAME, name.schema, name.object));
+			}
+			else
+			{
+				MetadataCache::oldVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID, CacheFlag::OLD_ALTER);
+
+				MODIFY PRC
+					PRC.RDB$PROCEDURE_TYPE.NULL = TRUE;
+					PRC.RDB$PROCEDURE_BLR.NULL = TRUE;
+					PRC.RDB$DEBUG_INFO.NULL = TRUE;
+					PRC.RDB$ENGINE_NAME.NULL = TRUE;
+					PRC.RDB$ENTRYPOINT.NULL = TRUE;
+				END_MODIFY
+
+				// New cache version, so the commit publishes the procedure without its body
+				newProcedures.add(MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID));
+			}
+		}
+		END_FOR
+
+		static const CachedRequestId requestTableCacheId;
+		AutoCacheRequest requestTable(tdbb, requestTableCacheId);
+
+		FOR (REQUEST_HANDLE requestTable TRANSACTION_HANDLE transaction)
+			REL IN RDB$RELATIONS
+			WITH REL.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
+				 REL.RDB$PACKAGE_NAME EQ name.object.c_str() AND
+				 REL.RDB$PRIVATE_FLAG != 0
+		{
+			dropItem<DropRelationNode>(tdbb, dsqlScratch,
+				QualifiedName(REL.RDB$RELATION_NAME, name.schema, name.object));
+		}
+		END_FOR
+
+		// Erase body constants
+		static const CachedRequestId eraseRequestId;
+		AutoCacheRequest eraseConstantRequest(tdbb, eraseRequestId);
+		FOR (REQUEST_HANDLE eraseConstantRequest TRANSACTION_HANDLE transaction)
+				CONST IN RDB$CONSTANTS
+				WITH CONST.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
+					CONST.RDB$PACKAGE_NAME EQ name.object.c_str() AND
+					CONST.RDB$PRIVATE_FLAG EQ true
+		{
+			ERASE CONST;
+		}
+		END_FOR
+
+		MetadataCache::newVersion<Cached::Package>(tdbb, id);
+
+		executeDdlTrigger(tdbb, dsqlScratch, transaction, DTW_AFTER, DDL_TRIGGER_DROP_PACKAGE_BODY, name, {});
 	}
-	END_FOR
-
-	requestHandle.reset(tdbb, drq_m_pkg_prc, DYN_REQUESTS);
-
-	FOR (REQUEST_HANDLE requestHandle TRANSACTION_HANDLE transaction)
-		PRC IN RDB$PROCEDURES
-		WITH PRC.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
-			 PRC.RDB$PACKAGE_NAME EQ name.object.c_str()
+	catch (const Exception&)
 	{
-		if (!PRC.RDB$PRIVATE_FLAG.NULL && PRC.RDB$PRIVATE_FLAG != 0)
+		for (auto function : newFunctions)
 		{
-			dropItem<DropProcedureNode>(tdbb, dsqlScratch, QualifiedName(PRC.RDB$PROCEDURE_NAME, name.schema, name.object));
+			if (function)
+				function->rollback(tdbb);
 		}
-		else
+
+		for (auto procedure : newProcedures)
 		{
-			MetadataCache::oldVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID, CacheFlag::OLD_ALTER);
-
-			MODIFY PRC
-				PRC.RDB$PROCEDURE_TYPE.NULL = TRUE;
-				PRC.RDB$PROCEDURE_BLR.NULL = TRUE;
-				PRC.RDB$DEBUG_INFO.NULL = TRUE;
-				PRC.RDB$ENGINE_NAME.NULL = TRUE;
-				PRC.RDB$ENTRYPOINT.NULL = TRUE;
-			END_MODIFY
-
-			// New cache version, so the commit publishes the procedure without its body
-			MetadataCache::newVersion<Cached::Procedure>(tdbb, PRC.RDB$PROCEDURE_ID);
+			if (procedure)
+				procedure->rollback(tdbb);
 		}
+
+		throw;
 	}
-	END_FOR
-
-	static const CachedRequestId requestTableCacheId;
-	AutoCacheRequest requestTable(tdbb, requestTableCacheId);
-
-	FOR (REQUEST_HANDLE requestTable TRANSACTION_HANDLE transaction)
-		REL IN RDB$RELATIONS
-		WITH REL.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
-			 REL.RDB$PACKAGE_NAME EQ name.object.c_str() AND
-			 REL.RDB$PRIVATE_FLAG != 0
-	{
-		dropItem<DropRelationNode>(tdbb, dsqlScratch,
-			QualifiedName(REL.RDB$RELATION_NAME, name.schema, name.object));
-	}
-	END_FOR
-
-	// Erase body constants
-	static const CachedRequestId eraseRequestId;
-	AutoCacheRequest eraseConstantRequest(tdbb, eraseRequestId);
-	FOR (REQUEST_HANDLE eraseConstantRequest TRANSACTION_HANDLE transaction)
-			CONST IN RDB$CONSTANTS
-			WITH CONST.RDB$SCHEMA_NAME EQ name.schema.c_str() AND
-				CONST.RDB$PACKAGE_NAME EQ name.object.c_str() AND
-				CONST.RDB$PRIVATE_FLAG EQ true
-	{
-		ERASE CONST;
-	}
-	END_FOR
-
-	MetadataCache::newVersion<Cached::Package>(tdbb, id);
-
-	executeDdlTrigger(tdbb, dsqlScratch, transaction, DTW_AFTER, DDL_TRIGGER_DROP_PACKAGE_BODY, name, {});
 
 	savePoint.release();	// everything is ok
 }
