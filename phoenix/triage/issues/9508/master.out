@@ -1,0 +1,70 @@
+#### one index
+== step 2: alter index t_b set tablespace to ts1
+== step 3: check
+-- gfix -v -full:
+   Summary of validation errors
+   	Number of index page errors	: 2
+   	Number of database page warnings	: 1
+-- gstat -i (T_B):
+       Index "PUBLIC"."T_B" (0)
+   	Tablespace: TS1
+   	Root page: 3, depth: 1, leaf buckets: 1, nodes: 2000
+   	Average node length: 3.35, total dup: 1960, max dup: 49
+== step 4: insert in a new attachment
+
+IDX                             T_B
+TS                              TS1
+
+
+
+BY_NATURAL                      51
+
+
+
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."T_B"))
+
+BY_INDEX                        51
+
+
+== step 5: check
+-- gfix -v -full:
+-- gstat -i (T_B):
+       Index "PUBLIC"."T_B" (0)
+   	Tablespace: PRIMARY
+   	Root page: 269, depth: 1, leaf buckets: 1, nodes: 2001
+   	Average node length: 3.35, total dup: 1961, max dup: 50
+#### two indices
+== step 2: alter index t_b set tablespace to ts1
+== step 3: check
+-- gfix -v -full:
+   Summary of validation errors
+   	Number of index page errors	: 2
+   	Number of database page warnings	: 1
+-- gstat -i (T_B):
+       Index "PUBLIC"."T_B" (0)
+   	Tablespace: TS1
+   	Root page: 3, depth: 1, leaf buckets: 1, nodes: 2000
+   	Average node length: 3.35, total dup: 1960, max dup: 49
+== step 4: insert in a new attachment
+
+IDX                             T_B
+TS                              TS1
+
+
+
+BY_NATURAL                      51
+
+
+
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."T_B"))
+
+BY_INDEX                        51
+
+
+== step 5: check
+-- gfix -v -full:
+-- gstat -i (T_B):
+       Index "PUBLIC"."T_B" (0)
+   	Tablespace: PRIMARY
+   	Root page: 269, depth: 1, leaf buckets: 1, nodes: 2001
+   	Average node length: 3.35, total dup: 1961, max dup: 50

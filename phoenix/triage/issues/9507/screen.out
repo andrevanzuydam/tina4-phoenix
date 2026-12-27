@@ -1,0 +1,43 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+IDX                             IB
+RDB$STATISTICS                  -1.000000000000000
+
+IDX                             PB
+RDB$STATISTICS                  9.999999747378752e-06
+
+
+
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."IA", "PUBLIC"."IB"))
+
+GTT_COUNT                       1
+
+
+
+PLAN ("PUBLIC"."P" INDEX ("PUBLIC"."PB"))
+
+PERM_COUNT                      1
+
+
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+IDX                             IB
+RDB$STATISTICS                  9.999999747378752e-06
+
+IDX                             PB
+RDB$STATISTICS                  9.999999747378752e-06
+
+
+
+PLAN (T INDEX (IB))
+
+GTT_COUNT                       1
+
+
+
+PLAN (P INDEX (PB))
+
+PERM_COUNT                      1
+
+

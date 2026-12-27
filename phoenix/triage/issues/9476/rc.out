@@ -1,0 +1,46 @@
+== master super
+-- 1 A: create table t (id int primary key, i int); commit;
+-- 2 A: insert into t values (1, 42); commit;
+-- 3 A: set autoddl off; commit;
+-- 4 B: commit;
+-- 5 A: set transaction read write isolation level read committed;
+     Rolling back work.
+-- 6 A: alter table t alter column i set not null;
+-- 7 B: set transaction read write isolation level read committed;
+     Rolling back work.
+-- 8 B: insert into t values (2, null);
+-- 9 B: commit;
+-- 10 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field "I" of table "PUBLIC"."T" NOT NULL because there are NULLs present
+-- 11 A: set list on; select t.id, t.i, rf.rdb$null_flag from t join rdb$relation_fields rf on rf.rdb$relation_name = 'T' and trim(rf.rdb$field_name) = 'I' where t.i is null;
+     ID                              2
+     I                               0
+     RDB$NULL_FLAG                   1
+-- 12 A: insert into t values (3, null);
+     Statement failed, SQLSTATE = 23000
+     validation error for column "PUBLIC"."T"."I", value "*** null ***"
+== 5 super
+-- 1 A: create table t (id int primary key, i int); commit;
+-- 2 A: insert into t values (1, 42); commit;
+-- 3 A: set autoddl off; commit;
+-- 4 B: commit;
+-- 5 A: set transaction read write isolation level read committed;
+     Rolling back work.
+-- 6 A: alter table t alter column i set not null;
+-- 7 B: set transaction read write isolation level read committed;
+     Rolling back work.
+-- 8 B: insert into t values (2, null);
+-- 9 B: commit;
+-- 10 A: commit;
+     Statement failed, SQLSTATE = 22006
+     unsuccessful metadata update
+     -Cannot make field I of table T NOT NULL because there are NULLs present
+-- 11 A: set list on; select t.id, t.i, rf.rdb$null_flag from t join rdb$relation_fields rf on rf.rdb$relation_name = 'T' and trim(rf.rdb$field_name) = 'I' where t.i is null;
+     ID                              2
+     I                               0
+     RDB$NULL_FLAG                   1
+-- 12 A: insert into t values (3, null);
+     Statement failed, SQLSTATE = 23000
+     validation error for column "T"."I", value "*** null ***"

@@ -1,0 +1,63 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+ASC_NATURAL                     ba
+
+ASC_NATURAL                     c
+
+
+
+ASC_INDEX                       c
+
+
+
+DESC_NATURAL                    a
+
+
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+ASC_NATURAL                     ba
+
+ASC_NATURAL                     c
+
+
+
+ASC_INDEX                       c
+
+
+
+DESC_NATURAL                    a
+
+
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+ASC_NATURAL                     ba
+
+ASC_NATURAL                     c
+
+
+
+ASC_INDEX                       c
+
+
+
+DESC_NATURAL                    a
+
+
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+ASC_NATURAL                     ba
+
+ASC_NATURAL                     c
+
+
+
+ASC_INDEX                       c
+
+
+
+DESC_NATURAL                    a
+
+

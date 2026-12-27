@@ -1,0 +1,13 @@
+# issue 9476: SET NOT NULL in one snapshot transaction while another inserts NULL and commits
+A create table t (id int primary key, i int); commit;
+A insert into t values (1, 42); commit;
+A set autoddl off; commit;
+B commit;
+A set transaction read write isolation level snapshot;
+A alter table t alter column i set not null;
+B set transaction read write isolation level snapshot;
+B insert into t values (2, null);
+B commit;
+A commit;
+A set list on; select t.id, t.i, rf.rdb$null_flag from t join rdb$relation_fields rf on rf.rdb$relation_name = 'T' and trim(rf.rdb$field_name) = 'I' where t.i is null;
+A insert into t values (3, null);

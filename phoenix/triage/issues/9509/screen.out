@@ -1,0 +1,119 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+OR_COUNT                        1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Q1_OR                           1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+OR_COUNT                        1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Q1_OR                           1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+OR_COUNT                        1
+
+
+
+IN_COUNT                        1
+
+
+
+Q1                              1
+
+
+
+Q1_OR                           1
+
+
+
+Q3                              1
+
+
+
+Q4                              1
+
+
+
+Q5                              0
+
+
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+OR_COUNT                        1
+
+
+
+IN_COUNT                        1
+
+
+
+Q1                              1
+
+
+
+Q1_OR                           1
+
+
+
+Q3                              1
+
+
+
+Q4                              1
+
+
+
+Q5                              0
+
+

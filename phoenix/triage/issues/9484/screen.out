@@ -1,0 +1,35 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+NATURAL_ROWS                    1
+
+
+
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."T_C"))
+
+INDEX_ROWS                      1
+
+
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+NATURAL_ROWS                    1
+
+
+
+PLAN (T INDEX (T_C))
+
+INDEX_ROWS                      0
+
+
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+NATURAL_ROWS                    1
+
+
+
+PLAN (T INDEX (T_C))
+
+INDEX_ROWS                      0
+
+

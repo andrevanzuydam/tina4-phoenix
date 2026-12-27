@@ -1,0 +1,14 @@
+set list on;
+create table t (f double precision);
+create table t2 (i integer, s smallint, b bigint, n94 numeric(9,4), n42 numeric(4,2), n1810 numeric(18,10));
+commit;
+insert into t values (1000);
+insert into t2 values (214749, 328, 922337204, 1.5, 1.5, 1.5);
+commit;
+select count(*) as or_count from t where f = 1000 or f = 0.0000000000000001;
+select count(*) as in_count from t where f in (1000, 0.0000000000000001);
+select count(*) as q1 from t2 where 214749 in (i, n94);
+select count(*) as q1_or from t2 where 214749 = i or 214749 = n94;
+select count(*) as q3 from t2 where 328 in (s, n42);
+select count(*) as q4 from t2 where 922337204 in (b, n1810);
+select count(*) as q5 from t2 where 5 in (i, n94);

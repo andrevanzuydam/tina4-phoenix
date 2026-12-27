@@ -1,0 +1,13 @@
+set list on;
+create table t (a varchar(10) character set utf8 collate unicode_ci, b int);
+create index t_asc on t (a, b);
+create descending index t_desc on t (a, b);
+insert into t values ('a', 1);
+insert into t values ('b', 2);
+insert into t values ('ba', 3);
+insert into t values ('c', 4);
+commit;
+select a as asc_natural from t where a > 'b' plan (t natural);
+select a as asc_index from t where a > 'b' plan (t index (t_asc));
+select a as desc_natural from t where a < 'á' plan (t natural);
+select a as desc_index from t where a < 'á' plan (t index (t_desc));

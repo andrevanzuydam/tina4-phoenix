@@ -1,0 +1,63 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+PLAN JOIN (SORT ("A" "PUBLIC"."T" NATURAL), SORT ("B" "PUBLIC"."T" NATURAL))
+
+COUNT                           1000
+
+
+Current memory = 21311376
+Delta memory = 245360
+Max memory = 21521056
+Elapsed time = 0.620 sec
+Cpu = 0.610 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 1033824
+
+PLAN HASH (SORT ("A" "PUBLIC"."T" NATURAL), SORT ("B" "PUBLIC"."T" NATURAL))
+
+COUNT                           1000
+
+
+Current memory = 21365136
+Delta memory = 53760
+Max memory = 22668000
+Elapsed time = 0.002 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2104
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+PLAN HASH (SORT (A T NATURAL), SORT (B T NATURAL))
+
+COUNT                           1000
+
+
+Current memory = 20054320
+Delta memory = 34672
+Max memory = 21655408
+Elapsed time = 0.019 sec
+Cpu = 0.020 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2069
+
+PLAN HASH (SORT (A T NATURAL), SORT (B T NATURAL))
+
+COUNT                           1000
+
+
+Current memory = 20087760
+Delta memory = 33440
+Max memory = 21696576
+Elapsed time = 0.016 sec
+Cpu = 0.020 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2068

@@ -295,3 +295,4 @@ Files changed by more than one branch: DdlNodes.epp (7), ExprNodes.cpp (4), cvt2
 - 2026-12-25 (late): #9496 squashed into three commits on `fix/gh-9496-pr` (`becfa06a3e`, same tree as `2e043a6ebf`), pushed to the fork for CI; qa line for `gh_9496_move_test.py` added to the draft. Nothing posted.
 
 - 2026-12-26: #9496 PR opened as [#9510](https://github.com/FirebirdSQL/firebird/pull/9510) on Andre's "Open the PR", from `fix/gh-9496-pr` `becfa06a3e` after CI went 23/23 green. The issue comment (COMMENT.md, now naming #9510) isn't posted.- 2026-12-26: fix comment on #9496 posted on Andre's "Yes, post it": [comment](https://github.com/FirebirdSQL/firebird/issues/9496#issuecomment-8089533418).
+- 2026-12-26: [dyemanov on #9510](https://github.com/FirebirdSQL/firebird/pull/9510#issuecomment-8090072476): he already had #9496 in the works and will compare with our patch before committing.

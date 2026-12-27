@@ -1,0 +1,104 @@
+== 5.0.0
+Unable to find image 'firebirdsql/firebird:5.0.0' locally
+5.0.0: Pulling from firebirdsql/firebird
+78426c1fd7ed: Pulling fs layer
+b70bd753eb3f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+6a400ea60b6b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4e810e9f868e: Pulling fs layer
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+5444216c7803: Download complete
+4e810e9f868e: Download complete
+78426c1fd7ed: Download complete
+b70bd753eb3f: Download complete
+6a400ea60b6b: Download complete
+6a400ea60b6b: Pull complete
+4f4fb700ef54: Pull complete
+4e810e9f868e: Pull complete
+78426c1fd7ed: Pull complete
+b70bd753eb3f: Pull complete
+Digest: sha256:578e1f900a11bf58ba0be5cf79490309937fd8d773d894f9622360b8a90dacff
+Status: Downloaded newer image for firebirdsql/firebird:5.0.0
+   LI-V5.0.0.1306 Firebird 5.0
+
+OR_COUNT                        1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Q1_OR                           1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+== 5.0.1
+Unable to find image 'firebirdsql/firebird:5.0.1' locally
+5.0.1: Pulling from firebirdsql/firebird
+4f4fb700ef54: Pulling fs layer
+f3d7c9d467c4: Pulling fs layer
+418b1a86e7f3: Pulling fs layer
+93a25f1c1e75: Pulling fs layer
+6f1653d90e3c: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+93a25f1c1e75: Download complete
+6f1653d90e3c: Download complete
+f3d7c9d467c4: Download complete
+418b1a86e7f3: Download complete
+44136fa355b3: Already exists
+ebcf8e14dbe3: Download complete
+4f4fb700ef54: Pull complete
+93a25f1c1e75: Pull complete
+6f1653d90e3c: Pull complete
+f3d7c9d467c4: Pull complete
+418b1a86e7f3: Pull complete
+Digest: sha256:335ec35a41d0e96201dbfc43785ba21b3401024a3b142bf0cec9a82701f0ba9c
+Status: Downloaded newer image for firebirdsql/firebird:5.0.1
+   LI-V5.0.1.1469 Firebird 5.0
+
+OR_COUNT                        1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Q1_OR                           1
+
+
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range
+
+Statement failed, SQLSTATE = 22003
+arithmetic exception, numeric overflow, or string truncation
+-numeric value is out of range

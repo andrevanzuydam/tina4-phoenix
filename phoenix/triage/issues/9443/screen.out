@@ -1,0 +1,34 @@
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+
+BEFORE_ALTER                    18
+
+
+../../qa/old-red.sh: line 17: 39161 Done                    { echo "${HEAD//\/tmp\/red.fdb/$D/red.fdb}"; sed "s|/tmp/red.fdb|$D/red.fdb|g" "$SQL"; }
+     39162 Segmentation fault: 11  | env -u FIREBIRD_BOOT_BUILD FIREBIRD="$R" "$R/bin/isql" -q -user SYSDBA 2>&1
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+
+BEFORE_ALTER                    18
+
+
+
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+== 4
+   LI-V4.0.7.3271 Firebird 4.0
+
+BEFORE_ALTER                    18
+
+
+
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D
+== 3
+   LI-V3.0.14.33856 Firebird 3.0
+
+BEFORE_ALTER                    18
+
+
+
+Statement failed, SQLSTATE = 2F000
+Cannot execute function F_N of the unimplemented package PK_D

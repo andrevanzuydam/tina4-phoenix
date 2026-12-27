@@ -606,12 +606,22 @@ Not run (need Windows, a crash under load or a GUI): 1974, 2005, 2108, 2166, 219
 
 ## New-issue screen
 
-Screened up to 2026-12-09 (issue 9428)
+Screened up to 2026-12-27 (issue 9509; ten of the 22 new ones, the rest listed in [screen-2026-12-27.md](screen-2026-12-27.md)). Before that: 2026-12-09 (issue 9428)
 
 Every newly reported issue checked for a regression and for overlap with our fixes (triage.md, "Screen every newly reported issue"). Master `427c899009` (6.0.0.2550, slot `m`) embedded and as our own server; 3.0.14, 4.0.7, 5.0.4 through `old-red.sh` / `old-server.sh`. Details, scripts and drafts: [screen-2026-12-09.md](screen-2026-12-09.md); scripts in `issues/<n>/`.
 
 | Issue | Filed | Result | Next |
 |---|---|---|---|
+| [#9509](https://github.com/FirebirdSQL/firebird/issues/9509) IN list of numerics with different scales overflows | 2026 | **Regression since 5.0.0** (measured: 5.0.0, 5.0.1, 5.0.4, master red; 3.0.14, 4.0.7 green). Same code as #9391 (`InListBoolNode`). No overlap with our scale fixes (`ncs-only` red too). Screened 2026-12-27. | Brief with #9391 |
+| [#9508](https://github.com/FirebirdSQL/firebird/issues/9508) ALTER INDEX SET TABLESPACE leaves index errors | 2026 | **Still there** on master (measured): 2 index page errors after the ALTER; after an INSERT the index is in PRIMARY, RDB$INDICES says TS1. Screened 2026-12-27. | Candidate |
+| [#9507](https://github.com/FirebirdSQL/firebird/issues/9507) SET STATISTICS on a PRESERVE ROWS temporary table | 2026 | **Regression since the metacache merge `cbc687dbe7`** (measured; `5a65d481da` green). Screened 2026-12-27. | Candidate |
+| [#9505](https://github.com/FirebirdSQL/firebird/issues/9505) No hash join with PARTITION BY in a derived table | 2026 | **Regression in 6.0** after `cbc687dbe7` (green there), red on 6.0.0.2561 (measured); theory `28bc822df9`, red/green pending. Screened 2026-12-27. | Bisect |
+| [#9498](https://github.com/FirebirdSQL/firebird/issues/9498) `>`/`<` lose rows, compound index, UNICODE_CI | 2026 | **Still there** on 3.0.14, 4.0.7, 5.0.4, master (measured); not a regression. Screened 2026-12-27. | Candidate |
+| [#9484](https://github.com/FirebirdSQL/firebird/issues/9484) Computed column's index not rebuilt after ALTER COMPUTED BY | 2026 | **Green on master** (2561 on), red on `cbc687dbe7`, 5.0.4, 3.0.14 (measured). Theory: fixed by `8b4093cd07`; red/green pending. Screened 2026-12-27. | Comment once proven |
+| [#9476](https://github.com/FirebirdSQL/firebird/issues/9476) SET NOT NULL and INSERT NULL both commit under SNAPSHOT | 2026 | **Still there** on master and 5.0.4 (measured, two-conn.sh super); READ COMMITTED refuses. Screened 2026-12-27. | Design question |
+| [#9453](https://github.com/FirebirdSQL/firebird/issues/9453) View with BEFORE trigger, ALWAYS identity | 2026 | **Still there** (measured); PR 9455 (asfernandes) open. Screened 2026-12-27. | Leave (PR exists) |
+| [#9452](https://github.com/FirebirdSQL/firebird/issues/9452) WITH CHECK OPTION view, ALWAYS identity | 2026 | **Still there** on master, 5.0.4, 4.0.7 (measured); PR 9455 open. Screened 2026-12-27. | Leave (PR exists) |
+| [#9443](https://github.com/FirebirdSQL/firebird/issues/9443) Packaged function after ALTER PACKAGE crashes | 2026 | **Crash, regression since the metacache merge `cbc687dbe7`** (measured; `5a65d481da` gives the right error). Screened 2026-12-27. | Candidate - crash |
 | [#9428](https://github.com/FirebirdSQL/firebird/issues/9428) Crash on `-(0.000…)` with many zeros | 2026 | **Crashes the server on master and 5.0.4.** A negated zero with 29+ decimal places overruns `char buf[32]` in `LiteralNode::genNegZero` (read in source). Not a regression: the buffer came with `5d70d4aae5` (4.0 Beta 2); 4.0.7 crashes at 120 places (measured). | New - fix candidate (small, a crash); draft comment answers mrotteveel |
 | [#9422](https://github.com/FirebirdSQL/firebird/issues/9422) Rejected bring-online breaks the services attachment | 2026 | **Still there**, master and 5.0.4 the same (measured): retry on the same handle keeps failing 335544528, close gives 335544727. `send_response` marks any port BROKEN after `isc_shutdown` (2010 code). | New - queued by age |
 | [#9409](https://github.com/FirebirdSQL/firebird/issues/9409) RSA_* fixed 256/190-byte sizes | 2026 | **Still there**, same on 4.0.7 / 5.0.4 / master (measured). No overlap with our PR 9426, which only refuses RSA_ENCRYPT/RSA_SIGN_HASH in index expressions. | New - queued by age |
