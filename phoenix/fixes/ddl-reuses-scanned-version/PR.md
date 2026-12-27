@@ -1,4 +1,4 @@
-# PR draft - NOT posted (waits for Andre)
+# PR - posted 2026-12-28 as FirebirdSQL/firebird#9534
 
 **Title:** Fix #9519 - A second ALTER FUNCTION in the same transaction keeps the first one's parameters, or crashes
 **From:** `andrevanzuydam/tina4-phoenix:fix/ddl-reuses-scanned-version-pr` (`19811d2cef`, one commit, the same tree as the tested `fix/ddl-reuses-scanned-version` at `12140e10fd`) **into** `FirebirdSQL/firebird:master` (`1e3faa8d16`)
@@ -22,8 +22,8 @@ When a function or procedure is altered twice in one transaction, the cache keep
 | Two header-only ALTER PACKAGE changing a function's parameters (`n-two-headers-noauto.sql`) | - | wrong number of arguments | unimplemented package |
 | Two ALTER TABLE in one transaction, rows stored between them (`s4-two-alter-table.sql`) | - | format 3, all rows | the same |
 
-- **firebird-qa:** `tests/functional/metacache/two_alters_one_transaction_test.py` (new, FirebirdSQL/firebird-qa#QAPR) fails on master (the server goes down at the UDR step) and passes with this change.
-- **Full suite** through SuperServer, master `1e3faa8d16` against this change with the DROP PACKAGE BODY fix (#DPBPR) on top, at `5db9faa42a` (the last commit only reshapes the code): no test fails only with the changes; 85 fail on master, 83 with them, the two extra on master being `core_3323` (timing) and `core_4359` (a user left behind by an earlier test). Every case above and the qa test rerun on the final tree: the same results.
+- **firebird-qa:** `tests/functional/metacache/two_alters_one_transaction_test.py` (new, FirebirdSQL/firebird-qa#78) fails on master (the server goes down at the UDR step) and passes with this change.
+- **Full suite** through SuperServer, master `1e3faa8d16` against this change with the DROP PACKAGE BODY fix (#9535) on top, at `5db9faa42a` (the last commit only reshapes the code): no test fails only with the changes; 85 fail on master, 83 with them, the two extra on master being `core_3323` (timing) and `core_4359` (a user left behind by an earlier test). Every case above and the qa test rerun on the final tree: the same results.
 - **Debug build:** a debug build with this change, the DROP PACKAGE BODY fix and #9443's change: every case above gives the release results, no assertion.
 - **Reviews:** two independent rounds. The first found that relations ask for a new version per stored system row, so the change now covers only functions and procedures. The second found nothing worse than master; with the DROP PACKAGE BODY fix, a RECREATE PACKAGE BODY leaves one extra uncommitted version per routine until it is freed. Its style point is taken: the routine-only path is an `if constexpr` block. It also reads ALTER EXTERNAL FUNCTION as having had the same stale version, which the same change covers (read in source, not tested).
 
