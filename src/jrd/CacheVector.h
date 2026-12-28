@@ -391,22 +391,33 @@ public:
 		return flags;
 	}
 
-	// The undo of one failed statement: remove the newest entry if the current transaction made it
-	// and hasn't committed it. Versions made by its earlier statements stay.
-	static void rollbackTop(thread_db* tdbb, std::atomic<ListEntry*>& list, const TraNumber currentTran)
+	// The undo of one failed statement: remove the current transaction's uncommitted entries down
+	// to and including the one the statement made (mark). Versions made by its earlier statements stay.
+	static void rollbackTo(thread_db* tdbb, std::atomic<ListEntry*>& list, const TraNumber currentTran,
+		const ListEntry* mark)
 	{
 		HazardPtr<ListEntry> entry(list);
-		if (!entry || (entry->getFlags() & CacheFlag::COMMITTED) || entry->traNumber != currentTran)
-			return;
-
-		if (entry.replace(list, entry->next))
+		while (entry && mark)
 		{
-			entry->next = nullptr;
-			auto* obj = entry->object;
-			if (obj)
-				Versioned::destroy(tdbb, obj);
-			entry->object = nullptr;
-			entry->retire();
+			if ((entry->getFlags() & CacheFlag::COMMITTED) || entry->traNumber != currentTran)
+				break;
+
+			const bool last = (entry.getPointer() == mark);
+
+			if (entry.replace(list, entry->next))
+			{
+				entry->next = nullptr;
+				auto* obj = entry->object;
+				if (obj)
+					Versioned::destroy(tdbb, obj);
+				entry->object = nullptr;
+				entry->retire();
+
+				if (last)
+					break;
+
+				entry = list;
+			}
 		}
 	}
 
@@ -930,10 +941,17 @@ public:
 		}
 	}
 
-	// Undo the version a failed DDL statement made with newVersion(tdbb, true)
-	void rollbackStatement(thread_db* tdbb)
+	// The newest version, taken right after newVersion(tdbb, true): what rollbackStatement() undoes
+	const ListEntry<Versioned>* statementMark() const
 	{
-		ListEntry<Versioned>::rollbackTop(tdbb, list, TransactionNumber::current(tdbb));
+		return list.load(atomics::memory_order_acquire);
+	}
+
+	// Undo the version a failed DDL statement made with newVersion(tdbb, true), and any version of
+	// this object stacked on it since (a DDL trigger of the statement can make one)
+	void rollbackStatement(thread_db* tdbb, const ListEntry<Versioned>* mark)
+	{
+		ListEntry<Versioned>::rollbackTo(tdbb, list, TransactionNumber::current(tdbb), mark);
 		if (!list)
 		{
 			releaseLocks(tdbb);
