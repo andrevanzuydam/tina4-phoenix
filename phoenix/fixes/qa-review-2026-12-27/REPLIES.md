@@ -1,4 +1,4 @@
-# Replies to mariuz's firebird-qa reviews (2026-12-27) - NOT posted (waits for Andre)
+# Replies to mariuz's firebird-qa reviews (2026-12-27) - posted 2026-12-28 with the branch pushes; new PR qa#80
 
 Each reply goes up together with its branch push. Branches are committed locally, not pushed.
 Split each section on its `---` line: everything after it is the text that gets posted.
@@ -15,7 +15,7 @@ Prepared with help from Claude (AI); I reviewed it.
 
 ---
 
-Split as you suggested. The six session-independent rewrites are in #NEWPR, from current master, and pass on 6.0.0.2626 (6 of 6). This PR now holds only `core_2833` and `test_decfloat_ddl_indices`, which wait for FirebirdSQL/firebird#9426.
+Split as you suggested. The six session-independent rewrites are in #80, from current master, and pass on 6.0.0.2626 (6 of 6). This PR now holds only `core_2833` and `test_decfloat_ddl_indices`, which wait for FirebirdSQL/firebird#9426.
 
 Prepared with help from Claude (AI); I reviewed it.
 
