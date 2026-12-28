@@ -1,4 +1,4 @@
-# Reply on FirebirdSQL/firebird-qa#62 - approved by Andre 2026-12-28, post when the new test PR is ready
+# Reply on FirebirdSQL/firebird-qa#62 - posted 2026-12-28 (with "It's in #81." added)
 
 ---
 

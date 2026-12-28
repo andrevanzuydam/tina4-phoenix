@@ -1,4 +1,4 @@
-# firebird-qa PR draft - NOT posted (waits for Andre)
+# firebird-qa PR - posted 2026-12-28 as FirebirdSQL/firebird-qa#81
 
 **Title:** Add test for issue 5036 (CORE-4730): the change through a domain, and to OCTETS
 **From:** `andrevanzuydam/firebird-qa:fix/gh-5036-domain-octets-test` (one commit on upstream master `3db39d76`)
