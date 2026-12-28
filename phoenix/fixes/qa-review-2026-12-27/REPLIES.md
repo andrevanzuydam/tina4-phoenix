@@ -7,7 +7,7 @@ Split each section on its `---` line: everything after it is the text that gets 
 
 ---
 
-Thanks for running it, and sorry about the hang. I found where it is: without the fix, reading the rows fails with "Format 3 missing", and that failure leaves a page lock held, so the database shutdown at the last detach waits forever. The test now checks RDB$FORMAT first and only reads the rows once the format is right. On 6.0.0.2626-1e3faa8d16 it fails in that first step and the run goes on, and it passes with the fix. It's moved to `tests/bugs/gh_9517_test.py` with `ID: issue-9517` and the `ISSUE:` line.
+Thanks for running it, and sorry about the hang. I found where it is: without the fix, reading the rows fails with "Format 3 missing", and after that the database shutdown at the last detach waits forever, most likely on a page lock the failed read left held. The test now checks RDB$FORMAT first and only reads the rows once the format is right. On 6.0.0.2626-1e3faa8d16 it fails in that first step and the run goes on, and it passes with the fix. It's moved to `tests/bugs/gh_9517_test.py` with `ID: issue-9517` and the `ISSUE:` line.
 
 Prepared with help from Claude (AI); I reviewed it.
 
