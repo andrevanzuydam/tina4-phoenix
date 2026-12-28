@@ -16,3 +16,9 @@ the old committed one, so nothing new is published.
 Same root breaks any statement-level undo of cache versions (v3/v4 of the DROP PACKAGE BODY fix).
 Fix direction: a rollback that removes only the entries the failing statement added. Next after the
 current PRs; probably also a question for the metacache's author.
+
+## 2026-12-28: traced and fixed
+
+- **Measured:** the same for procedures (t3) and packaged functions (t6); in SuperServer every attachment keeps the old body after the COMMIT (t8). A regression since `cbc687dbe7` (`5a65d481da` gives 20).
+- The table form (t4: ADD COLUMN, failed ALTER TABLE) is #9517: C2 unknown in a new attachment and "Format 2 missing"; #9518 fixes it.
+- Fixed on `fix/failed-ddl-keeps-earlier-version` (builds on #9534): the statement gets its own cache version and undoes only that. Drafts in `fixes/failed-ddl-keeps-earlier-version/`.

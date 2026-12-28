@@ -1,0 +1,16 @@
+t1-failed-alter          m9443    AFTER_FIRST 20 Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 20
+t1-failed-alter          rbk-fix  AFTER_FIRST 20 Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t2-failed-alter-nocall   m9443    Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 20
+t2-failed-alter-nocall   rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t3-procedure             m9443    Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 20
+t3-procedure             rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t5-other-object          m9443    Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t5-other-object          rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t6-package               m9443    Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 20
+t6-package               rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 20 AFTER_COMMIT 20 NEW_ATTACHMENT 20
+t7-fail-then-good        m9443    Statement failed, SQLSTATE = 42S22 IN_TX 21 AFTER_COMMIT 21 NEW_ATTACHMENT 21
+t7-fail-then-good        rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 21 AFTER_COMMIT 21 NEW_ATTACHMENT 21
+t9-failed-create         m9443    Statement failed, SQLSTATE = 42S22 IN_TX 5 AFTER_COMMIT 5 NEW_ATTACHMENT 5
+t9-failed-create         rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 5 AFTER_COMMIT 5 NEW_ATTACHMENT 5
+t10-only-failed-alter    m9443    Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 18
+t10-only-failed-alter    rbk-fix  Statement failed, SQLSTATE = 42S22 IN_TX 18 AFTER_COMMIT 18 NEW_ATTACHMENT 18

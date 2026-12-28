@@ -1,0 +1,13 @@
+# Expected: after A's COMMIT both attachments run the first ALTER's body, 20 (B after its own COMMIT).
+A set term ^; create function f returns integer as begin return 18; end^ set term ;^
+A commit;
+B select f() as b_before from rdb$database;
+B commit;
+A set autoddl off;
+A set term ^; alter function f returns integer as begin return 20; end^ set term ;^
+A set term ^; alter function f returns integer as begin return (select no_such_column from rdb$database); end^ set term ;^
+A commit;
+B commit;
+B select f() as b_after_commit from rdb$database;
+A select f() as a_after_commit from rdb$database;
+A select rdb$function_source from rdb$functions where rdb$function_name = 'F';

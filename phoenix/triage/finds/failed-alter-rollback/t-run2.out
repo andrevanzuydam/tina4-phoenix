@@ -1,0 +1,69 @@
+##### t1-failed-alter
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+AFTER_FIRST                     20
+IN_TX                           18
+AFTER_COMMIT                    18
+NEW_ATTACHMENT                  20
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+AFTER_FIRST                     18
+IN_TX                           18
+AFTER_COMMIT                    20
+NEW_ATTACHMENT                  20
+##### t3-procedure
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+IN_TX                           18
+AFTER_COMMIT                    18
+NEW_ATTACHMENT                  20
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+IN_TX                           18
+AFTER_COMMIT                    20
+NEW_ATTACHMENT                  20
+##### t4-table
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+ID                              1
+IN_TX                           2
+ID                              1
+AFTER_COMMIT                    2
+ID                              2
+AFTER_COMMIT                    3
+Dynamic SQL Error
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+Dynamic SQL Error
+Dynamic SQL Error
+ID                              2
+AFTER_COMMIT                    3
+ID                              2
+NEW_ATTACHMENT                  3
+##### t5-other-object
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+IN_TX                           20
+AFTER_COMMIT                    20
+NEW_ATTACHMENT                  20
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+IN_TX                           18
+AFTER_COMMIT                    20
+NEW_ATTACHMENT                  20
+##### t6-package
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+IN_TX                           18
+AFTER_COMMIT                    18
+NEW_ATTACHMENT                  20
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+IN_TX                           18
+AFTER_COMMIT                    20
+NEW_ATTACHMENT                  20
+##### t7-fail-then-good
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+IN_TX                           21
+AFTER_COMMIT                    21
+NEW_ATTACHMENT                  21
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+IN_TX                           18
+AFTER_COMMIT                    21
+NEW_ATTACHMENT                  21
