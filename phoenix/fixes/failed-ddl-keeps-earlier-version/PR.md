@@ -25,7 +25,7 @@ When a routine is altered twice in one transaction and the second ALTER fails, t
 | SuperServer, a second attachment connected throughout, after the COMMIT (`t8`) | 20 and 20 | **18 and 18** | 20 and 20 |
 | Failed ALTER of another function (`t5`); failed ALTER, then ALTER 21 (`t7`) | 20 / 21 after COMMIT | 20 / 21 | 20 / 21 |
 | Failed CREATE, then CREATE (`t9`); a failed ALTER alone (`t10`) | 5 / 18 | 5 / 18 | 5 / 18 |
-| AFTER ALTER FUNCTION trigger alters the parameter's domain, then raises (`t11`) | - | 18 after COMMIT | 20 |
+| AFTER ALTER FUNCTION trigger alters the parameter's domain, then raises (`t11`), after COMMIT | 20 | 18 | 20 |
 
 `t11` gives 20 with the first version of this change too (before `statementMark`): its domain change is undone with the statement, so the leftover version would have had the same signature. The mark comes from reading the code, not from a case that tells the two apart.
 
