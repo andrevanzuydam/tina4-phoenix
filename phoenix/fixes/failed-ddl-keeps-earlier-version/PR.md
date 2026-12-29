@@ -31,7 +31,7 @@ When a routine is altered twice in one transaction and the second ALTER fails, t
 
 - **firebird-qa:** `tests/bugs/gh_NNNN_test.py` (new, FirebirdSQL/firebird-qa#QAPR) fails on master (18 for all three) and passes with this change, through SuperServer.
 - **#9534's cases** (two ALTERs in one transaction, PSQL then UDR, two ALTER TABLEs, two ALTER PROCEDUREs): the same results as #9534 alone.
-- **Full suite** through SuperServer, master `1e3faa8d16` against this change: SUITE.
+- **Full suite** through SuperServer, master `1e3faa8d16` against this change (`a8915d8998`): no test fails only with the change; 85 fail on master and 83 with it, the two extra on master being `core_3323` (timing) and `core_4359` (a user left behind by an earlier test).
 - **Debug build** with this change and our other open metacache fixes (#9518, #9530, #9534, #9535): every case above, no assertion.
 - **Review:** an independent round found nothing worse than master and one gap, an AFTER DDL trigger stacking a version on the statement's own; `statementMark` closes it. It also noted, not touched here: a failed RECREATE PACKAGE BODY leaves cache versions for the functions that succeeded before the failing one, as master does.
 
