@@ -1,0 +1,51 @@
+##### t8-super-two-att on 5.0.4 (MODE=super), 2026-12-30
+== 5 super
+-- 1 A: set term ^; create function f returns integer as begin return 18; end^ set term ;^
+-- 2 A: commit;
+-- 3 B: select f() as b_before from rdb$database;
+     B_BEFORE                        18
+-- 4 B: commit;
+-- 5 A: set autoddl off;
+-- 6 A: set term ^; alter function f returns integer as begin return 20; end^ set term ;^
+-- 7 A: set term ^; alter function f returns integer as begin return (select no_such_column from rdb$database); end^ set term ;^
+     Statement failed, SQLSTATE = 42S22
+     unsuccessful metadata update
+     -ALTER FUNCTION F failed
+     -Dynamic SQL Error
+     -SQL error code = -206
+     -Column unknown
+     -NO_SUCH_COLUMN
+     -At line 1, column 58
+-- 8 A: commit;
+-- 9 B: commit;
+-- 10 B: select f() as b_after_commit from rdb$database;
+     B_AFTER_COMMIT                  20
+-- 11 A: select f() as a_after_commit from rdb$database;
+     A_AFTER_COMMIT                  20
+-- 12 A: select rdb$function_source from rdb$functions where rdb$function_name = 'F';
+     RDB$FUNCTION_SOURCE             e:1e3
+     begin return 20; end
+##### t2-failed-alter-nocall on 5.0.4
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+Statement failed, SQLSTATE = 42S22
+unsuccessful metadata update
+-ALTER FUNCTION F failed
+-Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-NO_SUCH_COLUMN
+-At line 1, column 58
+
+IN_TX                           18
+
+
+
+AFTER_COMMIT                    20
+
+
+Rolling back work.
+
+NEW_ATTACHMENT                  20
+
+
