@@ -1,4 +1,4 @@
-# Issue draft - NOT posted (waits for Andre)
+# Issue - posted 2026-12-30 as [#9546](https://github.com/FirebirdSQL/firebird/issues/9546)
 
 **Title:** A failed ALTER FUNCTION or ALTER PROCEDURE undoes the earlier ALTER of it in the same transaction, and the cache keeps the old routine after COMMIT
 
