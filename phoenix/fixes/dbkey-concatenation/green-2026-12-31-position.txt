@@ -1,0 +1,26 @@
+PASS  4852-literal-after     as written 0, every row checked 0
+PASS  4852-twice             as written 0, every row checked 0
+PASS  literal-after          as written 1, every row checked 1
+PASS  literal-before         as written 1, every row checked 1
+PASS  empty-literal          as written 1, every row checked 1
+PASS  same-key-twice         as written 1, every row checked 1
+PASS  same-key-two-values    as written 0, every row checked 0
+PASS  join-concatenated      as written 1, every row checked 1
+PASS  join-reversed          as written 1, every row checked 1
+PASS  join-in-list           as written 1, every row checked 1
+PASS  join-range             as written 3, every row checked 3
+PASS  join-short-value       as written 0, every row checked 0
+PASS  plain                  as written 1, every row checked 1
+PASS  plain-in               as written 2, every row checked 2
+PASS  plain-range            as written 2, every row checked 2
+PASS  plain-wrong-length     as written 0, every row checked 0
+PASS  view                   as written 1, every row checked 1
+PASS  octets-padded-concat   as written 0, every row checked 0
+PASS  octets-padded-plain    as written 0, every row checked 0
+PASS  plan 4852-plain        PLAN ("SYSTEM"."RDB$DATABASE" INDEX ())
+PASS  plan 4852-empty-literal PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+PASS  plan 4852-literal-after PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+PASS  plan 4852-twice        PLAN ("SYSTEM"."RDB$DATABASE" NATURAL)
+PASS  plan join-concatenated PLAN ("PUBLIC"."K" NATURAL) PLAN ("PUBLIC"."K2" NATURAL) PLAN HASH ("PUBLIC"."K" NATURAL, "PUBLIC"."K2" NATURAL)
+PASS  plan plain-in          PLAN ("PUBLIC"."K" NATURAL) PLAN ("PUBLIC"."K" NATURAL) PLAN ("PUBLIC"."K" INDEX ())
+25 passed, 0 failed

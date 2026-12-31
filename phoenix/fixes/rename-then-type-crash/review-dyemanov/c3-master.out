@@ -1,0 +1,100 @@
+######## db UTF8
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+STEP                            after create
+CS                              4
+LEN                             20
+STEP                            after alter
+CS                              4
+LEN                             40
+VAL                             abcdef
+NAME                            C                                                                                                                                                                                                                                                           
+CS                              4
+COLL                            3
+LEN                             40
+NAME                            D                                                                                                                                                                                                                                                           
+CS                              53
+COLL                            0
+LEN                             4
+NAME                            FROM_BEGIN                                                                                                                                                                                                                                                  
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_CURRENT                                                                                                                                                                                                                                                
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_END                                                                                                                                                                                                                                                    
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            C                                                                                                                                                                                                                                                           
+CS                              4
+COLL                            0
+LEN                             48
+NAME                            D                                                                                                                                                                                                                                                           
+CS                              4
+COLL                            0
+LEN                             24
+NAME                            FROM_BEGIN                                                                                                                                                                                                                                                  
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_CURRENT                                                                                                                                                                                                                                                
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_END                                                                                                                                                                                                                                                    
+CS                              <null>
+COLL                            <null>
+LEN                             4
+######## db NONE
+== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+STEP                            after create
+CS                              0
+LEN                             5
+STEP                            after alter
+CS                              0
+LEN                             10
+VAL                             abcdef
+Statement failed, SQLSTATE = 22021
+unsuccessful metadata update
+-ALTER PACKAGE "PUBLIC"."P" failed
+-Dynamic SQL Error
+-SQL error code = -204
+-COLLATION "SYSTEM"."UNICODE_CI" for CHARACTER SET "SYSTEM"."NONE" is not defined
+NAME                            C                                                                                                                                                                                                                                                           
+CS                              0
+COLL                            0
+LEN                             10
+NAME                            FROM_BEGIN                                                                                                                                                                                                                                                  
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_CURRENT                                                                                                                                                                                                                                                
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_END                                                                                                                                                                                                                                                    
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            C                                                                                                                                                                                                                                                           
+CS                              0
+COLL                            0
+LEN                             12
+NAME                            D                                                                                                                                                                                                                                                           
+CS                              0
+COLL                            0
+LEN                             6
+NAME                            FROM_BEGIN                                                                                                                                                                                                                                                  
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_CURRENT                                                                                                                                                                                                                                                
+CS                              <null>
+COLL                            <null>
+LEN                             4
+NAME                            FROM_END                                                                                                                                                                                                                                                    
+CS                              <null>
+COLL                            <null>
+LEN                             4

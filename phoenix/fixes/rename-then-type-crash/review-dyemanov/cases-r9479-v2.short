@@ -1,0 +1,107 @@
+##### r9479-v2 10_local_temporary.sql
+INPUT message field count: 0
+OUTPUT message field count: 1
+01: sqltype: 448 VARYING Nullable scale: 0 subtype: 0 len: 48 charset: 4 SYSTEM.UTF8
+ : name: V alias: V
+ : table: LTT schema: PUBLIC owner: 
+##### r9479-v2 11_package_constant.sql
+C N 
+cc cc 
+##### r9479-v2 1_none_capacity.sql
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."T" failed
+-New size specified for column "V" must be at least 40 characters.
+After line 8 in file s.sql
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."O" failed
+-New size specified for column "V" must be at least 40 characters.
+After line 9 in file s.sql
+OCTET_LENGTH 
+ 13 
+OCTET_LENGTH 
+ 13 
+V 
+žluťoučký 
+##### r9479-v2 2_no_charset_source.sql
+RDB$FIELD_NAME RDB$CHARACTER_SET_ID RDB$FIELD_LENGTH 
+I 0 12 
+D 0 12 
+B 0 5 
+BIG 0 10000 
+IX 0 600 
+I D B BIG IX 
+1 2026-12-21 TRUE 2 3 
+##### r9479-v2 3_nchar.sql
+RDB$FIELD_NAME RDB$CHARACTER_SET_ID RDB$FIELD_LENGTH 
+A 21 12 
+B 21 12 
+C 21 12 
+##### r9479-v2 4_view.sql
+RDB$RELATION_NAME RDB$CHARACTER_SET_NAME RDB$COLLATION_NAME RFR_COLL FLD_COLL 
+T1 UTF8 UTF8 <null> 0 
+T2 WIN1250 WIN1250 <null> 0 
+W1 UTF8 UTF8 <null> 0 
+W2 WIN1250 WIN1250 <null> 0 
+V 
+ĹľĂˇba 
+V 
+��ba 
+##### r9479-v2 5_domain_and_collation.sql
+RDB$FIELD_NAME RDB$CHARACTER_SET_ID RDB$COLLATION_NAME 
+A2 51 PXW_CSY 
+B 51 WIN_CZ 
+A2 B 
+žába žába 
+##### r9479-v2 6_computed.sql
+RDB$FIELD_NAME RDB$FIELD_TYPE RDB$FIELD_SUB_TYPE RDB$CHARACTER_SET_ID 
+V 37 0 51 
+C1 37 0 51 
+C2 37 0 4 
+C3 37 0 51 
+B1 261 1 4 
+V C1 C2 C3 B1 
+žába žábaa ĹľĂˇbaa žábab 0:2 
+B1: 
+ĹľĂˇbac
+##### r9479-v2 7_expression_index.sql
+ COUNT 
+ 0 
+ COUNT 
+ 0 
+ COUNT 
+ 1 
+ COUNT 
+ 1 
+##### r9479-v2 8_default_none.sql
+RDB$FIELD_NAME RDB$CHARACTER_SET_ID RDB$FIELD_LENGTH 
+A2 51 12 
+B2 0 14 
+C2 0 12 
+##### r9479-v2 9_collate_only.sql
+Table: PUBLIC.T
+A VARCHAR(12) CHARACTER SET SYSTEM.UTF8 COLLATE SYSTEM.UNICODE_CI Nullable 
+B VARCHAR(12) CHARACTER SET SYSTEM.WIN1250 COLLATE SYSTEM.WIN_CZ Nullable 
+##### r9479-v2 c1-nontext-target.sql
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."T" failed
+-Cannot change datatype for column "N" from a character type to a non-character type.
+After line 8 in file s.sql
+Statement failed, SQLSTATE = 42000
+unsuccessful metadata update
+-ALTER TABLE "PUBLIC"."T" failed
+-Cannot change datatype for column "C". Changing datatype is not supported for BLOB or ARRAY columns.
+After line 9 in file s.sql
+COL C
+FTYPE 37
+CS 4
+RFR_COLL 3
+FLD_COLL 3
+COL N
+FTYPE 37
+CS 4
+RFR_COLL 3
+FLD_COLL 3
+C abc

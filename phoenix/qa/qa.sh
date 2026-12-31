@@ -84,6 +84,9 @@ EOF
     # Local test credentials, as in the Docker image.
     printf "create or alter user SYSDBA password 'masterkey';\ncommit;\nquit;\n" \
       | FIREBIRD="$R" "$R/bin/isql" -q -user sysdba "$R/$SEC"
+    # A new engine copy has no firebird.log yet; tests that read it through the service
+    # (intl/test_non_ascii_firebird_and_trace_utf8) then fail with "fopen failed".
+    touch "$R/firebird.log"
     echo "configured $R for port $P"
     ;;
 
