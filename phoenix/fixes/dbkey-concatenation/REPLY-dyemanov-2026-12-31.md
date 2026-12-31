@@ -1,4 +1,4 @@
-# Reply to dyemanov on #9456 - NOT posted (waits for Andre)
+# Reply to dyemanov on #9456 - posted 2026-12-31: https://github.com/FirebirdSQL/firebird/pull/9456#issuecomment-8262198526
 
 Comment: https://github.com/FirebirdSQL/firebird/pull/9456#issuecomment-8211830339 (2026-12-30).
 On approval: push `7b140f3f92` (fork branch `fix/gh-4852-review`) onto `fix/gh-4852` as a new commit, no force-push, then post this.

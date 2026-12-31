@@ -1,4 +1,4 @@
-# Replies to dyemanov's review of #9479 - NOT posted (waits for Andre)
+# Replies to dyemanov's review of #9479 - posted 2026-12-31: r5111709731, r5111709860, r5111710028
 
 Review: https://github.com/FirebirdSQL/firebird/pull/9479#pullrequestreview-6556629854 (CHANGES_REQUESTED, 2026-12-30).
 On approval: push `49cc43faba` (fork branch `fix/gh-9471-review`) onto `fix/gh-9471` as a new commit, no force-push, then post each reply in its own review thread.
