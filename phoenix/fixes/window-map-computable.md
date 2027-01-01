@@ -13,4 +13,6 @@
 
 - Green on `r9505` (build 2660 + the fix): all six cases as expected, c1 `PLAN HASH` again, c4-c6 right counts, no error ([cases-green.out](window-map-computable/cases-green.out)). The fix removes only the `regroup` checks, so it also shows that check was what failed.
 - qa subset (gh_9505, gh_9333, gh_9333_extra, gh_8628 and every test with a window, LATERAL or PARTITION BY, 216 run): base 10 failed, fix 9; only gh_9505 differs; 0 fail only with the fix; gh_9333 and gh_8628 pass on both ([qa-subset.log](window-map-computable/qa-subset.log)).
-- Left for the gate: full suite, debug build, fork CI.
+- Full suite (upstream firebird-qa `8b080c90`, 3,367 tests, one run at a time): base 94 failed, fix 92; 0 fail only with the fix; 2 fail only on the base (gh_8219, test_disconnect_05, flaky) ([full-suite-compare.txt](window-map-computable/full-suite-compare.txt)). gh_9505 isn't in upstream qa yet.
+- Fork CI [run 53161237589](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/53161237589): 22 green, macOS x64 still running.
+- Debug build: running (slot `dbg-0101`, both fixes together).

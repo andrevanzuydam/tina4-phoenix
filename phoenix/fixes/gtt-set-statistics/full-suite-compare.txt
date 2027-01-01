@@ -1,0 +1,16 @@
+=== compare 20:08:24
+base 3367 tests, 94 failed; fix 3367 tests, 91 failed
+failed only with the fix: 0
+failed only on the base: 3
+  tests.bugs.core_4388_test::test_1
+  tests.bugs.gh_8219_test::test_1
+  tests.functional.trigger.database.test_disconnect_05::test_1
+only in one run: 0
+skipped in one run only: 0
+base 3367 tests, 94 failed; fix 3367 tests, 92 failed
+failed only with the fix: 0
+failed only on the base: 2
+  tests.bugs.gh_8219_test::test_1
+  tests.functional.trigger.database.test_disconnect_05::test_1
+only in one run: 0
+skipped in one run only: 0

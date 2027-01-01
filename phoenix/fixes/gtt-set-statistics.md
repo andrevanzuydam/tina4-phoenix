@@ -13,4 +13,6 @@
 
 - Red/green on one base, build 2660 (`e93472a054`): without the fix IB -1 and `INDEX (IA, IB)` ([cases-red-base.out](gtt-set-statistics/cases-red-base.out)); with it 0.00001000 and `INDEX ("PUBLIC"."IB")`, DB/EB/PB unchanged ([cases-green.out](gtt-set-statistics/cases-green.out)). Engines `base-e934`, `r9507`.
 - qa subset (gh_9507 + every test that mentions SET STATISTICS or GLOBAL TEMPORARY, 90 run): base 10 failed, fix 9; only gh_9507 differs (red on base, green with the fix); 0 fail only with the fix ([qa-subset.log](gtt-set-statistics/qa-subset.log)).
-- Left for the gate: full suite, debug build, fork CI.
+- Full suite (upstream firebird-qa `8b080c90`, 3,367 tests, one run at a time): base 94 failed, fix 91; 0 fail only with the fix; 3 fail only on the base (core_4388, gh_8219, test_disconnect_05), the same flaky tests the 9505 run shows ([full-suite-compare.txt](gtt-set-statistics/full-suite-compare.txt)). gh_9507 isn't in upstream qa yet, so it's not in this run.
+- Fork CI [run 53158970246](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/53158970246): 20 green; Windows docker x64 failed building the builder image, before any source compiled (runner, re-run once the run ends); macOS arm64 cancelled with no runner; macOS x64 still running.
+- Debug build: running (slot `dbg-0101`, both fixes together).
