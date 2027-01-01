@@ -3169,11 +3169,9 @@ bool WindowSourceNode::computable(CompilerScratch* csb, StreamType stream,
 			return false;
 		}
 
-		if (window.regroup &&
-			!window.regroup->computable(csb, stream, allowOnlyCurrentStream))
-		{
-			return false;
-		}
+		// No need to check window.regroup: it's the partition remapped to the window's
+		// own stream, which is never active here, and its outer references are already
+		// in window.group and window.map
 
 		if (window.order &&
 			!window.order->computable(csb, stream, allowOnlyCurrentStream))
@@ -3218,9 +3216,6 @@ void WindowSourceNode::findDependentFromStreams(const CompilerScratch* csb,
 
 		if (window.group)
 			window.group->findDependentFromStreams(csb, currentStream, streamList);
-
-		if (window.regroup)
-			window.regroup->findDependentFromStreams(csb, currentStream, streamList);
 
 		if (window.order)
 			window.order->findDependentFromStreams(csb, currentStream, streamList);
