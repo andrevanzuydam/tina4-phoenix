@@ -1,0 +1,51 @@
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step cd07eefeee 17:22:41 Merge remote-tracking branch 'firebird/master' into port2firebird_tabl
+    first PLAN: HASH
+Bisecting: 16 revisions left to test after this (roughly 4 steps)
+[07d0859b98e0fb40a86e19fb01b0977cc2e63e19] This should fix both #9352 (Partial index with a string predicate drops rows for a numeric comparison) and #9353 (Partial index predicate matching ignores a trailing space in STARTING WITH)
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step 07d0859b98 17:26:27 This should fix both #9352 (Partial index with a string predicate drop
+    first PLAN: HASH
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[a70ebfcb056433e14b2f6af5253478d24ec2b9c2] Fix #9428 - Crash when negating a zero exact numeric literal with many fractional digits (#9432)
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step a70ebfcb05 17:30:08 Fix #9428 - Crash when negating a zero exact numeric literal with many
+    first PLAN: JOIN
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[5a3023e6404ccb980b5fc4c406507bde7c982f07] Postfix for #9352: Partial index with a string predicate drops rows for a numeric comparison. It should recover the found regressions.
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step 5a3023e640 17:33:37 Postfix for #9352: Partial index with a string predicate drops rows fo
+    first PLAN: JOIN
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[282e2366d15a0deb9f449c4c04f2d5c7a0232ba3] Fix #9379 - TIME WITH TIME ZONE sorting treats equal region-zone and offset-zone values as unequal (#9389)
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step 282e2366d1 17:37:02 Fix #9379 - TIME WITH TIME ZONE sorting treats equal region-zone and o
+    first PLAN: JOIN
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[11d79a7459e6590c4262abde136a3be3a1802468] Fix #9333: collect streams hidden in nested record sources before subquery conversion
+running '/Users/mac/projects/phoenix-slots/bisect-9505-step.sh'
+--- step 11d79a7459 17:40:28 Fix #9333: collect streams hidden in nested record sources before subq
+    first PLAN: JOIN
+11d79a7459e6590c4262abde136a3be3a1802468 is the first 'bad' commit
+commit 11d79a7459e6590c4262abde136a3be3a1802468
+Author: Dmitry Yemanov <dyemanov@users.noreply.github.com>
+Date:   Sat Nov 28 13:54:46 2026 +0300
+
+    Fix #9333: collect streams hidden in nested record sources before subquery conversion
+    
+    RecordSourceNode::collectStreams() did not descend into derived tables
+    (SortNode / MapNode), aggregate maps and grouping, UNION branches, window
+    PARTITION BY / ORDER BY / frame expressions, WITHIN GROUP sort expressions,
+    and the RSE sort/projection nodes. A correlated EXISTS/IN sub-query whose
+    outer reference was hidden only there looked non-correlated and could be
+    converted into a semi-join with a stale outer record.
+    
+    Traverse those nested parts from collectStreams(), including aggregate
+    arguments and aggregates nested below regular expressions, so the final
+    correlation check in findPossibleJoins() sees every external reference and
+    does not convert a still-correlated sub-query.
+
+ src/jrd/RecordSourceNodes.cpp | 286 +++++++++++++++++++++++++++++++++---------
+ src/jrd/RecordSourceNodes.h   |  14 ++-
+ 2 files changed, 242 insertions(+), 58 deletions(-)
+bisect found first 'bad' commit

@@ -10,7 +10,9 @@ C4                              1000
 S4                                                                    1001000
 C5                              1000
 S5                                                                   50500000
-== master (UA-T6.0.0.2626 Firebird 6.0 Initial)
+C6                              100000
+S6                                                                   60050000
+== master (UA-T6.0.0.2660 Firebird 6.0 Initial)
 PLAN JOIN (SORT ("A" "PUBLIC"."T" NATURAL), SORT ("B" "PUBLIC"."T" NATURAL))
 C1                              1000
 PLAN HASH (SORT ("A" "PUBLIC"."T" NATURAL), SORT ("B" "PUBLIC"."T" NATURAL))
@@ -21,3 +23,5 @@ C4                              1000
 S4                                                                    1001000
 C5                              1000
 S5                                                                   50500000
+C6                              100000
+S6                                                                   60050000

@@ -1,0 +1,16 @@
+# No hash join for a derived table with a PARTITION BY window (issue 9505)
+
+**Status 2027-01-01:** fixed on `fix/gh-9505` (`bdcd5f9bff` on upstream `e93472a054`), pushed to the fork for CI; qa test on `fix/window-partition-hash-test`. Not posted. Issue open, not assigned, no comments.
+
+- **Issue:** [#9505](https://github.com/FirebirdSQL/firebird/issues/9505). Two derived tables with `row_number() over (partition by k order by id)` joined on `id`: 5.0 picks `PLAN HASH`, 6.0 `PLAN JOIN`, and the window is computed again for every outer row (1,033,824 fetches against 2,069, measured 2026-12-27). Without PARTITION BY 6.0 still picks HASH.
+- **Regression** from `11d79a7459` (dyemanov, 2026-11-28, fix for #9333), measured: bisect over the 69 commits between `cbc687dbe7` and `1e3faa8d16` that touch RecordSourceNodes, the optimizer or ExprNodes ([bisect.out](window-map-computable/bisect.out)); its parent `07d0859b98` gives HASH, it gives JOIN.
+- **Not the cause:** `28bc822df9` and `e09789c71c` (the #8628 follow-ups) - my first theory; both are before `07d0859b98`, which is green.
+- **Cause (read in source):** `11d79a7459` made `WindowSourceNode::computable()` also check `window.group`, `window.regroup`, `window.order` and `window.frameExtent`. `regroup` is the BLR of `partitionRemapped`: the partition expressions remapped to the window's own map, so its fields are on `window.stream`. The activator only turns on the streams of the inner RSE, so `regroup` is never computable and every derived table with PARTITION BY looks dependent on the outer stream. ORDER BY and `group` are on the inner streams and pass.
+- **Fix:** leave `regroup` out of `computable()` and `findDependentFromStreams()`: an outer reference in the partition is in `group` (the original expressions) and in the map's sources, both still checked. `collectStreams()` keeps it (it only adds `window.stream`, already added).
+- **Tests** ([cases.sql](window-map-computable/cases.sql), expected in [EXPECTED.md](window-map-computable/EXPECTED.md)): c1 PARTITION BY join, c2 no PARTITION BY, c3 GROUP BY join, c4/c5 LATERAL window/aggregate over the outer row, c6 LATERAL with the outer reference only in PARTITION BY. Red on `base-e934` (the fix's base): c1 JOIN, the rest as expected ([cases-red.out](window-map-computable/cases-red.out)). My c3 theory (aggregates regressed too) was wrong: HASH on master.
+
+## Results 2027-01-01 (measured)
+
+- Green on `r9505` (build 2660 + the fix): all six cases as expected, c1 `PLAN HASH` again, c4-c6 right counts, no error ([cases-green.out](window-map-computable/cases-green.out)). The fix removes only the `regroup` checks, so it also shows that check was what failed.
+- qa subset (gh_9505, gh_9333, gh_9333_extra, gh_8628 and every test with a window, LATERAL or PARTITION BY, 216 run): base 10 failed, fix 9; only gh_9505 differs; 0 fail only with the fix; gh_9333 and gh_8628 pass on both ([qa-subset.log](window-map-computable/qa-subset.log)).
+- Left for the gate: full suite, debug build, fork CI.

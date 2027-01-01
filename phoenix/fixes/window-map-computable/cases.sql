@@ -22,3 +22,6 @@ select count(*) as c4, sum(x.r) as s4 from t o
  cross join lateral (select max(i.id) over (partition by i.k) + o.id as r from t i where i.id = o.id) x;
 select count(*) as c5, sum(x.s) as s5 from t o
  cross join lateral (select sum(i.id + o.k) as s from t i where i.k = o.k) x;
+-- 6. LATERAL, outer reference only inside PARTITION BY: must still be evaluated after o.
+select count(*) as c6, sum(x.r) as s6 from t o
+ cross join lateral (select count(*) over (partition by i.k + o.k) + o.id as r from t i where i.k = o.k) x;
