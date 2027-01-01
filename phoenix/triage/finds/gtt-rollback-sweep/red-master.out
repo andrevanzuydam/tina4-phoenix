@@ -1,0 +1,28 @@
+== master 100000
+
+C                               r1 before sweep
+N                               0
+
+
+Rolling back work.
+	Oldest transaction	19
+	Next transaction	21
+
+C                               r2 after sweep
+N                               100000
+
+
+== master 1000
+
+C                               r1 before sweep
+N                               0
+
+
+Rolling back work.
+	Oldest transaction	19
+	Next transaction	21
+
+C                               r2 after sweep
+N                               0
+
+

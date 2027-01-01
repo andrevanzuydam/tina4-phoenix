@@ -16,3 +16,10 @@
 - Full suite (upstream firebird-qa `8b080c90`, 3,367 tests, one run at a time): base 94 failed, fix 92; 0 fail only with the fix; 2 fail only on the base (gh_8219, test_disconnect_05, flaky) ([full-suite-compare.txt](window-map-computable/full-suite-compare.txt)). gh_9505 isn't in upstream qa yet.
 - Fork CI [run 53161237589](https://github.com/andrevanzuydam/tina4-phoenix/actions/runs/53161237589): 22 green, macOS x64 still running.
 - Debug build: running (slot `dbg-0101`, both fixes together).
+
+## Duplicate of PR #9542 (found 2027-01-01)
+
+- mariuz opened [#9542](https://github.com/FirebirdSQL/firebird/pull/9542) on 2026-12-29: same cause, fixed by activating the window's own streams in `computable()` (`activator.add(this)`) instead of dropping the `regroup` check. No review yet; CI 18 passed, macOS arm64 failed.
+- Tested on our base (`e93472a054` + its commit, engine `pr9542`): the six cases give what we expected ([cases-pr9542.out](window-map-computable/cases-pr9542.out)); the 216-test subset is the same as ours and as master apart from gh_9505, which passes ([log](window-map-computable/qa-subset-pr9542-and-debug.log)).
+- Our branch `fix/gh-9505` stays on the fork, not posted. A note for #9542 offering our qa test: [PR9542-COMMENT.md](window-map-computable/PR9542-COMMENT.md).
+- The debug build (`dbg-0101`) with our fix: cases as green, gh_9505 passes, no assertion.

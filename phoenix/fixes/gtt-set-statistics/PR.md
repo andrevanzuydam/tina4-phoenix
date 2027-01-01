@@ -27,7 +27,7 @@ On master, SET STATISTICS on an index of a GTT with ON COMMIT PRESERVE ROWS leav
 - **Full suite** through SuperServer, master `e93472a054` against this change: no test fails only with the change. 94 fail on master and 91 with it; the 3 that fail only on master (`core_4388`, `gh_8219`, `test_disconnect_05`) measure timing (a lock loop, database creation speed, a disconnect timeout).
 - **Debug build:** every case above, no assertion.
 - **Review:** an independent read found nothing worse than master; 5.0 ran this same block, the RDB$INDICES update included, with the flag cleared.
-- **Fork CI:** 22 jobs green; Windows x64 failed building the builder image before any source compiled and was re-run.
+- **Fork CI:** 21 jobs green, macOS arm64 cancelled for want of a runner; Windows x64 failed building the builder image before any source compiled, re-run running.
 
 This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
 

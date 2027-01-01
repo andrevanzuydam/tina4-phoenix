@@ -1,0 +1,8 @@
+== 5.0.4 100000
+C                               r1 before sweep
+N                               0
+Rolling back work.
+	Oldest transaction	15
+	Next transaction	16
+C                               r2 after sweep
+N                               100000
