@@ -1,0 +1,13 @@
+== master (UA-T6.0.0.2660 Firebird 6.0 Initial)
+IDX                             DB
+STAT                            -1.00000000
+IDX                             EB
+STAT                            -1.00000000
+IDX                             IB
+STAT                            0.00001000
+IDX                             PB
+STAT                            0.00001000
+PLAN ("PUBLIC"."T" INDEX ("PUBLIC"."IB"))
+GTT_COUNT                       1
+PLAN ("PUBLIC"."P" INDEX ("PUBLIC"."PB"))
+PERM_COUNT                      1
