@@ -1,0 +1,47 @@
+== 5
+   LI-V5.0.4.1812 Firebird 5.0
+C           LOGIN                PERSON               
+=========== ==================== ==================== 
+c1 no index anna                 Anna                 
+c1 no index anna                 anna                 
+c1 no index BOB                  Bob                  
+C                                   COUNT 
+=================== ===================== 
+c2 literal no index                     2 
+C             LOGIN                PERSON               
+============= ==================== ==================== 
+c3 join index anna                 anna                 
+c3 join index BOB                  <null>               
+C                                COUNT 
+================ ===================== 
+c4 literal index                     1 
+PLAN JOIN (L NATURAL, P INDEX (PERSON_NAME))
+C                           COUNT 
+=========== ===================== 
+c5 reversed                     1 
+C                    NAME                 
+==================== ==================== 
+c6 left after delete anna                 
+== master (UA-T6.0.0.2660 Firebird 6.0 Initial)
+C           LOGIN                PERSON               
+=========== ==================== ==================== 
+c1 no index anna                 Anna                 
+c1 no index anna                 anna                 
+c1 no index BOB                  Bob                  
+C                                   COUNT 
+=================== ===================== 
+c2 literal no index                     2 
+C             LOGIN                PERSON               
+============= ==================== ==================== 
+c3 join index anna                 anna                 
+c3 join index BOB                  <null>               
+C                                COUNT 
+================ ===================== 
+c4 literal index                     1 
+PLAN JOIN ("L" NATURAL, "P" INDEX ("PUBLIC"."PERSON_NAME"))
+C                           COUNT 
+=========== ===================== 
+c5 reversed                     1 
+C                    NAME                 
+==================== ==================== 
+c6 left after delete anna                 
