@@ -3680,6 +3680,11 @@ static bool set_statistics(thread_db* tdbb, SSHORT phase, DeferredWork* work, jr
 				const auto relation =
 					MetadataCache::getVersioned<Cached::Relation>(tdbb, work->dfw_id, CacheFlag::AUTOCREATE);
 
+				// Deferred work runs on the database page space, but the rows of a GTT with
+				// ON COMMIT PRESERVE ROWS are in the attachment's instance
+				AutoSetRestoreFlag<ULONG> tempPageSpace(&tdbb->tdbb_flags, TDBB_use_db_page_space,
+					!relation->checkFlags(REL_temp_conn));
+
 				// no need to recalculate statistics for base instance of GTT
 				const auto relPages = relation->getPages(tdbb, MAX_TRA_NUMBER, false);
 				const bool isTempInstance = relation->isTemporary() &&
